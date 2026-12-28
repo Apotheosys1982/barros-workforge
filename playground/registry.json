@@ -74,7 +74,7 @@
     "id": "lex",
     "name": "Lex 4i",
     "repo": "lex-4i",
-    "tag": "v0.2.0-rc.2",
+    "tag": "package 0.2.0-rc.2 · bf2611d",
     "commit": "bf2611d65d487e0021e4d145aba05c4162679cbe",
     "port": 4844,
     "path": "dist",

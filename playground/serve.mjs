@@ -1,3 +1,4 @@
+import { edition } from './edition.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import http from 'node:http'
@@ -7,7 +8,7 @@ import apps from './registry.json' with { type: 'json' }
 const stage = process.argv.includes('--stage')
 const ip = '127.0.0.1',
   host = stage
-    ? 'https://mentor004--barros-workforge.netlify.app'
+    ? 'https://mentor005--barros-workforge.netlify.app'
     : 'http://127.0.0.1:4840'
 const hash = (b) => createHash('sha256').update(b).digest('hex')
 const lock = new URL('./artifacts.json', import.meta.url)
@@ -63,6 +64,14 @@ function mount(app) {
     files.set('/' + name, { sha: hash(bytes), file, size: bytes.length })
   }
   if (app) {
+    if (
+      app.id === 'lex' &&
+      (JSON.parse(fs.readFileSync(path.join(base, 'package.json'))).version !==
+        '0.2.0-rc.2' ||
+        !files.has('/assets/index-BwNaP3wn.js') ||
+        !app.tag.includes(app.commit.slice(0, 7)))
+    )
+      throw Error('Lex edition identity changed')
     const digest = hash(
       JSON.stringify([...files].map(([name, f]) => [name, f.sha])),
     )
@@ -110,6 +119,7 @@ function mount(app) {
       }
       if (hash(body) !== f.sha) return fail()
     }
+    if (app && app.id !== 'fieldnote') body = edition(app.id, key, body)
     const headers = {
       'Content-Type': types[key.split('.').pop()] || 'application/octet-stream',
       'X-Content-Type-Options': 'nosniff',
@@ -122,7 +132,7 @@ function mount(app) {
       // Exclude the standalone offline installer. It would cache unrelated workers.
       const original = fs.readFileSync(files.get('/open.js').file)
       const adapted = Buffer.from(
-        original
+        edition(app.id, '/open.js', original)
           .toString()
           .replace(
             '"serviceWorker"in navigator&&navigator.serviceWorker.register',
@@ -180,7 +190,7 @@ function mount(app) {
     fs.cpSync(dir, target, { recursive: true })
     const file = path.join(target, '_headers')
     const peers = apps
-      .map((a) => 'https://wf004-' + a.id + '--barros-workforge.netlify.app')
+      .map((a) => 'https://wf005-' + a.id + '--barros-workforge.netlify.app')
       .join(' ')
     fs.writeFileSync(
       file,

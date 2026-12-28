@@ -1,3 +1,4 @@
+import { bindCase, transferUI } from './transfer.js'
 import apps from '../playground/registry.json' with { type: 'json' }
 import { executive } from '../../workforge-owners/cognitionforge/src/executive.js'
 export const activeApp = (r) => apps.find((a) => r === 'play-' + a.id)
@@ -10,33 +11,43 @@ export const relatedLab = (id) =>
     )
     .join('')
 const preview = () =>
-  location.origin === 'https://mentor004--barros-workforge.netlify.app'
+  location.origin === 'https://mentor005--barros-workforge.netlify.app'
 const origin = (a) =>
   preview()
-    ? 'https://wf004-' + a.id + '--barros-workforge.netlify.app'
+    ? 'https://wf005-' + a.id + '--barros-workforge.netlify.app'
     : 'http://127.0.0.1:' + a.port
-const signals = {
-  fieldnote: 'catalog',
-  claims: 'mismatch',
-  realty: 'review',
-  lex: 'timeline',
-}
-export function valid(a, revision, msg, type) {
+const statuses = [
+  'pending',
+  'mismatch',
+  'ready',
+  'approved',
+  'registry hold',
+  'duplicate',
+  'in review',
+]
+export function valid(a, revision, msg, type, request = null) {
   return (
     !!msg &&
-    Object.keys(msg).sort().join() === 'commit,id,revision,signal,type' &&
+    Object.keys(msg).sort().join() ===
+      'commit,id,request,revision,signal,type' &&
     msg.id === a.id &&
     msg.commit === a.commit &&
     msg.revision === revision &&
     msg.type === type &&
-    (msg.signal === 'open' ||
-      (type === 'observation' && msg.signal === signals[a.id]))
+    msg.request === request &&
+    (type === 'ready'
+      ? request === null && msg.signal === 'open'
+      : type === 'observation' &&
+        typeof request === 'string' &&
+        /^[a-f0-9-]{36}$/.test(request) &&
+        (msg.signal === 'unknown' ||
+          (a.id === 'claims' && statuses.includes(msg.signal))))
   )
 }
 const run = executive({
   inspect: {
     run: ({ task }) =>
-      valid(task.app, task.revision, task.data, 'observation')
+      valid(task.app, task.revision, task.data, 'observation', task.request)
         ? task.data.signal
         : null,
   },
@@ -61,35 +72,37 @@ export function gallery() {
 export function lab(a) {
   return `<section class="lab workbench"><div class="labtools"><a href="#playground">← Playground</a><h1>${a.name}</h1><small>${a.tag}</small><button id="toggleLab">Free explore</button><button id="resetLab">Reset workspace</button></div><div class="labgrid"><aside id="brief"><small>GUIDED PRACTICE · SYNTHETIC ONLY</small><h2>${a.goal}</h2><ol>${a.steps.map((s) => '<li>' + s + '</li>').join('')}</ol>
  ${a.id === 'fieldnote' ? '' : '<button id="sample">Download practice image</button>'}
- <form id="rubric"><label><span id="challenge">${a.check}</span><input name="value" maxlength="50" required autocomplete="off"></label><button class="primary" disabled>Check answer</button></form>
- <p role="status" id="judgment"></p><button id="transfer" hidden>Try a different case</button>
- <button id="shareLab" disabled>Share result with Mentor</button><p><small>Shares the case, visible status and answer outcome only. No text, files or records. Your answer checks do not certify application work.</small></p>
+ ${transferUI}<small>KNOWLEDGE CHECK · independent of the open record</small><form id="rubric"><label><span id="challenge">${a.check}</span><input name="value" maxlength="50" required autocomplete="off"></label><button class="primary" disabled>Check answer</button></form>
+ <p role="status" id="judgment"></p><button id="transfer" hidden>Try another knowledge question</button>
+ <button id="shareLab" disabled>Share result with Mentor</button><p><small>Shares the case, observed status and answer outcome only. No text, files or records. Your answer checks do not certify application work.</small></p>
  <a class="textlink" href="#${a.lesson}">Related lesson · ${a.lesson}</a> · <a class="textlink" href="https://github.com/Apotheosys1982/${a.repo}/tree/${a.commit}">Source</a></aside>
  <div id="stage"><p id="loading" role="status">Opening ${a.name}…</p><iframe title="${a.name} evaluation" sandbox="allow-scripts allow-forms allow-same-origin allow-downloads allow-modals" referrerpolicy="no-referrer"></iframe></div></div></section>`
 }
-function image(id) {
-  const lines = {
-    claims: [
-      'PURCHASE ORDER',
-      'Order ID: 713852',
-      'Customer: Lake Trading',
-      'SKU: XR-98',
-      'Quantity: 24',
-      'Unit price: 4.75',
-    ],
-    realty: [
-      'Amendment 02',
-      'Closing: 2027-04-20',
-      'Closing: 2027-04-26',
-      'UNSIGNED DRAFT',
-    ],
-    lex: [
-      'Dispatch note L-7',
-      '2026-05-14',
-      'delivery requested',
-      'receipt pending',
-    ],
-  }[id]
+function image(id, custom) {
+  const lines =
+    custom ||
+    {
+      claims: [
+        'PURCHASE ORDER',
+        'Order ID: 713852',
+        'Customer: Lake Trading',
+        'SKU: XR-98',
+        'Quantity: 24',
+        'Unit price: 4.75',
+      ],
+      realty: [
+        'Amendment 02',
+        'Closing: 2027-04-20',
+        'Closing: 2027-04-26',
+        'UNSIGNED DRAFT',
+      ],
+      lex: [
+        'Dispatch note L-7',
+        '2026-05-14',
+        'delivery requested',
+        'receipt pending',
+      ],
+    }[id]
   const c = document.createElement('canvas')
   c.width = 1300
   c.height = 1000
@@ -99,6 +112,7 @@ function image(id) {
   g.fillStyle = 'black'
   g.font = '48px Arial'
   lines.forEach((line, i) => g.fillText(line, 100, 140 + 110 * i))
+  if (custom) return c.toDataURL('image/jpeg', 0.98)
   const a = document.createElement('a')
   a.href = c.toDataURL('image/jpeg', 0.98)
   a.download = 'fictional-' + id + '.jpg'
@@ -111,7 +125,8 @@ export function launch(a, share) {
     form = $('rubric'),
     send = $('shareLab'),
     result = $('judgment')
-  let revision, ready, pending, transfer, receipt, timer
+  let latest, revision, ready, pending, transfer, receipt, timer
+  const review = bindCase(a, frame, origin(a), () => revision, image)
   function fail() {
     ready = false
     pending = null
@@ -123,6 +138,9 @@ export function launch(a, share) {
   }
   function start() {
     clearTimeout(timer)
+    review.reset()
+    share(null)
+    latest = null
     revision = crypto.randomUUID()
     ready = false
     transfer = false
@@ -142,6 +160,7 @@ export function launch(a, share) {
   }
   async function receive(e) {
     if (e.origin !== origin(a) || e.source !== frame.contentWindow) return
+    if (ready && e.data?.type === 'source-check') return review.receive(e.data)
     if (!ready && valid(a, revision, e.data, 'ready')) {
       clearTimeout(timer)
       ready = true
@@ -149,37 +168,63 @@ export function launch(a, share) {
       form.querySelector('button').disabled = false
       return
     }
-    if (!ready || !pending || !valid(a, revision, e.data, 'observation')) return
+    if (
+      !ready ||
+      !pending ||
+      !valid(a, revision, e.data, 'observation', pending.request)
+    )
+      return
     const task = pending
     pending = null
     clearTimeout(timer)
     const { results, trace } = await assess({ ...task, data: e.data })
-    if (task.revision !== revision || !frame.isConnected) return
+    if (
+      task.request !== latest ||
+      task.revision !== revision ||
+      !frame.isConnected
+    )
+      return
     receipt = { app: a, revision, transfer, ...results.review, trace }
     result.textContent =
       (receipt.ok
         ? 'Correct. ' + (transfer ? 'Explain which assumption changed.' : a.why)
         : 'Review the source and try again. ' + a.steps[1]) +
-      ' Visible status · ' +
+      ' Selected record at check · ' +
       receipt.signal +
       '.'
+    if (task.sharing) share(receipt)
     send.disabled = false
     $('transfer').hidden = transfer || !receipt.ok
   }
   form.onsubmit = (e) => {
     e.preventDefault()
+    sample(false)
+  }
+  function sample(sharing) {
     if (!ready || pending) return
+    latest = crypto.randomUUID()
     pending = {
+      request: latest,
+      sharing,
       app: a,
       revision,
       value: form.elements.namedItem('value').value.trim(),
       transfer,
     }
     send.disabled = true
-    frame.contentWindow.postMessage(revision, origin(a))
+    frame.contentWindow.postMessage({ revision, request: latest }, origin(a))
     timer = setTimeout(fail, 5000)
   }
+  form.oninput = () => {
+    if (!ready) return
+    clearTimeout(timer)
+    pending = receipt = latest = null
+    result.textContent = ''
+    send.disabled = true
+    $('transfer').hidden = true
+  }
   $('transfer').onclick = () => {
+    form.oninput()
     transfer = true
     form.reset()
     $('challenge').textContent = a.transfer
@@ -189,7 +234,7 @@ export function launch(a, share) {
     form.querySelector('input').focus()
   }
   send.onclick = () => {
-    if (receipt?.revision === revision && ready) share(receipt)
+    if (receipt?.revision === revision && ready) sample(true)
   }
   $('resetLab').onclick = start
   $('toggleLab').onclick = (e) => {
@@ -204,6 +249,7 @@ export function launch(a, share) {
   return () => {
     clearTimeout(timer)
     window.removeEventListener('message', receive)
+    review.reset()
     revision = null
   }
 }

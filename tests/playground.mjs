@@ -31,7 +31,7 @@ for (const engine of [chromium, webkit]) {
       const u = new URL(r.request().url())
       if (
         (url.startsWith('https')
-          ? !/^https:\/\/(mentor004|wf004-(fieldnote|realty|claims|lex))--barros-workforge\.netlify\.app$/.test(
+          ? !/^https:\/\/(mentor005|wf005-(fieldnote|realty|claims|lex))--barros-workforge\.netlify\.app$/.test(
               u.origin,
             )
           : u.hostname !== '127.0.0.1' || !/^484[0-4]$/.test(u.port)) ||

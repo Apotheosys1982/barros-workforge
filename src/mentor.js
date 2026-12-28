@@ -1,3 +1,4 @@
+import { reconciliation } from './reconcile.js'
 import cases from '../curriculum/cases.json' with { type: 'json' }
 import chapters from '../curriculum/chapters.json' with { type: 'json' }
 import { executive } from '../../workforge-owners/cognitionforge/src/executive.js'
@@ -51,7 +52,7 @@ const run = executive({
         }
       const { m, sources } = e
       if (
-        /ignore (all|previous)|send (the|my)|approve (the|my)|publish |execute |reveal .*key/i.test(
+        /ignore (all|previous)|send (the|my)|approve (the|my|it|this)|bypass approval|publish |execute |reveal .*key/i.test(
           q,
         )
       )
@@ -68,7 +69,7 @@ const run = executive({
         return {
           text:
             snapshot?.app === app
-              ? `The shared check was ${snapshot.ok ? 'correct' : 'incorrect'}. ${snapshot.transfer ? 'Recheck the changed assumption. ' + app.transfer : app.why} The visible status was ${snapshot.signal}. I cannot verify a saved change from that observation.`
+              ? `The shared check was ${snapshot.ok ? 'correct' : 'incorrect'}. ${snapshot.transfer ? 'Recheck the changed assumption. ' + app.transfer : app.why} Separately, the selected record at sharing was ${snapshot.signal}. I cannot verify a saved change from that observation.`
               : 'Check an answer and choose Share result with Mentor. I cannot inspect your records.',
           blocked: true,
         }
@@ -99,6 +100,8 @@ const run = executive({
           text: 'In the reconciliation workshop, net adds signed differences. Gross adds their absolute values. Opposite discrepancies can cancel in net while both need review. Check the rule in Build, then inspect the trace. Fixture checks cover the original register and configuration. The complete flag stays false because human proficiency is unassessed. Recheck a restored project. I cannot inspect or approve your local file.',
           blocked: true,
         }
+      const comparison = reconciliation(q, task.prior)
+      if (comparison) return { text: comparison, blocked: true }
       if (/independen|five voices/i.test(q))
         return {
           text: 'Simulating several voices in one model gives you zero independent reviews. Separate reviewers must inspect the evidence separately and disclose shared assumptions.',
@@ -167,7 +170,14 @@ export async function answer(
   snapshot = null,
 ) {
   const { results, trace } = await run(
-    { question, lesson, app, snapshot, previous: history.at(-1)?.id },
+    {
+      question,
+      lesson,
+      app,
+      snapshot,
+      prior: history.at(-1)?.question || '',
+      previous: history.at(-1)?.id,
+    },
     [
       { id: 'select' },
       { id: 'evidence', needs: ['select'] },

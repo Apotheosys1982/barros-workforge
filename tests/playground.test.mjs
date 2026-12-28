@@ -10,24 +10,30 @@ for (const [id, value] of [
   test(id + ' rejects stale, foreign and expanded observations', async () => {
     const app = activeApp('play-' + id),
       revision = crypto.randomUUID(),
+      request = crypto.randomUUID(),
       data = {
+        request,
         revision,
         id,
         commit: app.commit,
         type: 'observation',
-        signal: 'open',
+        signal: 'unknown',
       }
-    const run = async (msg) => assess({ app, value, revision, data: msg })
+    const run = async (msg) =>
+      assess({ app, value, revision, request, data: msg })
     assert.equal((await run(data)).results.review.ok, true)
     for (const patch of [
+      { request: crypto.randomUUID() },
       { revision: 'expired' },
-      { signal: 'approved' },
+      { signal: 'invented' },
       { id: 'unknown' },
       { commit: 'old' },
       { text: 'untrusted' },
       { type: 'ready' },
     ]) {
-      assert(!valid(app, revision, { ...data, ...patch }, 'observation'))
+      assert(
+        !valid(app, revision, { ...data, ...patch }, 'observation', request),
+      )
       await assert.rejects(run({ ...data, ...patch }))
     }
   })

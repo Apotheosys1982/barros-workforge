@@ -471,7 +471,7 @@ function render() {
     releaseLab = launch(app, (receipt) => {
       snapshot = receipt
       transient = []
-      guide()
+      if(receipt) guide()
     })
   if (r === 'chat') guide()
   else if (
