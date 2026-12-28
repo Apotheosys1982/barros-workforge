@@ -1,4 +1,10 @@
-# Preview 4 evaluation · BRS-WORKFORGE-ORCHESTRATION-003
+# Preview 4.1 · Netlify badge
+
+The [live public badge](badge.json) opened and closed in Chrome and mobile WebKit without frame policy errors. The [executive run](live-ops.json) completed all sectors and 11 sampled states in each engine without the previous contrast finding. All 15 Node tests, mobile interruption recovery and [36 hosted files](served.json) passed. No new tab or external form submission was tested. Phone profiles do not qualify physical devices.
+
+The badge’s viewport-dependent CSS requires inline style elements on the HTML routes. The reviewed inline script is pinned by hash. The form destination is restricted to the provider’s start endpoint. No inference worker policy changed. Recheck the frame script if Netlify changes its public badge. See [the test](../tests/netlify-badge.mjs).
+
+## Preview 4 evaluation · BRS-WORKFORGE-ORCHESTRATION-003
 
 This matrix covers the specified software and review package. PASS has the scope in the observation column. Independent human learning, assistive technology, native iPhone behavior and final executive acceptance remain open.
 
@@ -18,15 +24,9 @@ This matrix covers the specified software and review package. PASS has the scope
 | G11 | PASS | [Executive suite](ops.json) in Chrome and mobile WebKit, 320/390 and 768/1440 widths, keyboard activation and focus, 11 sampled axe states per engine including dark mode plus [44 existing samples](access.json). Zero sampled violations under the selected rules. No certification. |
 | G12 | PASS | [Review protocol](../docs/REVIEW-PROTOCOL.md), independent controls, screenshots and recovery procedure prepared. Clean source rebuild with freshly recovered owner checkouts matched all 37 distribution files including the host header file. [Candidate](candidate.json) and [live](served.json) track the 36 web files. |
 
-The executable [browser suite](../tests/operations.mjs) uses a new isolated profile per engine, sequentially. It does not simulate a human outcome. When reviewing older results use their corresponding release tags. Current receipt files describe Preview 4.
+The executable [browser suite](../tests/operations.mjs) uses a new isolated profile per engine, sequentially. It does not simulate a human outcome. When reviewing older results use their corresponding release tags. Candidate results describe Preview 4. Live receipts reflect the patch.
 
-
-## Live host exception · open
-
-The [live exercise run](live-ops.json) completed all sectors and recovery in both engines. The full-page accessibility command returned 2. The public host injects a separate Netlify badge into the primary URL. Axe reported 2.38:1 for its link against a 4.5:1 threshold in all 11 states per engine. The existing content policy rejected inline code and styling in that frame. Chrome showed a closed clip path. We preserved the policy and the provider code. This finding remains in the evidence. Other sampled application elements passed the selected checks. The draft deploy lacked this frame. The [asset comparison](../tests/deployment.mjs) verifies the known host changes separately.
-
-Local application checks, candidate verification and the ability to use the studio are distinct from full-site accessibility. This release is for evaluation.
 
 ## Earlier evaluations
 
-[Preview 3 record](https://github.com/Apotheosys1982/barros-workforge/blob/v0.1.0-preview.3/verification/ACCEPTANCE.md) · [Preview 2 record](https://github.com/Apotheosys1982/barros-workforge/blob/v0.1.0-preview.2/verification/ACCEPTANCE.md)
+[Preview 4 historical contrast finding](https://github.com/Apotheosys1982/barros-workforge/blob/v0.1.0-preview.4/verification/ACCEPTANCE.md) · [Preview 3 record](https://github.com/Apotheosys1982/barros-workforge/blob/v0.1.0-preview.3/verification/ACCEPTANCE.md) · [Preview 2 record](https://github.com/Apotheosys1982/barros-workforge/blob/v0.1.0-preview.2/verification/ACCEPTANCE.md)

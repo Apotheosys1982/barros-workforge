@@ -1,10 +1,10 @@
 {
-  "version": "v0.1.0-preview.4",
+  "version": "v0.1.0-preview.4.1",
   "status": "public_preview",
   "work_order": "BRS-WORKFORGE-ORCHESTRATION-003",
   "demo": "https://barros-workforge.netlify.app/",
-  "application_commit": "340a0813a1fe5451b340a10dd19be011dbaefb57",
-  "netlify_deploy": "6b324053fbed6455a0725066",
+  "application_commit": "2fcee074aa28a4546b18aeab432d923538a7fdf4",
+  "netlify_deploy": "6b3243050274df5ac41bd9b9",
   "methodology_domains": 40,
   "guided_modules": 1,
   "exercise_fixtures": 2,
@@ -29,14 +29,14 @@
     "verification/ops.json",
     "verification/live-ops.json",
     "verification/participation.json",
-    "verification/dispatch.json"
+    "verification/dispatch.json",
+    "verification/badge.json"
   ],
   "recovery": "recovery/RECOVERY.md",
   "inventory": "verification/SHA256SUMS",
   "guided_dashboard_paths": 3,
   "gallery_examples": 12,
   "applied_cases": 6,
-  "candidate": "6b323fdf60c8d38828af8fbe",
   "worked_library_cases": 40,
   "additional_workshop_cases": 6,
   "portable_dashboard_types": 3,
@@ -47,5 +47,6 @@
   "altered_replay_checks": 15,
   "software_tests": 15,
   "external_effects_authorized": false,
-  "live_accessibility": "Open. Netlify injected badge contrast finding. See live-ops.json."
+  "live_accessibility": "Prior badge contrast finding cleared in 22 sampled states. No accessibility certification.",
+  "previous_candidate": "6b323fdf60c8d38828af8fbe"
 }

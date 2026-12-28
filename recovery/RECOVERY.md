@@ -1,9 +1,9 @@
-# Recover WorkForge Preview 4
+# Recover WorkForge Preview 4.1
 
-For immediate use, [open the hosted studio](https://barros-workforge.netlify.app/). For source review, use the [versioned release](https://github.com/Apotheosys1982/barros-workforge/releases/tag/v0.1.0-preview.4). Verify the attached ZIP against its companion SHA-256 file before extracting it. Alternatively, recover the exact tag.
+For immediate use, [open the hosted studio](https://barros-workforge.netlify.app/). For source review, use the [versioned release](https://github.com/Apotheosys1982/barros-workforge/releases/tag/v0.1.0-preview.4.1). Verify the attached ZIP against its companion SHA-256 file before extracting it. Alternatively, recover the exact tag.
 
 ~~~sh
-git clone --branch v0.1.0-preview.4 --single-branch https://github.com/Apotheosys1982/barros-workforge.git
+git clone --branch v0.1.0-preview.4.1 --single-branch https://github.com/Apotheosys1982/barros-workforge.git
 cd barros-workforge
 git rev-parse HEAD
 shasum -a 256 -c verification/SHA256SUMS
@@ -28,7 +28,7 @@ npm start
 
 The deployment test compares dist with the public demo and records observed hashes. Review any difference against [the release inventory](../verification/served.json). The application starts locally at http://127.0.0.1:4191. The local build and server do not initiate a model download.
 
-The public executive test writes evidence/ops.json and exits with status 2 if only the documented Netlify frame contrast finding persists. Keep that result visible. An application failure stops the test separately. Run the remaining suites individually if needed.
+The public executive test writes evidence/ops.json and exits with status 2 if only the previous Netlify frame contrast finding returns. Keep that result visible. An application failure stops the test separately. Run the remaining suites individually if needed.
 
 ## Browser checks
 
@@ -41,6 +41,7 @@ node tests/operations.mjs
 node tests/dispatch.mjs
 node tests/access.mjs
 export WF_URL=https://barros-workforge.netlify.app
+node tests/netlify-badge.mjs
 node tests/operations.mjs
 node tests/workshop.mjs
 node tests/academy.mjs
@@ -49,4 +50,4 @@ node tests/phone.mjs
 node tests/council.mjs --cycle
 ~~~
 
-Run node tests/access.mjs locally with WF_URL set to your loopback server. Only run the local substitution test against loopback. Inspect every violation in evidence/access.json. The hosted URL may advance. For this exact deployment use [the Netlify snapshot](https://6b324053fbed6455a0725066--barros-workforge.netlify.app/) while available. Its canonical sharing URL points to the primary demo. Neither snapshots nor other devices share the same storage. Do not acquire additional model copies to check a release.
+Run node tests/access.mjs locally with WF_URL set to your loopback server. Only run the local substitution test against loopback. Inspect every violation in evidence/access.json. The hosted URL may advance. For this exact deployment use [the Netlify snapshot](https://6b3243050274df5ac41bd9b9--barros-workforge.netlify.app/) while available. Its canonical sharing URL points to the primary demo. Neither snapshots nor other devices share the same storage. Do not acquire additional model copies to check a release.

@@ -1,3 +1,7 @@
+## What’s new in BARROS WorkForge v0.1.0-preview.4.1
+
+The hosting badge now opens on the live demo, with extra footer clearance. [Release notes](RELEASE-NOTES.md)
+
 ## What’s new in BARROS WorkForge v0.1.0-preview.4
 
 Lead a simulated team, audit its claim and transfer the repair. Fourteen lessons, three sector exercises and a December case join the workshop recovery and dispatch corrections. [Release notes](RELEASE-NOTES.md)

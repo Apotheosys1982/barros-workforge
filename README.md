@@ -3,7 +3,7 @@
 <p align="center"><strong>Learn to direct intelligence.</strong><br>Practice the craft of working with AI in your browser.</p>
 <p align="center">
   <a href="https://barros-workforge.netlify.app/"><img src="docs/badges/demo.svg" alt="Open live demo"></a>
-  <a href="https://github.com/Apotheosys1982/barros-workforge/releases/tag/v0.1.0-preview.4"><img src="docs/badges/release.svg" alt="Preview 4 release"></a>
+  <a href="https://github.com/Apotheosys1982/barros-workforge/releases/tag/v0.1.0-preview.4.1"><img src="docs/badges/release.svg" alt="Preview 4.1 release"></a>
   <a href="docs/START.md"><img src="docs/badges/guide.svg" alt="Read quick start"></a>
   <a href="recovery/RECOVERY.md"><img src="docs/badges/verify.svg" alt="Verify recovery"></a>
 </p>
@@ -57,7 +57,7 @@ No account, API key or model download is needed. Use fictional material througho
 | [Council Studio](https://barros-workforge.netlify.app/#council) and [Configuration](https://barros-workforge.netlify.app/#configuration) | Write separate assessments, challenge a proposal, retain dissent and export a draft YAML order. |
 | [Orchestration](https://barros-workforge.netlify.app/#orchestration) and [Verification](https://barros-workforge.netlify.app/#verification) | Simulate a handoff, alter evidence, identify a mismatch and capture a corrective procedure. |
 
-The evaluation site has an [open Netlify badge contrast finding](verification/ACCEPTANCE.md). Independent human outcomes and physical phone checks remain outstanding.
+The [Netlify badge](docs/screens/netlify-badge.png) passed the latest [sampled checks](verification/ACCEPTANCE.md). Independent human outcomes and physical phone checks remain outstanding.
 
 ## On your phone
 
