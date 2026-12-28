@@ -1,3 +1,7 @@
+## What’s new in WorkForge 0.1.0-synthesis.7.1
+
+[Strategic Synthesis](docs/SYNTHESIS.md) adds fourteen lessons, nine scenarios, two benchmark exercises, manual response intake, optional local guidance and recoverable draft orders. Functional roles replace named assignments. Engineering evaluation only.
+
 ## What’s new in WorkForge Preview 5 candidate 2
 
 The Mentor can revise a count when you correct a delivery. ClaimsForge shares the selected order’s observed state even when its history contains a mismatch. Fieldnote keeps prerequisite questions focused on the named course. Lex 4i now shows the package and source revision. All four workspaces support a source check and an exportable learner review. [Try the evaluation draft](docs/PLAYGROUND.md). Preview 4.1 stays on the stable site.

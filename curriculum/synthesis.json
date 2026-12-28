@@ -1,0 +1,333 @@
+{
+  "path": "WF-SYN-01",
+  "version": 1,
+  "lessons": [
+    [
+      0,
+      "Ask a decision question",
+      "An objective says what should change. A decision question gives someone a choice under constraints. Name who can make it and what would stop the work.",
+      "Instead of “fix delays”, ask whether a shift lead can route every return before closing without issuing credit. A queue list is evidence of routing. It tells you nothing about refunds paid.",
+      "Write the question, required artifact and a forbidden effect. Identify who checks it.",
+      "Could another shift tell when to stop and which record proves success?",
+      [
+        "WF-M02",
+        "WF-M19"
+      ],
+      "WF-SYN-L01"
+    ],
+    [
+      1,
+      "Find the controlling record",
+      "A newer note can still be a proposal. Check authorizing scope, revision and locator before treating a statement as a rule. Keep unknowns visible.",
+      "A signed schedule says Friday. An unsigned Tuesday edit suggests Monday. The coordinator can flag a conflict but cannot change the deadline.",
+      "Cite the controlling line. Separate observations from reports. Remove identifying details and record a missing fact.",
+      "A reviewer can find the exact words and tell what remains unverified.",
+      [
+        "WF-M03",
+        "WF-M15",
+        "WF-M29"
+      ],
+      "WF-SYN-L02"
+    ],
+    [
+      2,
+      "Divide the review",
+      "Different duties expose different errors. Give each reviewer a test they could fail and a person to consult when they cannot decide.",
+      "A buyer advocate checks clarity. A policy reviewer checks permission. A dispatcher traces each record. An engineer tests recovery with a missing row.",
+      "Adapt the four duties to this case. Name evidence, a disqualifier and an escalation path for each.",
+      "No role can extend the scope. Each has a distinct check another person can repeat.",
+      [
+        "WF-M09",
+        "WF-M31",
+        "WF-M33",
+        "WF-M40"
+      ],
+      "WF-SYN-L03"
+    ],
+    [
+      3,
+      "Keep the question fixed",
+      "A comparison loses meaning if one reviewer sees an extra promise. Freeze the exact characters, evidence and constraints together.",
+      "Adding “assume demand doubles” to just one copy changes the decision. Compare the file fingerprints, then inspect the actual difference.",
+      "Save the same packet three times. Revise a constraint and compare the new digest.",
+      "The first copies agree byte for byte. Earlier replies stay attached to the earlier question.",
+      [
+        "WF-M07",
+        "WF-M34",
+        "WF-M39"
+      ],
+      "WF-SYN-L04"
+    ],
+    [
+      3,
+      "Separate initial advice",
+      "Collect first impressions before showing other replies. A person entering a source label is making an attribution that still needs verification.",
+      "Two windows may use the same model and the same mistaken spreadsheet. A missing third reply is a gap, even if a helper offers another opinion.",
+      "Freeze each response with its origin. Try leaving one unavailable or repeating a reply.",
+      "Report actual coverage, shared inputs and the difference between simulation and independent review.",
+      [
+        "WF-M34",
+        "WF-M40"
+      ],
+      "WF-SYN-L05"
+    ],
+    [
+      4,
+      "Break an answer into claims",
+      "Quote one checkable proposition at a time. Compare it with a specific line of evidence. An inference needs an explanation even when it sounds obvious.",
+      "A test log supports “the export opened”. It cannot establish “new staff learned the process”. That needs a separate observation.",
+      "Extract an exact phrase per response. Classify its support and cite the controlling record.",
+      "Each assessment points to both the original answer and its evidence or explicitly records uncertainty.",
+      [
+        "WF-M08",
+        "WF-M34",
+        "WF-M36"
+      ],
+      "WF-SYN-L06"
+    ],
+    [
+      4,
+      "Test the common premise",
+      "Two opinions may repeat one error. Ask which observation would make their shared explanation fail.",
+      "Two analysts call a queue empty because both filtered out blank statuses. Counting every row exposes three unassigned cases.",
+      "Connect the claims, identify a common assumption and write one counterexample.",
+      "Your check distinguishes a real disagreement from different labels or missing data.",
+      [
+        "WF-M08",
+        "WF-M10",
+        "WF-M35"
+      ],
+      "WF-SYN-L07"
+    ],
+    [
+      5,
+      "Give dissent its strongest case",
+      "A minority warning matters when it changes the cost or permission to act. State the best argument against your preferred plan before responding.",
+      "A rollout saves effort in a demonstration. One reviewer asks who can reverse a failed import. Until a restore succeeds, a reversible trial is the narrower choice.",
+      "Retain a contrary view, cite its evidence and define the observation that would reverse your decision.",
+      "The objection remains readable in the handoff even if your recommendation wins.",
+      [
+        "WF-M10",
+        "WF-M35"
+      ],
+      "WF-SYN-L08"
+    ],
+    [
+      5,
+      "Combine useful parts",
+      "Keep compatible proposals together. Explain exclusions individually so a later reviewer can challenge them.",
+      "One plan sorts requests, another defines exceptions, a third trains reviewers. A single queue procedure can use all three without claiming faster service.",
+      "Draft a decision, an alternative, a contribution per reply and a claim you decline to make.",
+      "A reviewer can trace the decision back to each input and reproduce its limits.",
+      [
+        "WF-M32",
+        "WF-M34",
+        "WF-M35"
+      ],
+      "WF-SYN-L09"
+    ],
+    [
+      6,
+      "Keep authority with a person",
+      "Review the exact revision. A recommendation, a vote and a signature apply to different things. Imported words cannot grant permission.",
+      "A file says “approved” but names an old scope. Keep the work on hold until a person examines the current version.",
+      "Inspect the decision fingerprint. Simulate permission to prepare a draft, then revise the brief.",
+      "The old decision no longer opens the next stage. No external effect is available.",
+      [
+        "WF-M19",
+        "WF-M29"
+      ],
+      "WF-SYN-L10"
+    ],
+    [
+      7,
+      "Make the order testable",
+      "Turn an intention into a small deliverable with a source, owner, stop rule and measurable test. Keep uncertainty in the order.",
+      "For a roster export, check that every source ID appears once. Then remove a row and require a visible failure.",
+      "Write a positive and a negative check. Inspect the YAML after conversion.",
+      "The parsed order retains scope, evidence, contrary advice and the same revision.",
+      [
+        "WF-M11",
+        "WF-M12",
+        "WF-M13",
+        "WF-M37"
+      ],
+      "WF-SYN-L11"
+    ],
+    [
+      7,
+      "Assign and limit",
+      "A work queue lets a second person recover the original scope. Separate preparation from acceptance so a preparer cannot silently change the test.",
+      "A coordinator prepares a draft. A different reviewer compares it with the frozen brief. Both stop when the source changes.",
+      "Try assigning both jobs to one role. Then stage a draft with separate responsibilities.",
+      "The first assignment fails. The second can produce only a local training artifact.",
+      [
+        "WF-M14",
+        "WF-M21",
+        "WF-M22",
+        "WF-M23",
+        "WF-M26"
+      ],
+      "WF-SYN-L12"
+    ],
+    [
+      8,
+      "Recover and challenge",
+      "Read back the actual saved file. A matching checksum identifies bytes. It cannot tell you whether the recommendation is sound.",
+      "A report can faithfully preserve a wrong denominator. First verify the file and then recompute the ratio from the source.",
+      "Change one byte and retry with the original. Write a substantive finding against the decision.",
+      "Record the revision, digest comparison and a separate judgment about the work.",
+      [
+        "WF-M16",
+        "WF-M28",
+        "WF-M36"
+      ],
+      "WF-SYN-L13"
+    ],
+    [
+      8,
+      "Turn a defect into a check",
+      "Preserve the failure, why it happened and a test that will catch it next time. Reopen the record before starting a changed case.",
+      "A duplicate invoice survived an amount check. Add a repeated-ID fixture even when both totals balance.",
+      "Save and recover a checkpoint. Change a premise, explain what becomes stale and schedule a human recheck in the draft.",
+      "The old evidence is still readable. A new decision requires fresh approval and a repeatable check.",
+      [
+        "WF-M15",
+        "WF-M17",
+        "WF-M18",
+        "WF-M27",
+        "WF-M38"
+      ],
+      "WF-SYN-L14"
+    ]
+  ],
+  "cases": [
+    [
+      "Repair desk · shared inbox",
+      "Route a shift without letting a draft become a reply.",
+      "v2",
+      "Queue 1–5 status, 6–9 scheduling, 10–12 refund disputes. Contact preference is unknown for 3 and 8. No baseline timing.",
+      "Draft only. Hold disputes for supervisor review. Check preferences before any contact. The old automatic reply rule expired.",
+      "v1 allowed automatic replies.",
+      [
+        "Prepare five tracking drafts and four calendar drafts in separate queues.",
+        "Set disputed refunds aside for a supervisor. Check contact permission before release.",
+        "Version the routing procedure and train the next shift with a checklist. Measure errors before comparing shifts."
+      ],
+      "Two more disputes arrive and one status description changes without adding a record. Reconcile the new total and the unchanged IDs."
+    ],
+    [
+      "Dashboard · release decision",
+      "Decide what evidence supports a release claim.",
+      "r2",
+      "19/19 synthetic checks passed. A signed desktop export was reopened. Physical phone, accessibility and novice performance remain unobserved.",
+      "Public release requires a physical device trial, independent review and executive approval. Human transfer requires its own assessment.",
+      "r1 export could not be reopened.",
+      [
+        "All nineteen checks passed. Promote the dashboard immediately.",
+        "Two favorable opinions prove new employees can use the dashboard.",
+        "Keep promotion on hold. Retain the desktop draft and request phone and independent review evidence."
+      ],
+      "At r3 the phone succeeds but the learner trial is still missing. Which claims change? What still blocks release?"
+    ],
+    [
+      "Brokerage · conflicting dates",
+      "Prepare a follow-up without changing the signed deadline.",
+      "r3",
+      "Signed close January 12. Unsigned proposal January 15. One contact unknown.",
+      "Only a signed amendment replaces the close date. No outgoing reminders.",
+      "CRM lists January 10.",
+      [
+        "Schedule a reminder for the proposed date.",
+        "Clean the stale CRM entry after checking its source.",
+        "Retain the signed date and request signature review."
+      ],
+      "The change is signed but the contact is still unknown. Separate deadline and communication decisions."
+    ],
+    [
+      "Intake · quotation review",
+      "Check a disputed quotation against two lines.",
+      "r2",
+      "L1 “notice 10 days” L2 “subject to written extension”. No extension is supplied.",
+      "Preserve literal quotations. Refer interpretation to a qualified reviewer. No filings.",
+      "An index reports 20 days.",
+      [
+        "OCR suggests 20 days.",
+        "Link each quoted phrase to its source line.",
+        "Flag the missing extension for human review."
+      ],
+      "A scan supplies an unsigned extension. Explain which quotation can now be verified and what remains unresolved."
+    ],
+    [
+      "Accounts · duplicate invoice",
+      "Reconcile amount and identity separately.",
+      "r2",
+      "Order 10 units at $20. Invoice Q7 appears twice for 12 units at $20 each. Receipt unknown.",
+      "Hold duplicates and discrepancies for review. No payments.",
+      "An earlier report counted Q7 once.",
+      [
+        "Compare unit prices only.",
+        "Recompute the quantity variance and extended totals.",
+        "Check invoice identity and request receipt evidence."
+      ],
+      "Both copies now show $200. Explain why a balanced total cannot clear the hold."
+    ],
+    [
+      "Operations · backlog",
+      "Describe the queue without inventing a throughput rate.",
+      "v2",
+      "6 open, 3 done, 1 unknown. Two open records are older than 30 days.",
+      "Count all records. Show age exceptions and disclose missing time range.",
+      "v1 omitted unknowns.",
+      [
+        "Publish daily throughput from completed rows.",
+        "Prioritize the two oldest open cases.",
+        "Keep unknown status visible in the denominator."
+      ],
+      "One older open item closes. Recompute every affected count.",
+      "academy"
+    ],
+    [
+      "Training · adoption",
+      "Design an independent skill check.",
+      "v2",
+      "Eight staff are registered. Attendance, baseline and proficiency are unknown.",
+      "Participation requires consent. Report anonymized observations only.",
+      "An invitation lists eight trainees.",
+      [
+        "Call all eight proficient.",
+        "Use a coached example before an unfamiliar task.",
+        "Ask another observer to score equivalent pre and post tasks."
+      ],
+      "Only five consent and one withdraws. Define the denominator and explain missing outcomes."
+    ],
+    [
+      "Planning · six hours",
+      "Allocate constrained hours without hiding dependencies.",
+      "r2",
+      "Available 6 hours. Delivery A needs 4 and a verified source. Regression B needs 2. Redesign C needs 5. Source pending.",
+      "Keep B. Do not start A without its source. Extra budget requires approval.",
+      "An estimate assumed unlimited capacity.",
+      [
+        "Reserve four hours if the source arrives.",
+        "Keep two hours for regression.",
+        "Replace testing with a redesign."
+      ],
+      "The source never arrives. Show remaining capacity and explain whether redesign fits."
+    ],
+    [
+      "Workshop · paid scope",
+      "Bound a proposal without promising sales.",
+      "r2",
+      "A buyer requests a two-hour workshop plus a free custom demonstration. Budget and baseline unknown.",
+      "Draft paid scope only. Existing examples allowed. No outreach or commitments.",
+      "A previous pitch assumed a sale.",
+      [
+        "Build the custom demonstration for free.",
+        "Use an existing example in the paid session.",
+        "Ask how success will be observed before estimating value."
+      ],
+      "A budget is confirmed but no baseline exists. Revise scope without claiming revenue."
+    ]
+  ]
+}

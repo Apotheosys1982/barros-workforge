@@ -1,3 +1,7 @@
+# What’s new in WorkForge 0.1.0-synthesis.7.1
+
+Try **Studios → Strategic Synthesis** in the engineering build. Compare sources, preserve dissent and test the exported draft. [Guide and limitations](docs/SYNTHESIS.md). This build has no public release.
+
 # What’s new in BARROS WorkForge v0.1.0-preview.4.1
 
 [Open WorkForge](https://barros-workforge.netlify.app/) · [Mobile screenshot](https://github.com/Apotheosys1982/barros-workforge/blob/v0.1.0-preview.4.1/docs/screens/netlify-badge.png)
@@ -10,4 +14,4 @@ The policy allows the reviewed public badge script by hash. Netlify script chang
 
 [Verification](https://github.com/Apotheosys1982/barros-workforge/blob/v0.1.0-preview.4.1/verification/ACCEPTANCE.md) · [Source hashes](https://github.com/Apotheosys1982/barros-workforge/blob/v0.1.0-preview.4.1/verification/SHA256SUMS) · [Recovery](https://github.com/Apotheosys1982/barros-workforge/blob/v0.1.0-preview.4.1/recovery/RECOVERY.md)
 
-Check the attached source ZIP against its companion SHA-256 file. Building requires authorized access to existing owner dependencies. Methodology and direction by John P. Barros III.
+Check the attached source ZIP against its companion SHA-256 file. Building requires authorized access to existing owner dependencies. Methodology and direction by the product owner.

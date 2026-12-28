@@ -2,7 +2,7 @@
 
 # Codex technical intake — no implementation authority
 
-Canonical repository: [Apotheosys1982/barros-workforge](https://github.com/Apotheosys1982/barros-workforge) · main · v0.0.1-genesis. Recover the canonical published commit with `git ls-remote https://github.com/Apotheosys1982/barros-workforge.git refs/heads/main` and verify the exact reported checkpoint against [SHA256SUMS](../verification/SHA256SUMS). This file necessarily cannot contain its own final commit hash; TERMINUS reports final SHA outside the commit. Do not commence until John issues separate authorization.
+Canonical repository: [Apotheosys1982/barros-workforge](https://github.com/Apotheosys1982/barros-workforge) · main · v0.0.1-genesis. Recover the canonical published commit with `git ls-remote https://github.com/Apotheosys1982/barros-workforge.git refs/heads/main` and verify the exact reported checkpoint against [SHA256SUMS](../verification/SHA256SUMS). This file necessarily cannot contain its own final commit hash; the review operator reports final SHA outside the commit. Do not commence until John issues separate authorization.
 
 Read [AGENTS](../AGENTS.md), [architecture](../ARCHITECTURE.md), [methodology registry](../methodology/REGISTRY.json), [provenance](../methodology/PROVENANCE.json), [progression](../curriculum/LEARNING-PROGRESSION.md), [module](../curriculum/MODULE-CONTRACT.json), [exercise](../curriculum/EXERCISE-CONTRACT.json), [dependencies](../architecture/DEPENDENCIES.json), [inheritance](../architecture/INHERITANCE.md), [runtime boundaries](../architecture/RUNTIME-BOUNDARIES.md), [model lifecycle](../specifications/MODEL-LIFECYCLE.md), [baselines](../verification/BASELINES.json), [acceptance](../verification/ACCEPTANCE.md), [recovery](../recovery/RECOVERY.md).
 

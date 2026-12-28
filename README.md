@@ -1,3 +1,5 @@
+**Engineering evaluation · [Strategic Synthesis](docs/SYNTHESIS.md)** — Open Studios in the local build to compare conflicting advice across nine fictional cases. The two links below still point to earlier public builds.
+
 [**Preview 5 candidate 2 · Chat**](https://mentor005--barros-workforge.netlify.app/#chat) · [Playground](https://mentor005--barros-workforge.netlify.app/#playground) · [Guide, screenshots and limits](docs/PLAYGROUND.md)
 
 The release badges below refer to the current production preview.
@@ -22,7 +24,7 @@ The release badges below refer to the current production preview.
 
 Lead a fictional team from an executive brief to a reviewable decision. Work through 14 lessons, reconstruct the December 28 handoff, or investigate an incomplete report in three sectors. Preserve the failed attempt, route a repair and predict a changed result. No agent is contacted.
 
-[Walkthrough](docs/EXECUTIVE.md) · [Lesson](docs/screens/ops-lesson.webp) · [Mobile handoff](docs/screens/ops-history-mobile.webp) · [Dark theme](docs/screens/ops-night.webp) · [Independent review](docs/REVIEW-PROTOCOL.md)
+[Walkthrough](docs/EXECUTIVE.md) · [Mobile handoff](docs/screens/ops-history-mobile.webp) · [Dark theme](docs/screens/ops-night.webp) · [Independent review](docs/REVIEW-PROTOCOL.md)
 
 ## [Build a working dashboard](https://barros-workforge.netlify.app/#workshop)
 
@@ -74,4 +76,4 @@ The foundational guided module has two exercises alongside the new applied paths
 [Architecture](ARCHITECTURE.md) · [Methodology](methodology/REGISTRY.json) · [Provenance and open gaps](methodology/PROVENANCE.json) · [Qualification](verification/ACCEPTANCE.md) · [Live build identity](https://barros-workforge.netlify.app/version.json) · [Build and recovery](recovery/RECOVERY.md)
 
 **BARROS · AI Systems Implementation & Workforce Enablement**
-Methodology and product direction by John P. Barros III. [Rights and notices](NOTICE.md) · [ShieldCN badge sources](docs/badges/sources.txt)
+Methodology and product direction by the product owner. [Rights and notices](NOTICE.md) · [ShieldCN badge sources](docs/badges/sources.txt)

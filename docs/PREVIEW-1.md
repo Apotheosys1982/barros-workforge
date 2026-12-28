@@ -21,4 +21,4 @@ Chrome and WebKit exercised the hosted lesson, export and progress recovery. Pho
 
 [Tagged source](https://github.com/Apotheosys1982/barros-workforge/tree/v0.1.0-preview.1) · [SHA-256 inventory](https://github.com/Apotheosys1982/barros-workforge/blob/v0.1.0-preview.1/verification/SHA256SUMS) · [Recovery instructions](https://github.com/Apotheosys1982/barros-workforge/blob/v0.1.0-preview.1/recovery/RECOVERY.md) · [Live version](https://barros-workforge.netlify.app/version.json)
 
-The attached source ZIP and checksum cover the WorkForge tree. The source excludes model weights, user data and separately controlled BARROS dependencies. Building requires applicable permissions. Product direction and methodology by John P. Barros III. Engineering by Codex. Original documentary Genesis by TERMINUS.
+The attached source ZIP and checksum cover the WorkForge tree. The source excludes model weights, user data and separately controlled BARROS dependencies. Building requires applicable permissions. Product direction and methodology by the product owner. Engineering by Codex. Original documentary Genesis by the review operator.

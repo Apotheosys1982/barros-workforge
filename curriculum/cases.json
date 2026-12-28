@@ -165,7 +165,7 @@
     "name": "Keep the human decision visible",
     "scene": "An organization wants a strategic assistant to compare support options, direct engineering and decide when to launch.",
     "task": "Separate advice, execution and decision rights.",
-    "answer": "Mission Control recovers requirements, compares alternatives and prepares a scoped order. The human owner authorizes scope. Engineering builds and returns evidence. Reviewers challenge the result. The owner accepts or requests correction.",
+    "answer": "Strategic review recovers requirements, compares alternatives and prepares a scoped order. The human owner authorizes scope. Engineering builds and returns evidence. Reviewers challenge the result. The owner accepts or requests correction.",
     "reason": "The strategic assistant can coordinate information without owning budget or launch authority. Keep the controlling decision separate from recommendations so a later agent can recover it.",
     "twist": "Engineering discovers a paid dependency. What happens next?",
     "solution": "Continue work that does not require the purchase. Return the cost, alternatives and implications to the human owner. Do not infer spending authority."

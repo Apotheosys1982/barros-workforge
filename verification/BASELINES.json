@@ -43,6 +43,6 @@
   "unavailable": [
     "WorkForge runtime/performance, real learner outcomes, live inference and physical device tests not yet performed",
     "Complete dependency licenses and exact release package/integration permissions require subsequent owner review",
-    "Predecessor tests not independently replayed by TERMINUS under Genesis"
+    "Predecessor tests not independently replayed by the review operator under Genesis"
   ]
 }

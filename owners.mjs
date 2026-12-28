@@ -85,7 +85,7 @@ fs.writeFileSync(
       version,
       status: 'evaluation candidate',
       source:
-        'https://github.com/Apotheosys1982/barros-workforge/tree/engineering/playground-004',
+        'engineering/synthesis-007-a',
     },
     null,
     2,

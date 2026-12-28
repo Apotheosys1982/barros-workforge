@@ -1,6 +1,6 @@
 # Executive AI Operations & Institutional Orchestration
 
-[Open Executive Operations Studio](https://barros-workforge.netlify.app/#executive) · [Lessons](screens/ops-lesson.webp) · [Phone](screens/ops-history-mobile.webp)
+[Open Executive Operations Studio](https://barros-workforge.netlify.app/#executive) · [Phone](screens/ops-history-mobile.webp)
 
 ## Run a team
 
@@ -18,7 +18,7 @@ Start with the foundation workshop if you have never defined an objective or wir
 
 ## Evidence and authority
 
-The December case is a sanitized instructional reconstruction supplied under John P. Barros III’s direction. Public anchors are the [portfolio refresh](https://github.com/Apotheosys1982/barros-operating-architecture/tree/cd34cf3d70d556ad7654e8ca715e294c77b3ba7c), [Preview 3](https://github.com/Apotheosys1982/barros-workforge/tree/44a0d80de0e4c2c76b4a90ae91ff42a32c617028) and [EIL-136](https://github.com/Apotheosys1982/barros-intervention-ledger/blob/9a811b73366319efe48fa63371b0098bdb8dc5c3/docs/WORKFORGE.md). The scope and delegation are attributed to executive direction. The observed AI-operator trial and file recovery are summarized from authorized review evidence. Council reasoning is illustrative. Additional model advice is hypothetical. No private transcript or package is distributed.
+The December case is a sanitized instructional reconstruction supplied under the product owner’s direction. Public anchors are the [portfolio refresh](https://github.com/Apotheosys1982/barros-operating-architecture/tree/cd34cf3d70d556ad7654e8ca715e294c77b3ba7c), [Preview 3](https://github.com/Apotheosys1982/barros-workforge/tree/44a0d80de0e4c2c76b4a90ae91ff42a32c617028) and [EIL-136](https://github.com/Apotheosys1982/barros-intervention-ledger/blob/9a811b73366319efe48fa63371b0098bdb8dc5c3/docs/WORKFORGE.md). The scope and delegation are attributed to executive direction. The observed AI-operator trial and file recovery are summarized from authorized review evidence. Council reasoning is illustrative. Additional model advice is hypothetical. No private transcript or package is distributed.
 
 The organization and agent roles in the exercises are fictional. Each role has one capability and one authority boundary. These are instructional checks, not a permissions system. There are no external calls, write grants, live agents or independent reviewers in the simulation. Use synthetic data throughout, including failed attempts. A structural check cannot determine whether every sentence is sensible or confidential. Do not enter sensitive information.
 

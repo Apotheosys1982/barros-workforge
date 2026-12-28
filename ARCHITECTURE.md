@@ -1,3 +1,7 @@
+## Strategic Synthesis · engineering evaluation
+
+[Curriculum and workflow](docs/SYNTHESIS.md) share WorkForge navigation, the existing executive order factory and Studio validators. CognitionForge routes evidence retrieval, packet construction and fingerprinting. The ledger replays local events against versioned fictional inputs. Only an explicit excerpt can enter optional assistance. Manual responses are untrusted data. Prompt comparison and Orchestration accept only deliberate copies. No remote model adapter or effect capability is registered.
+
 ## Playground candidate
 
 [Conversation renderer, isolation, authority and recovery](docs/PLAYGROUND.md#architecture-and-recovery)

@@ -82,11 +82,11 @@ function lessonsView() {
 const story = [
   [
     'Identify the objective',
-    'John Barros directed a portfolio review. The decision was where engineering evidence was still needed.',
+    'The executive directed a portfolio review. The decision was where engineering evidence was still needed.',
   ],
   [
     'Investigate',
-    'Mission Control frames the questions. The recovered portfolio review distinguishes documented claims from work actually exercised.',
+    'Strategic review frames the questions. The fictional portfolio review distinguishes documented claims from work actually exercised.',
   ],
   [
     'Challenge',
@@ -94,11 +94,11 @@ const story = [
   ],
   [
     'Authorize',
-    'John delegates reconciliation to TERMINUS. Review authority does not imply permission to promote an application.',
+    'The executive delegates reconciliation to the review operator. Review authority does not imply permission to promote an application.',
   ],
   [
     'Specialize',
-    'TERMINUS compares the portfolio and tests WorkForge as an experienced AI operator.',
+    'The review operator compares the portfolio and tests WorkForge as an experienced AI operator.',
   ],
   [
     'Test capability',
@@ -114,11 +114,11 @@ const story = [
   ],
   [
     'Preserve state',
-    'The Agent Board keeps a project recipe, an edited dashboard and a checksum inventory under one revision.',
+    'The review queue keeps a project recipe, an edited dashboard and a checksum inventory under one revision.',
   ],
   [
     'Route the gap',
-    'Codex receives the exact artifacts and a narrow instruction to reopen, restore and challenge them. The operator does not need to retype the report.',
+    'The engineer receives the exact artifacts and a narrow instruction to reopen, restore and challenge them. The operator does not need to retype the report.',
   ],
   [
     'Engineer and retest',
@@ -139,8 +139,8 @@ const story = [
 ]
 let verdict = ''
 function caseView() {
-  return `<article class="op-story"><div class="eyebrow">28 December 2026 · Sanitized reconstruction</div><h2>One review, two different totals</h2>
- <p>John P. Barros III directed the work. The case combines his account with recorded outputs. Council dialogue and analytical roles are illustrative. The agents worked through human direction and shared files.</p>
+  return `<article class="op-story"><div class="eyebrow">Synthetic review exercise</div><h2>One review, two different totals</h2>
+ <p>This fictional exercise compares two versions of the same project. Council dialogue and analytical roles are illustrative. The agents worked through human direction and shared files.</p>
  <div class="op-note"><b>Your decision</b><p>The project restores $14. The saved dashboard opens at $18 after an edit. What should you ask the engineer to do?</p>
  <div class="actions">${btn('caseNo', 'Reject the lower total')}${btn('caseYes', 'Compare the source snapshots')}${btn('caseAll', 'Certify the training')}</div>
  <p>${verdict}</p></div>

@@ -1,8 +1,10 @@
 {
   "name": "workforge-product",
-  "version": "0.1.0-preview.5-candidate.2",
+  "version": "0.1.0-synthesis.7.1",
   "description": "Browser-native WorkForge instructional preview",
   "scripts": {
+    "screen": "python3 verification/role_only.py",
+    "prepublishOnly": "npm run build && npm run screen",
     "test": "node --test tests/*.test.mjs",
     "dev": "vite",
     "build": "node verify.mjs && vite build",

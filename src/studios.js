@@ -1,5 +1,7 @@
+import { compile, roles, digest, inspect, checkAssignment } from './review.js'
+import { synthesis } from './synthesis-ui.js'
 import { bindOperations, operations, opsTopic } from './operations.js'
-import { workOrder, cases as sectors } from './executive.js'
+import { cases as sectors } from './executive.js'
 import { parseMacro } from '../experimental/reference.ts'
 import { interpret, state, stop } from './intelligence.js'
 const $ = (s) => document.querySelector(s)
@@ -7,17 +9,21 @@ const esc = (s) =>
   String(s ?? '').replace(/[&<>"']/g, (x) => '&#' + x.charCodeAt(0) + ';')
 export const spaces = {
   executive: 'Executive Operations Studio',
+  synthesis: 'Strategic Synthesis',
   compare: 'Prompt comparison',
   macro: 'Macro Studio',
   vault: 'Operator Vault',
 }
 export const topics = {
   executive: 'WF-M19',
+  synthesis: 'WF-M35',
   compare: 'WF-M02',
   macro: 'WF-M04',
   vault: 'WF-M15',
 }
 const descriptions = {
+  synthesis:
+    'Weigh conflicting advice, defend a decision and check its handoff.',
   executive:
     'Lead four specialists through an assignment, a failed claim and an independent review exercise.',
   compare: 'Compare two drafts against the same constraints.',
@@ -204,7 +210,12 @@ export function studio() {
   runId++
   result = ''
   const id = route()
-  if (id === 'executive') return operations()
+  if (id === 'synthesis') return synthesis(download, shareSynthesis)
+  if (id === 'executive')
+    return (
+      '<div class="wrap"><a class="textlink" href="#synthesis">Advanced pathway · Strategic Synthesis →</a></div>' +
+      operations()
+    )
   return `<section class="wrap page studio"><div class="eyebrow">WorkForge Studios</div>
  <h1>${spaces[id] || 'Interactive studios'}</h1>
  ${
@@ -443,24 +454,9 @@ const need = (value, msg) => {
   if (!value?.trim()) throw Error(msg)
   return value
 }
-function roles() {
-  const rows = fields.roles
-    .split('\n')
-    .map((s) => s.split('|').map((x) => x.trim()))
-  if (
-    rows.length < 2 ||
-    rows.length > 8 ||
-    rows.some((r) => r.length !== 3 || r.some((v) => !v)) ||
-    new Set(rows.map((r) => r[0].toLowerCase())).size !== rows.length
-  )
-    throw Error(
-      'Define 2–8 distinct roles, each with duty and evidence separated by |.',
-    )
-  return rows
-}
 let roster, verdict, order
 function council() {
-  return `<p>Simulated perspectives, written by you. Separate model calls may still share assumptions. Independent review requires separate examination of the evidence. A measurement supports only the behavior observed.</p>
+  return `<a class="textlink" href="#synthesis">Compare three responses in Strategic Synthesis →</a><p>Simulated perspectives, written by you. Separate model calls may still share assumptions. Independent review requires separate examination of the evidence. A measurement supports only the behavior observed.</p>
  ${field('objective', 'Objective', 'Improve intake at a fictional repair shop.', 'area')}
  ${field('constraints', 'Controlling constraints', 'Use fictional records only. No automatic replies. Preserve human review.', 'area')}
  ${field('revision', 'Source revision', 'intake-r2')}
@@ -549,7 +545,7 @@ function compileOrder() {
   const { owner, deliverable, override, check } = fields
   for (const x of [owner, deliverable, check])
     need(x, 'Owner, output and acceptance check are required.')
-  const obj = workOrder(
+  return compile(
     verdict,
     owner,
     deliverable,
@@ -557,10 +553,6 @@ function compileOrder() {
     'WF-' + crypto.randomUUID(),
     override,
   )
-  const yaml = stringify(obj, { lineWidth: 0 })
-  if (JSON.stringify(parse(yaml, { maxAliasCount: 0 })) !== JSON.stringify(obj))
-    throw Error('Round-trip mismatch. Check the content.')
-  return { obj, yaml }
 }
 function requireOrder() {
   if (!order || !verdict)
@@ -584,7 +576,7 @@ Object.assign(workflowActions, {
   convene() {
     for (const k of ['objective', 'constraints', 'revision'])
       need(fields[k], 'Provide the objective, constraints and source revision.')
-    roster = roles()
+    roster = roles(fields.roles)
     fields.initial = null
     verdict = null
     refresh()
@@ -697,13 +689,6 @@ let queue = [],
   review,
   packet,
   assignment
-const digest = async (text) =>
-  Array.from(
-    new Uint8Array(
-      await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)),
-    ),
-    (x) => x.toString(16).padStart(2, '0'),
-  ).join('')
 const events = () => queue.filter((x) => x.id === order?.obj.id)
 const log = (event, details) =>
   queue.push({ id: order.obj.id, event, at: new Date().toISOString(), details })
@@ -718,7 +703,7 @@ const ref = () =>
   `<aside><b>${esc(order.obj.source)} · Simulation only</b><p>${esc(order.obj.objective)}</p><p>${esc(order.obj.constraints)}</p>${esc(order.obj.acceptance)}</aside>`
 function orchestration() {
   return `<p>Plan a handoff without calling another agent. The mock inbox holds one work item and its events for this session.</p>
- <details><summary>Map the BARROS roles to your tools</summary><p>John Barros directs and accepts. ChatGPT Mission Control researches options. TERMINUS, a specialized GPT Dot, handles authorized commercial drafts. Other managed agents keep bounded charters. Codex handles authorized engineering. GitHub and the private Agent Board hold review packages. The Intervention Ledger connects failures with reusable controls.</p><p>A different assistant, GitLab issue and reviewed procedure library can fill similar roles only if access, revision recovery, visibility and approval boundaries survive. A role title never grants access.</p></details>
+ <details><summary>Map the roles to your tools</summary><p>The executive directs and accepts. The strategy lead researches options. The review operator, a specialized managed assistant, handles authorized commercial drafts. Other managed agents keep bounded charters. The engineer handles authorized engineering. GitHub and the review queue hold review packages. The Intervention Ledger connects failures with reusable controls.</p><p>A different assistant, GitLab issue and reviewed procedure library can fill similar roles only if access, revision recovery, visibility and approval boundaries survive. A role title never grants access.</p></details>
  ${
    !order
      ? `<p>Begin with a council and compile a draft order.</p>${destination('council')}`
@@ -784,13 +769,7 @@ Object.assign(workflowActions, {
     } = fields
     for (const k of [workspace, executor, reviewer, escalation])
       need(k, 'All handoff roles and workspace are required.')
-    if (
-      permission !== 'Draft only' ||
-      executor.trim().toLowerCase() === reviewer.trim().toLowerCase()
-    )
-      throw Error(
-        'Blocked. Choose draft only and assign a separate review role.',
-      )
+    checkAssignment(permission, executor, reviewer)
     assignment = {
       id: obj.id,
       workspace,
@@ -850,11 +829,7 @@ Object.assign(workflowActions, {
       order?.obj.id !== obj.id
     )
       throw Error('Evidence changed. Retry.')
-    const findings = []
-    if (receivedSource !== obj.source) findings.push('Stale source')
-    if (actual !== packet.manifest.sha256) findings.push('Digest mismatch')
-    if (!received.endsWith(obj.constraints))
-      findings.push('Controlling constraints missing or changed')
+    const findings = inspect(obj, packet, receivedSource, actual, received)
     const status = findings.length
       ? 'Hold for correction'
       : 'Mechanical checks passed. Human review pending.'
@@ -936,31 +911,7 @@ bindOperations((dest, a) => {
       .map((x) => x.replaceAll(/\s+/g, ' '))
       .join('\n')
   } else {
-    for (const k of [
-      'initial',
-      'challenge',
-      'dissent',
-      'resolution',
-      'next',
-      'roles',
-      'artifact',
-      'override',
-      'queue',
-      'executor',
-      'reviewer',
-      'escalation',
-      'permission',
-      'owner',
-      'deliverable',
-      'check',
-    ])
-      delete fields[k]
-    for (let i = 0; i < 8; i++) delete fields['view' + i]
-    roster = null
-    verdict = null
-    order = null
-    assignment = null
-    resetPacket()
+    clearStaged()
     Object.assign(fields, {
       panel: 'Joint',
       objective: f.objective,
@@ -984,3 +935,75 @@ bindOperations((dest, a) => {
   }
   location.hash = dest
 })
+
+function clearStaged() {
+  for (const k of [
+    'initial',
+    'challenge',
+    'dissent',
+    'resolution',
+    'next',
+    'roles',
+    'artifact',
+    'override',
+    'queue',
+    'executor',
+    'reviewer',
+    'escalation',
+    'permission',
+    'owner',
+    'deliverable',
+    'check',
+  ])
+    delete fields[k]
+  for (let i = 0; i < 8; i++) delete fields['view' + i]
+  roster = null
+  verdict = null
+  order = null
+  assignment = null
+  resetPacket()
+}
+function shareSynthesis(dest, session) {
+  if (dest === 'retire') {
+    if (order?.obj.id.startsWith('SYN-')) clearStaged()
+    return
+  }
+  if (
+    !confirm(
+      'Copy fictional content into ' +
+        spaces[dest] +
+        '? This replaces the destination draft. No message is sent.',
+    )
+  )
+    return
+  if (dest === 'compare') {
+    if (session.packet.length > 6000)
+      throw Error('Shorten the brief before copying to prompt comparison.')
+    Object.assign(fields, {
+      a: session.data[0].question,
+      b: session.packet,
+      requirements: [
+        session.data[0].constraints,
+        session.data[0].stop,
+        'Draft only',
+      ].join('\n'),
+    })
+  } else {
+    clearStaged()
+    order = structuredClone(session.order)
+    const obj = order.obj
+    verdict = obj.decision
+    Object.assign(fields, {
+      queue: 'Simulation inbox',
+      objective: obj.objective,
+      constraints: obj.constraints,
+      revision: obj.source,
+      executor: obj.owner,
+      reviewer: verdict.review.reviewer,
+      escalation: verdict.brief.owner,
+      permission: 'Hold',
+      artifact: order.yaml + '\n' + obj.constraints,
+    })
+  }
+  location.hash = dest
+}

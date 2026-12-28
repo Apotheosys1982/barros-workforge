@@ -1,12 +1,12 @@
 # Portability contract · proposed
 
-Preserve the decision, evidence and authority when changing tools. John P. Barros III directs and accepts BARROS work. In another organization identify its accountable human before assigning any role. Relationships below describe human coordination. No live connection is implied.
+Preserve the decision, evidence and authority when changing tools. The product owner directs and accepts BARROS work. In another organization identify its accountable human before assigning any role. Relationships below describe human coordination. No live connection is implied.
 
 | Function | BARROS reference practice or design | Candidate mapping to investigate |
 |---|---|---|
-| Research, deliberation and drafting | Mission Control in ChatGPT prepares options and review recommendations | A configured Claude or Gemini session with the same brief and source access |
-| Persistent specialization | GPT Dots carry bounded instructions. TERMINUS handles authorized administrative and commercial work | Managed assistant with a versioned charter and rechecked grants |
-| Engineering | Codex develops and tests within a specific order | Claude Code or OpenCode with equivalent project restrictions |
+| Research, deliberation and drafting | A strategy analyst prepares options and review recommendations | A configured Claude or Gemini session with the same brief and source access |
+| Persistent specialization | Managed assistants carry bounded instructions. The review operator handles authorized administrative and commercial work | Managed assistant with a versioned charter and rechecked grants |
+| Engineering | An engineering specialist develops and tests within a specific order | Claude Code or OpenCode with equivalent project restrictions |
 | Asynchronous coordination | GitHub issues and versioned evidence packages | GitLab issues or Azure Boards plus revision-addressable storage |
 | Persistent knowledge | WebMem, project repositories and onboarding guides | Versioned SharePoint or Notion records with access history |
 | Institutional learning | Intervention Ledger connects failures to procedures and controls | Reviewed procedure library and regression suite with provenance |

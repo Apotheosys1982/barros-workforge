@@ -1,16 +1,16 @@
 {
   "product": "BARROS WorkForge",
   "repository": "Apotheosys1982/barros-workforge",
-  "version": "v0.1.0-preview.5-candidate.2",
-  "work_order": "BRS-WORKFORGE-PLAYGROUND-004",
+  "version": "v0.1.0-synthesis.7.1",
+  "work_order": "BRS-WORKFORGE-SYNTHESIS-007-A",
   "date_local": "2026-12-28",
-  "scope": "Playground and dedicated resident chat alongside existing learning pathways",
-  "status": "evaluation_candidate",
+  "scope": "Strategic Synthesis alongside existing studios and learning pathways",
+  "status": "engineering_only",
   "authority": {
-    "executive": "John P. Barros III",
-    "strategy_review": "Mission Control",
+    "executive": "the product owner",
+    "strategy_review": "Strategic review",
     "publication": "Preview only under executive direction",
-    "engineering": "Codex"
+    "engineering": "Engineering lead"
   },
   "primary_actions": [
     "LEARN",

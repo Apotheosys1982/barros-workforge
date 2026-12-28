@@ -497,7 +497,7 @@
     },
     {
       "id": "WF-M19",
-      "technique_name": "Human-directed Mission Control",
+      "technique_name": "Human-directed Strategic review",
       "level": 6,
       "definition": "Separate strategy and research from approval.",
       "intended_learning_outcome": "Route a project decision to its human owner.",
@@ -525,7 +525,7 @@
     },
     {
       "id": "WF-M20",
-      "technique_name": "Persistent specialized GPT Dots and managed agents",
+      "technique_name": "Persistent specialized managed assistants and managed agents",
       "level": 6,
       "definition": "Carry a bounded charter across sessions.",
       "intended_learning_outcome": "Restore a specialist without renewing expired access.",

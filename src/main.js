@@ -162,7 +162,7 @@ function shell() {
  <button aria-label="WorkForge Mentor" class="guide" data-act="guide">${icon('compass')}<span>Mentor</span></button>
  <button class="mobile" aria-label="Menu" data-act="menu">${icon('menu')}</button></div></div>`
   $('footer').innerHTML =
-    `<div class="wrap"><span>BARROS &nbsp; / &nbsp; WorkForge · Preview 5 candidate</span><a href="https://github.com/Apotheosys1982/barros-workforge/releases/tag/v0.1.0-preview.4.1">Preview 4.1 baseline</a><a href="/notices.txt">Notices</a><button data-act="settings">${icon('settings-2')} Progress &amp; storage</button><button data-act="ai">Local AI · ${esc(state.phase)}</button></div><p role="status" id="notice">${storageError ? 'Storage unavailable. Check progress settings.' : ''}</p>`
+    `<div class="wrap"><span>BARROS &nbsp; / &nbsp; WorkForge · Strategic Synthesis · engineering evaluation</span><a href="https://github.com/Apotheosys1982/barros-workforge/releases/tag/v0.1.0-preview.4.1">Preview 4.1 baseline</a><a href="/notices.txt">Notices</a><button data-act="settings">${icon('settings-2')} Progress &amp; storage</button><button data-act="ai">Local AI · ${esc(state.phase)}</button></div><p role="status" id="notice">${storageError ? 'Storage unavailable. Check progress settings.' : ''}</p>`
 }
 const picks = [
   [
@@ -207,7 +207,7 @@ const levels = [
 ]
 function library() {
   return `<section class="wrap page"><div class="eyebrow">Seven learning levels</div><h1>Learning Library</h1>
- <p>Start with a real project or practice one technique at a time.</p><a class="primary" href="#workshop">Build a dashboard from a brief →</a><p>Explore 40 techniques with worked cases.</p><a class="entry" href="#executive"><span><b>Executive Operations Studio</b><br>Direct a team, challenge its evidence and hand off unfinished work.</span>→</a>
+ <p>Start with a real project or practice one technique at a time. <a class="textlink" href="#synthesis">Advanced · Strategic Synthesis →</a></p><a class="primary" href="#workshop">Build a dashboard from a brief →</a><p>Explore 40 techniques with worked cases.</p><a class="entry" href="#executive"><span><b>Executive Operations Studio</b><br>Direct a team, challenge its evidence and hand off unfinished work.</span>→</a>
  ${link('academy', 'Apply these techniques in Dashboard Academy →', 'textlink')}<div class="filters"><label>Search techniques<input id="query" type="search" placeholder="Try context, councils or WF-M16"></label>
  <label>Learning level<select id="level"><option value="">All levels</option>${levels.map((s, i) => `<option value="${i + 1}">${i + 1} · ${s}</option>`).join('')}</select></label></div>
  <div id="results"></div></section>`
