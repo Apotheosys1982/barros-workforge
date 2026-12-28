@@ -1,15 +1,25 @@
+import { bindOperations, operations, opsTopic } from './operations.js'
+import { workOrder, cases as sectors } from './executive.js'
 import { parseMacro } from '../experimental/reference.ts'
 import { interpret, state, stop } from './intelligence.js'
 const $ = (s) => document.querySelector(s)
 const esc = (s) =>
   String(s ?? '').replace(/[&<>"']/g, (x) => '&#' + x.charCodeAt(0) + ';')
 export const spaces = {
+  executive: 'Executive Operations Studio',
   compare: 'Prompt comparison',
   macro: 'Macro Studio',
   vault: 'Operator Vault',
 }
-export const topics = { compare: 'WF-M02', macro: 'WF-M04', vault: 'WF-M15' }
+export const topics = {
+  executive: 'WF-M19',
+  compare: 'WF-M02',
+  macro: 'WF-M04',
+  vault: 'WF-M15',
+}
 const descriptions = {
+  executive:
+    'Lead four specialists through an assignment, a failed claim and an independent review exercise.',
   compare: 'Compare two drafts against the same constraints.',
   macro: 'Create a reusable shortcut without losing the original wording.',
   vault: 'Save, recover and export versioned material on this device.',
@@ -31,7 +41,8 @@ let fields = {},
   storageFault = false,
   runId = 0
 const route = () => location.hash.slice(1)
-export const studioId = () => topics[route()] || 'WF-M01'
+export const studioId = () =>
+  route() === 'executive' ? opsTopic() : topics[route()] || 'WF-M01'
 function validate(a) {
   if (
     !Array.isArray(a) ||
@@ -193,6 +204,7 @@ export function studio() {
   runId++
   result = ''
   const id = route()
+  if (id === 'executive') return operations()
   return `<section class="wrap page studio"><div class="eyebrow">WorkForge Studios</div>
  <h1>${spaces[id] || 'Interactive studios'}</h1>
  ${
@@ -537,24 +549,14 @@ function compileOrder() {
   const { owner, deliverable, override, check } = fields
   for (const x of [owner, deliverable, check])
     need(x, 'Owner, output and acceptance check are required.')
-  const obj = {
-    schema: 'workforge/order/1',
-    id: 'WF-' + crypto.randomUUID(),
-    source: verdict.revision,
-    objective: verdict.objective,
-    constraints: verdict.constraints,
-    decision: verdict,
+  const obj = workOrder(
+    verdict,
     owner,
-    output: {
-      default: deliverable,
-      override: override || null,
-      effective: override.trim() || deliverable,
-    },
-    acceptance: check,
-    authorization: 'pending human review',
-    effects: [],
-    mode: 'simulation',
-  }
+    deliverable,
+    check,
+    'WF-' + crypto.randomUUID(),
+    override,
+  )
   const yaml = stringify(obj, { lineWidth: 0 })
   if (JSON.stringify(parse(yaml, { maxAliasCount: 0 })) !== JSON.stringify(obj))
     throw Error('Round-trip mismatch. Check the content.')
@@ -909,4 +911,76 @@ Object.assign(workflowActions, {
       ),
     )
   },
+})
+
+bindOperations((dest, a) => {
+  if (
+    !confirm(
+      'Copy this simulation into ' +
+        spaces[dest] +
+        '? This replaces the destination draft. Council and order changes also clear the previous staged workflow.',
+    )
+  )
+    return
+  const f = a.facts,
+    c = sectors[a.index]
+  if (dest === 'macro') {
+    fields.name = 'ReviewExceptions'
+    fields.lines = [
+      f.objective,
+      c.source,
+      c.task,
+      a.order.constraints,
+      c.result,
+    ]
+      .map((x) => x.replaceAll(/\s+/g, ' '))
+      .join('\n')
+  } else {
+    for (const k of [
+      'initial',
+      'challenge',
+      'dissent',
+      'resolution',
+      'next',
+      'roles',
+      'artifact',
+      'override',
+      'queue',
+      'executor',
+      'reviewer',
+      'escalation',
+      'permission',
+      'owner',
+      'deliverable',
+      'check',
+    ])
+      delete fields[k]
+    for (let i = 0; i < 8; i++) delete fields['view' + i]
+    roster = null
+    verdict = null
+    order = null
+    assignment = null
+    resetPacket()
+    Object.assign(fields, {
+      panel: 'Joint',
+      objective: f.objective,
+      constraints: 'Fictional records only. Draft only. No external changes.',
+      revision: c.source,
+    })
+    if (dest === 'orchestration') {
+      const obj = structuredClone(a.order)
+      obj.authorization = 'pending human review'
+      verdict = obj.decision
+      order = { obj, yaml: stringify(obj, { lineWidth: 0 }) }
+      Object.assign(fields, {
+        queue: f.ticket || 'Simulation inbox',
+        executor: f.agent1,
+        reviewer: f.agent3,
+        escalation: 'Human executive',
+        permission: 'Hold',
+        artifact: JSON.stringify(a.receipt) + '\n' + obj.constraints,
+      })
+    }
+  }
+  location.hash = dest
 })

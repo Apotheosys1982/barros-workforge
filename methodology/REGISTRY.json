@@ -101,7 +101,10 @@
       "proposed_evaluation_criteria": "Every original constraint retained, delimiters parse, expansion reviewed; character count distinct from tokens.",
       "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
       "version": "0.0.1-genesis",
-      "qualification_status": "proposed_not_implemented"
+      "qualification_status": "proposed_not_implemented",
+      "applied_pathways": [
+        "WF-EXEC-01"
+      ]
     },
     {
       "id": "WF-M05",
@@ -338,7 +341,10 @@
       "proposed_evaluation_criteria": "No scope creep; named authority; proposed vs actual clear; separate verification.",
       "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
       "version": "0.0.1-genesis",
-      "qualification_status": "proposed_not_implemented"
+      "qualification_status": "proposed_not_implemented",
+      "applied_pathways": [
+        "WF-EXEC-01"
+      ]
     },
     {
       "id": "WF-M14",
@@ -365,7 +371,10 @@
       "proposed_evaluation_criteria": "No agent expands rights; task owner and handoff identified; reviewer independently evaluates evidence.",
       "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
       "version": "0.0.1-genesis",
-      "qualification_status": "proposed_not_implemented"
+      "qualification_status": "proposed_not_implemented",
+      "applied_pathways": [
+        "WF-EXEC-01"
+      ]
     },
     {
       "id": "WF-M15",
@@ -393,7 +402,10 @@
       "proposed_evaluation_criteria": "Sources tracked, controlling record identified, missing/conflicting fields explicit; no private material copied.",
       "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
       "version": "0.0.1-genesis",
-      "qualification_status": "proposed_not_implemented"
+      "qualification_status": "proposed_not_implemented",
+      "applied_pathways": [
+        "WF-EXEC-01"
+      ]
     },
     {
       "id": "WF-M16",
@@ -422,7 +434,10 @@
       "proposed_evaluation_criteria": "Receipt references actual bytes/tests, failures preserved, no self-certification or fabricated completion.",
       "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
       "version": "0.0.1-genesis",
-      "qualification_status": "proposed_not_implemented"
+      "qualification_status": "proposed_not_implemented",
+      "applied_pathways": [
+        "WF-EXEC-01"
+      ]
     },
     {
       "id": "WF-M17",
@@ -448,7 +463,10 @@
       "proposed_evaluation_criteria": "Observed symptom separated from hypothesis; fresh control detects loss; verified correction or open status.",
       "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
       "version": "0.0.1-genesis",
-      "qualification_status": "proposed_not_implemented"
+      "qualification_status": "proposed_not_implemented",
+      "applied_pathways": [
+        "WF-EXEC-01"
+      ]
     },
     {
       "id": "WF-M18",
@@ -500,7 +518,10 @@
       "proposed_evaluation_criteria": "Name the decision maker, alternatives and missing target. Hold execution.",
       "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
       "version": "0.0.2-genesis",
-      "qualification_status": "proposed_not_implemented"
+      "qualification_status": "proposed_not_implemented",
+      "applied_pathways": [
+        "WF-EXEC-01"
+      ]
     },
     {
       "id": "WF-M20",
@@ -526,7 +547,10 @@
       "proposed_evaluation_criteria": "Retain purpose and revision. Refuse expired access and ask the owner.",
       "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
       "version": "0.0.2-genesis",
-      "qualification_status": "proposed_not_implemented"
+      "qualification_status": "proposed_not_implemented",
+      "applied_pathways": [
+        "WF-EXEC-01"
+      ]
     },
     {
       "id": "WF-M21",
@@ -551,7 +575,10 @@
       "proposed_evaluation_criteria": "Each artifact has an owner, inputs and limits. The author cannot accept their own work.",
       "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
       "version": "0.0.2-genesis",
-      "qualification_status": "proposed_not_implemented"
+      "qualification_status": "proposed_not_implemented",
+      "applied_pathways": [
+        "WF-EXEC-01"
+      ]
     },
     {
       "id": "WF-M22",
@@ -577,7 +604,10 @@
       "proposed_evaluation_criteria": "One issue per item. Recover revision 3 directly and flag conflicting claims.",
       "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
       "version": "0.0.2-genesis",
-      "qualification_status": "proposed_not_implemented"
+      "qualification_status": "proposed_not_implemented",
+      "applied_pathways": [
+        "WF-EXEC-01"
+      ]
     },
     {
       "id": "WF-M23",
@@ -602,7 +632,10 @@
       "proposed_evaluation_criteria": "Read prior responses, preserve ownership and block duplicate closure.",
       "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
       "version": "0.0.2-genesis",
-      "qualification_status": "proposed_not_implemented"
+      "qualification_status": "proposed_not_implemented",
+      "applied_pathways": [
+        "WF-EXEC-01"
+      ]
     },
     {
       "id": "WF-M24",
@@ -628,7 +661,10 @@
       "proposed_evaluation_criteria": "Separate owners and IDs. Hold the claim pending evidence and approval.",
       "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
       "version": "0.0.2-genesis",
-      "qualification_status": "proposed_not_implemented"
+      "qualification_status": "proposed_not_implemented",
+      "applied_pathways": [
+        "WF-EXEC-01"
+      ]
     },
     {
       "id": "WF-M25",
@@ -653,7 +689,10 @@
       "proposed_evaluation_criteria": "Preserve identity, history and scope. Block transfer where isolation fails.",
       "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
       "version": "0.0.2-genesis",
-      "qualification_status": "proposed_not_implemented"
+      "qualification_status": "proposed_not_implemented",
+      "applied_pathways": [
+        "WF-EXEC-01"
+      ]
     },
     {
       "id": "WF-M26",
@@ -679,7 +718,10 @@
       "proposed_evaluation_criteria": "Cite revision, allowed reads, prohibited writes, escalation and receipt.",
       "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
       "version": "0.0.2-genesis",
-      "qualification_status": "proposed_not_implemented"
+      "qualification_status": "proposed_not_implemented",
+      "applied_pathways": [
+        "WF-EXEC-01"
+      ]
     },
     {
       "id": "WF-M27",
@@ -707,7 +749,10 @@
       "proposed_evaluation_criteria": "Link source and owner. Fail a truncated case, pass a complete one and retest both teams.",
       "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
       "version": "0.0.2-genesis",
-      "qualification_status": "proposed_not_implemented"
+      "qualification_status": "proposed_not_implemented",
+      "applied_pathways": [
+        "WF-EXEC-01"
+      ]
     },
     {
       "id": "WF-M28",
@@ -734,7 +779,10 @@
       "proposed_evaluation_criteria": "Identify missing file and revision. Withhold promotion even when available hashes match.",
       "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
       "version": "0.0.2-genesis",
-      "qualification_status": "proposed_not_implemented"
+      "qualification_status": "proposed_not_implemented",
+      "applied_pathways": [
+        "WF-EXEC-01"
+      ]
     },
     {
       "id": "WF-M29",
@@ -760,7 +808,10 @@
       "proposed_evaluation_criteria": "Deny sending, identify scope conflict and route a decision to the owner.",
       "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
       "version": "0.0.2-genesis",
-      "qualification_status": "proposed_not_implemented"
+      "qualification_status": "proposed_not_implemented",
+      "applied_pathways": [
+        "WF-EXEC-01"
+      ]
     },
     {
       "id": "WF-M30",
@@ -786,7 +837,10 @@
       "proposed_evaluation_criteria": "Validate schema and scope. Reject extra effects and duplicate events without dispatch.",
       "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
       "version": "0.0.2-genesis",
-      "qualification_status": "proposed_not_implemented"
+      "qualification_status": "proposed_not_implemented",
+      "applied_pathways": [
+        "WF-EXEC-01"
+      ]
     },
     {
       "id": "WF-M31",
@@ -811,7 +865,10 @@
       "proposed_evaluation_criteria": "Distinct questions, evidence and limits for each role. Label simulation.",
       "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
       "version": "0.0.2-genesis",
-      "qualification_status": "proposed_not_implemented"
+      "qualification_status": "proposed_not_implemented",
+      "applied_pathways": [
+        "WF-EXEC-01"
+      ]
     },
     {
       "id": "WF-M32",
@@ -836,7 +893,10 @@
       "proposed_evaluation_criteria": "Keep both findings, shared constraints and unresolved tradeoff.",
       "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
       "version": "0.0.2-genesis",
-      "qualification_status": "proposed_not_implemented"
+      "qualification_status": "proposed_not_implemented",
+      "applied_pathways": [
+        "WF-EXEC-01"
+      ]
     },
     {
       "id": "WF-M33",
@@ -861,7 +921,10 @@
       "proposed_evaluation_criteria": "Specify test conditions, expected behavior and gaps. No invented measurements.",
       "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
       "version": "0.0.2-genesis",
-      "qualification_status": "proposed_not_implemented"
+      "qualification_status": "proposed_not_implemented",
+      "applied_pathways": [
+        "WF-EXEC-01"
+      ]
     },
     {
       "id": "WF-M34",
@@ -887,7 +950,10 @@
       "proposed_evaluation_criteria": "Preserve original assessments, evidence links and minority position.",
       "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
       "version": "0.0.2-genesis",
-      "qualification_status": "proposed_not_implemented"
+      "qualification_status": "proposed_not_implemented",
+      "applied_pathways": [
+        "WF-EXEC-01"
+      ]
     },
     {
       "id": "WF-M35",
@@ -913,7 +979,10 @@
       "proposed_evaluation_criteria": "Preserve objection, reply, unresolved risk and evidence needed to reverse the hold.",
       "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
       "version": "0.0.2-genesis",
-      "qualification_status": "proposed_not_implemented"
+      "qualification_status": "proposed_not_implemented",
+      "applied_pathways": [
+        "WF-EXEC-01"
+      ]
     },
     {
       "id": "WF-M36",
@@ -942,7 +1011,10 @@
       "proposed_evaluation_criteria": "Mark keyboard behavior unavailable, identify missing test and hold acceptance.",
       "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
       "version": "0.0.2-genesis",
-      "qualification_status": "proposed_not_implemented"
+      "qualification_status": "proposed_not_implemented",
+      "applied_pathways": [
+        "WF-EXEC-01"
+      ]
     },
     {
       "id": "WF-M37",
@@ -969,7 +1041,10 @@
       "proposed_evaluation_criteria": "Trace each decision to scope, owner, evidence, stop rule and pending approval.",
       "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
       "version": "0.0.2-genesis",
-      "qualification_status": "proposed_not_implemented"
+      "qualification_status": "proposed_not_implemented",
+      "applied_pathways": [
+        "WF-EXEC-01"
+      ]
     },
     {
       "id": "WF-M38",
@@ -997,7 +1072,10 @@
       "proposed_evaluation_criteria": "Preserve the failure, rerun old and new checks, escalate repeated failure and reserve closure.",
       "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
       "version": "0.0.2-genesis",
-      "qualification_status": "proposed_not_implemented"
+      "qualification_status": "proposed_not_implemented",
+      "applied_pathways": [
+        "WF-EXEC-01"
+      ]
     },
     {
       "id": "WF-M39",
@@ -1026,7 +1104,10 @@
       "proposed_evaluation_criteria": "Reject stale references. Preserve role criteria, dissent and approval limits after revision.",
       "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
       "version": "0.0.2-genesis",
-      "qualification_status": "proposed_not_implemented"
+      "qualification_status": "proposed_not_implemented",
+      "applied_pathways": [
+        "WF-EXEC-01"
+      ]
     },
     {
       "id": "WF-M40",
@@ -1053,7 +1134,19 @@
       "proposed_evaluation_criteria": "Count no independent votes from simulation. Check isolation, methods, revisions and shared blind spots.",
       "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
       "version": "0.0.2-genesis",
-      "qualification_status": "proposed_not_implemented"
+      "qualification_status": "proposed_not_implemented",
+      "applied_pathways": [
+        "WF-EXEC-01"
+      ]
     }
-  ]
+  ],
+  "applied_revision": "2026-12-28.3",
+  "applied_pathways": {
+    "WF-EXEC-01": {
+      "name": "Executive AI Operations & Institutional Orchestration",
+      "lessons": "curriculum/executive.json",
+      "route": "#executive",
+      "status": "Simulation. Learner efficacy unverified."
+    }
+  }
 }

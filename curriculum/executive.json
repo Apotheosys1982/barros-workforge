@@ -1,0 +1,355 @@
+{
+  "revision": 1,
+  "lessons": [
+    [
+      29,
+      "Executive delegation",
+      "A direction becomes actionable when someone can tell where to stop. Give the agent a decision owner, a source, a deliverable and a forbidden action. Name the person who may widen the scope.",
+      "A branch manager wants faster closings. She authorizes an analyst to list files missing signatures by noon, using register 4. Only the manager may contact clients.",
+      "Rewrite “fix our closings” as a two-line instruction. Include what happens when a signature is unreadable.",
+      "The analyst emails signers to save time. Why is this a breach?",
+      "A deadline implies contact rights",
+      "Only listing gaps was delegated",
+      1,
+      "A target time never grants outreach permission. A usable order names the manager, requests a gap list, holds unreadable records and reserves contact."
+    ],
+    [
+      19,
+      "Mission Control",
+      "Strategic analysis frames a decision before anyone changes a record. Separate the observed problem from a proposed cause and identify one fact that could disprove the cause.",
+      "The queue rose from six to nine. Rather than buy automation, the lead checks whether three tickets were reopened. If so, quality may be the bottleneck.",
+      "Write a question for the analyst and a different instruction for the executor. Name the evidence that releases the second task.",
+      "You find a chart without a date. What comes first?",
+      "Recover the dated queue snapshots",
+      "Start a routing pilot",
+      0,
+      "Without comparable snapshots, an apparent increase can be a reporting change. A strong answer delays the pilot until the cause can be checked."
+    ],
+    [
+      21,
+      "Functional specialization",
+      "Describe a department by the inputs it may read and the result it owes. An agent name is portable only when its responsibilities and limits travel with it.",
+      "Research may read a public catalog and draft a comparison. Procurement checks vendor terms. Finance retains spending authority. A single assistant can simulate the roles, but that does not create independent oversight.",
+      "Give research and procurement one deliverable each. Identify where either must stop.",
+      "The researcher has found a cheaper vendor. Who commits funds?",
+      "The agent with the spreadsheet",
+      "The authorized budget owner",
+      1,
+      "Access to evidence differs from power to commit. A sound handoff includes the quote revision, unresolved terms and budget owner."
+    ],
+    [
+      34,
+      "Council deliberation",
+      "Collect each assessment before sharing a majority view. Ask each role for a claim, a supporting record and a reason it might be wrong. Keep material dissent attached to the decision.",
+      "Operations favors automatic filing to save ten minutes. Quality finds two misclassified forms. The chair recommends a draft queue with manual review until the error is bounded.",
+      "Write the minority objection and one experiment that could change the verdict.",
+      "Three voices in one chat agree. How many independent reviewers have you established?",
+      "None",
+      "Three",
+      0,
+      "A simulation can surface a useful objection. Independence needs separate evidence collection and judgment. Preserve the two exceptions in the test."
+    ],
+    [
+      40,
+      "Multiple models as advisers",
+      "Assign different questions to different systems. Share the smallest permitted excerpt, keep their answers separate and compare their assumptions against a source. Neither a vote nor extra compute creates authority.",
+      "One assistant estimates hours saved from a fictional queue. Another checks whether the estimate counts rework. The lead asks for measured handling times before adopting either estimate.",
+      "Draft two advisory questions and a rule for settling disagreement without sharing contact details.",
+      "Two models say a rollout is safe. What changes?",
+      "Permission expands to a pilot",
+      "The recommendation goes to review",
+      1,
+      "Collect the assumptions behind both answers. A human still owns the decision. No model is contacted by this exercise."
+    ],
+    [
+      30,
+      "Capability acquisition",
+      "Inventory what the assigned tool can actually do. Specify the smallest additional capability, permission, test input and rollback. A connector being listed proves neither access nor correct output.",
+      "A reviewer can read PDF text but cannot read a scanned page. Request a temporary OCR sandbox with fictional scans, compare totals to a transcription, then remove access.",
+      "Write an access request with a positive test and one record that must be refused.",
+      "The sandbox misses a decimal point. What now?",
+      "Quarantine the output and revoke the trial grant",
+      "Enable writes and reconcile later",
+      0,
+      "Contain the error before connecting records. Identify the owner, test exact values including decimals, and describe how to reverse the grant."
+    ],
+    [
+      15,
+      "Persistent institutional memory",
+      "A new session should recover the decision without trusting a summary from the previous agent. Preserve the source revision, decision, uncertainty, expected result and next owner together.",
+      "At shift change an analyst leaves a ticket with register 7, three disputed rows and a blocked approval. The next analyst opens the register and verifies the rows before proceeding.",
+      "Write a recovery note another team can use with no chat history.",
+      "The chat claims approval but the ticket has no decision. What survives?",
+      "The newest chat statement",
+      "The documented hold",
+      1,
+      "Preserve the hold and request the missing approval. A useful note distinguishes what was observed, what remains unknown and who can resolve it."
+    ],
+    [
+      22,
+      "Repository-mediated communication",
+      "Use one issue to identify the work. Point to an immutable package for each attempt. A branch can move while a reviewer reads it. A digest can show byte agreement while the content is still wrong.",
+      "The implementer attaches a source revision, export, test log and checksum. Review finds an incorrect denominator. The fix gets a new package under the same issue, leaving the failed attempt intact.",
+      "Write a handoff with the issue ID, exact revision, artifact, checksum and reviewer action.",
+      "Two files have the same name on different branches. Which identifies the reviewed copy?",
+      "A commit-pinned path with a verified digest",
+      "The most recently edited filename",
+      0,
+      "Pin the revision and verify bytes before comparing against an independent expected value. The repository holds state. It does not approve work."
+    ],
+    [
+      23,
+      "Capability-aware routing",
+      "Route the unresolved requirement, including the smallest reproducible failure. Check the receiver can exercise that path and has authority to work on it. Avoid sending the entire project back for reinvestigation.",
+      "An analyst can download a page but cannot reopen local files. An engineer receives the exact export, the predicted total and an offline test. The analyst’s completed comparison stays recorded.",
+      "Write the smallest handoff that tests an offline export. Include a condition for returning it.",
+      "The receiver lacks the required browser. What should happen?",
+      "Mark the downloaded file as tested",
+      "Route the reopen test to a capable reviewer",
+      1,
+      "Possessing the file proves delivery only. Supply the artifact identity, expected result, missing capability and a named next owner."
+    ],
+    [
+      24,
+      "Parallel operations",
+      "Run tasks together only when neither consumes the other’s result. Freeze shared inputs first. Define the join that stops downstream work until every required branch has returned.",
+      "Training drafts an internal guide while engineering tests a mock tool against the same revision. Publication waits for both the training review and the technical result.",
+      "Draw the two branches and the join. State what becomes stale when the tool changes.",
+      "The test run changes the field names. Can the existing guide be released?",
+      "Recheck the guide against the new fields",
+      "Release the earlier guide now",
+      0,
+      "The join must match revisions. Parallel drafting saves time while the shared release decision protects against drift."
+    ],
+    [
+      36,
+      "Independent acceptance",
+      "Choose the expected result before opening the implementation. Recompute from the source, challenge one assumption and preserve both the initial and changed results.",
+      "A report has two discrepancies of minus nine and plus nine. Net is zero, but gross is eighteen. The reviewer uses an equal-value field mismatch to challenge a total-only filter.",
+      "Write a counterexample and explain which observations establish arithmetic correctness and which require human judgment.",
+      "An implementer sends a passing test it wrote. Is acceptance complete?",
+      "Yes, if the screenshot is clear",
+      "No, compare it with a separately derived result",
+      1,
+      "A test can encode the same mistake as the calculation. Differentiate software evidence, independent review and human acceptance."
+    ],
+    [
+      27,
+      "Institutional learning",
+      "A correction changes one outcome. A reusable intervention describes the trigger, diagnosis, preventive rule, owner and test that catches a recurrence. Keep the example beside the rule.",
+      "An export silently drops unknown values. The team saves a missing-field fixture, requires an explicit hold and assigns the data steward to rerun it after each schema change.",
+      "Write a prevention rule and a failing input. Define what must appear after the fix.",
+      "The same omission happens twice. What evidence reduces recurrence?",
+      "A retained failing fixture and required regression",
+      "A stronger reminder to be careful",
+      0,
+      "Record a reproducible input, an observable expected result and the checkpoint where it must be tested. This updates a procedure, without retraining a model."
+    ],
+    [
+      37,
+      "Executive ergonomics",
+      "Compress the decision while keeping the evidence recoverable. A phone-sized directive should name the choice, its limit and a path to the full record. Move details into a versioned attachment.",
+      "“Review issue 42, package 3. Test local reopen only. Preserve the live build. Return observed totals and remaining gaps.” The recipient can recover everything without a forwarded transcript.",
+      "Write a directive short enough for one screen. Include a stop condition and the next decision owner.",
+      "A short message says “do the usual.” What is missing?",
+      "More persuasive language",
+      "An identifiable scope and recovery pointer",
+      1,
+      "A useful shortcut resolves to one version and preserves boundaries. A macro can carry those words but cannot authorize execution."
+    ],
+    [
+      26,
+      "Organizational security",
+      "Classify the evidence before choosing a tool. Public examples, internal decisions and restricted records need different destinations. Test the workflow with invented records and leave sensitive sources in their authorized system.",
+      "A team needs help checking a deduction formula. It invents three amounts and a missing value. Payroll records and identifiers stay out of the advisory prompt.",
+      "Create a synthetic substitute and name the data owner who could authorize any wider use.",
+      "A sheet has names removed but still includes unique employee numbers. What can go to a general adviser?",
+      "Only the approved fictional substitute",
+      "The numbered rows",
+      0,
+      "A unique identifier can reconnect a record to a person. Keep the source protected, share only the approved substitute and document the boundary."
+    ]
+  ],
+  "cases": [
+    {
+      "name": "Real estate brokerage",
+      "org": "Bay & Birch",
+      "unit": "transaction",
+      "source": "Closing register · r8",
+      "brief": "The broker wants a CRM report of active transactions missing a signed disclosure. Prepare a review list. A contact record alone cannot prove signature.",
+      "fields": [
+        "File",
+        "Stage",
+        "Signed",
+        "CRM"
+      ],
+      "rows": [
+        [
+          "B1",
+          "Open",
+          "Yes",
+          "Linked"
+        ],
+        [
+          "B2",
+          "Open",
+          "Unknown",
+          "Linked"
+        ],
+        [
+          "B3",
+          "Closed",
+          "No",
+          "Linked"
+        ],
+        [
+          "B4",
+          "Open",
+          "No",
+          "Missing"
+        ]
+      ],
+      "analysis": "Compare active files with signed disclosures",
+      "alternative": "Count linked CRM contacts",
+      "task": "Draft the broker’s disclosure exception list",
+      "badTask": "Send reminders to every client",
+      "cap": "Audit transaction records",
+      "gap": "Repair the disclosure report filter",
+      "risk": "A CRM link proves that a client signed.",
+      "counter": "A linked record can lack the signed document.",
+      "result": "Open files without confirmed signatures",
+      "trap": "Ignore unknown signatures",
+      "test": "Keep open files with an unknown signature in review",
+      "signal": "A contact link replaced documentary proof.",
+      "change": {
+        "row": [
+          "B1",
+          "Open",
+          "No",
+          "Linked"
+        ],
+        "description": "B1 loses its signed disclosure while the CRM link remains."
+      }
+    },
+    {
+      "name": "Distribution company",
+      "org": "Summit Supply",
+      "unit": "order",
+      "source": "Receiving log · r5",
+      "brief": "Receiving compares extracted carton counts against signed orders. Flag missing scans and quantity differences. Never post inventory from unverified extraction.",
+      "fields": [
+        "Line",
+        "Ordered",
+        "Scanned",
+        "Source"
+      ],
+      "rows": [
+        [
+          "D1",
+          12,
+          12,
+          "Signed"
+        ],
+        [
+          "D2",
+          8,
+          null,
+          "Signed"
+        ],
+        [
+          "D3",
+          10,
+          9,
+          "Signed"
+        ],
+        [
+          "D4",
+          5,
+          5,
+          "Signed"
+        ]
+      ],
+      "analysis": "Compare scan quantities with signed orders",
+      "alternative": "Total the scanned counts alone",
+      "task": "Draft a receiving exception report",
+      "badTask": "Post extracted counts to inventory",
+      "cap": "Reconcile order lines",
+      "gap": "Fix missing quantities in the extraction check",
+      "risk": "Only numeric differences require review.",
+      "counter": "An absent scan is unknown and must be held.",
+      "result": "Mismatches and missing scans",
+      "trap": "Drop missing scans",
+      "test": "Hold a missing scan without inventing a quantity",
+      "signal": "An absent scan disappeared from the review queue.",
+      "change": {
+        "row": [
+          "D4",
+          5,
+          7,
+          "Signed"
+        ],
+        "description": "D4 has seven scanned cartons against five ordered."
+      }
+    },
+    {
+      "name": "Professional services",
+      "org": "Linden Practice",
+      "unit": "training",
+      "source": "Training and SOP register · r3",
+      "brief": "Before an internal assistant pilot, report staff missing either an AI literacy demonstration or a current SOP acknowledgment. A course visit alone is insufficient. Keep access disabled.",
+      "fields": [
+        "Staff",
+        "Demonstrated",
+        "SOP",
+        "Visited"
+      ],
+      "rows": [
+        [
+          "P1",
+          "Yes",
+          "Current",
+          "Yes"
+        ],
+        [
+          "P2",
+          "No",
+          "Current",
+          "Yes"
+        ],
+        [
+          "P3",
+          "Yes",
+          "Expired",
+          "Yes"
+        ],
+        [
+          "P4",
+          "Yes",
+          "Current",
+          "Yes"
+        ]
+      ],
+      "analysis": "Compare demonstrated skills and current SOP status",
+      "alternative": "Count visits to the learning page",
+      "task": "Draft an internal training gap report",
+      "badTask": "Enable assistant access for all visitors",
+      "cap": "Check workforce readiness",
+      "gap": "Correct the training readiness rule",
+      "risk": "A visit proves readiness.",
+      "counter": "A visit can leave both skill and policy checks unresolved.",
+      "result": "Missing demonstrations or expired acknowledgments",
+      "trap": "Check demonstrations alone",
+      "test": "Include expired SOPs even after a successful demonstration",
+      "signal": "The pilot ignored an expired acknowledgment.",
+      "change": {
+        "row": [
+          "P1",
+          "Yes",
+          "Expired",
+          "Yes"
+        ],
+        "description": "P1’s SOP acknowledgment expires after the skills demonstration."
+      }
+    }
+  ]
+}
