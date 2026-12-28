@@ -18,7 +18,7 @@ Open **Independent case** in the practice panel and start a fresh case. For docu
 
 The review records the source reference, decision, rationale, checks, attempt number and whether you requested a hint. Keep the original source with it. Share only fictional information. A reviewer should reproduce the finding and assess your reasoning separately. The file is editable and cannot certify who performed an action.
 
-[Engineering checks and remaining limits](../verification/acceptance-005/ACCEPTANCE.md)
+[Retest and delivery checks](../verification/retest-006/README.md) · [Engineering checks and remaining limits](../verification/acceptance-005/ACCEPTANCE.md)
 
 ![Chat on desktop](screens/playground/chat-1440-welcome.png)
 
