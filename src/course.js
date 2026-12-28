@@ -45,8 +45,62 @@ export function blank() {
     complete: false,
   }
 }
-export function options(j) {
-  const p = projects[j]
+// Queue challenges carry a synthetic register and policy only. No executable
+// instructions, answer key, learner answers or approval travel in the assignment.
+function queue(x) {
+  if (
+    !x ||
+    Object.keys(x).sort().join() !== 'limit,rows,type' ||
+    x.type !== 'workforge.queue.v1' ||
+    !Number.isInteger(x.limit) ||
+    x.limit < 1 ||
+    x.limit > 9999
+  )
+    throw Error()
+  const base = projects[0]
+  inspect({ kind: 'operations', columns: base.columns }, x.rows)
+  const open = x.rows.filter((r) => r[3] === 'Open')
+  if (
+    !open.some((r) => r[4] === x.limit) ||
+    !open.some((r) => r[4] > x.limit) ||
+    !x.rows.some((r) => r[3] === 'Closed' && r[4] > x.limit)
+  )
+    throw Error()
+  return x
+}
+export function assignment(j, s) {
+  if (!s?.queue) return projects[j]
+  const { rows, limit } = s.queue
+  const base = projects[0]
+  return {
+    ...base,
+    title: 'Dispatch handoff',
+    client: 'Dispatch lead',
+    challenge:
+      'Which waiting service calls need attention before shift change? Explain how a closed call and a call at the cutoff affect your answer. Test a change that would reverse a decision.',
+    definition:
+      'Report the mean wait for open calls. Flag open calls waiting strictly more than ' +
+      limit +
+      ' minutes. Keep source order for priority IDs.',
+    transfer: rows,
+    second: limit,
+    threshold: limit,
+  }
+}
+// Separate from the dashboard reducer. Calculate hundredths using integers.
+function queueControl({ rows, limit }) {
+  const active = rows.filter((row) => row[3] === 'Open')
+  const minutes = active.reduce((total, row) => total + row[4], 0)
+  return [
+    Math.round((100 * minutes) / active.length) / 100,
+    active
+      .filter((row) => row[4] > limit)
+      .map((row) => row[0])
+      .join(''),
+  ]
+}
+export function options(j, s) {
+  const p = assignment(j, s)
   return [
     ['Policy 1 · superseded', p.obsolete],
     ['Policy 2 · approved', p.definition],
@@ -69,7 +123,7 @@ export function options(j) {
   ]
 }
 export const sample = (j, t, s) => {
-  const p = projects[j]
+  const p = assignment(j, s)
   return {
     rank: s.format.startsWith('a ranked'),
     kind: ['operations', 'crm', 'transactions'][j],
@@ -89,7 +143,7 @@ export const sample = (j, t, s) => {
   }
 }
 export function prompt(j, t, s) {
-  const p = projects[j],
+  const p = assignment(j, s),
     c = sample(j, t, s)
   return [
     `For ${c.audience}, prepare ${s.format || '[choose a deliverable]'} titled “${c.title}”.`,
@@ -98,7 +152,7 @@ export function prompt(j, t, s) {
       ? p.challenge + ' This task overrides any previous threshold.'
       : p.mission,
     'Evidence',
-    ...s.sources.map((i) => options(j)[i].join(' · ')),
+    ...s.sources.map((i) => options(j, s)[i].join(' · ')),
     'Inputs',
     c.columns.join(', '),
     JSON.stringify(c.rows),
@@ -184,6 +238,7 @@ export function execute(c, s, includeGraph = true) {
     }
     emit('Validated ' + rows.length + ' identities and required fields.')
     const r = report(c, rows)
+    const withheld = s.queue && (!s.guess.trim() || !s.flags.trim())
     for (const wave of includeGraph ? g.layers : [[2, 3], [4], [5]]) {
       const outputs = wave
         .filter((i) => i >= 2)
@@ -192,8 +247,22 @@ export function execute(c, s, includeGraph = true) {
             [
               '',
               '',
-              'Calculate ' + r.result + ' ' + c.unit,
-              'Find exceptions ' + (r.ids || 'none'),
+              withheld
+                ? 'Calculate · enter your prediction in Build to reveal values'
+                : 'Calculate ' +
+                  c.metric +
+                  ' · ' +
+                  (r.result ?? 'unavailable') +
+                  ' ' +
+                  c.unit +
+                  ' · ' +
+                  c.formulaLabel +
+                  (c.formula === 'wrong'
+                    ? ' (competing rule, revise in Build)'
+                    : ''),
+              withheld
+                ? 'Find exceptions · IDs withheld'
+                : 'Find exceptions ' + (r.ids || 'none'),
               'Combine both results for revision 8',
               'Review · draft only',
             ][i],
@@ -205,9 +274,9 @@ export function execute(c, s, includeGraph = true) {
   return log
 }
 export function review(j, t, s) {
-  const p = projects[j],
+  const p = assignment(j, s),
     c = sample(j, t, s),
-    [value, ids] = p.keys[Number(t)]
+    [value, ids] = s.queue ? queueControl(s.queue) : p.keys[Number(t)]
   const r = report(c, c.rows)
   const result = [
     [
@@ -249,7 +318,7 @@ export function review(j, t, s) {
         'Your live calculation disagrees with the control total. Check the population and denominator.',
       r.ids !== ids &&
         'The priority list differs from the control. Check equality at the boundary.',
-      (!s.guess.trim() || Number(s.guess) !== value) &&
+      (!/^\d+(?:\.\d+)?$/.test(s.guess.trim()) || Number(s.guess) !== value) &&
         'Recalculate the requested metric to two decimals.',
       s.flags.toUpperCase().replace(/[ ,]/g, '') !== ids &&
         'List the priority IDs in source order, including incomplete lines where applicable.',
@@ -261,13 +330,20 @@ export function review(j, t, s) {
 }
 export function restore(text) {
   if (text.length > 25000) throw Error()
-  const { revision, j, t, s } = JSON.parse(text)
+  const data = JSON.parse(text)
+  if (data.type === 'workforge.queue.v1')
+    return { j: 0, t: true, s: { ...blank(), queue: queue(data) } }
+  const { revision, j, t, s } = data
+  const custom = revision === 2 && j === 0 && t === true
+  if (custom) queue(s.queue)
   if (
-    revision !== 1 ||
+    (revision !== 1 && !custom) ||
     ![0, 1, 2].includes(j) ||
     typeof t !== 'boolean' ||
     JSON.stringify(Object.keys(s).sort()) !==
-      JSON.stringify(Object.keys(blank()).sort())
+      JSON.stringify(
+        Object.keys(custom ? { ...blank(), queue: null } : blank()).sort(),
+      )
   )
     throw Error()
   for (const key of Object.keys(blank()))

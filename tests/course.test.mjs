@@ -92,3 +92,43 @@ test('unseen records change calculations outside teaching cases', () => {
   assert.equal(delta.result, 2.05)
   assert.equal(delta.ids, 'AB')
 })
+test('dispatch assignments cannot import answers or sidestep input controls', () => {
+  const raw = {
+    type: 'workforge.queue.v1',
+    limit: 8,
+    rows: [
+      ['W', 'N', '1', 'Open', 8],
+      ['K', 'N', '2', 'Closed', 70],
+      ['Q', 'S', '3', 'Open', 13],
+    ],
+  }
+  const load = (x) => restore(JSON.stringify(x))
+  const { s } = load(raw)
+  assert.equal(s.goal, '')
+  assert.equal(s.guess, '')
+  for (const changes of [
+    { answer: '10.5' },
+    { rows: raw.rows.slice(1) },
+    { limit: '8' },
+    { rows: [...raw.rows, raw.rows[0]] },
+    { rows: [...raw.rows, ['V', 'N', '4', 'Open', -10]] },
+  ])
+    assert.throws(() => load({ ...raw, ...changes }))
+  const state = {
+    ...s,
+    reason: 'Exclude K',
+    guess: '10.5',
+    threshold: '8',
+    flags: 'Q',
+    formula: 'right',
+  }
+  assert.deepEqual(review(0, true, state)[4], [])
+  assert(review(0, true, { ...state, guess: '1.05e1' })[4].length)
+  assert.throws(() => load({ revision: 1, j: 0, t: true, s: state }))
+  assert.throws(() => load({ revision: 2, j: 1, t: true, s: state }))
+  assert.equal(
+    load({ revision: 2, j: 0, t: true, s: { ...state, complete: true } }).s
+      .complete,
+    false,
+  )
+})

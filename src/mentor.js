@@ -64,6 +64,15 @@ const run = executive({
           text: 'Sources for ' + m.id + ' · ' + sources.join(' · '),
           blocked: true,
         }
+      if (
+        /net (change|vs|or)|gross (change|disput)|fixture check|complete.?[: ]+false/i.test(
+          q,
+        )
+      )
+        return {
+          text: 'In the reconciliation workshop, net adds signed differences. Gross adds their absolute values. Opposite discrepancies can cancel in net while both need review. Check the rule in Build, then inspect the trace. Fixture checks cover the original register and configuration. The complete flag stays false because human proficiency is unassessed. Recheck a restored project. I cannot inspect or approve your local file.',
+          blocked: true,
+        }
       if (/independen|five voices/i.test(q))
         return {
           text: 'Simulating several voices in one model gives you zero independent reviews. Separate reviewers must inspect the evidence separately and disclose shared assumptions.',

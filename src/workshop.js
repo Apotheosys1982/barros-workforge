@@ -1,5 +1,6 @@
 import {
   projects,
+  assignment,
   options,
   lessonTitles,
   topics,
@@ -19,15 +20,31 @@ import boardCSS from './board.css?raw'
 import './board.css'
 import './workshop.css'
 export const isWorkshop = (r) =>
+  /^workshop-0-[0-4]-dispatch$/.test(r) ||
   /^workshop(?:-[012]-[0-4](?:-transfer)?)?$/.test(r)
 const sessions = new Map()
+// Receipts are local to a specific draft. Imported assertions never grant credit.
+const checks = new WeakMap()
+function invalidate(message) {
+  const prior = checks.get(s)
+  checks.delete(s)
+  const status = document.getElementById('courseResult')
+  if (status && (prior || status.querySelector('h3')))
+    status.textContent = message
+  if (prior) document.getElementById('fixtureState').textContent = message
+}
+function evidence() {
+  return { fixture: checks.get(s) || 'unchecked', humanReview: 'unassessed' }
+}
 let j = 0,
   t = false,
   k = 0,
   s,
   shown = false
-const route = (n, x = j, u = t) =>
-  '#workshop-' + x + '-' + n + (u ? '-transfer' : '')
+const route = (n, x = j, u = t, dispatch = x === 0 && u && s?.queue) =>
+  dispatch
+    ? '#workshop-0-' + n + '-dispatch'
+    : '#workshop-' + x + '-' + n + (u ? '-transfer' : '')
 export const currentTopic = () => topics[k]
 const btn = (act, title, primary = false) =>
   `<button type="button" class="${primary ? 'primary' : 'outline'}" data-lab="${act}">${title}</button>`
@@ -64,9 +81,9 @@ function project(p) {
  ${btn('freeze', 'Keep this draft for comparison')}
  <div id="compareBrief">${s.first ? `<h3>Earlier wording</h3><p>${esc(s.first)}</p>` : ''}</div>
  <h3>Revised opening</h3><p id="opening">${esc(prompt(j, t, s).split('\nEvidence')[0])}</p>
- <details><summary>See a worked approach</summary><p>For the ${p.client.toLowerCase()}, use register 8 to answer this question. ${t ? p.challenge : p.mission} Show the metric, the included rows, the reason for each flag and the responsible team. If the source is invalid, withhold the calculation and ask the owner. Draft only.</p></details>`
+ ${s.queue ? '' : `<details><summary>See a worked approach</summary><p>For the ${p.client.toLowerCase()}, use register 8 to answer this question. ${t ? p.challenge : p.mission} Show the metric, the included rows, the reason for each flag and the responsible team. If the source is invalid, withhold the calculation and ask the owner. Draft only.</p></details>`}`
   if (k === 1)
-    return `${options(j)
+    return `${options(j, s)
       .map(([title, text], i) => choose('sources', i, title, text))
       .join(
         '',
@@ -110,7 +127,7 @@ function readout() {
   if (k === 0) $('opening').textContent = prompt(j, t, s).split('\nEvidence')[0]
   if (k === 1)
     $('packet').textContent =
-      s.sources.map((i) => options(j)[i].join(' · ')).join('\n\n') ||
+      s.sources.map((i) => options(j, s)[i].join(' · ')).join('\n\n') ||
       'No evidence selected yet.'
   if (k === 3) {
     const g = graph(s.edges)
@@ -140,23 +157,29 @@ export function workshop(r) {
   const parts = r.split('-')
   j = Number(parts[1] || 0)
   k = Number(parts[2] || 0)
-  t = parts[3] === 'transfer'
-  const key = j + '-' + t
+  const dispatch = parts[3] === 'dispatch'
+  t = dispatch || parts[3] === 'transfer'
+  const key = dispatch ? 'dispatch' : j + '-' + t
+  if (dispatch && !sessions.has(key)) {
+    s = null
+    return '<section class="wrap craft"><h1>Reopen the dispatch assignment</h1><p>This tab has no dispatch data. Open your saved project from the workshop.</p><a class="textlink" href="#workshop">Return to the workshop</a></section>'
+  }
   if (!sessions.has(key)) sessions.set(key, blank())
   s = sessions.get(key)
   shown = false
-  const p = projects[j],
+  const p = assignment(j, s),
     l = chapters[k]
-  return `<section class="wrap craft" id="course"><div class="courseTop"><a class="textlink" href="#academy">← Academy</a><label>Project<select id="chooseProject">${projects.map((x, i) => `<option value="${i}" ${j === i ? 'selected' : ''}>${x.title}</option>`).join('')}</select></label></div>
- <div class="eyebrow">${t ? 'Transfer project' : 'Build a dashboard'} · ${p.title}</div>
+  return `<section class="wrap craft" id="course"><div class="courseTop"><a class="textlink" href="#academy">← Academy</a><label>Project<select id="chooseProject">${s.queue ? '<option selected disabled>Dispatch handoff</option>' : ''}${projects.map((x, i) => `<option value="${i}" ${j === i && !s.queue ? 'selected' : ''}>${x.title}</option>`).join('')}</select></label></div>
+ <div class="eyebrow">${s.queue ? 'Evaluator exercise' : t ? 'Transfer project' : 'Build a dashboard'} · ${p.title}</div>
  <h1>${l.heading}</h1><p class="standfirst">${l.intro}</p>
  <div class="rail">${lessonTitles.map((name, i) => `<a href="${i === 5 ? route(0, j, !t) : route(i)}" ${i === k ? 'aria-current="step"' : ''}><span id="mark${i}">${i === 5 ? '↗' : '0' + (i + 1)}</span>${i === 5 && t ? 'Original' : name}</a>`).join('')}</div>
+ <p>Check marks show which parts of your draft meet the exercise rules. A reviewer still needs to assess your decisions.</p>
  <div class="assignment"><small>${p.client} · Synthetic assignment</small><p>${t ? p.challenge : p.mission}</p><p>${p.definition} ${t ? 'The transfer brief overrides any previous threshold.' : ''}</p></div>
  <a class="textlink jump" href="#activity" data-lab="jump">Go to the exercise ↓</a>
  <div class="spread"><div class="reading">
  ${l.sections.map(([name, text]) => `<h2>${name}</h2><p>${text}</p>`).join('')}
  <div class="example"><small>Worked example</small><p>${l.worked}</p></div>
- <h2>In this project</h2><p>${p.example}</p><p><strong>Watch for this mistake.</strong> ${p.trap}</p>
+ <h2>In this project</h2><p>${s.queue ? 'Use the dispatch register in Context. Keep the expected result with your reviewer.' : p.example}</p><p><strong>Watch for this mistake.</strong> ${p.trap}</p>
  <a class="textlink" href="#${topics[k]}">Explore the source technique ↗</a></div>
  <div class="exercise" id="activity" tabindex="-1"><div class="eyebrow">Your turn · ${lessonTitles[k]}</div>
  <p>${l.task}</p>${project(p)}
@@ -166,7 +189,8 @@ export function workshop(r) {
  ${guide()}</div></div>
  <div id="artifact" hidden tabindex="-1"><div id="liveBoard"></div><div class="actions">${btn('html', 'Download working HTML', true)}${btn('back', 'Revise my rules')}</div><p id="exportState" role="status"></p></div>
  <div class="continuity"><h2>Keep your work</h2><p>Use fictional material. Changes stay in this tab until reload. Save a copy for later. Opening a copy replaces the current draft for its case. Free writing needs human review.</p><div class="actions">${btn('project', 'Save project file')}${btn('reset', 'Reset this case')}<a class="textlink" href="#${p.path}">Practice on the original dashboard ↗</a></div>
- <label>Open a project file<input id="projectFile" type="file" accept=".json"></label><p id="restoreState" role="status"></p></div></section>`
+ <details><summary>Try an evaluator’s dispatch assignment</summary><p>Ask a reviewer to give you a fictional service queue. Open the JSON file below. Write your own instruction, select evidence, wire the checks and predict the result before building. Save your project and HTML for the reviewer. Keep the expected result separate.</p><p>The file needs type “workforge.queue.v1”, an integer limit from 1 to 9999 and rows of ID, team, call, Open or Closed, and whole minutes. Use unique A–Z IDs. Include open calls at and above the cutoff and a closed call above it. Opening another assignment replaces the dispatch draft.</p></details>
+ <label>Open a project file or dispatch assignment<input id="projectFile" type="file" accept=".json"></label><p id="fixtureState" role="status">Original fixture · ${evidence().fixture}. Human review pending. Saved files keep these separate. Opening a file requires a fresh check.</p><p id="restoreState" role="status"></p></div></section>`
 }
 export function afterCourse() {
   if (document.querySelector('#course')) readout()
@@ -189,6 +213,10 @@ document.addEventListener('input', (e) => {
     return
   }
   const { edit, list } = el.dataset
+  if (el.closest('#liveBoard') && el.matches('textarea,[data-cell]')) {
+    invalidate('Working data changed. Restore the sample and verify again.')
+    return
+  }
   if (!edit && !list) return
   if (edit) {
     if (edit === 'threshold') el.value = el.value.replace(/\D/g, '').slice(0, 4)
@@ -201,7 +229,9 @@ document.addEventListener('input', (e) => {
     else a.splice(a.indexOf(v), 1)
   }
   s.complete = false
-  document.getElementById('courseResult').textContent = ''
+  invalidate('Draft changed. Rebuild and verify again.')
+  document.getElementById('exportState').textContent = ''
+  document.getElementById('liveBoard').replaceChildren()
   document.getElementById('artifact').hidden = true
   shown = false
   readout()
@@ -214,11 +244,28 @@ document.addEventListener('change', async (e) => {
     if (f.size > 50000) throw Error()
     const obj = restore(await f.text())
     if (!status.isConnected) return
-    sessions.set(obj.j + '-' + obj.t, obj.s)
-    const hash = route(0, obj.j, obj.t)
+    sessions.set(obj.s.queue ? 'dispatch' : obj.j + '-' + obj.t, obj.s)
+    const hash = route(0, obj.j, obj.t, !!obj.s.queue)
     if (location.hash === hash)
       window.dispatchEvent(new HashChangeEvent('hashchange'))
     else location.hash = hash
+    const announce = () => {
+      const target = document.getElementById('restoreState')
+      if (!target || s !== obj.s) return
+      target.textContent = obj.s.queue
+        ? 'Dispatch assignment loaded. Verify your work before handing it off.'
+        : 'Draft restored. Build and verify again. The project uses original records. Data edits travel in the standalone HTML.'
+      const resume = document.createElement('button')
+      resume.type = 'button'
+      resume.className = 'outline'
+      resume.dataset.lab = 'jump'
+      resume.textContent = 'Continue to your instruction'
+      resume.setAttribute('aria-describedby', 'restoreState')
+      target.after(resume)
+      resume.focus()
+    }
+    if (s === obj.s) announce()
+    else window.addEventListener('hashchange', announce, { once: true })
   } catch {
     status.textContent =
       'Could not open this project. Check its format, size and revision.'
@@ -226,21 +273,29 @@ document.addEventListener('change', async (e) => {
 })
 let getRows
 document.addEventListener('click', (e) => {
+  if (
+    e.target.closest(
+      '#liveBoard [data-board="apply"],#liveBoard [data-board="restore"],#liveBoard [data-board="rowedit"]',
+    )
+  )
+    invalidate('Working data changed. Verify the original fixture again.')
   const action = e.target.closest('[data-lab]')?.dataset.lab
   if (!action) return
   e.preventDefault()
   const $ = (id) => document.getElementById(id),
-    p = projects[j]
+    p = assignment(j, s)
   const move = (id) => {
     $(id).focus({ preventScroll: true })
     $(id).scrollIntoView({ block: 'start' })
   }
   if (action === 'jump' || action === 'back') return move('activity')
   if (action === 'reset' && confirm('Discard this case in this tab?')) {
-    sessions.delete(j + '-' + t)
+    if (s.queue) sessions.set('dispatch', { ...blank(), queue: s.queue })
+    else sessions.delete(j + '-' + t)
     window.dispatchEvent(new HashChangeEvent('hashchange'))
   }
   if (action === 'freeze') {
+    invalidate('Draft changed. Verify again.')
     s.first = s.goal
     $('compareBrief').textContent = s.first
       ? 'Earlier wording · ' + s.first
@@ -251,10 +306,20 @@ document.addEventListener('click', (e) => {
   if (action === 'project')
     download(
       p.path + '-project.json',
-      JSON.stringify({ revision: 1, j, t, s }, null, 2),
+      JSON.stringify(
+        { revision: s.queue ? 2 : 1, j, t, s, verification: evidence() },
+        null,
+        2,
+      ),
       'application/json',
     )
   if (action === 'render') {
+    if (s.queue && (!s.guess.trim() || !s.flags.trim())) {
+      $('courseResult').textContent =
+        'Predict the mean and priority IDs before building.'
+      return move('courseResult')
+    }
+    invalidate('Rebuilt. Inspect the result and verify again.')
     $('artifact').hidden = false
     shown = true
     $('exportState').textContent = ''
@@ -285,6 +350,13 @@ document.addEventListener('click', (e) => {
       issues.push(
         'Restore the original register for verification. Export edited data separately.',
       )
+    if (k === 4) {
+      checks.set(s, issues.length ? 'retry' : 'passed')
+      $('fixtureState').textContent =
+        'Original fixture · ' +
+        evidence().fixture +
+        '. Human review pending. A saved check is historical. Verify again after opening.'
+    }
     $('courseResult').innerHTML = issues.length
       ? '<h3>Revise and retry</h3><ul>' +
         issues.map((x) => '<li>' + esc(x) + '</li>').join('') +
