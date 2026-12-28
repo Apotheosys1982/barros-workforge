@@ -85,7 +85,7 @@ fs.writeFileSync(
       version,
       status: 'evaluation candidate',
       source:
-        'engineering/synthesis-007-a',
+        'engineering/instruction-009',
     },
     null,
     2,

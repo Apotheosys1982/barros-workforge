@@ -1,3 +1,9 @@
+## What’s new in WorkForge 0.1.0-instruction.9.1
+
+Choose **Start here** to read a complete email, change its quantities and check the result. Browse twelve books with sixty chapters, including all forty existing techniques. Open **Find an overbilled order** to edit the billing data, download a working HTML file and recover your changes from a JSON backup. The Mentor can show the current chapter’s exact prompt without a model. Dashboard practice starts from worked examples and the review studio checks additional contradictions.
+
+This is an engineering candidate. [Reading guide and offline checks](docs/READING.md) · [Advanced synthesis](docs/SYNTHESIS.md) · [Chat and Playground](docs/PLAYGROUND.md). Public links still serve earlier previews. Independent human learning and physical mobile acceptance remain open.
+
 **Engineering evaluation · [Strategic Synthesis](docs/SYNTHESIS.md)** — Open Studios in the local build to compare conflicting advice across nine fictional cases. The two links below still point to earlier public builds.
 
 [**Preview 5 candidate 2 · Chat**](https://mentor005--barros-workforge.netlify.app/#chat) · [Playground](https://mentor005--barros-workforge.netlify.app/#playground) · [Guide, screenshots and limits](docs/PLAYGROUND.md)

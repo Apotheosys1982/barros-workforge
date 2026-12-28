@@ -119,3 +119,33 @@ test('untrusted files', () => {
   ])
     assert.throws(() => responseText(bad))
 })
+test('a valid selection does not excuse an inconsistent narrative', async () => {
+  for (const [i, bad] of [
+    [0, 'Eight drafts and four disputes.'],
+    [1, 'Eighteen synthetic checks passed.'],
+    [1, 'The phone trial passed.'],
+  ]) {
+    const s = await run(begin(i, 'guided'), 5)
+    await assert.rejects(advance(s, { ...answers(s), decision: bad }), /Hold/)
+    const audit = await run(s, 8)
+    await assert.rejects(
+      advance(audit, {
+        ...answers(audit),
+        fileHash: audit.manifest.sha256,
+        finding: bad,
+      }),
+      /Hold/,
+    )
+  }
+  const s = await run(begin(0, 'guided'), 5)
+  assert.equal(
+    (
+      await advance(s, {
+        ...answers(s),
+        decision:
+          'Prepare nine drafts. Do not contact all customers. Hold three disputes.',
+      })
+    ).stage,
+    6,
+  )
+})

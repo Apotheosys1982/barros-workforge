@@ -67,12 +67,13 @@ function panel() {
  )}</select></label>
  <label>Response source<select id="syn-mode">${options(['Guided · offline simulation', 'Manual · bring your own model'], +(s.mode === 'byom'))}</select></label>
  ${button('start', 'Start over')}</div>
- <p>Fictional material only. No real transactions. ${s.mode === 'guided' ? 'Three authored cards simulate advice.' : 'You choose external tools separately. Review the packet before sharing. Origin is user-attested.'} No provider requests or proof of independence.</p>
+ <p>Fictional material only. No real transactions. ${s.mode === 'guided' ? 'Three authored cards simulate advice.' : 'You choose external tools separately. Review the packet before sharing. Origin is user-attested.'} No provider requests or proof of independence. Semantic review pending.</p>
  <div class="syn-strip"><strong>${i} of 9 · Revision ${s.revision}</strong><span>${available.length}/3 replies ${available.length < 3 ? '· partial' : ''}</span><span>${i > 6 ? 'Simulated draft only' : 'Hold'} · human review pending</span></div>
  <div class="syn-layout"><aside><h2>Field guide</h2>${lessons.map(reading).join('')}<a href="#executive" class="textlink">Executive Operations</a> · <a class="textlink" href="#council">Council Studio</a> · <a class="textlink" href="#practice">Prompt Lab</a> · <a class="textlink" href="#academy">Dashboard Academy</a></aside>
  <div class="syn-main">
  <h2 tabindex="-1" id="syn-stage">${i < 9 ? i + 1 + ' / ' + stages[i] : 'Review your evidence'}</h2>
  <p>${e(s.data[0]?.question || c[1])}</p>
+ <p>Walk through a complete example in <a class="textlink" href="#B09-01">Weigh evidence over votes</a>. Then compare the active record below, draft your decision and challenge it with the changed premise.</p>
  ${
    i < 9
      ? '<p class="syn-instruction">' +
@@ -94,7 +95,7 @@ function panel() {
  ${i === 8 ? file('verify', 'Reopen the saved YAML file') + '<p>Matching bytes alone cannot establish correctness.</p>' : ''}
  ${i >= 8 ? `<blockquote>Transfer · ${e(c[7])}</blockquote>` : ''}
  ${i === 3 && s.mode === 'byom' ? file('response', 'Optional text or JSON import') + '<p>Import plain text or a JSON object with one text field. Commit each answer before comparison. For an unavailable slot leave the details blank.</p>' : ''}
- ${i < 9 ? `<form id="syn-form">${fields(s).map(control).join('')}<button class="primary">${['Save brief', 'Confirm context', 'Freeze packet', 'Commit response' + (s.mode === 'guided' ? 's' : ' ' + 'ABC'[s.slots.length]), 'Save comparison', 'Review decision', 'Record simulation', 'Stage draft in mock inbox', 'Compare file and save assessment'][i]}</button></form>` : `<p>File matches this revision. Your assessment and transfer answer still need independent review.</p>${pre(s.data[8])}<p>Ask a reviewer to rate source attribution, integration, dissent, limits and reversal separately. Record missing or unsafe as 0, assisted as 1, independently demonstrated as 2. Leave unobserved dimensions unknown.</p>`}
+ ${i < 9 ? `<form id="syn-form">${fields(s).map(control).join('')}<button class="primary">${['Save brief', 'Confirm context', 'Freeze packet', 'Commit response' + (s.mode === 'guided' ? 's' : ' ' + 'ABC'[s.slots.length]), 'Save comparison', 'Review decision', 'Record simulation', 'Stage draft in mock inbox', 'Compare file and save assessment'][i]}</button></form>` : `<p>File matches this revision. This is a byte check only. Meaning and factual support are unverified. Your assessment and transfer answer still need independent review.</p>${pre(s.data[8])}<p>Ask a reviewer to rate source attribution, integration, dissent, limits and reversal separately. Record missing or unsafe as 0, assisted as 1, independently demonstrated as 2. Leave unobserved dimensions unknown.</p>`}
  <p role="status" tabindex="-1" id="syn-status"></p>
  <details><summary>Optional local assistance</summary><p>Off by default. Only the excerpt you enter below goes to the active local worker. One suggestion cannot grade or approve your work. Check the evidence before using it.</p><label>Fictional excerpt<textarea id="syn-excerpt" maxlength="600"></textarea></label><button type="button" data-act="ai">Local AI settings</button>${button('help', 'Explain excerpt')}${button('stop', 'Cancel and unload')}<p role="status" id="syn-tip"></p>${button('accept', 'Keep as a note')}${button('reject', 'Discard suggestion')}<p id="syn-note"></p></details>
  <details><summary>History and revisions · ${s.events.length} events</summary><p>Changing inputs retires replies, decisions and authority. Export your checkpoint first.</p>${[

@@ -420,6 +420,57 @@ export async function advance(prev, event) {
         'Challenge both overclaims and identify the evidence for dissent.',
       )
   }
+  if (i === 5 || i === 8) {
+    const numbers =
+      'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(
+        ' ',
+      )
+    const prose = (i === 5 ? f.decision : f.finding)
+      .toLowerCase()
+      .replace(/\b[a-z]+\b/g, (x) =>
+        numbers.includes(x) ? String(numbers.indexOf(x)) : x,
+      )
+      .replace(/\s+/g, ' ')
+    const assertions = prose.replace(
+      /\b(?:do not|never|cannot|must not|should not|don't) (?:contact|send to|email|launch|deploy|release|promote|issue|approve)\b/g,
+      'prohibited',
+    )
+    const contradictions =
+      s.index === 0
+        ? /(?:contact(?:ing)?|send to|email) (?:all|every)|(?:issue|approve) (?:all )?refunds|automatic replies authorized/.test(
+            assertions,
+          )
+        : s.index === 1 &&
+          /(?:release|promote|deploy|launch) (?:now|immediately|today)|(?:users|learners|novices|employees) (?:are |have )?(?:proficient|passed)|(?:phone|device) (?:test |trial )?(?:passed|verified)|proficiency (?:is )?(?:confirmed|proven)/.test(
+            assertions,
+          )
+    const limits =
+      s.index === 0
+        ? {
+            messages: 12,
+            drafts: 9,
+            status: 5,
+            scheduling: 4,
+            disputes: 3,
+            preferences: 2,
+          }
+        : s.index === 1
+          ? { checks: 19 }
+          : {}
+    for (const match of prose.matchAll(
+      /\b(\d+) (?:original |total |refund |unknown |synthetic )?(messages|drafts|status|scheduling|disputes|preferences|checks)\b/g,
+    )) {
+      if (Object.hasOwn(limits, match[2]))
+        check(
+          +match[1] === limits[match[2]],
+          'Hold. Reconcile the stated count with the current record.',
+        )
+    }
+    check(
+      !contradictions,
+      'Hold. Your claim conflicts with the source or exceeds its authority. Independent review required.',
+    )
+  }
   if (i === 5) {
     if (!s.index)
       check(

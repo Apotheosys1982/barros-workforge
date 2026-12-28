@@ -134,6 +134,14 @@ for (const browser of [chromium, webkit]) {
         await click('tab3')
         await click('grade')
         assert.match(await p.innerText('#result'), /Recalculate/)
+        if (!t) {
+          await click('reference')
+          await click('grade')
+          assert.match(await p.innerText('#result'), /passed/)
+          await fill('answer','999')
+          await click('grade')
+          assert.match(await p.innerText('#result'), /Recalculate/)
+        } else assert.equal(await p.locator('[data-do="reference"]').count(),0)
         await fill(
           'answer',
           { 2: ['32.5', '27'], 4: ['25', '40'], 13: ['1', '2'] }[i][t],

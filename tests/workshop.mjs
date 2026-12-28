@@ -65,6 +65,7 @@ for (const engine of [chromium, webkit]) {
         await fit()
       }
       await go(0)
+      if (!t) await click('drill')
       await click('check')
       assert.match(await p.innerText('#courseResult'), /Revise/)
       await fill('goal', 'Review this batch')

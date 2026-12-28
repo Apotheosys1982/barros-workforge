@@ -1,10 +1,10 @@
 {
   "product": "BARROS WorkForge",
   "repository": "Apotheosys1982/barros-workforge",
-  "version": "v0.1.0-synthesis.7.1",
-  "work_order": "BRS-WORKFORGE-SYNTHESIS-007-A",
+  "version": "v0.1.0-instruction.9.1",
+  "work_order": "BRS-WORKFORGE-INSTRUCTION-009",
   "date_local": "2026-12-28",
-  "scope": "Strategic Synthesis alongside existing studios and learning pathways",
+  "scope": "Guided textbook reader, working offline examples and existing applied studios",
   "status": "engineering_only",
   "authority": {
     "executive": "the product owner",

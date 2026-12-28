@@ -1,0 +1,84 @@
+.portable {
+  color: var(--ink, #162f26);
+  background: var(--paper, #fffefa);
+  font: 1rem/1.5 system-ui;
+  padding: clamp(0.7rem, 2vw, 1.5rem);
+  border: 1px solid var(--line, #638878);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.portable * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.portable .tool-result {
+  color: var(--accent, #195840);
+  font-size: 1.3rem;
+  font-weight: 650;
+  margin: 1rem 0;
+}
+.portable fieldset {
+  border: 1px solid var(--line, #52705e);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: end;
+  margin: 1rem 0;
+  padding: 1rem;
+}
+.portable fieldset.flag {
+  border-left: 5px solid var(--accent, #195840);
+}
+.portable label {
+  display: block;
+  flex: 1 1 7rem;
+}
+.portable :is(input, select) {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.4rem;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+}
+.portable button {
+  cursor: pointer;
+  min-height: 44px;
+  background: #175841;
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  padding: 0.55rem 0.9rem;
+}
+.portable button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.portable output {
+  flex-basis: 100%;
+  font-weight: bold;
+}
+.tool-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+}
+.tool-bar label {
+  flex-basis: 100%;
+}
+.tool-history {
+  white-space: pre-wrap;
+}
+.portable [data-tool='add'] {
+  background: #155438;
+  color: white;
+}
+.portable input[data-equality] {
+  width: 1.3rem;
+  vertical-align: middle;
+  margin-right: 0.5rem;
+}

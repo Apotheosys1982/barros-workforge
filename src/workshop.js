@@ -1,5 +1,6 @@
 import {
   projects,
+  workedProject,
   assignment,
   options,
   lessonTitles,
@@ -164,7 +165,7 @@ export function workshop(r) {
     s = null
     return '<section class="wrap craft"><h1>Reopen the dispatch assignment</h1><p>This tab has no dispatch data. Open your saved project from the workshop.</p><a class="textlink" href="#workshop">Return to the workshop</a></section>'
   }
-  if (!sessions.has(key)) sessions.set(key, blank())
+  if (!sessions.has(key)) sessions.set(key, t ? blank() : workedProject(j))
   s = sessions.get(key)
   shown = false
   const p = assignment(j, s),
@@ -172,6 +173,7 @@ export function workshop(r) {
   return `<section class="wrap craft" id="course"><div class="courseTop"><a class="textlink" href="#academy">← Academy</a><label>Project<select id="chooseProject">${s.queue ? '<option selected disabled>Dispatch handoff</option>' : ''}${projects.map((x, i) => `<option value="${i}" ${j === i && !s.queue ? 'selected' : ''}>${x.title}</option>`).join('')}</select></label></div>
  <div class="eyebrow">${s.queue ? 'Evaluator exercise' : t ? 'Transfer project' : 'Build a dashboard'} · ${p.title}</div>
  <h1>${l.heading}</h1><p class="standfirst">${l.intro}</p>
+ ${!t ? `<div class="example"><b>Working reference · ${p.keys[0][0]} ${p.unit} · IDs ${p.keys[0][1]}</b><p>Start with the correct project. Choose Build, verify the project and open the working dashboard. Change one record, compare the result and restore it. The failure drill clears this draft so you can rebuild the rules.</p><a class="textlink" href="${route(4)}">Go to the working example →</a><pre>${esc(prompt(j, false, workedProject(j)))}</pre><div class="actions">${btn('worked', 'Restore worked project')}${btn('drill', 'Start failure drill')}</div></div>` : ''}
  <div class="rail">${lessonTitles.map((name, i) => `<a href="${i === 5 ? route(0, j, !t) : route(i)}" ${i === k ? 'aria-current="step"' : ''}><span id="mark${i}">${i === 5 ? '↗' : '0' + (i + 1)}</span>${i === 5 && t ? 'Original' : name}</a>`).join('')}</div>
  <p>Check marks show which parts of your draft meet the exercise rules. A reviewer still needs to assess your decisions.</p>
  <div class="assignment"><small>${p.client} · Synthetic assignment</small><p>${t ? p.challenge : p.mission}</p><p>${p.definition} ${t ? 'The transfer brief overrides any previous threshold.' : ''}</p></div>
@@ -293,6 +295,11 @@ document.addEventListener('click', (e) => {
     if (s.queue) sessions.set('dispatch', { ...blank(), queue: s.queue })
     else sessions.delete(j + '-' + t)
     window.dispatchEvent(new HashChangeEvent('hashchange'))
+  }
+  if (action === 'drill' || action === 'worked') {
+    sessions.set(j + '-' + t, action === 'drill' ? blank() : workedProject(j))
+    window.dispatchEvent(new HashChangeEvent('hashchange'))
+    return
   }
   if (action === 'freeze') {
     invalidate('Draft changed. Verify again.')

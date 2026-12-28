@@ -60,14 +60,14 @@ for (const engine of [webkit, chromium]) {
     }
     await p.setViewportSize({ width: chrome ? 1440 : 390, height: 900 })
     await click('[data-act=theme]')
-    await click('.cards a')
+    await click('.hero .primary')
     await click('details summary')
     await shot(chrome ? 'lesson-dark' : 'mobile-dark')
     await click('[data-act=theme]')
-    await click('.actions .primary')
+    await click('main [href="#practice"].primary')
     await p.waitForSelector('#exercise')
     await click('#exercise .primary')
-    assert.match(await p.innerText('#feedback'), /0 of 7/)
+    assert.match(await p.innerText('#feedback'), /seven criteria met/)
     await p.fill('[name=gap]', '3')
     for (const [key, index] of Object.entries({
       goal: 1,
@@ -103,7 +103,7 @@ for (const engine of [webkit, chromium]) {
     await click('[data-act=clear]')
     await p.reload()
     await p.waitForSelector('article')
-    assert.equal(await p.locator('pre').count(), 0)
+    assert.match(await p.innerText('article'), /Worked example/)
     assert.equal(
       await p.evaluate(() => localStorage.getItem('workforge:learning:1')),
       null,
@@ -116,7 +116,7 @@ for (const engine of [webkit, chromium]) {
       viewports,
       remote,
       errors,
-      lesson: '0/7 → 5/7 → 7/7, exported 2, resumed and cleared',
+      lesson: '7/7 → 5/7 → 7/7, exported 2, resumed and cleared',
     }
     results.push(result)
     console.log(result)

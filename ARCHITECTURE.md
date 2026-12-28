@@ -1,3 +1,7 @@
+## Instructional candidate 9.1
+
+The chapter adapter joins curriculum/library.json to the existing registry and cases by stable ID. The reader, search, Mentor procedures and offline examples use the same records. The portable renderer runs both inside the lesson and in the downloaded file. Only JSON data passes back through validated restore. No learner code is executed. See [reading guide](docs/READING.md).
+
 ## Strategic Synthesis · engineering evaluation
 
 [Curriculum and workflow](docs/SYNTHESIS.md) share WorkForge navigation, the existing executive order factory and Studio validators. CognitionForge routes evidence retrieval, packet construction and fingerprinting. The ledger replays local events against versioned fictional inputs. Only an explicit excerpt can enter optional assistance. Manual responses are untrusted data. Prompt comparison and Orchestration accept only deliberate copies. No remote model adapter or effect capability is registered.

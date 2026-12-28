@@ -1,3 +1,7 @@
+## Instructional candidate 9.1
+
+Permanent independent novice gate. Keep instructional acceptance non-green until each foundation chapter has observed, unassisted reproduction by a consenting first-time AI user. Record time, assistance, recovery and failures outside the public checkout. Unseen transfer requires a separate exercise and independent observation. Technical acceptance cannot override either gate. See [reading guide](../docs/READING.md).
+
 # Preview 4.1 · Netlify badge
 
 The [live public badge](badge.json) opened and closed in Chrome and mobile WebKit without frame policy errors. The [executive run](live-ops.json) completed all sectors and 11 sampled states in each engine without the previous contrast finding. All 15 Node tests, mobile interruption recovery and [36 hosted files](served.json) passed. No new tab or external form submission was tested. Phone profiles do not qualify physical devices.

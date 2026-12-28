@@ -1,3 +1,9 @@
+## What’s new in WorkForge 0.1.0-instruction.9.1
+
+Choose **Start here** to read a complete email, change its quantities and check the result. Browse twelve books with sixty chapters, including all forty existing techniques. Open **Find an overbilled order** to edit the billing data, download a working HTML file and recover your changes from a JSON backup. The Mentor can show the current chapter’s exact prompt without a model. Dashboard practice starts from worked examples and the review studio checks additional contradictions.
+
+This is an engineering candidate. [Reading guide and offline checks](docs/READING.md) · [Advanced synthesis](docs/SYNTHESIS.md) · [Chat and Playground](docs/PLAYGROUND.md). Public links still serve earlier previews. Independent human learning and physical mobile acceptance remain open.
+
 ## What’s new in WorkForge 0.1.0-synthesis.7.1
 
 [Strategic Synthesis](docs/SYNTHESIS.md) adds fourteen lessons, nine scenarios, two benchmark exercises, manual response intake, optional local guidance and recoverable draft orders. Functional roles replace named assignments. Engineering evaluation only.

@@ -1,3 +1,5 @@
+import { article, catalogue, results, setupReader } from './reading.js'
+import { articles, book, findArticle } from './books.js'
 import { fieldwork } from './fieldwork.js'
 import cases from '../curriculum/cases.json' with { type: 'json' }
 import { isWorkshop, workshop, currentTopic, afterCourse } from './workshop.js'
@@ -40,7 +42,16 @@ import { tasks, criteria, assess, compile } from './lesson.js'
 const $ = (s) => document.querySelector(s),
   main = $('main'),
   modal = $('dialog')
-const methods = registry.entries,
+const methods = [
+    ...registry.entries,
+    ...articles
+      .filter((a) => !a.id.startsWith('WF'))
+      .map((a) => ({
+        id: a.id,
+        definition: a.plainLanguageSummary,
+        technique_name: a.title,
+      })),
+  ],
   method = (id) => methods.find((m) => m.id === id)
 const esc = (s) =>
   String(s ?? '').replace(
@@ -190,10 +201,11 @@ function home() {
   return `<section class="hero"><div class="wrap stage"><div class="intro">
  <div class="eyebrow">The art of working with AI</div>
  <h1>Learn to direct<br><em>intelligence.</em></h1>
- <p>Build practical skills for communicating with AI, guiding its work and evaluating the results.</p>
- <a class="buildlink" href="#workshop">Build your first working dashboard →</a><div class="actions">${link(resume ? last : 'learn', (resume ? 'Resume learning' : 'Begin learning') + icon('arrow-right'), 'primary')}${link('library', icon('book-open') + 'Explore library', 'outline')}</div>
+ <p>AI can help you write a message, check numbers or make a tool. Start with a three-line email, then build a dashboard that runs in your browser.</p>
+ <div class="actions">${link('learn', 'Start here ' + icon('arrow-right'), 'primary')}${link('library', 'Browse all lessons', 'outline')}</div><a class="textlink" href="#B04-01">Try a working dashboard →</a> ${resume ? link(last, 'Resume reading', 'textlink') : ''}
+
  </div><canvas aria-hidden="true" data-art="0"></canvas></div></section>
- <section class="wrap featured"><a class="entry" href="#executive"><span><b>Executive Operations Studio</b><br>Lead a simulated team through a real estate, distribution or training assignment.</span>→</a>${link('academy', 'Dashboard Academy · Prompt → Context → Harness → Graph ' + icon('arrow-right'), 'textlink')}<div class="row"><h2>Explore the methodology</h2>${link('library', 'View all 40 techniques ' + icon('arrow-right'), 'textlink')}</div>
+ <section class="wrap featured"><a class="buildlink" href="#workshop">Advanced dashboard workshop →</a><a class="entry" href="#executive"><span><b>Executive Operations Studio</b><br>Lead a simulated team through a real estate, distribution or training assignment.</span>→</a>${link('academy', 'Dashboard Academy · Prompt → Context → Harness → Graph ' + icon('arrow-right'), 'textlink')}<div class="row"><h2>Explore the methodology</h2>${link('library', 'View all 40 techniques ' + icon('arrow-right'), 'textlink')}</div>
  <div class="cards">${picks.map(([title, sub, id], i) => link(id, `<div class="plate p${i}"><canvas aria-hidden="true" data-art="${i + 1}"></canvas></div><div class="caption"><h3>${title} ${icon('arrow-up-right')}</h3><p>${sub}</p></div>`)).join('')}</div></section>`
 }
 const levels = [
@@ -205,113 +217,62 @@ const levels = [
   'Agent operations',
   'Verification and governance',
 ]
-function library() {
-  return `<section class="wrap page"><div class="eyebrow">Seven learning levels</div><h1>Learning Library</h1>
- <p>Start with a real project or practice one technique at a time. <a class="textlink" href="#synthesis">Advanced · Strategic Synthesis →</a></p><a class="primary" href="#workshop">Build a dashboard from a brief →</a><p>Explore 40 techniques with worked cases.</p><a class="entry" href="#executive"><span><b>Executive Operations Studio</b><br>Direct a team, challenge its evidence and hand off unfinished work.</span>→</a>
- ${link('academy', 'Apply these techniques in Dashboard Academy →', 'textlink')}<div class="filters"><label>Search techniques<input id="query" type="search" placeholder="Try context, councils or WF-M16"></label>
- <label>Learning level<select id="level"><option value="">All levels</option>${levels.map((s, i) => `<option value="${i + 1}">${i + 1} · ${s}</option>`).join('')}</select></label></div>
- <div id="results"></div></section>`
-}
-function results() {
-  const query = $('#query').value.trim().toLowerCase()
-  const matches = methods.filter(
-    (m) =>
-      (!$('#level').value || m.level === +$('#level').value) &&
-      [
-        m.id,
-        m.technique_name,
-        m.definition,
-        m.intended_learning_outcome,
-        cases[m.id].name,
-        m.id === 'WF-M23'
-          ? 'graph engineering'
-          : m.id === 'WF-M29'
-            ? 'harness engineering'
-            : '',
-      ]
-        .join(' ')
-        .toLowerCase()
-        .includes(query),
-  )
-  $('#results').innerHTML =
-    `<p role="status">${matches.length} techniques${matches.length ? '' : ' · Try another term or level.'}</p>` +
-    levels
-      .map((s, i) => {
-        const group = matches.filter((m) => m.level === i + 1)
-        return group.length
-          ? `<h2>${i + 1}. ${s}</h2>${group.map((m) => link(m.id, `<small>${m.id}</small><span><b>${esc(m.technique_name)}</b><br>${esc(cases[m.id].name)}</span>${icon('chevron-right')}`, 'entry')).join('')}`
-          : ''
-      })
-      .join('')
-  icons()
-}
 function note(m) {
-  const related = methods.filter(
-    (x) => m.prerequisites.includes(x.id) || x.prerequisites.includes(m.id),
-  )
-  return `<article class="wrap page narrow">${link('library', icon('chevron-left') + 'Library', 'textlink')}
- <div class="eyebrow">Level ${m.level} · ${m.id} · Guided self-study</div><h1>${esc(m.technique_name)}</h1>
- <p>${esc(m.definition)}</p><h2>What you’ll practice</h2><p>${esc(m.intended_learning_outcome)}</p>
- ${fieldwork(m)}<aside><b>Another synthetic example</b><p>${esc(m.representative_example.text)}</p></aside>
- <h2>Try it yourself</h2><p>${esc(m.proposed_instructional_exercise)}</p><p><b>Check your work</b> · ${esc(m.proposed_evaluation_criteria)}</p>
- ${m.level === 1 ? link('learn', 'Start the guided lesson ' + icon('arrow-right'), 'primary') : '<p>Ask a colleague to try your test on a different example.</p>'}
- <details><summary>Sources and limits</summary>${m.documented_origin
-   .map((id) => {
-     const s = provenance.sources.find((x) => x.id === id)
-     return `<p><b>${id} · ${s.url ? `<a href="${s.url}" rel="noreferrer">${esc(s.label)}</a>` : esc(s.label)}</b><br>${esc(s.summary)}</p>`
-   })
-   .join('')}<p>${esc(m.applicable_limitations)}</p></details>
- ${m.applied_pathways?.includes('WF-EXEC-01') ? link('executive', 'Practice in Executive Operations Studio', 'primary') : ''}
- ${relatedLab(m.id)}<h2>Related techniques</h2>${related.map((x) => link(x.id, esc(x.technique_name) + icon('arrow-right'), 'entry')).join('')}</article>`
+  const a = findArticle(m.id)
+  const extra = cases[m.id]
+    ? fieldwork(m) +
+      relatedLab(m.id) +
+      '<details><summary>Methodology · ' +
+      esc(m.technique_name) +
+      '</summary><p>' +
+      esc(m.definition) +
+      '</p><p>' +
+      esc(m.applicable_limitations) +
+      '</p>' +
+      m.documented_origin
+        .map((id) => {
+          const x = provenance.sources.find((y) => y.id === id)
+          return (
+            '<p>' +
+            esc(id + ' · ' + (x?.label || 'Teaching reference')) +
+            ' ' +
+            esc(x?.summary) +
+            '</p>'
+          )
+        })
+        .join('') +
+      '</details>'
+    : ''
+  return article(a, extra)
 }
-const six = [
-  [
-    'Objective',
-    'Explain the shortage and request review.',
-    'The reader needs to know what decision is pending.',
-  ],
-  [
-    'Context',
-    'Use DEMO-17 v2. We ordered 10 units and received 8.',
-    'The numbers explain the two-unit gap. The old rule would close the case.',
-  ],
-  [
-    'Audience',
-    'Write for the receiving supervisor.',
-    'The supervisor can review the discrepancy.',
-  ],
-  [
-    'Constraint',
-    'Draft only. Do not send, approve or change records.',
-    'Writing a message gives no permission to act.',
-  ],
-  [
-    'Deliverable',
-    'Return a three-line email.',
-    'A length and format make the result easy to check.',
-  ],
-  [
-    'Missing information',
-    'Ask for any missing facts first.',
-    'A question is safer than an invented quantity.',
-  ],
-]
-function learn() {
-  return `<p>A prompt is an instruction you give an AI. Imagine a shipment arrives two units short. Your supervisor needs a draft about the difference.</p>
- <aside><b>Too vague</b><h3>“Write an email about my order.”</h3><p>Which order? Who will read it? Should the AI send anything?</p></aside>
- <a class="textlink" href="#workshop">Write your own brief in the project workshop →</a><h2>A clearer instruction</h2><p>Read the six lines together. Open each one to see why it matters.</p>
- ${six.map(([title, line, why]) => `<details><summary><small>${title}</small> ${line}</summary><p>${why}</p></details>`).join('')}
- <div class="actions">${link('practice', 'Try it in Prompt Lab ' + icon('arrow-right'), 'primary')}${link('WF-M01', 'Read the source note', 'textlink')}</div>`
+function baseDraft(t) {
+  const c = criteria(t)
+  return {
+    goal: t.goal,
+    source: t.current,
+    gap: String(t.expected - t.actual),
+    audience: t.audience,
+    limit: c[4][2][0],
+    format: t.format,
+    missing: c[6][2][0],
+  }
+}
+function sampleOutput() {
+  return index
+    ? '• We need 34 seats but have 28, a gap of 6. • Please review the seating plan.'
+    : findArticle('WF-M01').workedExample.expectedOutput
 }
 function practice() {
   const t = current(),
-    d = draft(),
+    d = Object.assign(draft(), { ...baseDraft(t), ...draft() }),
     review = assess(t, d)
-  return `<p>Compose a prompt from the choices below. Check it against the brief and revise any part.</p>
+  return `<p>Start from a complete draft. Change the shortfall by one and choose Check instruction. Read the correction, then restore the example.</p>
  <label>Fictional exercise<select id="fixture">${tasks.map((x, i) => `<option value="${i}" ${i === index ? 'selected' : ''}>${x.title}</option>`).join('')}</select></label>
  <aside><b>${t.ref} · ${t.current}</b><p>${t.expected} ${t.unit} required, ${t.actual} available. Prepare ${t.format.toLowerCase()} for the ${t.audience.toLowerCase()} about the shortage. Ask for human review. Draft only.</p>
  <p>${t.stale} allowed automatic closure. ${t.current} replaces it. Ask before filling any gaps.</p></aside>
- <form id="exercise">${criteria(t)
+ <h3>Worked instruction</h3><pre>${esc(compile(t, baseDraft(t)))}</pre><p>${esc(sampleOutput())}</p><button class="outline" data-act="restoreBrief">Restore example</button><form id="exercise">${criteria(
+   t,
+ )
    .map(
      ([id, label, options], i) => `<label>${label}
  ${options ? `<select name="${id}"><option value="">Choose an instruction</option>${options.map((o) => `<option ${d[id] === o ? 'selected' : ''}>${o}</option>`).join('')}</select>` : `<input name="gap" inputmode="numeric" maxlength="5" value="${esc(d.gap)}">`}
@@ -361,28 +322,34 @@ function approved() {
   )
 }
 function build() {
-  if (!approved())
-    return `<p>Check your instruction in Practice and resolve the flagged criteria before exporting.</p>${link('practice', 'Open practice', 'primary')}`
   const t = current(),
-    prompt = compile(t, draft())
-  return `<p>This draft meets the seven checks for ${t.ref}. Review it before reuse.</p>
+    prompt = compile(t, approved() ? draft() : baseDraft(t))
+  return `<p>${approved() ? 'Your checked draft' : 'Worked example · your own edits stay in Practice'}. Review before reuse.</p>
  <pre>${esc(prompt)}</pre><div class="actions"><button class="primary" data-act="export">${icon('download')} Export instruction</button>${link('practice', 'Revise', 'textlink')}</div>
  <h2>Reusable template</h2><p>Replace the bracketed fields with approved information. Check the current rule each time.</p><pre id="template">[Objective] for [audience].
 Use [reference and current revision]. Compare [required] with [available].
 Return [format and length].
-${esc(draft().limit)}
-${esc(draft().missing)}</pre>
+${esc(baseDraft(t).limit)}
+${esc(baseDraft(t).missing)}</pre>
  <button class="outline" data-act="template">Export template</button>`
 }
 
 function lesson(step) {
+  if (step === 'learn')
+    return article(
+      findArticle('WF-M01'),
+      '<div class="actions">' +
+        link('practice', 'Open the guided editor', 'primary') +
+        link('build', 'Get the reusable instruction', 'textlink') +
+        '</div>',
+    )
   const steps = { learn: 'Learn', practice: 'Practice', build: 'Build' }
   return `<article class="wrap narrow page"><div class="eyebrow">Level 1 · ${step === 'practice' ? 'Prompt Lab' : 'Prompting fundamentals'}</div><h1>Communicating clearly with AI</h1>
  <div class="tabs">${Object.entries(steps)
    .map(([id, title]) => link(id, title, step === id ? 'active' : ''))
    .join(
      '',
-   )}</div>${{ learn, practice, build }[step]()}${link('WF-D02', 'Next project · Engineer a dashboard →', 'textlink')}</article>`
+   )}</div>${{ practice, build }[step]()}${link('WF-D02', 'Next project · Engineer a dashboard →', 'textlink')}</article>`
 }
 function panel(title, content) {
   modal.className = title === 'WorkForge Mentor' ? 'mentor' : ''
@@ -459,19 +426,20 @@ function render() {
                 ? note(m)
                 : isLesson
                   ? lesson(r)
-                  : r === 'library'
-                    ? library()
+                  : r === 'library' || book(r)
+                    ? catalogue(book(r))
                     : home()
   document.title =
     (main.querySelector('h1')?.innerText || 'Home').replace('\n', ' ') +
     ' · WorkForge'
   document.querySelectorAll('canvas').forEach((c) => draw(c, +c.dataset.art))
-  if (r === 'library') results()
+  setupReader()
+  if (r === 'library' || book(r)) results()
   if (app)
     releaseLab = launch(app, (receipt) => {
       snapshot = receipt
       transient = []
-      if(receipt) guide()
+      if (receipt) guide()
     })
   if (r === 'chat') guide()
   else if (
@@ -570,10 +538,15 @@ document.addEventListener('click', (e) => {
     save()
     render()
   }
-  if (['export', 'template'].includes(action) && approved()) {
+  if (action === 'restoreBrief') {
+    data.drafts[current().id] = baseDraft(current())
+    render()
+    return
+  }
+  if (['export', 'template'].includes(action)) {
     const text =
       action === 'export'
-        ? compile(current(), draft())
+        ? compile(current(), approved() ? draft() : baseDraft(current()))
         : $('#template').innerText
     const a = document.createElement('a')
     a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }))
@@ -763,7 +736,9 @@ const focusId = () =>
           : Object.hasOwn(spaces, route())
             ? studioId()
             : method(route())?.id ||
-              (['practice', 'build'].includes(route()) ? 'WF-M02' : 'WF-M01'))
+              (book(route())
+                ? articles.find((x) => x.book === route()).id
+                : 'WF-M01'))
 function guide() {
   const id = focusId(),
     m = method(id),
@@ -781,7 +756,7 @@ function guide() {
  ${t.generated ? `<div class="generated"><b>Local interpretation · unverified</b><p>${esc(t.generated)}</p></div>` : ''}`,
    )
    .join('')}</div>
- <div class="actions suggest">${(app ? ['Practice checklist', 'Explain my result', 'Draft work order', 'Sources'] : ['Show an example', 'Worked case', 'Change one assumption', 'Suggest an exercise', 'Sources', 'Return to lesson', 'Draft work order']).map((q) => `<button data-suggest="${q}">${q}</button>`).join('')}</div>
+ <div class="actions suggest">${(app ? ['Practice checklist', 'Explain my result', 'Draft work order', 'Sources'] : ['Show exact prompt and expected output', 'What do I click first?', 'Worked case', 'Change one assumption', 'Suggest an exercise', 'Sources', 'Return to lesson', 'Draft work order']).map((q) => `<button data-suggest="${q}">${q}</button>`).join('')}</div>
  <form id="mentor"><label>Ask about this technique<textarea name="question" required maxlength="350" placeholder="What should I pay attention to?"></textarea></label>
  ${state.phase === 'Ready' ? '<label><input type="checkbox" name="model">Also generate a local explanation</label>' : '<small>Model off · Guided answers from the library</small>'}
  <div class="actions"><button class="primary" ${asking ? 'disabled' : ''}>${asking ? 'Working…' : 'Ask Mentor'}</button><button type="button" data-act="ai">Local AI</button>
@@ -954,6 +929,18 @@ document.addEventListener('submit', async (e) => {
       model,
       app,
       snapshot,
+      route(),
+      ['practice', 'build'].includes(route())
+        ? [
+            current().title,
+            compile(current(), baseDraft(current())),
+            'Synthetic example',
+            sampleOutput(),
+            route() === 'practice'
+              ? 'Change the shortfall and choose Check instruction. Restore the example to undo.'
+              : 'Choose Export instruction to keep the example. Choose Revise to return to Practice.',
+          ].join('\n\n')
+        : '',
     )
     clear?.()
     if (renderer && epoch === seq) {

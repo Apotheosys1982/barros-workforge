@@ -71,8 +71,8 @@ function lessonsView() {
   return `<div class="op-grid"><article><div class="eyebrow">Lesson ${num(lesson)} / 14 · ${method(m)}</div>
  <h2>${title}</h2><p>${reason}</p>
  <div class="op-note"><b>Worked example · fictional</b><p>${example}</p></div>
- <h3>Your assignment</h3><label>${assignment}<textarea id="op-pad" maxlength="1500">${esc(pads[lesson])}</textarea></label>
- <h3>Test your judgment</h3><p>${problem}</p>
+ <h3>Try the decision</h3><p>${problem}</p><p><b>Worked decision</b> · ${esc([left, right][correct])}. ${why}</p><p>Start from the worked draft, change one assumption and revise the next action. Use the buttons below to compare both choices.</p><label>${assignment}<textarea id="op-pad" maxlength="1500">${esc(pads[lesson] ?? example)}</textarea></label>
+ <h3>Compare the alternatives</h3>
  <div class="actions">${btn('answer0', left)}${btn('answer1', right)}</div>
  ${quiz[lesson] !== undefined ? `<p class="op-note">${quiz[lesson] === correct ? 'Correct choice.' : 'Try again.'} ${why}</p>` : ''}
  <p>Compare your draft with the explanation. A person must judge the written work. Save your notes before reloading.</p>
@@ -319,6 +319,18 @@ function lab() {
  <div class="op-grid"><article>
  <div class="eyebrow">Fictional exercise · ${c.name}</div><h2>${['Define the decision', 'Build your departments', 'Issue the work order', 'Challenge the receipt', 'Hand off the gap', 'Prevent a repeat', 'Decide what follows', 'Inspect your record'][n]}</h2>
  <p>${c.brief}</p>
+ <div class="op-note"><b>Worked example · warehouse training</b><p>${
+   [
+     '“Fix everything” has no finish line. Instead ask which shipments in register R2 lack a delivery check. Request a list of IDs only. Name the record you would need to answer your decision.',
+     'A planner reads R2, a clerk prepares the list, an engineer fixes extraction and a reviewer compares with the source. Give each a distinct responsibility. Keep changes to live records outside this exercise.',
+     'Send the clerk the source revision, the inclusion rule and an output format. For example, list undelivered IDs from R2 with one reason each. Stop if the revision is missing. Reserve release for a human.',
+     'The clerk says “All checked” and lists A. R2 shows A and C lack checks. Compare IDs one by one. Return the missing C with its source row rather than accepting a confident claim.',
+     'Transfer the unresolved C to the engineer with R2, the missing row and a test requiring A and C exactly once. Keep the original receipt so the reviewer can reconstruct the failure.',
+     'A blank status was skipped. Require a missing-status fixture in every rerun. Have the reviewer check the repaired list against the source before closing the defect.',
+     'The reviewer confirms A and C. Authorize only the next bounded training step. Send no notices. If the source changed, request a fresh comparison.',
+     'Reopen the exported record and trace C from the original miss through the repair and independent check. Try a different source and decide which checks still apply.',
+   ][n]
+ }</p></div>
  <table><caption>${c.source}</caption><thead><tr>${c.fields.map((x) => `<th>${x}</th>`).join('')}</tr></thead><tbody>${c.rows.map((r) => `<tr>${r.map((v) => `<td>${v ?? 'Missing'}</td>`).join('')}</tr>`).join('')}</tbody></table>
  ${a.receipt ? `<div class="op-note"><b>Receipt 1 · ${esc(f.agent1)}</b><p>“${a.receipt.claim}” · ${a.receipt.artifact.join(', ')}</p>${a.gap ? `<p>Rejected · missing ${a.gap.missing.join(', ')}. ${esc(a.gap.reason)}</p>` : ''}${a.repair ? `<b>Repair 2 · ${esc(f.agent2)}</b><p>${a.repair.artifact.join(', ')} · ${a.intervention ? 'Regression matched' : 'Review pending'}</p>` : ''}</div>` : ''}
  <p>${instructions[n] || ''}</p><form id="op-step">${step(a, c)}${n < 7 ? `<button type="submit" class="primary">${submits[n]} →</button>` : ''}</form>

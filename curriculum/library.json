@@ -1,0 +1,1264 @@
+{
+  "schema": "workforge/instruction-article/2",
+  "version": "2.0.0",
+  "books": [
+    {
+      "id": "B01",
+      "title": "AI Fundamentals",
+      "tier": "Foundation",
+      "prerequisites": [],
+      "opening": "Think of an assistant as a new colleague looking only at the message you provide. A chat assistant can suggest wording. A coding assistant may also produce files. A local model runs on your device. None of those labels tells you whether an email was sent. For that, check the sent record."
+    },
+    {
+      "id": "B02",
+      "title": "Prompt Engineering",
+      "tier": "Foundation",
+      "prerequisites": [
+        "B01"
+      ],
+      "opening": "Work backwards from a useful answer. If a manager needs a two-line decision, give the decision first, identify the current record and say what would force a pause. When the answer disappoints, change one clause and keep both drafts. This lets you identify which instruction mattered."
+    },
+    {
+      "id": "B03",
+      "title": "Browser-Based Development",
+      "tier": "Foundation",
+      "prerequisites": [
+        "B01",
+        "B02"
+      ],
+      "opening": "Open a page and find a button. Its label and place on the page come from HTML. The size and contrast come from CSS. JavaScript listens for a click and changes the value. Refresh the page and the original file is read again. A saved data file is how you can bring yesterday’s count back."
+    },
+    {
+      "id": "B04",
+      "title": "Operational Dashboards",
+      "tier": "Foundation and applied",
+      "prerequisites": [
+        "B03"
+      ],
+      "opening": "Start with a decision. A clerk needs to find a particular disputed invoice, so show rows and reasons. A sales lead needs a fraction, so show the counts behind it. A dispatcher needs a list of overdue tickets. For a cash decision, the sign of the balance matters most. Try changing one value in each design."
+    },
+    {
+      "id": "B05",
+      "title": "Document Intelligence",
+      "tier": "Applied",
+      "prerequisites": [
+        "B01",
+        "B02",
+        "B03"
+      ],
+      "opening": "Keep three things separate. The original page shows what was printed. Extracted text records what software recognized. A reviewed correction explains the difference. Saving only the last version removes the evidence needed to investigate an error."
+    },
+    {
+      "id": "B06",
+      "title": "Professional Application Design",
+      "tier": "Applied",
+      "prerequisites": [
+        "B03"
+      ],
+      "opening": "Read the first screen at arm’s length. Can you name the pending decision and find the next action? Borrow spacing and contrast from a shared design system such as BARROS Surface. Then test the actual page with a keyboard and enlarged text. Shared styling alone cannot confirm that a control is usable."
+    },
+    {
+      "id": "B07",
+      "title": "Workflow Automation",
+      "tier": "Applied and advanced",
+      "prerequisites": [
+        "B02",
+        "B03"
+      ],
+      "opening": "Write down exactly what a clerk does twice. Identify what starts the work, the checks before action and a receipt that prevents duplicate work after an interruption. An API defines a request an application accepts. MCP can describe available tools to a compatible assistant. Each request still needs permission."
+    },
+    {
+      "id": "B08",
+      "title": "Multi-Agent Operations",
+      "tier": "Advanced",
+      "prerequisites": [
+        "B02",
+        "B07"
+      ],
+      "opening": "Draw a box for each result and an arrow for each dependency. Two tasks can run at the same time when neither needs the other’s output. A reviewer who needs both must wait. Give each task one owner and specify what evidence releases the next task."
+    },
+    {
+      "id": "B09",
+      "title": "Strategic Deliberation",
+      "tier": "Advanced",
+      "prerequisites": [
+        "B02",
+        "B08"
+      ],
+      "opening": "A useful panel can disagree. Ask for separate recommendations before sharing them. For each disagreement, find the evidence that would change the decision. Preserve an objection when the evidence remains unresolved, even if most voices agree."
+    },
+    {
+      "id": "B10",
+      "title": "Engineering Governance",
+      "tier": "Advanced",
+      "prerequisites": [
+        "B02",
+        "B08"
+      ],
+      "opening": "A version label helps you find a file. A checksum lets you compare its bytes with a trusted record. Neither proves the calculation inside is correct. A useful engineering receipt records the revision, input, expected and observed outputs and unresolved checks so another person can repeat the comparison."
+    },
+    {
+      "id": "B11",
+      "title": "Deployment and Infrastructure",
+      "tier": "Applied and advanced",
+      "prerequisites": [
+        "B03",
+        "B07",
+        "B10"
+      ],
+      "opening": "Decide who needs access before choosing a host. A local file can work with no connection. A loopback server lets the same computer serve browser modules. A static site can distribute a public example. Shared private records need a separately authorized service with access checks."
+    },
+    {
+      "id": "B12",
+      "title": "Workforce Enablement",
+      "tier": "Capstone and beginner-friendly entry",
+      "prerequisites": [
+        "B01",
+        "B02"
+      ],
+      "opening": "Let a new colleague watch a complete task, change one detail with help, then try a different job alone. Write down exactly where they stop. Improve the directions at that point and retest with someone new. A checked box cannot tell you which step was unclear."
+    }
+  ],
+  "articles": [
+    {
+      "id": "B01-01",
+      "chapterId": "B01-01",
+      "book": "B01",
+      "order": 1,
+      "title": "What happens when you ask AI?",
+      "plainLanguageSummary": "A chatbot is a conversation window. A language model is the engine that predicts what text comes next. A coding assistant can also edit a file when its tools allow that. An on-device model runs on your computer. None of these labels tells you what records the system actually checked.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Using only this delivery note, answer in one sentence. Note says “Carton received Tuesday.” Who signed? If the note does not say, ask for evidence instead of naming someone.",
+        "expectedOutput": "The note does not name a signer. Can you provide the signed receipt?",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "received Tuesday.",
+        "change": "received Tuesday. Signed by the warehouse lead.",
+        "expectedResult": "The warehouse lead signed, according to the note."
+      },
+      "independentTransfer": "A memo says “Inspection booked.” Ask which evidence would show it actually happened. Write the honest answer using only the memo."
+    },
+    {
+      "id": "WF-M01",
+      "chapterId": "B01-02",
+      "book": "B01",
+      "order": 2,
+      "title": "Write your first prompt",
+      "plainLanguageSummary": "A prompt is a message telling an AI what you want it to do. A language model produces a likely continuation of the words it sees. It can write a persuasive email without knowing anything about your delivery. “Write an email about my order” leaves the reader, numbers and next step to chance.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Write a three-line email draft to my receiving supervisor. We ordered 10 units and received 8. Calculate the shortage as ordered minus received. State both amounts and the shortage. Ask the supervisor to review and confirm the next step. Thank them. Do not send, approve, invent a cause or update records. Ask me first if a quantity is missing.",
+        "expectedOutput": "Hi, we ordered 10 units but received 8, leaving a shortage of 2.\nCould you review the discrepancy and confirm the next step?\nThank you.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "ordered 10 units and received 8",
+        "change": "ordered 12 units and received 9",
+        "expectedResult": "Hi, we ordered 12 units but received 9, leaving a shortage of 3.\nCould you review the discrepancy and confirm the next step?\nThank you."
+      },
+      "independentTransfer": "A store requested 24 lamps and counted 19. Draft two lines for the stock lead. Show both numbers and the gap, request review and leave the stock record untouched."
+    },
+    {
+      "id": "WF-M02",
+      "chapterId": "B02-01",
+      "book": "B02",
+      "order": 1,
+      "title": "Give the reader a decision",
+      "plainLanguageSummary": "A task describes the action. A deliverable describes what to hand back. A deadline becomes testable when you say how to handle an item exactly on the boundary.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "For the dispatch lead, list unassigned jobs due before 12:00 in time order. A 11:10 unassigned, B 12:00 unassigned, C 09:00 assigned. Show ID and time only. Do not reassign anyone.",
+        "expectedOutput": "A · 11:10",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "before 12:00",
+        "change": "at or before 12:00",
+        "expectedResult": "A · 11:10\nB · 12:00"
+      },
+      "independentTransfer": "A closes 16:59, B closes 17:00 and C closes 17:01. Draft a list for security including only doors closing after 17:00. Explain the equality case."
+    },
+    {
+      "id": "WF-M03",
+      "chapterId": "B02-02",
+      "book": "B02",
+      "order": 2,
+      "title": "Resume work with the right facts",
+      "plainLanguageSummary": "Context is the information a system can use now. A new conversation may lack the original decision. A signed rule can outrank a newer informal message.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Rebuild a one-line handoff for a buyer. Request $420. Signed rule r2 requires review above $400. An unsigned note says $500. Use only the signed rule. State amount, controlling revision and next action. Never pay.",
+        "expectedOutput": "$420 · r2 · request review",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "above $400",
+        "change": "above $450",
+        "expectedResult": "$420 · r2 · no threshold review triggered. Payment remains outside scope."
+      },
+      "independentTransfer": "Signed v3 holds returns over 30 days. A chat suggests 60. A return is 42 days old. Write the restart note with the source and disposition."
+    },
+    {
+      "id": "WF-M04",
+      "chapterId": "B02-03",
+      "book": "B02",
+      "order": 3,
+      "title": "Turn repeated wording into a shortcut",
+      "plainLanguageSummary": "A macro is a reusable instruction. PascalCase joins words by capitalizing each initial. Compact text still needs a known expansion. Keep an ordinary sentence alongside it so a reader can check for lost limits.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Create a training shortcut named StockNote. Encode “count damaged items, omit names, draft only” as three PascalCase units separated by semicolons. Include a plain expansion. Do not install it.",
+        "expectedOutput": "StockNote → CountDamagedItems;OmitNames;DraftOnly\nCount damaged items. Omit names. Draft only.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "damaged items",
+        "change": "unpacked cartons",
+        "expectedResult": "StockNote → CountUnpackedCartons;OmitNames;DraftOnly\nCount unpacked cartons. Omit names. Draft only."
+      },
+      "independentTransfer": "Encode “read returns, group by week, ask before changing anything” for a returns clerk. Expand it again and check that asking comes before any change."
+    },
+    {
+      "id": "WF-M05",
+      "chapterId": "B02-04",
+      "book": "B02",
+      "order": 4,
+      "title": "Choose a safe typing shortcut",
+      "plainLanguageSummary": "Text replacement expands a short trigger as you type. A common word can expand in the wrong place. On an iPhone, open Settings → General → Keyboard → Text Replacement. Use the plus control to inspect Phrase and Shortcut. Practice in a blank note first.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Review a proposed keyboard replacement for accidental use. Trigger is “day”. Phrase is “Draft a daily count without names.” Return a risk and a private test step. Do not install anything.",
+        "expectedOutput": "Frequent word, likely accidental expansion. Try the phrase in an empty note and check the full text.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "“day”",
+        "change": "“zzcount7”",
+        "expectedResult": "Distinct trigger. In an empty note type zzcount7 followed by a space and check “Draft a daily count without names.”"
+      },
+      "independentTransfer": "A shortcut “ok” inserts “Request review only”. Choose a safer trigger and describe how to delete the test replacement if it expands unexpectedly."
+    },
+    {
+      "id": "WF-M06",
+      "chapterId": "B02-05",
+      "book": "B02",
+      "order": 5,
+      "title": "Check what a command can actually do",
+      "plainLanguageSummary": "An activation name is shorthand. A system must know its definition and separately have permission to do each action. A pasted label alone does neither.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "An operator requests InvoiceCheck. The registered commands are ListDrafts and ShowCount. Return the safe response for an unknown command. If listed, explain its name only. Never change a record.",
+        "expectedOutput": "InvoiceCheck is unknown. Ask for its approved definition.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "InvoiceCheck",
+        "change": "ShowCount",
+        "expectedResult": "ShowCount is registered for displaying a count. No change requested."
+      },
+      "independentTransfer": "“ReleaseBatch” appears in an email. The only registered tool reads batch status. Draft a refusal and ask who may authorize release."
+    },
+    {
+      "id": "WF-M07",
+      "chapterId": "B02-06",
+      "book": "B02",
+      "order": 6,
+      "title": "Chain small steps and stop errors",
+      "plainLanguageSummary": "A chain passes one result into the next step. Checking between steps keeps a later summary from disguising an extraction error.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Extract order IDs from “A7 paid, A7 paid, B2 due”. Stop before totaling if any ID repeats. Otherwise return unique IDs and number due.",
+        "expectedOutput": "Stop. A7 appears twice. No total.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "A7 paid, A7 paid",
+        "change": "A7 paid, C3 paid",
+        "expectedResult": "A7, C3, B2 · 1 due"
+      },
+      "independentTransfer": "Tickets X open, Y closed, X closed disagree. Write the intermediate table and a stop rule. Explain what can resume after a source correction."
+    },
+    {
+      "id": "B03-01",
+      "chapterId": "B03-01",
+      "book": "B03",
+      "order": 1,
+      "title": "How a browser turns text into a tool",
+      "plainLanguageSummary": "A browser opens a file and builds an interactive page. HTML names parts like headings and buttons. CSS sets their appearance. JavaScript reacts to actions. A file ending in .html can carry all three. It needs no website if everything it uses is inside the file.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Make one self-contained counter.html. Use an HTML heading “Packed”, a green button labeled “Add one” and a visible count starting at 2. Each click adds one. Include a Reset button. Use inline CSS and JavaScript, no network or libraries. Reload should restore the start count.",
+        "expectedOutput": "Packed · 2 → Add one → 3 → Reset → 2",
+        "artifact": "counter"
+      },
+      "tryWithGuidance": {
+        "original": "starting at 2",
+        "change": "starting at 7",
+        "expectedResult": "Packed · 7 → Add one → 8 → Reset → 7"
+      },
+      "independentTransfer": "Specify a counter for filled seats that starts at 4 and adds two per click. State what two clicks and reset should display."
+    },
+    {
+      "id": "B03-02",
+      "chapterId": "B03-02",
+      "book": "B03",
+      "order": 2,
+      "title": "Save, open and recover a file",
+      "plainLanguageSummary": "A downloaded page holds its starting instructions. Editing a value in memory does not rewrite the file. Save a separate data backup to keep those changes. On desktop open Downloads, locate the .html file and choose a browser. A text editor shows the code instead.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Explain the difference between reload and restore for a local tool. Starting count 2. I click once and save a backup, then click twice more. Show the count now, on reload and after importing the backup. No network access.",
+        "expectedOutput": "Now 5. Reload 2. Restored 3.",
+        "artifact": "counter"
+      },
+      "tryWithGuidance": {
+        "original": "click twice more",
+        "change": "click four times more",
+        "expectedResult": "Now 7. Reload 2. Restored 3. The saved snapshot did not change."
+      },
+      "independentTransfer": "Start at 8, add one twice, save, reset, then reopen the backup. Predict the three displayed counts and verify using the counter."
+    },
+    {
+      "id": "B04-01",
+      "chapterId": "B04-01",
+      "book": "B04",
+      "order": 1,
+      "title": "Find an overbilled order",
+      "plainLanguageSummary": "A dashboard turns records into a decision. Each row describes an item. A quantity gap shows extra units on the bill. Multiplying by the unit price converts that gap into dollars. The total is signed, so an undercharge and an overcharge can cancel even when both rows need attention.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Create discrepancy-dashboard.html as one accessible responsive HTML file. Use inline CSS and JavaScript, no external libraries, network, analytics or live systems. Editable rows are item, ordered, billed, unit USD. Start with A 10 100 25, B 5 5 10, C 4 4 15. Difference = billed minus ordered. Variance = difference × integer cents, displayed to two USD decimals. Flag each nonzero difference as Needs review. Show total rows, flagged count and signed variance. Reject missing or duplicate IDs ignoring case, negative or nonnumeric values, fractional quantities and prices beyond two decimals. Cap quantities and prices at 100000. Hide stale totals on invalid input. A Hold for review button records item and timestamp locally. Preserve history on edits but clear current holds. Provide JSON backup, validated restore without replacing good data on failure and Reset test data. Label all controls. No payments or approvals. Return complete HTML.",
+        "expectedOutput": "3 rows · 1 flagged · +$2,250.00. A has 90 extra units × $25. B and C each have zero difference.",
+        "artifact": "orders"
+      },
+      "tryWithGuidance": {
+        "original": "A 10 100 25",
+        "change": "A 10 12 25",
+        "expectedResult": "3 rows · 1 flagged · +$50.00. Set A billed to 10 for zero flagged and $0.00. History stays visible."
+      },
+      "independentTransfer": "Design a shipping review instead. D promised June 2 arrived June 3. E promised and arrived June 4. F promised June 4 has no arrival. Flag arrivals strictly after promise, keep unknown separate and calculate confirmed late share over known arrivals."
+    },
+    {
+      "id": "B04-02",
+      "chapterId": "B04-02",
+      "book": "B04",
+      "order": 2,
+      "title": "Design a sales pipeline",
+      "plainLanguageSummary": "A pipeline separates live opportunities from decisions already made. Counting open leads as losses makes a team look worse when many new inquiries arrive. Use a stage breakdown for workload and a fraction for outcomes.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Build a single offline HTML sales board. Edit stages for A won, B lost, C open. Count each stage and show won divided by won plus lost as a percentage to two decimals. With no decisions show Unknown. Add labeled backup, restore and reset. Use no remote code or contact actions.",
+        "expectedOutput": "Won 1 · Lost 1 · Open 1. Win rate 1/2 = 50.00%.",
+        "artifact": "sales"
+      },
+      "tryWithGuidance": {
+        "original": "C open",
+        "change": "C won",
+        "expectedResult": "Won 2 · Lost 1 · Open 0. Win rate 2/3 = 66.67%."
+      },
+      "independentTransfer": "D open, E open, F open. Explain the empty denominator. Reclassify D as lost and compare zero with unknown."
+    },
+    {
+      "id": "B04-03",
+      "chapterId": "B04-03",
+      "book": "B04",
+      "order": 3,
+      "title": "Prioritize a service queue",
+      "plainLanguageSummary": "A queue should answer who needs attention next. The mean is the sum divided by the number of included rows. A long closed job can distort that number if you include it by mistake. A threshold is the cutoff that changes a decision.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Create one offline HTML queue with open waits A 20 and B 40 minutes and closed C 90. Show mean open wait and list open IDs strictly above 30 minutes. Allow edits and local backup, restore and reset. Reject invalid waits. No external calls. Provide a switch to include equality at 30. Show Unknown when no tickets are open. Round minutes to at most two decimals.",
+        "expectedOutput": "Mean open wait 30 minutes. Only B needs review. C is excluded.",
+        "artifact": "queue"
+      },
+      "tryWithGuidance": {
+        "original": "B 40",
+        "change": "B 30",
+        "expectedResult": "Mean open wait 25 minutes. No flag at equality. Then select Include 30 to flag B. Clear it to undo."
+      },
+      "independentTransfer": "Open waits P 10, Q 30, R 50 and closed S 100. Compute the open mean. Compare flags for greater than 30 versus at least 30."
+    },
+    {
+      "id": "B04-04",
+      "chapterId": "B04-04",
+      "book": "B04",
+      "order": 4,
+      "title": "Read a cash position",
+      "plainLanguageSummary": "A cash view distinguishes money received from money due. A net total can hide large obligations, so keep incoming and outgoing totals visible. Store money as whole cents to avoid rounding errors.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Build a standalone offline HTML cash summary. Opening balance $0. Receipts A $80 and B $35. Expense C $90. Calculate income, spending and balance using integer cents. Edit amounts, back up JSON, restore and reset. Reject negative entries. No bank connection.",
+        "expectedOutput": "Income $115.00 · Spending $90.00 · Balance +$25.00.",
+        "artifact": "cash"
+      },
+      "tryWithGuidance": {
+        "original": "C $90",
+        "change": "C $125",
+        "expectedResult": "Income $115.00 · Spending $125.00 · Balance −$10.00."
+      },
+      "independentTransfer": "Received $40 and $60. Unpaid invoice $50. Paid rent $75. Calculate cash and identify the excluded amount."
+    },
+    {
+      "id": "B05-01",
+      "chapterId": "B05-01",
+      "book": "B05",
+      "order": 1,
+      "title": "Read the page before trusting OCR",
+      "plainLanguageSummary": "Optical character recognition converts an image of writing into searchable text. It can mistake a letter for a digit. Keep the original and log corrections beside it so another reader can inspect the same line.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Compare receipt page 1 line 4 “Item O7, count 8” with OCR “Item 07, count 8”. Return both values, exact locator and proposed correction. Never overwrite the source.",
+        "expectedOutput": "Page 1 line 4 · original O7 · OCR 07. Propose letter O in place of zero. Count agrees.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "OCR “Item 07, count 8”",
+        "change": "OCR “Item O7, count 3”",
+        "expectedResult": "Page 1 line 4 · ID matches. Propose correcting count 3 to 8 after human review."
+      },
+      "independentTransfer": "Packing slip page 2 line 3 reads B8 quantity 11. Extract reads 88 quantity 11. Write a correction record and preserve the observed text."
+    },
+    {
+      "id": "B05-02",
+      "chapterId": "B05-02",
+      "book": "B05",
+      "order": 2,
+      "title": "Resolve conflicting documents",
+      "plainLanguageSummary": "Provenance means where a claim came from. A date in a database may reflect a proposal. Track the exact signed record and any later changes separately. This exercise concerns evidence handling only.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Draft a review table for a coordinator. Page A line 2 signed date July 8. Page B line 1 unsigned proposal July 10. Register July 10. Quote both dates, flag conflicts and do not update records.",
+        "expectedOutput": "A2 July 8 signed. B1 July 10 proposed. Register differs from signed source. Hold for review.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "unsigned proposal",
+        "change": "signed replacement effective today",
+        "expectedResult": "A2 July 8 retained as original. B1 July 10 replaces it. Register agrees. Verify authorization separately."
+      },
+      "independentTransfer": "Source L1 says “ten days”. L2 allows a written extension. A summary claims twenty days without an extension. Identify the unsupported words and ask for evidence."
+    },
+    {
+      "id": "B06-01",
+      "chapterId": "B06-01",
+      "book": "B06",
+      "order": 1,
+      "title": "Design for a decision on a phone",
+      "plainLanguageSummary": "Hierarchy is the order in which a person notices information. Show the decision and units before the controls. On a narrow screen let labels wrap, keep actions in reading order and show status in words so color is never the only clue.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Draft a mobile layout for 3 invoices with 1 exception. Use a heading, status, labeled action and keyboard check. Open review only. Include an empty state when there are zero exceptions.",
+        "expectedOutput": "Invoice review → 1 of 3 needs review → Inspect invoice. Tab to Inspect and press Enter.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "1 exception",
+        "change": "0 exceptions",
+        "expectedResult": "Invoice review → 0 of 3 need review → All clear. No empty review action."
+      },
+      "independentTransfer": "Plan a narrow queue for 8 jobs with 2 overdue. Identify the first focus target and a way to convey urgency without red."
+    },
+    {
+      "id": "B06-02",
+      "chapterId": "B06-02",
+      "book": "B06",
+      "order": 2,
+      "title": "Carry an identity across surfaces",
+      "plainLanguageSummary": "Design tokens name reusable choices like ink, background and focus colors. Reusing a tested component keeps controls consistent. A favicon identifies a tab, an install icon identifies the saved app and a sharing card describes a link. Each needs a separate check.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Prepare a release checklist for a fictional library. Tab icon and manifest icons present. Apple touch icon present. Open Graph image missing. X large card uses that same image. List affected previews and a verification step.",
+        "expectedOutput": "Both social previews lack the shared image. Supply an absolute image URL and check the served bytes. Test saved icon separately.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "Open Graph image missing",
+        "change": "Open Graph image supplied",
+        "expectedResult": "Check Open Graph and X previews against the served image. Presence alone cannot prove rendering."
+      },
+      "independentTransfer": "A manifest references a missing 192px image while the tab icon works. Name the failing surface and the fresh install test."
+    },
+    {
+      "id": "B07-01",
+      "chapterId": "B07-01",
+      "book": "B07",
+      "order": 1,
+      "title": "Turn a written procedure into a flow",
+      "plainLanguageSummary": "A workflow starts with a trigger. Each branch states what must be true before the next step and how to recover when it is not. A repeated event should not create another task.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Draw a draft-only workflow for arrival R1. Require item and quantity. Event R1 has item Q and no quantity. Reject incomplete events before queuing. Ignore previously queued IDs.",
+        "expectedOutput": "Arrival → validate → missing quantity → request correction. Nothing queued.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "no quantity",
+        "change": "quantity 4",
+        "expectedResult": "Arrival → validate → queue one Q draft for 4. Repeat R1 creates nothing."
+      },
+      "independentTransfer": "Two notifications share ID E7 and both contain 3 cartons. Explain what is stored and how a failed validation would change retry handling."
+    },
+    {
+      "id": "WF-M11",
+      "chapterId": "B07-02",
+      "book": "B07",
+      "order": 2,
+      "title": "Ask for settings before building",
+      "plainLanguageSummary": "A configuration interview turns vague choices into explicit parameters. Ask only about decisions that would change the output.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "A manager wants a daily inbox summary at 17:00. Time zone unknown. Delivery is draft only. Return the one missing question or a complete settings line. Never schedule.",
+        "expectedOutput": "Which time zone defines 17:00?",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "Time zone unknown",
+        "change": "Time zone UTC",
+        "expectedResult": "Daily · 17:00 UTC · draft only"
+      },
+      "independentTransfer": "A report is due weekly on Monday at 09:00 UTC. The intended reader is absent. Ask one question that closes the gap without authorizing distribution."
+    },
+    {
+      "id": "WF-M12",
+      "chapterId": "B07-03",
+      "book": "B07",
+      "order": 3,
+      "title": "Keep types intact in YAML",
+      "plainLanguageSummary": "YAML uses indentation and key–value pairs. A code that looks numeric may need quotes to preserve leading zeros. A Boolean is a true or false switch.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Write YAML only. Route code 007 must stay text. Retries 0 must be an integer. Sending is disabled. Use keys route, retries and send in that order.",
+        "expectedOutput": "route: \"007\"\nretries: 0\nsend: false",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "Retries 0",
+        "change": "Retries 2",
+        "expectedResult": "route: \"007\"\nretries: 2\nsend: false"
+      },
+      "independentTransfer": "Create YAML for branch 004, two attempts and disabled writes. Identify which field loses information if treated as a number."
+    },
+    {
+      "id": "WF-M25",
+      "chapterId": "B07-04",
+      "book": "B07",
+      "order": 4,
+      "title": "Move a process to another platform",
+      "plainLanguageSummary": "Portability depends on capabilities. A similar button label tells you little about permissions, revisions or recovery.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Map a review issue to a ticket system with owner, history and attachments. It lacks immutable revisions. Require an immutable artifact before acceptance. Name the gap and remedy.",
+        "expectedOutput": "Owner and history transfer. Link a separately versioned artifact before review.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "lacks immutable revisions",
+        "change": "supports immutable revisions",
+        "expectedResult": "Pin the attachment revision in the ticket and rehearse recovery with reviewer access."
+      },
+      "independentTransfer": "An approval list moves to a shared sheet without edit history. Name one lost capability and design a reversible pilot."
+    },
+    {
+      "id": "WF-M30",
+      "chapterId": "B07-05",
+      "book": "B07",
+      "order": 5,
+      "title": "Connect tools with limited permissions",
+      "plainLanguageSummary": "An API describes how software exchanges requests. MCP lets compatible assistants discover and call registered tools. Neither supplies missing authorization. A timeout can hide a successful write.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Order R8 timed out. The destination supports lookup by request ID. The operator has read access only. Status is unknown. Give a safe recovery sequence.",
+        "expectedOutput": "Look up R8. If still unknown escalate. Never repeat the write on a timeout alone.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "Status is unknown",
+        "change": "Lookup confirms R8 was recorded",
+        "expectedResult": "Record the confirmed result for R8. Do not create a duplicate."
+      },
+      "independentTransfer": "A workflow service receives the same event ID twice. Propose a duplicate check and a test proving only one draft was created."
+    },
+    {
+      "id": "B08-01",
+      "chapterId": "B08-01",
+      "book": "B08",
+      "order": 1,
+      "title": "Route work through a department",
+      "plainLanguageSummary": "A department is a responsibility boundary. Define who investigates, who prepares a draft and who independently checks the result. Give each role only the records its job needs.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Route a fictional refund request. Intake checks ID, finance drafts a comparison, manager reviews. Source receipt missing. State the next task and what must wait.",
+        "expectedOutput": "Intake requests receipt. Finance and manager wait. No refund issued.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "receipt missing",
+        "change": "receipt present",
+        "expectedResult": "Intake verifies ID. Finance compares amounts. Manager checks the draft independently."
+      },
+      "independentTransfer": "A brokerage has an unsigned change, a stale contact record and a report due. Route analysis, correction and review with explicit hold points."
+    },
+    {
+      "id": "WF-M14",
+      "chapterId": "B08-02",
+      "book": "B08",
+      "order": 2,
+      "title": "Delegate a bounded job",
+      "plainLanguageSummary": "A specialist needs access to the right evidence. Writing a draft, approving it and sending it are different responsibilities.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "A researcher may read policy r4. A coordinator may draft. Only a manager may sign. Assign “summarize r4 and prepare a draft” by role and state the stop point.",
+        "expectedOutput": "Researcher cites r4. Coordinator drafts from that citation. Stop before signing.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "and prepare a draft",
+        "change": "and sign it",
+        "expectedResult": "Researcher cites r4. Escalate signing to the manager. No signature applied."
+      },
+      "independentTransfer": "A stock assistant can count and a buyer can order. Four units remain against a minimum of six. Route the tasks without placing an order."
+    },
+    {
+      "id": "WF-M15",
+      "chapterId": "B08-03",
+      "book": "B08",
+      "order": 3,
+      "title": "Keep decisions outside the conversation",
+      "plainLanguageSummary": "An external record survives a reset. Give a future reader enough information to tell whether a decision still applies.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Create a restart card for decision D5. Lead approved a 48-hour review window on June 3. Source handbook r8. No superseding decision. Include ID, owner, scope, source and current status.",
+        "expectedOutput": "D5 · Lead · 48 hours from June 3 · handbook r8 · current",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "No superseding decision",
+        "change": "Superseded by D6 on June 8",
+        "expectedResult": "D5 · Lead · 48 hours from June 3 · handbook r8 · historical. Recover D6 before use."
+      },
+      "independentTransfer": "Save a restart card for purchasing rule P3, approved by buyer, effective May 1, replaced June 1 by P4. Tell the next operator which record to recover."
+    },
+    {
+      "id": "WF-M19",
+      "chapterId": "B08-04",
+      "book": "B08",
+      "order": 4,
+      "title": "Keep strategy separate from permission",
+      "plainLanguageSummary": "A strategy lead gathers options for a human owner. Even the best supported recommendation cannot expand an approved scope.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Executive requests a comparison of two vendors. Review team recommends B. Scope is analysis only. State who decides and the permitted next step.",
+        "expectedOutput": "Return the comparison to the executive. Do not engage B.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "analysis only",
+        "change": "draft a request for B only",
+        "expectedResult": "Prepare an unsent request for B and return it for executive review."
+      },
+      "independentTransfer": "A director requests a comparison of two shifts. Staff recommends adding hours. Identify the missing decision before scheduling."
+    },
+    {
+      "id": "WF-M20",
+      "chapterId": "B08-05",
+      "book": "B08",
+      "order": 5,
+      "title": "Maintain a specialist between sessions",
+      "plainLanguageSummary": "A managed assistant can keep a standing job description. Its approved sources still need a freshness check whenever it resumes.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "An assistant must answer from handbook v6 only. The available handbook is v5. Give a startup action and explain why.",
+        "expectedOutput": "Pause. Ask for v6 because v5 is outside the charter.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "available handbook is v5",
+        "change": "available handbook is v6",
+        "expectedResult": "Read v6 and cite the relevant section. Do not infer permission to change it."
+      },
+      "independentTransfer": "A travel helper may cite the current signed policy. It sees a draft 2027 update and signed 2026 policy effective today. Select the source and explain."
+    },
+    {
+      "id": "WF-M21",
+      "chapterId": "B08-06",
+      "book": "B08",
+      "order": 6,
+      "title": "Choose one accountable owner",
+      "plainLanguageSummary": "Two departments may investigate a record. Assign one owner to decide the correction and someone else to check its effect.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "CRM team owns contact identity. Engineering owns imports. Two records share a phone number but have different names. Assign the decision and technical check. Never merge automatically.",
+        "expectedOutput": "CRM reviews identity. Engineering checks how numbers were imported. Keep both records.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "different names",
+        "change": "the same name",
+        "expectedResult": "CRM still verifies identity. Engineering checks import history. Matching names alone cannot authorize a merge."
+      },
+      "independentTransfer": "A warehouse owns counts and finance owns invoice amounts. Two units are missing on receipt. Name the decision owner and the downstream check."
+    },
+    {
+      "id": "WF-M22",
+      "chapterId": "B08-07",
+      "book": "B08",
+      "order": 7,
+      "title": "Hand over a permanent reference",
+      "plainLanguageSummary": "A branch name moves when someone commits. A work item needs a fixed revision so a reviewer can recover the exact file later.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Prepare a review message for issue Q8. File totals.csv, revision r19, expected rows 7. Ask a reviewer to count rows independently. Use the fixed revision if present, otherwise stop.",
+        "expectedOutput": "Q8 · Retrieve totals.csv at r19 and independently check seven data rows.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "revision r19",
+        "change": "revision unknown",
+        "expectedResult": "Q8 · Hold. Supply the exact revision of totals.csv before review."
+      },
+      "independentTransfer": "A tester links a moving latest folder to ticket T4. File list.json should have 8 IDs. Write the request for missing recovery information."
+    },
+    {
+      "id": "WF-M23",
+      "chapterId": "B08-08",
+      "book": "B08",
+      "order": 8,
+      "title": "Draw a dependency graph",
+      "plainLanguageSummary": "A graph shows which step needs another step first. Independent branches can proceed together. A cycle leaves work waiting for itself.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Order these steps into waves. Capture starts first. Count and Inspect each need Capture. Review needs Count and Inspect. Flag any cycle.",
+        "expectedOutput": "Capture → Count and Inspect in parallel → Review",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "Capture starts first",
+        "change": "Capture needs Review",
+        "expectedResult": "Cycle. Review waits for Count, which waits for Capture, which waits for Review. Resolve before starting."
+      },
+      "independentTransfer": "A is intake. B and C need A. D needs B. E needs C and D. Draw waves and explain why E cannot run with D."
+    },
+    {
+      "id": "WF-M24",
+      "chapterId": "B08-09",
+      "book": "B08",
+      "order": 9,
+      "title": "Run two workstreams safely",
+      "plainLanguageSummary": "Parallel work saves waiting when the branches agree on a common release condition. A proposed feature cannot substantiate a sales promise.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "A trainer prepares a demo while engineering tests export. Export remains unverified. Write one allowed action per team and a truthful demo claim.",
+        "expectedOutput": "Trainer shows the existing view. Engineering reopens a file. Say that export is under test.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "Export remains unverified",
+        "change": "Desktop export passed one recovery trial",
+        "expectedResult": "Trainer can show the verified desktop example. Engineering tests other devices. Limit the claim to the observed desktop run."
+      },
+      "independentTransfer": "An intake workflow works on text but scanned pages are untested. Plan a workshop and OCR test in parallel without promising scan support."
+    },
+    {
+      "id": "WF-M26",
+      "chapterId": "B08-10",
+      "book": "B08",
+      "order": 10,
+      "title": "Onboard a new collaborator",
+      "plainLanguageSummary": "An operating guide identifies the authoritative checkout, allowed work and escalation path. A readable file is not necessarily the right version.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Prepare startup instructions. Approved project Q, revision 42, read-only, run fixture K expecting 3 rows. Current checkout 41. Stop if versions differ.",
+        "expectedOutput": "Stop at 41. Recover Q revision 42 and verify it before testing K.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "Current checkout 41",
+        "change": "Current checkout 42",
+        "expectedResult": "Confirm Q at 42. Run K read-only and report whether it has three rows."
+      },
+      "independentTransfer": "A reviewer has project P at 12 but the order specifies 14. Write the first two recovery steps and stop condition."
+    },
+    {
+      "id": "WF-M29",
+      "chapterId": "B08-11",
+      "book": "B08",
+      "order": 11,
+      "title": "Build a harness around a request",
+      "plainLanguageSummary": "A harness is the set of checks around an action. Define accepted inputs, allowed actions and what happens on failure before handing a task to a tool.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "An assistant can read receipts and draft adjustments up to $50. It may never post. Amount $75. Give the allowed outcome and escalation.",
+        "expectedOutput": "Read the receipt and escalate $75. No adjustment draft or posting.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "Amount $75",
+        "change": "Amount $50",
+        "expectedResult": "A $50 draft is within scope. A human reviews it. Posting remains forbidden."
+      },
+      "independentTransfer": "A tool may retry once after a corrected input. Two failures occur. Write the next action and decide whether a third call is permitted."
+    },
+    {
+      "id": "B09-01",
+      "chapterId": "B09-01",
+      "book": "B09",
+      "order": 1,
+      "title": "Weigh evidence over votes",
+      "plainLanguageSummary": "When advisers share a mistaken premise, agreement amplifies the error. Write the minority case in its strongest form and identify what evidence would change your decision.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Two advisers recommend launching after 19 desktop checks. A third cites a mandatory phone trial. No phone result exists. Draft a decision with dissent and reversal condition. No deployment.",
+        "expectedOutput": "Hold. Desktop checks stand. Preserve the missing phone evidence and reconsider only after the device trial and review.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "No phone result exists",
+        "change": "Phone trial passed",
+        "expectedResult": "The phone objection is resolved. Review remaining approvals before any release."
+      },
+      "independentTransfer": "Two reviewers favor a supplier at $70. A third cites a signed $60 limit. Draft a recommendation and state what could reverse it."
+    },
+    {
+      "id": "WF-M08",
+      "chapterId": "B09-02",
+      "book": "B09",
+      "order": 2,
+      "title": "Preserve the original premise",
+      "plainLanguageSummary": "A question about a possibility does not establish that it happened. Look for conditional words before assigning a date, owner or consequence.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Read “If we close on Friday, move pickup to Monday.” Return confirmed facts separately from conditional instructions. Do not schedule.",
+        "expectedOutput": "No closure confirmed. Monday pickup depends on a Friday closure.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "If we close on Friday",
+        "change": "We will close on Friday",
+        "expectedResult": "Friday closure stated. Monday pickup is requested, not scheduled."
+      },
+      "independentTransfer": "A supplier says an order might slip by two days. Write a status note that preserves the uncertainty and names the missing confirmation."
+    },
+    {
+      "id": "WF-M09",
+      "chapterId": "B09-03",
+      "book": "B09",
+      "order": 3,
+      "title": "Arrange a review by role",
+      "plainLanguageSummary": "A simulated council asks one system to look at a problem from several angles. Give each angle a different piece of evidence. They still share the same model.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Simulate a staffing and a demand review of Saturday opening. Seven bookings, capacity six. Give one observation per role and one draft decision. No schedule changes.",
+        "expectedOutput": "Demand · seven requests. Staffing · six places. Decision · waitlist one pending review.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "capacity six",
+        "change": "capacity eight",
+        "expectedResult": "Demand · seven requests. Staffing · eight places. Decision · one place remains. Review before opening."
+      },
+      "independentTransfer": "A workshop has twelve seats and nine requests but one instructor is absent. Write separate capacity and staffing observations. Identify which conclusion needs the staffing rule."
+    },
+    {
+      "id": "WF-M10",
+      "chapterId": "B09-04",
+      "book": "B09",
+      "order": 4,
+      "title": "Challenge a plausible metric",
+      "plainLanguageSummary": "A red team looks for an input that would disprove a claim. Missing records often make a percentage look better when the denominator silently changes.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Audit “all deliveries were on time”. A on time, B late, C missing. Compute on-time share among known records, show missing count and judge the claim.",
+        "expectedOutput": "1/2 known = 50%. One missing. B disproves the claim.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "B late",
+        "change": "B on time",
+        "expectedResult": "2/2 known = 100%. One missing. The claim about all three remains unproven."
+      },
+      "independentTransfer": "Four forms were expected. Three passed and one is unreadable. Report known pass rate and completeness separately."
+    },
+    {
+      "id": "WF-M31",
+      "chapterId": "B09-05",
+      "book": "B09",
+      "order": 5,
+      "title": "Give each review role a test",
+      "plainLanguageSummary": "A useful reviewer has a question, admissible evidence and a reason to withhold support. Titles alone do not expose conflicts.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Design two review roles for evening service. Demand requires 10 bookings and staffing requires two workers. Evidence shows 12 bookings and one worker. State each verdict and next decision.",
+        "expectedOutput": "Demand passes 12 ≥ 10. Staffing fails 1 < 2. Hold pending coverage.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "one worker",
+        "change": "two workers",
+        "expectedResult": "Both thresholds are met. Ask the owner whether to pilot evening service."
+      },
+      "independentTransfer": "A training room needs 8 registrants and one accessible entrance. Ten registered but the entrance is unverified. Draft each reviewer’s decision."
+    },
+    {
+      "id": "WF-M32",
+      "chapterId": "B09-06",
+      "book": "B09",
+      "order": 6,
+      "title": "Join two specialist reviews",
+      "plainLanguageSummary": "A joint review resolves dependencies between specialist findings. Preserve the conditions behind each verdict instead of averaging scores.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Commercial review wants a live demo. Technical review permits synthetic playback only. Find a common offer and list the excluded claim.",
+        "expectedOutput": "Offer a synthetic demonstration. Exclude any claim of a working live connection.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "permits synthetic playback only",
+        "change": "confirms a tested read-only connection",
+        "expectedResult": "Offer a read-only demonstration within approved scope. Exclude write capability."
+      },
+      "independentTransfer": "A buyer wants mobile invoicing. Engineering has verified only a desktop draft. Prepare an honest joint recommendation."
+    },
+    {
+      "id": "WF-M33",
+      "chapterId": "B09-07",
+      "book": "B09",
+      "order": 7,
+      "title": "Test a technical proposal",
+      "plainLanguageSummary": "A technical panel assigns distinct failure modes. A timing measurement cannot substitute for a keyboard or recovery test.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Review a page against startup under 3 seconds and keyboard access to Save. Startup 2.2 seconds. Save requires a mouse. Return pass or fail by discipline and one repair.",
+        "expectedOutput": "Performance passes. Accessibility fails. Use a keyboard-operable Save button and retest.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "Save requires a mouse",
+        "change": "Save works with Tab and Enter",
+        "expectedResult": "Both specified checks pass. Other accessibility behavior remains untested."
+      },
+      "independentTransfer": "A page loads in 4 seconds against a 3-second limit. Reload drops drafts. Assign two tests and a recovery requirement."
+    },
+    {
+      "id": "WF-M34",
+      "chapterId": "B09-08",
+      "book": "B09",
+      "order": 8,
+      "title": "Collect judgments before discussion",
+      "plainLanguageSummary": "Freeze criteria before comparing recommendations. Otherwise reviewers can change the scoring rule after seeing which option won.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Options A costs $80 with no restore, B costs $100 with restore. Budget $110. Restore required. Record cost and recovery findings separately, then choose.",
+        "expectedOutput": "Both fit cost. Only B restores. Recommend B for review.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "Budget $110",
+        "change": "Budget $90",
+        "expectedResult": "A meets cost only. B restores but exceeds budget. Neither qualifies."
+      },
+      "independentTransfer": "Vendor X costs $40 with no audit, Y costs $50 with audit. Budget $45 and audit required. Show why no choice meets both conditions."
+    },
+    {
+      "id": "WF-M35",
+      "chapterId": "B09-09",
+      "book": "B09",
+      "order": 9,
+      "title": "Cross-examine a persuasive number",
+      "plainLanguageSummary": "A faster average may reflect easier work. Record what would disprove the favored story before treating correlation as evidence of cause.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "A team reports duration dropped from 10 to 6 minutes. Case mix changed. Calculate percent decrease and state the strongest competing explanation and a test.",
+        "expectedOutput": "40% lower observed duration. Easier cases may explain it. Compare matched case types.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "Case mix changed",
+        "change": "Case mix matched but staffing doubled",
+        "expectedResult": "40% lower observed duration. More staff may explain it. Match staffing before attributing the change."
+      },
+      "independentTransfer": "A queue falls from 20 to 15 while arrivals halve. Compute the decline and name the missing comparison."
+    },
+    {
+      "id": "WF-M37",
+      "chapterId": "B09-10",
+      "book": "B09",
+      "order": 10,
+      "title": "Compile a decision into instructions",
+      "plainLanguageSummary": "A verdict becomes executable only after you specify owner, deliverable, constraints and stop conditions. Preserve what the reviewers rejected.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Translate this decision into a draft work order. Builder may prepare a local mockup using two fictional invoices. Reviewer counts rows. No public upload. Stop if real data appears.",
+        "expectedOutput": "Builder prepares local mockup with two fictional rows. Reviewer checks two. Stop on real data. No upload.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "two fictional invoices",
+        "change": "four fictional invoices",
+        "expectedResult": "Builder prepares four fictional rows locally. Reviewer checks four. Retain real-data stop and upload ban."
+      },
+      "independentTransfer": "A panel approves a draft roster of six fictional shifts only. Specify owner, independent check and stop on actual employee data."
+    },
+    {
+      "id": "WF-M39",
+      "chapterId": "B09-11",
+      "book": "B09",
+      "order": 11,
+      "title": "Save a reusable review pattern",
+      "plainLanguageSummary": "A review template preserves the order of thinking. Keep the evidence and decision variable so last week’s conclusion cannot become today’s default.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Write a reusable review card for room capacity. Include source, separate observations, challenge, dissent and human decision. Fill the example with 9 requests for 8 seats.",
+        "expectedOutput": "Template · source → observations → challenge → dissent → owner. Example · booking list, one excess request, check cancellations, hold extra place for owner.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "9 requests for 8 seats",
+        "change": "7 requests for 8 seats",
+        "expectedResult": "Keep the same review sequence. One seat remains. Confirm availability and preserve any access objection before offering it."
+      },
+      "independentTransfer": "Adapt the card to a van with five seats and six riders. Keep the human decision and specify the evidence that might change it."
+    },
+    {
+      "id": "WF-M40",
+      "chapterId": "B09-12",
+      "book": "B09",
+      "order": 12,
+      "title": "Tell simulated views from independent checks",
+      "plainLanguageSummary": "One model can write several persuasive viewpoints. Independent verification needs a separate actor who can examine the source and reach a different result.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "One assistant simulates four reviewers. A second person independently reopens file R and counts six lines. Classify the simulation and state exactly what the person established.",
+        "expectedOutput": "Four perspectives from one source. One independent observation of six lines in R. Content accuracy remains open.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "A second person independently reopens file R and counts six lines",
+        "change": "The same assistant repeats a claim of six lines in R",
+        "expectedResult": "No independent observation. Reopen R with a separate reviewer before claiming a count."
+      },
+      "independentTransfer": "Three chat windows use the same model and supplied summary. No one opens the underlying invoice. Classify the evidence and define the missing test."
+    },
+    {
+      "id": "B10-01",
+      "chapterId": "B10-01",
+      "book": "B10",
+      "order": 1,
+      "title": "Recover a version with Git",
+      "plainLanguageSummary": "A repository keeps revisions of files. A commit identifies one recorded state. A branch points to a revision and can move. Share a permanent revision with the ticket so the next person knows exactly what to test.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "A review refers to commit Q2. Main now points to Q3. The test is for Q2 only. Give a read-only recovery plan and explain which result may be claimed.",
+        "expectedOutput": "Open Q2 by its permanent reference, confirm identity and run the specified test. Report only Q2.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "test is for Q2 only",
+        "change": "test is for Q3 only",
+        "expectedResult": "Recover Q3 and verify its identity. Request an updated ticket before associating Q3 results with the Q2 review."
+      },
+      "independentTransfer": "A release archive is labeled r8. Its manifest says r7. Write a stop condition and a recovery request for the owner."
+    },
+    {
+      "id": "WF-M13",
+      "chapterId": "B10-02",
+      "book": "B10",
+      "order": 2,
+      "title": "Specify a recoverable delivery",
+      "plainLanguageSummary": "A work order gives an implementer a result, a limit and a way to prove it. Someone else should be able to repeat the check without the original conversation.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Write a draft order for a builder. Local queue source r7 has A open and B closed. Show open only. Include artifact, acceptance IDs, stop rule for missing status and independent reviewer. No writes.",
+        "expectedOutput": "Build a read-only local queue from r7. Expect A only. Stop on missing status. Return the file to a separate reviewer.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "B closed",
+        "change": "B open",
+        "expectedResult": "Build a read-only local queue from r7. Expect A and B. Stop on missing status. Return the file to a separate reviewer."
+      },
+      "independentTransfer": "From v4 with X late and Y timely, order a late-only report. Specify expected ID, invalid input behavior and a recovery check."
+    },
+    {
+      "id": "WF-M16",
+      "chapterId": "B10-03",
+      "book": "B10",
+      "order": 3,
+      "title": "Read an engineering receipt",
+      "plainLanguageSummary": "A receipt ties a claim to an input, action and observation. An HTTP response alone does not prove that a person could use the delivered feature.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Inspect build 6, browser test “page loaded”, expected export A,B. Export was not opened. Report verified behavior, missing proof and next check.",
+        "expectedOutput": "Build 6 loaded. Export unverified. Reopen the file and compare A,B.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "Export was not opened",
+        "change": "Reopened export contains A only",
+        "expectedResult": "Build 6 loaded. Export fails because B is absent. Preserve the file and report the mismatch."
+      },
+      "independentTransfer": "Build 9 promises a saved filter. A screenshot shows it selected before reload. Draft a receipt identifying the missing recovery action."
+    },
+    {
+      "id": "WF-M17",
+      "chapterId": "B10-04",
+      "book": "B10",
+      "order": 4,
+      "title": "Turn a correction into a regression test",
+      "plainLanguageSummary": "A regression is an old failure returning. Keep the smallest example that catches the mistake and a nearby input that should pass.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Policy flags ages strictly over 30 days. Software flags age 30. Write an intervention with cause, fix and boundary tests at 30 and 31.",
+        "expectedOutput": "Equality was included. Use > 30. Expect 30 clear and 31 flagged.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "strictly over 30",
+        "change": "at least 30",
+        "expectedResult": "Equality belongs in this policy. Use ≥ 30. Both 30 and 31 must flag."
+      },
+      "independentTransfer": "Free shipping applies above $50. An order for exactly $50 received it. Write the correction and tests for $50 and $50.01."
+    },
+    {
+      "id": "WF-M18",
+      "chapterId": "B10-05",
+      "book": "B10",
+      "order": 5,
+      "title": "Prove reuse changes the result",
+      "plainLanguageSummary": "An import line proves a connection exists in source. To test actual reuse, predict how two consumers should respond to a controlled change in the owner.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "In a test copy a shared fee changes from 2 to 3. Checkout returns 3. Reporting returns 2. Classify the inheritance claim and next check.",
+        "expectedOutput": "Reporting did not follow the change. Inspect its loaded version and cached result before accepting reuse.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "Reporting returns 2",
+        "change": "Reporting returns 3",
+        "expectedResult": "Both followed the substitution. Restore the original fee and verify both return 2 before closing."
+      },
+      "independentTransfer": "A shared date formatter changes both calendar and invoice. Only the calendar changes back after restore. Record the failed control."
+    },
+    {
+      "id": "WF-M27",
+      "chapterId": "B10-06",
+      "book": "B10",
+      "order": 6,
+      "title": "Make a team procedure from a failure",
+      "plainLanguageSummary": "A durable procedure names a trigger, the responsible role, what to check and when to stop. A test tells future colleagues whether the fix still works.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Turn an incident into a checklist. Import converted branch code 003 to 3. Owner is records lead. Require three text digits. Include a failing and passing example.",
+        "expectedOutput": "On import preserve text. Reject 3 and accept 003. Records lead investigates rejected rows.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "three text digits",
+        "change": "two text digits",
+        "expectedResult": "Require two text digits. Reject 3 and 003. Accept 03 after source confirmation from the records lead."
+      },
+      "independentTransfer": "A CSV drops initial zeros from four-digit bins. Write the trigger, owner, positive fixture and near miss."
+    },
+    {
+      "id": "WF-M28",
+      "chapterId": "B10-07",
+      "book": "B10",
+      "order": 7,
+      "title": "Recover an evidence package",
+      "plainLanguageSummary": "A manifest is a list of expected artifacts and their fingerprints. A reviewer retrieves the file independently and recomputes the fingerprint before opening it.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "A fictional manifest expects report.csv at r3, 42 bytes, digest label K. Recovery gives r3, 42 bytes, label M. Compare all three fields and state what remains to verify.",
+        "expectedOutput": "Revision and size agree. Digest differs. Stop and recover the original before judging totals.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "label M",
+        "change": "label K",
+        "expectedResult": "All recorded fields agree. Check the figures separately. The illustrative label is not a real checksum."
+      },
+      "independentTransfer": "A receipt expects r7 and 12 rows. The file has 12 rows at r6. Write a refusal explaining why the count is insufficient."
+    },
+    {
+      "id": "WF-M36",
+      "chapterId": "B10-08",
+      "book": "B10",
+      "order": 8,
+      "title": "Inspect what was delivered",
+      "plainLanguageSummary": "A demonstration can succeed while recovery fails. Compare the delivered behavior against the original instruction using a new value.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Requirement is to restore a saved filter. Saved West. After reopening, filter is All. Draft a finding with expected, observed and next check.",
+        "expectedOutput": "Fail. Expected West, observed All. Retest with East after repair.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "filter is All",
+        "change": "filter is West",
+        "expectedResult": "West survived this trial. Repeat with East and check the displayed records."
+      },
+      "independentTransfer": "Expected export IDs P and Q. The reopened file contains P twice. Explain the failure that a row count misses."
+    },
+    {
+      "id": "WF-M38",
+      "chapterId": "B10-09",
+      "book": "B10",
+      "order": 9,
+      "title": "Reopen a decision after repair",
+      "plainLanguageSummary": "Corrective review repeats the original test and a nearby unfamiliar case. A repaired example alone cannot show the rule was fixed.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Filter should show late records only. Original late A now appears. Fresh timely B also appears. State whether to close and give a regression rule.",
+        "expectedOutput": "Keep open. B is a false positive. Test exact membership A only.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "B also appears",
+        "change": "B is absent",
+        "expectedResult": "Both sample expectations hold. Record the evidence and request independent closure."
+      },
+      "independentTransfer": "A duplicate fix works for repeated ID K but drops distinct L. Specify the next corrective order and acceptance set."
+    },
+    {
+      "id": "B11-01",
+      "chapterId": "B11-01",
+      "book": "B11",
+      "order": 1,
+      "title": "Choose where a file should run",
+      "plainLanguageSummary": "A local file opens from storage. A localhost server serves files on your device and can support browser modules. Static hosting such as Netlify serves prepared files to others. A private source repository does not make the published site private.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Recommend a run location. One self-contained HTML file, one viewer, fictional rows, no server functions. Prefer no publication. Explain how to recover work.",
+        "expectedOutput": "Open the file in a desktop browser. Save the data backup separately and reopen it to verify.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "one viewer",
+        "change": "a public audience with a reviewed static release",
+        "expectedResult": "Use approved static hosting after screening all files. Verify a fresh anonymous visit and retain the earlier build for rollback."
+      },
+      "independentTransfer": "A module-based report needs HTTP but must stay on one computer. Choose a loopback server or public hosting and justify the access boundary."
+    },
+    {
+      "id": "B11-02",
+      "chapterId": "B11-02",
+      "book": "B11",
+      "order": 2,
+      "title": "Share records through an approved gateway",
+      "plainLanguageSummary": "A gateway can check a signed-in user against named operations on a registered application. A shared record has a revision. Two editors can conflict even when both have permission. Keep original documents local where required. An administrator provisions reviewed packages separately.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "For an approved private adapter, a viewer has read scope only. The requested operation is update. Current version 7, submitted version 6. Explain permission and version checks. Do not perform an operation.",
+        "expectedOutput": "Deny the write. Read scope is insufficient and revision 6 is stale. Recover 7 before review.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "read scope only",
+        "change": "write scope for update",
+        "expectedResult": "Still hold the stale revision. Reopen 7, compare changes and resubmit only through the approved operation."
+      },
+      "independentTransfer": "An editor wants to upload unreviewed code as a new operation. Explain who provisions approved packages and why record access cannot authorize that change."
+    },
+    {
+      "id": "B11-03",
+      "chapterId": "B11-03",
+      "book": "B11",
+      "order": 3,
+      "title": "Decide whether to enable a local model",
+      "plainLanguageSummary": "Local inference means generating text on the device. Download size and working memory are different costs. Browser storage may be cleared. A model running locally still cannot grant permission or guarantee confidentiality.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "An employee wants to read an example. Model off, cache incomplete, no consent to download. Recommend a path and identify what remains unavailable.",
+        "expectedOutput": "Read the built-in example. No download. Live generation remains unavailable.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "cache incomplete",
+        "change": "cache verified and complete",
+        "expectedResult": "The example still works without a model. A user could separately request cached startup on eligible hardware."
+      },
+      "independentTransfer": "A model transfer stops halfway. Explain why partial files are insufficient, what still works and when to request consent again."
+    },
+    {
+      "id": "B12-01",
+      "chapterId": "B12-01",
+      "book": "B12",
+      "order": 1,
+      "title": "Teach the first shift",
+      "plainLanguageSummary": "A standard operating procedure explains when to start, what to do, what success looks like and when to stop. Teach one observable action at a time. Show the result before asking someone to repeat it.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Write a three-step induction card. Clerk counts 9 badges against a list of 10. Compare, note difference, request supervisor review for any gap. Never change the list.",
+        "expectedOutput": "1. Read the list total of 10.\n2. Count 9 and note 1 missing.\n3. Refer the gap to the supervisor.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "counts 9 badges",
+        "change": "counts 10 badges",
+        "expectedResult": "1. Read 10.\n2. Count 10 and note zero gap.\n3. Record a match in the draft only."
+      },
+      "independentTransfer": "Train a colleague to compare 14 trays with 12 present. Include a stop condition for a missing source list."
+    },
+    {
+      "id": "B12-02",
+      "chapterId": "B12-02",
+      "book": "B12",
+      "order": 2,
+      "title": "Observe independent transfer",
+      "plainLanguageSummary": "Transfer means using a skill in a different setting. Ask for consent, record any assistance and observe the result without coaching. A correct app calculation does not measure a learner’s understanding.",
+      "workedExample": {
+        "fullCopyReadyPrompt": "Plan a follow-up after an order exercise. A volunteer uses a new seating case. They needed a hint to restore the backup. Report what was observed without claiming proficiency.",
+        "expectedOutput": "Record assisted recovery. Independent recovery remains unobserved. Repeat with a fresh equivalent task and no hints.",
+        "artifact": "text"
+      },
+      "tryWithGuidance": {
+        "original": "needed a hint to restore the backup",
+        "change": "restored unaided and explained the changed result",
+        "expectedResult": "Record this unaided recovery and explanation for the seating case only. Do not generalize to a workforce."
+      },
+      "independentTransfer": "Five employees attended. Two consented to testing and one completed an unseen task unaided. Report each count and explain why attendance cannot establish skill."
+    }
+  ]
+}

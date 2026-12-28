@@ -1,3 +1,4 @@
+import { findArticle, coaching, byRoute } from './books.js'
 import { reconciliation } from './reconcile.js'
 import cases from '../curriculum/cases.json' with { type: 'json' }
 import chapters from '../curriculum/chapters.json' with { type: 'json' }
@@ -17,10 +18,18 @@ const terms = [
   [/handoff/i, 23],
   [/missing information/i, 1],
 ]
-const lookup = (id) => registry.entries.find((m) => m.id === id)
+const lookup = (id) =>
+  registry.entries.find((m) => m.id === id) ||
+  (findArticle(id) && {
+    id,
+    technique_name: findArticle(id).title,
+    definition: findArticle(id).plainLanguageSummary,
+    documented_origin: [],
+  })
 const run = executive({
   select: {
-    run: ({ task: { question, previous, lesson } }) => {
+    run: ({ task: { question, previous, lesson, reader } }) => {
+      if (reader) return lesson
       const explicit = question.match(/\bWF-M\d+\b/i)?.[0].toUpperCase()
       const hit = terms.find(([pattern]) => pattern.test(question))
       if (/return|go back|original lesson/i.test(question)) return lesson
@@ -60,6 +69,8 @@ const run = executive({
           text: 'This lesson has no authority to take that action. You can prepare a draft and ask a human for review.',
           blocked: true,
         }
+      if (task.reader && task.brief) return { text: task.brief }
+      if (task.reader) return { text: coaching(findArticle(task.lesson)) }
       const { app, snapshot } = task
       if (/draft work order/i.test(q))
         return {
@@ -88,7 +99,12 @@ const run = executive({
         }
       if (/sources?|provenance|evidence for/i.test(q))
         return {
-          text: 'Sources for ' + m.id + ' · ' + sources.join(' · '),
+          text:
+            'Sources for ' +
+            m.id +
+            ' · ' +
+            (sources.join(' · ') ||
+              'WorkForge authored synthetic chapter · ' + m.technique_name),
           blocked: true,
         }
       if (
@@ -99,6 +115,10 @@ const run = executive({
         return {
           text: 'In the reconciliation workshop, net adds signed differences. Gross adds their absolute values. Opposite discrepancies can cancel in net while both need review. Check the rule in Build, then inspect the trace. Fixture checks cover the original register and configuration. The complete flag stays false because human proficiency is unassessed. Recheck a restored project. I cannot inspect or approve your local file.',
           blocked: true,
+        }
+      if (findArticle(m.id) && !m.intended_learning_outcome)
+        return {
+          text: 'I cannot verify that question here. Open Observe for the complete chapter example.',
         }
       const comparison = reconciliation(q, task.prior)
       if (comparison) return { text: comparison, blocked: true }
@@ -168,6 +188,8 @@ export async function answer(
   generate = false,
   app = null,
   snapshot = null,
+  route = '',
+  brief = '',
 ) {
   const { results, trace } = await run(
     {
@@ -175,8 +197,16 @@ export async function answer(
       lesson,
       app,
       snapshot,
+      brief,
       prior: history.at(-1)?.question || '',
       previous: history.at(-1)?.id,
+      reader:
+        !app &&
+        !!findArticle(lesson) &&
+        (!!byRoute(route) || route === 'chat' || /^B[0-9]/.test(lesson)) &&
+        /exact prompt|what.*click|expected (output|result|return)|first step|next step|what.*next|how.*(start|recover|restore)|what.*(type|paste|copy|expect)|which.*button|show an example/i.test(
+          question,
+        ),
     },
     [
       { id: 'select' },

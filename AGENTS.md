@@ -1,3 +1,7 @@
+## Instructional candidate 9.1
+
+Preserve the single chapter store, the 40 method URLs and the original evidence. Run npm test, tests/reading.mjs, the retained studio and accessibility suites and the existing role-only gate. Human reproduction is mandatory for instructional release. Never put participant records or review vocabularies in this checkout. See [reading guide](docs/READING.md).
+
 ## Role-only publication gate
 
 Follow [Strategic Synthesis](docs/SYNTHESIS.md). Preserve existing curriculum IDs and earlier recovery behavior. Run the role screen against exact source, regenerated output and downloadable source before any publication. Keep restricted fixtures outside Git. Require independent review of all media, teaching examples, prompts, metadata and linked artifacts. Any disclosure or missing input holds publication. Do not infer promotion authority from a passing test.

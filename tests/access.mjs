@@ -17,6 +17,11 @@ try {
     if (theme === 'dark') await p.tap('[data-act=theme]')
     for (const r of [
       'home',
+      'B01',
+      'B04-01',
+      'B04-03',
+      'B03-01',
+      'B12-02',
       'academy',
       'workshop',
       'workshop-0-1',
@@ -68,6 +73,7 @@ try {
     }
   }
   fs.writeFileSync('evidence/access.json', JSON.stringify(log, null, 2))
+  assert.equal(log.filter((x) => x.v.length).length, 0)
 } finally {
   await b.close()
 }

@@ -142,7 +142,7 @@ function foundations() {
   return `<div class="track">${lessons.map(([l], i) => button('step' + i, (s.choices[i] === lessons[i][4] ? '✓ ' : '') + l, step === i)).join('')}</div>
  <h2>${title}</h2><p>${idea}</p>
  <aside>${[p.users + ' need to ' + p.decision.toLowerCase() + '.', p.id + ' · ' + rule(p), 'Invalid input → stop totals → request correction. Try “Test the source” on the dashboard.', 'Source → validate → calculate → inspect. Failure → human review → validate once → escalate.'][step]}</aside>
- <h3>${q}</h3><div class="actions">${options.map((x, i) => button('pick' + i, x, answer === i)).join('')}</div>
+ <h3>Worked decision</h3><p>${esc(options[right])} · ${esc(why)}</p><p>Compare the alternative below, then return to the dashboard and inspect the affected records.</p><h3>Try two versions of the brief</h3><p>${q}</p><div class="actions">${options.map((x, i) => button('pick' + i, x, answer === i)).join('')}</div>
  ${
    step >= 2
      ? `<div class="actions">${select(
@@ -157,7 +157,7 @@ function foundations() {
        )}</div><aside aria-live="polite">${trace(p, s, run).join(' → ')}</aside>`
      : ''
  }
- <p role="status">${answer == null ? 'Choose a response to test it.' : (answer === right ? 'Correct. Added to the brief. ' : 'Try again. ') + why}</p>
+ <p role="status">${answer == null ? 'Choose a clause to preview its effect.' : (answer === right ? 'Included in the work order. ' : 'Excluded from the work order. ') + why}</p>
  <div class="actions">${button(step === 3 ? 'tab2' : 'step' + (step + 1), step === 3 ? 'Configure the work order' : 'Next concept →', true)}${link(id, 'Read the method')}${link(['practice', 'WF-M15', 'verification', 'orchestration'][step], 'Practice in WorkForge')}</div>`
 }
 function order() {
@@ -184,6 +184,7 @@ function prompt() {
 function check() {
   const f = scenario(p, s.t)
   return `<h2>${s.t ? 'Apply' : 'Verify'} · ${f.title}</h2><p>${f.task}</p>
+ ${s.t ? '' : `<aside><b>Worked check</b><p>${esc(rule(p))} Set status to ${f.expected[0] || 'all'} and day to ${f.expected[1] || 'all'}. Expect ${f.expected[2]} and flagged IDs ${f.expected[3].split('').join(', ')}. Keep human review and start bars at zero. ${p.kind === 'transactions' ? 'Inspect each discrepant row and choose Route yourself.' : ''}</p><p>Load this setup, change the calculated result by one and check the feedback. Reload the setup to undo. Your decisions stay in history.</p>${button('reference', 'Load worked setup')}</aside>`}
  <div class="filters2">${field('answer', 'Calculated result (number)')}${field('ids', 'Row IDs, e.g. A, C')}${select(
    'policy',
    'Source decision',
@@ -303,7 +304,21 @@ document.addEventListener('click', (e) => {
     else if (k.startsWith('step')) step = +k.at(-1)
     else if (k.startsWith('row')) selected = k.at(-1)
     else if (['save', 'brief', 'json', 'macro'].includes(k)) return save(k)
-    else if (k === 'grade') {
+    else if (k === 'reference' && !s.t && guided(p)) {
+      const [status, day, n, ids] = scenario(p, false).expected
+      Object.assign(s, {
+        status,
+        day,
+        answer: String(n),
+        ids,
+        choices: lessons.map((l) => l[4]),
+        policy: 'review',
+        scale: 'zero',
+        checked: false,
+        queue: false,
+      })
+      selected = fault = ''
+    } else if (k === 'grade') {
       if (fault) throw Error('Restore a valid source before checking.')
       s.checked = true
       k = 'result'

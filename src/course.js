@@ -147,7 +147,7 @@ export function prompt(j, t, s) {
     c = sample(j, t, s)
   return [
     `For ${c.audience}, prepare ${s.format || '[choose a deliverable]'} titled “${c.title}”.`,
-    c.goal,
+    c.goal === p.mission || (t && c.goal === p.challenge) ? '' : c.goal,
     t
       ? p.challenge + ' This task overrides any previous threshold.'
       : p.mission,
@@ -169,7 +169,9 @@ export function prompt(j, t, s) {
     'Acceptance',
     p.trap,
     'Run independent boundary, duplicate and missing-field cases. Return runnable local HTML, source, test evidence and a recovery procedure.',
-  ].join('\n')
+  ]
+    .filter(Boolean)
+    .join('\n')
 }
 export function graph(edges) {
   const order = [],
@@ -384,4 +386,24 @@ export function restore(text) {
     throw Error()
   s.complete = false
   return { j, t, s }
+}
+
+export function workedProject(j) {
+  const p = projects[j]
+  return {
+    ...blank(),
+    audience: p.client,
+    goal: 'Explain each exception and preserve the original rows.',
+    title: p.title,
+    format: 'a ranked queue and dashboard',
+    sources: [1, 2, 5],
+    checks: ['identity', 'fields', 'scope'],
+    retry: 1,
+    edges: [[], [0], [1], [1], [2, 3], [4]],
+    formula: 'right',
+    threshold: String(p.threshold || ''),
+    guess: String(p.keys[0][0]),
+    flags: p.keys[0][1],
+    reason: p.trap,
+  }
 }
