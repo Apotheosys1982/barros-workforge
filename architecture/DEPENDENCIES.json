@@ -1,0 +1,318 @@
+{
+  "schema_version": "1.0",
+  "status": "public source inspection only; not pinned installed packages",
+  "checked_date_local": "2026-12-27",
+  "candidates": [
+    {
+      "id": "OA",
+      "repository": "Apotheosys1982/barros-operating-architecture",
+      "head_sha": "81d2e98dd1444d38d18aa25d0e69a2bc9088ac96",
+      "documented_release": "v0.0.1",
+      "release_sha": null,
+      "tested_runtime_sha": null,
+      "source_refs": [
+        {
+          "path": "AGENTS.md",
+          "url": "https://github.com/Apotheosys1982/barros-operating-architecture/blob/81d2e98dd1444d38d18aa25d0e69a2bc9088ac96/AGENTS.md"
+        },
+        {
+          "path": "ARCHITECTURE.md",
+          "url": "https://github.com/Apotheosys1982/barros-operating-architecture/blob/81d2e98dd1444d38d18aa25d0e69a2bc9088ac96/ARCHITECTURE.md"
+        },
+        {
+          "path": "BLACKBOX.json",
+          "url": "https://github.com/Apotheosys1982/barros-operating-architecture/blob/81d2e98dd1444d38d18aa25d0e69a2bc9088ac96/BLACKBOX.json"
+        },
+        {
+          "path": "governance/PUBLICATION.md",
+          "url": "https://github.com/Apotheosys1982/barros-operating-architecture/blob/81d2e98dd1444d38d18aa25d0e69a2bc9088ac96/governance/PUBLICATION.md"
+        },
+        {
+          "path": "docs/CODEX-HANDOFF.md",
+          "url": "https://github.com/Apotheosys1982/barros-operating-architecture/blob/81d2e98dd1444d38d18aa25d0e69a2bc9088ac96/docs/CODEX-HANDOFF.md"
+        },
+        {
+          "path": "recovery/README.md",
+          "url": "https://github.com/Apotheosys1982/barros-operating-architecture/blob/81d2e98dd1444d38d18aa25d0e69a2bc9088ac96/recovery/README.md"
+        }
+      ],
+      "computational_responsibility": "Authority, public professional identity, review and release doctrine",
+      "rights": "Public documentary inspection; no general open-source license or additional reuse permission.",
+      "reported_limitations": "Preliminary Genesis evidence; no new application engineering or independent portfolio requalification.",
+      "classification": "ArchitecturalReference",
+      "next_gate": "Confirm owner permission, exact selected artifact hash and applicable strongest behavior; execute fresh cross-consumer acceptance before claiming inheritance."
+    },
+    {
+      "id": "CF",
+      "repository": "Apotheosys1982/barros-cognitionforge",
+      "head_sha": "5068c89ebdee0644fccf5943f37ee799e2a0405c",
+      "documented_release": "v0.1.0-rc.10",
+      "release_sha": null,
+      "tested_runtime_sha": null,
+      "source_refs": [
+        {
+          "path": "AGENTS.md",
+          "url": "https://github.com/Apotheosys1982/barros-cognitionforge/blob/5068c89ebdee0644fccf5943f37ee799e2a0405c/AGENTS.md"
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/Apotheosys1982/barros-cognitionforge/blob/5068c89ebdee0644fccf5943f37ee799e2a0405c/README.md"
+        },
+        {
+          "path": "CONTRACT.md",
+          "url": "https://github.com/Apotheosys1982/barros-cognitionforge/blob/5068c89ebdee0644fccf5943f37ee799e2a0405c/CONTRACT.md"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/Apotheosys1982/barros-cognitionforge/blob/5068c89ebdee0644fccf5943f37ee799e2a0405c/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "url": "https://github.com/Apotheosys1982/barros-cognitionforge/blob/5068c89ebdee0644fccf5943f37ee799e2a0405c/NOTICE.md"
+        },
+        {
+          "path": "BLACKBOX.md",
+          "url": "https://github.com/Apotheosys1982/barros-cognitionforge/blob/5068c89ebdee0644fccf5943f37ee799e2a0405c/BLACKBOX.md"
+        },
+        {
+          "path": "RECOVERY.md",
+          "url": "https://github.com/Apotheosys1982/barros-cognitionforge/blob/5068c89ebdee0644fccf5943f37ee799e2a0405c/RECOVERY.md"
+        },
+        {
+          "path": "docs/Architecture.md",
+          "url": "https://github.com/Apotheosys1982/barros-cognitionforge/blob/5068c89ebdee0644fccf5943f37ee799e2a0405c/docs/Architecture.md"
+        },
+        {
+          "path": "src/executive.js",
+          "url": "https://github.com/Apotheosys1982/barros-cognitionforge/blob/5068c89ebdee0644fccf5943f37ee799e2a0405c/src/executive.js"
+        },
+        {
+          "path": "src/conversation.js",
+          "url": "https://github.com/Apotheosys1982/barros-cognitionforge/blob/5068c89ebdee0644fccf5943f37ee799e2a0405c/src/conversation.js"
+        },
+        {
+          "path": "src/registry.js",
+          "url": "https://github.com/Apotheosys1982/barros-cognitionforge/blob/5068c89ebdee0644fccf5943f37ee799e2a0405c/src/registry.js"
+        },
+        {
+          "path": "src/models.js",
+          "url": "https://github.com/Apotheosys1982/barros-cognitionforge/blob/5068c89ebdee0644fccf5943f37ee799e2a0405c/src/models.js"
+        }
+      ],
+      "computational_responsibility": "Canonical cooperative runtime; executive coordinator, registry, validation, bounded model proposals, context",
+      "rights": "Proprietary, public inspection only; separate written owner permission required before copying, installing, running, adapting, integrating or distributing beyond lawful/platform rights.",
+      "reported_limitations": "43/43 reported Node checks and 500 inventory checks are predecessor results; recorded comparison is replay, not fresh inference; no WorkForge domain or integration.",
+      "classification": "AdaptedReuseCandidate",
+      "next_gate": "Confirm owner permission, exact selected artifact hash and applicable strongest behavior; execute fresh cross-consumer acceptance before claiming inheritance."
+    },
+    {
+      "id": "FN",
+      "repository": "Apotheosys1982/barros-fieldnote",
+      "head_sha": "d8dd81c997fd30589abb190e07332902139aa741",
+      "documented_release": "v0.2.1-rc.20",
+      "release_sha": "2ce3bf18ab050c8954499cb89658e09f578551b8",
+      "tested_runtime_sha": null,
+      "source_refs": [
+        {
+          "path": "AGENTS.md",
+          "url": "https://github.com/Apotheosys1982/barros-fieldnote/blob/d8dd81c997fd30589abb190e07332902139aa741/AGENTS.md"
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/Apotheosys1982/barros-fieldnote/blob/d8dd81c997fd30589abb190e07332902139aa741/README.md"
+        },
+        {
+          "path": "NOTICE.md",
+          "url": "https://github.com/Apotheosys1982/barros-fieldnote/blob/d8dd81c997fd30589abb190e07332902139aa741/NOTICE.md"
+        },
+        {
+          "path": "BLACKBOX.md",
+          "url": "https://github.com/Apotheosys1982/barros-fieldnote/blob/d8dd81c997fd30589abb190e07332902139aa741/BLACKBOX.md"
+        },
+        {
+          "path": "RELEASE-NOTES.md",
+          "url": "https://github.com/Apotheosys1982/barros-fieldnote/blob/d8dd81c997fd30589abb190e07332902139aa741/RELEASE-NOTES.md"
+        },
+        {
+          "path": "RECOVERY.md",
+          "url": "https://github.com/Apotheosys1982/barros-fieldnote/blob/d8dd81c997fd30589abb190e07332902139aa741/RECOVERY.md"
+        },
+        {
+          "path": "docs/Dependency.md",
+          "url": "https://github.com/Apotheosys1982/barros-fieldnote/blob/d8dd81c997fd30589abb190e07332902139aa741/docs/Dependency.md"
+        },
+        {
+          "path": "vendor/CognitionForge-LICENSE.txt",
+          "url": "https://github.com/Apotheosys1982/barros-fieldnote/blob/d8dd81c997fd30589abb190e07332902139aa741/vendor/CognitionForge-LICENSE.txt"
+        },
+        {
+          "path": "src/model.js",
+          "url": "https://github.com/Apotheosys1982/barros-fieldnote/blob/d8dd81c997fd30589abb190e07332902139aa741/src/model.js"
+        },
+        {
+          "path": "src/phone-model.js",
+          "url": "https://github.com/Apotheosys1982/barros-fieldnote/blob/d8dd81c997fd30589abb190e07332902139aa741/src/phone-model.js"
+        },
+        {
+          "path": "src/worker.js",
+          "url": "https://github.com/Apotheosys1982/barros-fieldnote/blob/d8dd81c997fd30589abb190e07332902139aa741/src/worker.js"
+        },
+        {
+          "path": "src/phone-worker.js",
+          "url": "https://github.com/Apotheosys1982/barros-fieldnote/blob/d8dd81c997fd30589abb190e07332902139aa741/src/phone-worker.js"
+        },
+        {
+          "path": "src/storage.js",
+          "url": "https://github.com/Apotheosys1982/barros-fieldnote/blob/d8dd81c997fd30589abb190e07332902139aa741/src/storage.js"
+        },
+        {
+          "path": "verification/consent.mjs",
+          "url": "https://github.com/Apotheosys1982/barros-fieldnote/blob/d8dd81c997fd30589abb190e07332902139aa741/verification/consent.mjs"
+        },
+        {
+          "path": "verification/host-ui.mjs",
+          "url": "https://github.com/Apotheosys1982/barros-fieldnote/blob/d8dd81c997fd30589abb190e07332902139aa741/verification/host-ui.mjs"
+        }
+      ],
+      "computational_responsibility": "Browser-local model lifecycle, consent, cache validation, cancellation, model-free guide, workers and storage",
+      "rights": "No general distribution license for BARROS code/artwork; bundled CCR has separate proprietary terms; review model and all third-party licenses/attribution before adaptation.",
+      "reported_limitations": "rc.20 fresh desktop Chrome and phone WebKit profile tests reported, positives include simulated worker/storage states; no new weights, fresh live inference, or physical phone acceptance; academic records are not WorkForge content.",
+      "classification": "AdaptedReuseCandidate",
+      "next_gate": "Confirm owner permission, exact selected artifact hash and applicable strongest behavior; execute fresh cross-consumer acceptance before claiming inheritance."
+    },
+    {
+      "id": "SF",
+      "repository": "Apotheosys1982/barros-surface",
+      "head_sha": "c4e3eefecc1052304eaa195ab325a23559a24651",
+      "documented_release": "v0.1.0",
+      "release_sha": null,
+      "tested_runtime_sha": "c534a21d1d7191905704c43e17e61d01ddd6389b",
+      "source_refs": [
+        {
+          "path": "AGENTS.md",
+          "url": "https://github.com/Apotheosys1982/barros-surface/blob/c4e3eefecc1052304eaa195ab325a23559a24651/AGENTS.md"
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/Apotheosys1982/barros-surface/blob/c4e3eefecc1052304eaa195ab325a23559a24651/README.md"
+        },
+        {
+          "path": "ARCHITECTURE.md",
+          "url": "https://github.com/Apotheosys1982/barros-surface/blob/c4e3eefecc1052304eaa195ab325a23559a24651/ARCHITECTURE.md"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/Apotheosys1982/barros-surface/blob/c4e3eefecc1052304eaa195ab325a23559a24651/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "url": "https://github.com/Apotheosys1982/barros-surface/blob/c4e3eefecc1052304eaa195ab325a23559a24651/NOTICE.md"
+        },
+        {
+          "path": "BLACKBOX.json",
+          "url": "https://github.com/Apotheosys1982/barros-surface/blob/c4e3eefecc1052304eaa195ab325a23559a24651/BLACKBOX.json"
+        },
+        {
+          "path": "BLACKBOX.md",
+          "url": "https://github.com/Apotheosys1982/barros-surface/blob/c4e3eefecc1052304eaa195ab325a23559a24651/BLACKBOX.md"
+        },
+        {
+          "path": "RELEASE-NOTES.md",
+          "url": "https://github.com/Apotheosys1982/barros-surface/blob/c4e3eefecc1052304eaa195ab325a23559a24651/RELEASE-NOTES.md"
+        },
+        {
+          "path": "RECOVERY.md",
+          "url": "https://github.com/Apotheosys1982/barros-surface/blob/c4e3eefecc1052304eaa195ab325a23559a24651/RECOVERY.md"
+        },
+        {
+          "path": "src/tokens.css",
+          "url": "https://github.com/Apotheosys1982/barros-surface/blob/c4e3eefecc1052304eaa195ab325a23559a24651/src/tokens.css"
+        },
+        {
+          "path": "src/components.jsx",
+          "url": "https://github.com/Apotheosys1982/barros-surface/blob/c4e3eefecc1052304eaa195ab325a23559a24651/src/components.jsx"
+        },
+        {
+          "path": "PRESENTATION.md",
+          "url": "https://github.com/Apotheosys1982/barros-surface/blob/c4e3eefecc1052304eaa195ab325a23559a24651/PRESENTATION.md"
+        }
+      ],
+      "computational_responsibility": "Professional UI tokens, composition patterns, responsive navigation, human confirmation and evidence views",
+      "rights": "Local review/evaluation/recovery permitted with notice; other use, redistribution or deployment requires owner permission; third-party terms separate.",
+      "reported_limitations": "14 React components, 10 skill specifications, eight tested widths, measured contrast pairs; synthetic gallery and ClaimsForge consumer; physical iPhone and screen-reader acceptance remain open.",
+      "classification": "AdaptedReuseCandidate",
+      "next_gate": "Confirm owner permission, exact selected artifact hash and applicable strongest behavior; execute fresh cross-consumer acceptance before claiming inheritance."
+    },
+    {
+      "id": "EIL",
+      "repository": "Apotheosys1982/barros-intervention-ledger",
+      "head_sha": "b9428d80c25518cc5af705d0434f9346e286243e",
+      "documented_release": "v1.4.1",
+      "release_sha": null,
+      "tested_runtime_sha": null,
+      "source_refs": [
+        {
+          "path": "AGENTS.md",
+          "url": "https://github.com/Apotheosys1982/barros-intervention-ledger/blob/b9428d80c25518cc5af705d0434f9346e286243e/AGENTS.md"
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/Apotheosys1982/barros-intervention-ledger/blob/b9428d80c25518cc5af705d0434f9346e286243e/README.md"
+        },
+        {
+          "path": "CONTRACT.md",
+          "url": "https://github.com/Apotheosys1982/barros-intervention-ledger/blob/b9428d80c25518cc5af705d0434f9346e286243e/CONTRACT.md"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/Apotheosys1982/barros-intervention-ledger/blob/b9428d80c25518cc5af705d0434f9346e286243e/LICENSE"
+        },
+        {
+          "path": "BLACKBOX.md",
+          "url": "https://github.com/Apotheosys1982/barros-intervention-ledger/blob/b9428d80c25518cc5af705d0434f9346e286243e/BLACKBOX.md"
+        },
+        {
+          "path": "CHANGELOG.md",
+          "url": "https://github.com/Apotheosys1982/barros-intervention-ledger/blob/b9428d80c25518cc5af705d0434f9346e286243e/CHANGELOG.md"
+        },
+        {
+          "path": "RECOVERY.md",
+          "url": "https://github.com/Apotheosys1982/barros-intervention-ledger/blob/b9428d80c25518cc5af705d0434f9346e286243e/RECOVERY.md"
+        },
+        {
+          "path": "RELEASE-NOTES.md",
+          "url": "https://github.com/Apotheosys1982/barros-intervention-ledger/blob/b9428d80c25518cc5af705d0434f9346e286243e/RELEASE-NOTES.md"
+        },
+        {
+          "path": "docs/INHERITANCE.md",
+          "url": "https://github.com/Apotheosys1982/barros-intervention-ledger/blob/b9428d80c25518cc5af705d0434f9346e286243e/docs/INHERITANCE.md"
+        },
+        {
+          "path": "skills/eil-architectural-inheritance/SKILL.md",
+          "url": "https://github.com/Apotheosys1982/barros-intervention-ledger/blob/b9428d80c25518cc5af705d0434f9346e286243e/skills/eil-architectural-inheritance/SKILL.md"
+        },
+        {
+          "path": "tests/inheritance.test.mjs",
+          "url": "https://github.com/Apotheosys1982/barros-intervention-ledger/blob/b9428d80c25518cc5af705d0434f9346e286243e/tests/inheritance.test.mjs"
+        },
+        {
+          "path": "verification/rankings-134.json",
+          "url": "https://github.com/Apotheosys1982/barros-intervention-ledger/blob/b9428d80c25518cc5af705d0434f9346e286243e/verification/rankings-134.json"
+        },
+        {
+          "path": "verification/rankings-135.json",
+          "url": "https://github.com/Apotheosys1982/barros-intervention-ledger/blob/b9428d80c25518cc5af705d0434f9346e286243e/verification/rankings-135.json"
+        }
+      ],
+      "computational_responsibility": "EIL-134 inheritance, EIL-135 delivery integrity, negative controls, procedure/standard registry, evidence and recovery",
+      "rights": "Local review/evaluation/recovery permitted with notice; other use or redistribution/deployment requires permission; separate third-party terms.",
+      "reported_limitations": "v1.4.1 reports 135 interventions, 31 procedures/skills, 28 standards, 51 lineage links; release reviewer 1 positive + 13 rejection controls. Ledger controls and precedent do not qualify WorkForge; visual/physical-device acceptance remains distinct.",
+      "classification": "ArchitecturalReference",
+      "next_gate": "Confirm owner permission, exact selected artifact hash and applicable strongest behavior; execute fresh cross-consumer acceptance before claiming inheritance."
+    }
+  ],
+  "historical_operator_assets": {
+    "status": "partial recovery; no authorized package or exact macros published",
+    "registry": "methodology/PROVENANCE.json"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "product": "BARROS WorkForge",
+  "repository": "Apotheosys1982/barros-workforge",
+  "version": "v0.0.1-genesis",
+  "work_order": "BRS-WORKFORGE-GENESIS-001",
+  "date_local": "2026-12-27",
+  "scope": "public documentation-only genesis",
+  "status": "genesis_documentary",
+  "authority": {
+    "executive": "John P. Barros III",
+    "strategy_review": "Mission Control",
+    "publication": "TERMINUS",
+    "engineering": "Codex; separate authorization required"
+  },
+  "primary_actions": [
+    "LEARN",
+    "PRACTICE",
+    "BUILD"
+  ],
+  "levels": 7,
+  "methodology_domains": 18,
+  "implementation_status": "not_started",
+  "model_downloaded": false,
+  "production_deployed": false,
+  "commercial_outreach": false,
+  "registry": "methodology/REGISTRY.json",
+  "handoff": "handoffs/CODEX-GENESIS-HANDOFF.md",
+  "receipt": "verification/GENESIS-RECEIPT.json",
+  "inventory": "verification/SHA256SUMS"
+}

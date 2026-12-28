@@ -1,0 +1,44 @@
+{
+  "work_order": "BRS-WORKFORGE-GENESIS-001",
+  "repository": "Apotheosys1982/barros-workforge",
+  "version": "v0.0.1-genesis",
+  "date_local": "2026-12-27",
+  "scope": "sanitized documentation-only Genesis",
+  "implementation": "not_started",
+  "engineering_authorization": "deferred",
+  "model_download": false,
+  "deployment": false,
+  "outreach": false,
+  "methodology": {
+    "entries": 18,
+    "status": "proposed",
+    "provenance": "methodology/PROVENANCE.json"
+  },
+  "source_recovery": {
+    "predecessors": 5,
+    "pinned_heads": {
+      "OA": "81d2e98dd1444d38d18aa25d0e69a2bc9088ac96",
+      "CF": "5068c89ebdee0644fccf5943f37ee799e2a0405c",
+      "FN": "d8dd81c997fd30589abb190e07332902139aa741",
+      "SF": "c4e3eefecc1052304eaa195ab325a23559a24651",
+      "EIL": "b9428d80c25518cc5af705d0434f9346e286243e"
+    },
+    "primary_historical_guide": "May 25 WebMem sections on synchronization and operator macros inspected; raw artifact withheld",
+    "historical_gaps": "See methodology/PROVENANCE.json"
+  },
+  "verification": {
+    "inventory": "verification/SHA256SUMS",
+    "receipt": "verification/GENESIS-RECEIPT.json",
+    "acceptance": "verification/ACCEPTANCE.md",
+    "commit_identity": "Externally reported exact Git checkpoint; self-reference excluded by design",
+    "qualification": "Documentary only; no predecessor tests rerun, runtime, teaching effectiveness or device/security qualification."
+  },
+  "deferred": [
+    "Application implementation",
+    "dependency installation/execution or redistribution",
+    "model selection/download/inference",
+    "all production deployment",
+    "commercial outreach",
+    "independent engineering acceptance"
+  ]
+}

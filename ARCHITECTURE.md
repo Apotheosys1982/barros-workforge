@@ -1,0 +1,22 @@
+# Target architecture — not implemented
+
+```mermaid
+flowchart TD
+LEARN[Learn] --> W[WorkForge instructional domain]
+PRACTICE[Practice] --> W
+BUILD[Build] --> W
+W --> C[Proposed CognitionForge executive and validation]
+W --> D[Deterministic lessons and evaluation]
+C -. explicit consent .-> M[Optional browser-local inference]
+C --> R[Methodology / evidence registry]
+S[BARROS Surface candidate] --> LEARN
+S --> PRACTICE
+S --> BUILD
+E[EIL inheritance and verification] -. governs .-> W
+```
+
+WorkForge owns lessons, examples, rubrics, learner state, instructional policy and experience. Inherit the coordinator by approved versioned integration, not by creating a replacement orchestrator; the domain admits only registered lesson and evaluation actions. Model adapters are optional interpreters, not permission authorities. Deterministic instructions, examples, exercises and exports remain functional with model disabled. Fieldnote is an inheritance candidate for model lifecycle, not academic curriculum. Surface supplies presentation standards; Ledger supplies evidence and negative controls. No dependency bytes bundled.
+
+Learn presents a short concept and relatable example. Practice compares prompts using the same fixture/rubric. Build lets the learner draft, preview, validate and export a reusable instruction. Local persistence should be explicit and recoverable; avoid learner data transmission by default. No arbitrary tool calls or external effects.
+
+[Inheritance](architecture/INHERITANCE.md) · [Runtime boundaries](architecture/RUNTIME-BOUNDARIES.md) · [Lifecycle](specifications/MODEL-LIFECYCLE.md) · [Superiority](specifications/SUPERIORITY.md).

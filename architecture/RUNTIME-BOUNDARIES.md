@@ -1,0 +1,7 @@
+# Proposed runtime and trust boundaries
+
+WorkForge owns approved instructional registry, lesson/context persistence, feedback, export and the user experience. The CognitionForge host interface supplies a domain and prior approved workspace snapshot. Registered deterministic procedures own rubrics, expected facts and constraints; model output can propose eligible identifiers or instructional prose, never create capabilities or admit actions. Validate identifiers, source/revision, field bounds and outcomes independently. An invalid proposal cannot execute or overwrite context. No generic terminal, filesystem, network dispatch or administrative tool.
+
+Fieldnote pattern: model worker owns an explicitly consented inference task; host owns cancellation, deletion, UI and saved state. Keep caches separated by verified model identity and origin; retained consent is not permission for a new download. No learner text in asset retrieval. A fully functional guide and local fixtures must operate when inference is unavailable, refused, canceled or errored. Distinguish model-free operation from offline readiness and first-visit asset availability.
+
+Surface displays source, proposal, uncertainty, feedback and separate confirmation/receipt; an interface change must not expand permissions. Learner data saving is opt-in and reversible. Exports preview payload and exclude secrets; no automatic transmission. Define provenance/source, session and persistence boundaries before implementation. No production security or tenant isolation claim.

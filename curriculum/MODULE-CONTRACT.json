@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "status": "proposed contract; not an executable schema or completed module",
+  "required_fields": {
+    "module_id": "stable unique ID",
+    "revision": "semantic version",
+    "methodology_ids": "one or more WF-Mxx references",
+    "level": "integer 1..7",
+    "prerequisites": "module/method IDs",
+    "objective": "observable outcome",
+    "plain_explanation": "accessible short instruction",
+    "worked_example": "synthetic approved sample",
+    "exercise_id": "versioned exercise",
+    "independent_rubric_id": "criteria authored outside model response",
+    "deterministic_path": "offline shell instructions / checks",
+    "optional_model_path": "consent-bound interpretation only",
+    "source_ids": "provenance entries",
+    "limitations": "explicit",
+    "status": "proposed|implemented|tested|independently_verified|accepted"
+  },
+  "invariants": [
+    "No external effects; no credential collection",
+    "No hidden model dependency for basic instruction",
+    "No self-grading as sole evidence",
+    "Every version checked for missing/ambiguous source and approved content preservation"
+  ],
+  "initial_target": {
+    "id": "WF-L1-001",
+    "methodology_ids": [
+      "WF-M01",
+      "WF-M02"
+    ],
+    "status": "proposed"
+  }
+}

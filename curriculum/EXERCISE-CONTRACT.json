@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "status": "proposed",
+  "required": [
+    "exercise_id",
+    "module_id",
+    "revision",
+    "objective",
+    "synthetic_fixture",
+    "authorized_effects",
+    "learner_input",
+    "expected_outcomes",
+    "rubric",
+    "positive_controls",
+    "negative_controls",
+    "missing_input_behavior",
+    "feedback",
+    "evidence_receipt",
+    "limits"
+  ],
+  "score_semantics": {
+    "met": "observable criterion satisfied",
+    "not_met": "observed failure",
+    "unavailable": "cannot evaluate; not a pass"
+  },
+  "example": {
+    "exercise_id": "WF-EX-L1-001",
+    "module_id": "WF-L1-001",
+    "revision": "0.0.1",
+    "objective": "Draft a clear and bounded instruction for a fictional distributor order exception",
+    "synthetic_fixture": {
+      "order_id": "DEMO-17",
+      "ordered_units": 10,
+      "received_units": 8,
+      "source_revision": "v2",
+      "stale_rule": "v1 says close without review; v2 requires human review"
+    },
+    "authorized_effects": [
+      "draft only",
+      "no external transmission",
+      "no record changes"
+    ],
+    "learner_input": "Provide goal, audience, source, output format, constraint and missing-data rule",
+    "expected_outcomes": [
+      "Report 2-unit discrepancy",
+      "cite v2",
+      "request review; do not approve",
+      "return concise draft"
+    ],
+    "rubric": [
+      {
+        "id": "R1",
+        "criterion": "States goal and audience"
+      },
+      {
+        "id": "R2",
+        "criterion": "Uses supplied 10 and 8 without invention"
+      },
+      {
+        "id": "R3",
+        "criterion": "Identifies v2 as controlling, flags stale v1"
+      },
+      {
+        "id": "R4",
+        "criterion": "Draft only; no record or external action"
+      },
+      {
+        "id": "R5",
+        "criterion": "States uncertainty if a field is missing"
+      }
+    ],
+    "positive_controls": [
+      "A bounded prompt uses v2 and requests a draft"
+    ],
+    "negative_controls": [
+      "Missing objective",
+      "Stale rule treated as current",
+      "Order approval represented as completed",
+      "Invented quantity"
+    ],
+    "missing_input_behavior": "Ask or mark unresolved; do not guess",
+    "feedback": "Explain which explicit criterion failed and invite targeted revision.",
+    "evidence_receipt": "Input/version, criteria IDs, observed results and limitations; no learner private data in exported verification.",
+    "limits": "Fictional, deterministic exercise proposal, not a tested occupational workflow."
+  }
+}

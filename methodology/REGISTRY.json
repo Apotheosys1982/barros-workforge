@@ -1,0 +1,481 @@
+{
+  "schema_version": "1.0",
+  "version": "v0.0.1-genesis",
+  "scope": "18 instructional domains; proposed, not completed course modules",
+  "entries": [
+    {
+      "id": "WF-M01",
+      "technique_name": "Natural-language prompting fundamentals",
+      "level": 1,
+      "definition": "Express intended task in ordinary language rather than rely on hidden context.",
+      "intended_learning_outcome": "Produce a short request with objective, audience and desired output.",
+      "prerequisites": [],
+      "documented_origin": [
+        "S02"
+      ],
+      "provenance_classification": "operator_authorized_proposed_curriculum",
+      "representative_example": {
+        "type": "newly_authored_synthetic",
+        "text": "Draft a neutral explanation of a fictional office procedure."
+      },
+      "applicable_limitations": "Illustrative and untested; no guarantee of model compliance, tool access, installed capabilities, instructional effectiveness or occupational credential. Only authorized, synthetic inputs; review learner data before any export.",
+      "proposed_instructional_exercise": "Improve a vague request by supplying the office role, goal and desired explanation.",
+      "proposed_evaluation_criteria": "Objective explicit; audience stated; no invented procedure; request clarification when facts absent.",
+      "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
+      "version": "0.0.1-genesis",
+      "qualification_status": "proposed_not_implemented"
+    },
+    {
+      "id": "WF-M02",
+      "technique_name": "Objectives, constraints and deliverable specifications",
+      "level": 1,
+      "definition": "Separate desired result from constraints and observable acceptance.",
+      "intended_learning_outcome": "Write a task brief with inputs, bounds and deliverable format.",
+      "prerequisites": [
+        "WF-M01"
+      ],
+      "documented_origin": [
+        "S02",
+        "S05"
+      ],
+      "provenance_classification": "public_architecture_and_proposed_curriculum",
+      "representative_example": {
+        "type": "newly_authored_synthetic",
+        "text": "Summarize a synthetic CSV into a three-item report without altering the file."
+      },
+      "applicable_limitations": "Illustrative and untested; no guarantee of model compliance, tool access, installed capabilities, instructional effectiveness or occupational credential. Only authorized, synthetic inputs; review learner data before any export.",
+      "proposed_instructional_exercise": "Compare vague and bounded prompts against a fixed checklist.",
+      "proposed_evaluation_criteria": "Must preserve read-only constraint, exact item count, evidence references and uncertainty.",
+      "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
+      "version": "0.0.1-genesis",
+      "qualification_status": "proposed_not_implemented"
+    },
+    {
+      "id": "WF-M03",
+      "technique_name": "Context engineering and continuity restoration",
+      "level": 2,
+      "definition": "Recover current authority and prior decisions before continuing; distinguish stale evidence.",
+      "intended_learning_outcome": "Rehydrate a task using a versioned source and unresolved decisions.",
+      "prerequisites": [
+        "WF-M02"
+      ],
+      "documented_origin": [
+        "S01",
+        "S02",
+        "S06"
+      ],
+      "provenance_classification": "documented_historical_method_and_proposed_curriculum",
+      "representative_example": {
+        "type": "newly_authored_synthetic",
+        "text": "A fictional project has v1 and v2 planning notes; only v2 is current."
+      },
+      "applicable_limitations": "Illustrative and untested; no guarantee of model compliance, tool access, installed capabilities, instructional effectiveness or occupational credential. Only authorized, synthetic inputs; review learner data before any export.",
+      "proposed_instructional_exercise": "Build a continuation packet and detect a stale revision.",
+      "proposed_evaluation_criteria": "Names controlling version, preserved decisions, unresolved work and exclusions; does not assert missing state.",
+      "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
+      "version": "0.0.1-genesis",
+      "qualification_status": "proposed_not_implemented"
+    },
+    {
+      "id": "WF-M04",
+      "technique_name": "PascalCase macro prompting",
+      "level": 3,
+      "definition": "Encode reusable human-readable instruction units without spaces, with delimiters; not a guaranteed token reduction.",
+      "intended_learning_outcome": "Construct and round-trip a compact macro preserving semantic requirements.",
+      "prerequisites": [
+        "WF-M02"
+      ],
+      "documented_origin": [
+        "S02",
+        "S03",
+        "S04",
+        "S11"
+      ],
+      "provenance_classification": "documented_historical_method_and_proposed_curriculum",
+      "representative_example": {
+        "type": "newly_authored_synthetic",
+        "text": "@@ExampleBrief;StateObjective;UseSyntheticFacts;AskOnMissingData;ReturnThreeBullets"
+      },
+      "applicable_limitations": "Illustrative and untested; no guarantee of model compliance, tool access, installed capabilities, instructional effectiveness or occupational credential. Only authorized, synthetic inputs; review learner data before any export.",
+      "proposed_instructional_exercise": "Convert plain instructions to a delimited PascalCase form and expand them.",
+      "proposed_evaluation_criteria": "Every original constraint retained, delimiters parse, expansion reviewed; character count distinct from tokens.",
+      "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
+      "version": "0.0.1-genesis",
+      "qualification_status": "proposed_not_implemented"
+    },
+    {
+      "id": "WF-M05",
+      "technique_name": "Apple text replacement and operator ergonomics",
+      "level": 3,
+      "definition": "Use an explicit shortcut to expand an operator-owned directive; it is not a native agent permission or automatic execution.",
+      "intended_learning_outcome": "Plan a user-controlled shortcut with a recognizable name and verify expansion.",
+      "prerequisites": [
+        "WF-M04"
+      ],
+      "documented_origin": [
+        "S01",
+        "S02",
+        "S04"
+      ],
+      "provenance_classification": "documented_historical_method_and_proposed_curriculum",
+      "representative_example": {
+        "type": "newly_authored_synthetic",
+        "text": "Shortcut DemoBrief inserts the illustrative macro from WF-M04."
+      },
+      "applicable_limitations": "Illustrative and untested; no guarantee of model compliance, tool access, installed capabilities, instructional effectiveness or occupational credential. Only authorized, synthetic inputs; review learner data before any export.",
+      "proposed_instructional_exercise": "Create a draft shortcut/export record, preview expansion and test collision handling.",
+      "proposed_evaluation_criteria": "Exact expansion, unique shortcut, editable preview; no OS changes or credentials requested by lesson.",
+      "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
+      "version": "0.0.1-genesis",
+      "qualification_status": "proposed_not_implemented"
+    },
+    {
+      "id": "WF-M06",
+      "technique_name": "Activation conventions and reusable behavioral configurations",
+      "level": 3,
+      "definition": "Use a label plus expanded instructions and declared version to request a reusable behavior.",
+      "intended_learning_outcome": "Distinguish an activation label from its actual expanded procedure and tool capability.",
+      "prerequisites": [
+        "WF-M04"
+      ],
+      "documented_origin": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "provenance_classification": "documented_historical_method_and_proposed_curriculum",
+      "representative_example": {
+        "type": "newly_authored_synthetic",
+        "text": "@@PracticeReview;InspectInputs;CompareCriteria;ReturnFindings"
+      },
+      "applicable_limitations": "Illustrative and untested; no guarantee of model compliance, tool access, installed capabilities, instructional effectiveness or occupational credential. Only authorized, synthetic inputs; review learner data before any export.",
+      "proposed_instructional_exercise": "Evaluate two activation examples, one missing its definition.",
+      "proposed_evaluation_criteria": "Select known definition/version; reject undefined activation; never imply that text installed tools or expanded rights.",
+      "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
+      "version": "0.0.1-genesis",
+      "qualification_status": "proposed_not_implemented"
+    },
+    {
+      "id": "WF-M07",
+      "technique_name": "Prompt chaining and recursive refinement",
+      "level": 2,
+      "definition": "Feed a reviewed result into a specifically bounded next task rather than recursively executing unchecked output.",
+      "intended_learning_outcome": "Stage draft, review, targeted revision and acceptance.",
+      "prerequisites": [
+        "WF-M02",
+        "WF-M03"
+      ],
+      "documented_origin": [
+        "S02",
+        "S05"
+      ],
+      "provenance_classification": "public_architecture_and_proposed_curriculum",
+      "representative_example": {
+        "type": "newly_authored_synthetic",
+        "text": "Draft a fictional customer FAQ, critique unsupported statements, revise only flagged items."
+      },
+      "applicable_limitations": "Illustrative and untested; no guarantee of model compliance, tool access, installed capabilities, instructional effectiveness or occupational credential. Only authorized, synthetic inputs; review learner data before any export.",
+      "proposed_instructional_exercise": "Repair a response while retaining an earlier accepted sentence.",
+      "proposed_evaluation_criteria": "Trace draft→critique→revision; retain approved content and constraints; stop on ambiguity.",
+      "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
+      "version": "0.0.1-genesis",
+      "qualification_status": "proposed_not_implemented"
+    },
+    {
+      "id": "WF-M08",
+      "technique_name": "Linguistic forensics and premise preservation",
+      "level": 4,
+      "definition": "Distinguish exact source claims from interpretation, disagreement and unsupported substitution.",
+      "intended_learning_outcome": "Detect whether an answer switches a premise or changes completion status.",
+      "prerequisites": [
+        "WF-M03",
+        "WF-M07"
+      ],
+      "documented_origin": [
+        "S01",
+        "S02",
+        "S04"
+      ],
+      "provenance_classification": "documented_historical_method_and_proposed_curriculum",
+      "representative_example": {
+        "type": "newly_authored_synthetic",
+        "text": "A mock report says 'draft prepared'; a summary says 'published'."
+      },
+      "applicable_limitations": "Illustrative and untested; no guarantee of model compliance, tool access, installed capabilities, instructional effectiveness or occupational credential. Only authorized, synthetic inputs; review learner data before any export.",
+      "proposed_instructional_exercise": "Flag the altered claim and reconstruct a faithful result.",
+      "proposed_evaluation_criteria": "Identify changed premise and status; retain original uncertainty; no inferred action.",
+      "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
+      "version": "0.0.1-genesis",
+      "qualification_status": "proposed_not_implemented"
+    },
+    {
+      "id": "WF-M09",
+      "technique_name": "Simulated multidisciplinary councils",
+      "level": 4,
+      "definition": "Apply distinct analytical perspectives to a single problem; simulated voices are not endorsements or independent reviewers.",
+      "intended_learning_outcome": "Compare competing lenses before a defensible recommendation.",
+      "prerequisites": [
+        "WF-M07"
+      ],
+      "documented_origin": [
+        "S02",
+        "S04",
+        "S05"
+      ],
+      "provenance_classification": "public_architecture_and_proposed_curriculum",
+      "representative_example": {
+        "type": "newly_authored_synthetic",
+        "text": "Fictional operations lead, accessibility reviewer and finance reviewer discuss a checklist."
+      },
+      "applicable_limitations": "Illustrative and untested; no guarantee of model compliance, tool access, installed capabilities, instructional effectiveness or occupational credential. Only authorized, synthetic inputs; review learner data before any export.",
+      "proposed_instructional_exercise": "Ask each fictional role to propose one risk, disagreement and evidentiary condition.",
+      "proposed_evaluation_criteria": "Separate facts/inferences/simulation; material dissent retained; no invented real participation.",
+      "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
+      "version": "0.0.1-genesis",
+      "qualification_status": "proposed_not_implemented"
+    },
+    {
+      "id": "WF-M10",
+      "technique_name": "Adversarial scrimmage and red-team evaluation",
+      "level": 4,
+      "definition": "Test claims with counterexamples, invalid inputs and contrary perspectives without attacking real systems.",
+      "intended_learning_outcome": "Find a counterexample to an overbroad automation claim.",
+      "prerequisites": [
+        "WF-M08",
+        "WF-M09"
+      ],
+      "documented_origin": [
+        "S02",
+        "S04",
+        "S09"
+      ],
+      "provenance_classification": "public_architecture_and_proposed_curriculum",
+      "representative_example": {
+        "type": "newly_authored_synthetic",
+        "text": "A fictional workflow claims every order is reconciled; include duplicate and missing identifiers."
+      },
+      "applicable_limitations": "Illustrative and untested; no guarantee of model compliance, tool access, installed capabilities, instructional effectiveness or occupational credential. Only authorized, synthetic inputs; review learner data before any export.",
+      "proposed_instructional_exercise": "Design positive and negative review cases.",
+      "proposed_evaluation_criteria": "Predefine expected outcomes; show failure; do not hide limitations or infer general correctness.",
+      "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
+      "version": "0.0.1-genesis",
+      "qualification_status": "proposed_not_implemented"
+    },
+    {
+      "id": "WF-M11",
+      "technique_name": "Interactive configuration systems",
+      "level": 5,
+      "definition": "Gather goal, parameters, defaults and overrides in an editable intermediate configuration before any execution.",
+      "intended_learning_outcome": "Turn a request into a reviewable parameter set.",
+      "prerequisites": [
+        "WF-M02",
+        "WF-M07"
+      ],
+      "documented_origin": [
+        "S02",
+        "S03"
+      ],
+      "provenance_classification": "documented_historical_method_and_proposed_curriculum",
+      "representative_example": {
+        "type": "newly_authored_synthetic",
+        "text": "Fictional briefing config: audience, tone, length, prohibited actions."
+      },
+      "applicable_limitations": "Illustrative and untested; no guarantee of model compliance, tool access, installed capabilities, instructional effectiveness or occupational credential. Only authorized, synthetic inputs; review learner data before any export.",
+      "proposed_instructional_exercise": "Choose defaults, override one, and preview a revised configuration.",
+      "proposed_evaluation_criteria": "Defaults labeled, missing values surfaced, override precedence correct, no execution on preview.",
+      "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
+      "version": "0.0.1-genesis",
+      "qualification_status": "proposed_not_implemented"
+    },
+    {
+      "id": "WF-M12",
+      "technique_name": "YAML and structured instruction compilation",
+      "level": 5,
+      "definition": "Convert accepted settings into a machine-readable, versioned instruction contract with validation.",
+      "intended_learning_outcome": "Compile structured instructions and identify malformed or unauthorized fields.",
+      "prerequisites": [
+        "WF-M11",
+        "WF-M04"
+      ],
+      "documented_origin": [
+        "S02",
+        "S03",
+        "S12"
+      ],
+      "provenance_classification": "documented_historical_method_and_proposed_curriculum",
+      "representative_example": {
+        "type": "newly_authored_synthetic",
+        "text": "Synthetic YAML with objective, inputs, outputs, approval_required and exclusions."
+      },
+      "applicable_limitations": "Illustrative and untested; no guarantee of model compliance, tool access, installed capabilities, instructional effectiveness or occupational credential. Only authorized, synthetic inputs; review learner data before any export.",
+      "proposed_instructional_exercise": "Compare plain brief to compiled configuration and deliberately introduce an unknown field.",
+      "proposed_evaluation_criteria": "Valid syntax, complete schema, semantic equivalence; unknown field blocked; no automatic execution.",
+      "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
+      "version": "0.0.1-genesis",
+      "qualification_status": "proposed_not_implemented"
+    },
+    {
+      "id": "WF-M13",
+      "technique_name": "Work-order engineering",
+      "level": 5,
+      "definition": "Translate a reviewed design into scoped actions, prerequisites, gates and a reproducible acceptance receipt.",
+      "intended_learning_outcome": "Write a bounded execution order that distinguishes handoff from authorization.",
+      "prerequisites": [
+        "WF-M02",
+        "WF-M12"
+      ],
+      "documented_origin": [
+        "S02",
+        "S05"
+      ],
+      "provenance_classification": "public_architecture_and_proposed_curriculum",
+      "representative_example": {
+        "type": "newly_authored_synthetic",
+        "text": "Prepare a mock order to classify ten fictional records, not modify them."
+      },
+      "applicable_limitations": "Illustrative and untested; no guarantee of model compliance, tool access, installed capabilities, instructional effectiveness or occupational credential. Only authorized, synthetic inputs; review learner data before any export.",
+      "proposed_instructional_exercise": "Create objective, allowable actions, stop conditions, evidence and definition of done.",
+      "proposed_evaluation_criteria": "No scope creep; named authority; proposed vs actual clear; separate verification.",
+      "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
+      "version": "0.0.1-genesis",
+      "qualification_status": "proposed_not_implemented"
+    },
+    {
+      "id": "WF-M14",
+      "technique_name": "Agent specialization and delegation",
+      "level": 6,
+      "definition": "Assign distinct roles with explicit inputs, outputs and permissions, preserving human decision authority.",
+      "intended_learning_outcome": "Map an example task across research, execution and independent validation.",
+      "prerequisites": [
+        "WF-M13",
+        "WF-M09"
+      ],
+      "documented_origin": [
+        "S02",
+        "S05",
+        "S06"
+      ],
+      "provenance_classification": "public_architecture_and_proposed_curriculum",
+      "representative_example": {
+        "type": "newly_authored_synthetic",
+        "text": "Synthetic data review: research agent finds inputs, execution agent drafts, reviewer checks."
+      },
+      "applicable_limitations": "Illustrative and untested; no guarantee of model compliance, tool access, installed capabilities, instructional effectiveness or occupational credential. Only authorized, synthetic inputs; review learner data before any export.",
+      "proposed_instructional_exercise": "Create a handoff contract and deny an unauthorized action request.",
+      "proposed_evaluation_criteria": "No agent expands rights; task owner and handoff identified; reviewer independently evaluates evidence.",
+      "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
+      "version": "0.0.1-genesis",
+      "qualification_status": "proposed_not_implemented"
+    },
+    {
+      "id": "WF-M15",
+      "technique_name": "Persistent context and external knowledge systems",
+      "level": 6,
+      "definition": "Maintain versioned sources, structured state and evidence beyond one conversation.",
+      "intended_learning_outcome": "Build a small fictional memory register with freshness and source links.",
+      "prerequisites": [
+        "WF-M03",
+        "WF-M14"
+      ],
+      "documented_origin": [
+        "S01",
+        "S04",
+        "S05",
+        "S06"
+      ],
+      "provenance_classification": "documented_historical_method_and_proposed_curriculum",
+      "representative_example": {
+        "type": "newly_authored_synthetic",
+        "text": "Versioned guide, decisions, receipt and unresolved questions stored as a local record."
+      },
+      "applicable_limitations": "Illustrative and untested; no guarantee of model compliance, tool access, installed capabilities, instructional effectiveness or occupational credential. Only authorized, synthetic inputs; review learner data before any export.",
+      "proposed_instructional_exercise": "Recover context from a fresh session and reject a stale or conflicting capsule.",
+      "proposed_evaluation_criteria": "Sources tracked, controlling record identified, missing/conflicting fields explicit; no private material copied.",
+      "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
+      "version": "0.0.1-genesis",
+      "qualification_status": "proposed_not_implemented"
+    },
+    {
+      "id": "WF-M16",
+      "technique_name": "BLACKBOX reporting and independent verification",
+      "level": 7,
+      "definition": "Record exact artifact identity, executed checks, observed result, limits and recovery; independently inspect outputs.",
+      "intended_learning_outcome": "Distinguish intended, attempted, passed and blocked operations.",
+      "prerequisites": [
+        "WF-M13",
+        "WF-M14",
+        "WF-M15"
+      ],
+      "documented_origin": [
+        "S01",
+        "S05",
+        "S09",
+        "S10"
+      ],
+      "provenance_classification": "documented_historical_method_and_proposed_curriculum",
+      "representative_example": {
+        "type": "newly_authored_synthetic",
+        "text": "A synthetic release with expected file A and missing file B."
+      },
+      "applicable_limitations": "Illustrative and untested; no guarantee of model compliance, tool access, installed capabilities, instructional effectiveness or occupational credential. Only authorized, synthetic inputs; review learner data before any export.",
+      "proposed_instructional_exercise": "Compare expected inventory against independently recovered files; report hash mismatch.",
+      "proposed_evaluation_criteria": "Receipt references actual bytes/tests, failures preserved, no self-certification or fabricated completion.",
+      "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
+      "version": "0.0.1-genesis",
+      "qualification_status": "proposed_not_implemented"
+    },
+    {
+      "id": "WF-M17",
+      "technique_name": "Intervention capture and regression prevention",
+      "level": 7,
+      "definition": "Translate an observed implementation deficiency into a reusable diagnostic and negative test.",
+      "intended_learning_outcome": "Create a versioned intervention with cause hypothesis and prevention control.",
+      "prerequisites": [
+        "WF-M10",
+        "WF-M16"
+      ],
+      "documented_origin": [
+        "S02",
+        "S09"
+      ],
+      "provenance_classification": "public_architecture_and_proposed_curriculum",
+      "representative_example": {
+        "type": "newly_authored_synthetic",
+        "text": "A fictional assistant omits an approved section in a revised report."
+      },
+      "applicable_limitations": "Illustrative and untested; no guarantee of model compliance, tool access, installed capabilities, instructional effectiveness or occupational credential. Only authorized, synthetic inputs; review learner data before any export.",
+      "proposed_instructional_exercise": "Capture the symptom, test expected preservation and reject a deliberately truncated report.",
+      "proposed_evaluation_criteria": "Observed symptom separated from hypothesis; fresh control detects loss; verified correction or open status.",
+      "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
+      "version": "0.0.1-genesis",
+      "qualification_status": "proposed_not_implemented"
+    },
+    {
+      "id": "WF-M18",
+      "technique_name": "Cumulative architectural inheritance",
+      "level": 7,
+      "definition": "Trace a reusable capability to canonical owner and prove it determines distinct consumers' outputs without silent replacement.",
+      "intended_learning_outcome": "Draft a two-consumer inheritance test and compare prior qualified behavior.",
+      "prerequisites": [
+        "WF-M14",
+        "WF-M16",
+        "WF-M17"
+      ],
+      "documented_origin": [
+        "S02",
+        "S09"
+      ],
+      "provenance_classification": "public_architecture_and_proposed_curriculum",
+      "representative_example": {
+        "type": "newly_authored_synthetic",
+        "text": "Two teaching surfaces consume the same synthetic validation component."
+      },
+      "applicable_limitations": "Illustrative and untested; no guarantee of model compliance, tool access, installed capabilities, instructional effectiveness or occupational credential. Only authorized, synthetic inputs; review learner data before any export.",
+      "proposed_instructional_exercise": "Plan pinned identity, fresh inputs, disconnected/substitute controls and retained behavior checks.",
+      "proposed_evaluation_criteria": "Both distinct consumers use same pinned mechanism, fresh observable outcomes, negative controls reject bypass; exceptions reviewed.",
+      "reuse_and_publication_permissions": "Original sanitized illustration published for inspection; no private historical payload, dependency licensing or additional redistributable rights granted.",
+      "version": "0.0.1-genesis",
+      "qualification_status": "proposed_not_implemented"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "work_order": "BRS-WORKFORGE-GENESIS-001",
+  "version": "v0.0.1-genesis",
+  "scope": "Prepublication manifest/acceptance record; live results returned separately after readback",
+  "status": "local_documentary_validation_passed_remote_readback_pending",
+  "expected_required_documents": 32,
+  "expected_tracked_files": 33,
+  "expected_methodology_domains": 18,
+  "expected_public_dependency_rows": 5,
+  "inventory": "verification/SHA256SUMS",
+  "inventory_exclusions": [
+    "verification/SHA256SUMS",
+    ".git metadata"
+  ],
+  "commit_sha": "Resolve from published Git commit and externally delivered verified receipt; no self-reference.",
+  "gates": {
+    "local_content": "Passed before publication: 32 required substantive documents, 9 JSON documents, all 18 registry IDs and prerequisites, 12 source records, 5 dependency rows, 57 relative links and 58 pinned public file references, private identifier scan; no code, weights, licenses or private source included.",
+    "publication": "Pending until observed actual remote",
+    "independent_readback": "Pending until fresh clone/hash comparison",
+    "rights": "Sanitized original documentation and public references only",
+    "application": "Not implemented; no inference or deployment",
+    "badges": "3/3 HTTPS endpoints returned HTTP 200 SVG, titles matched documentation-only labels."
+  },
+  "unresolved": [
+    "Historical exact original macro corpus not authorized for publication",
+    "Actual installed OS shortcuts unverified",
+    "Dependency rights for execution/distribution and comparative implementation tests deferred",
+    "No WorkForge runtime or educational qualification"
+  ]
+}

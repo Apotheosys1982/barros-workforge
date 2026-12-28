@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "date_local": "2026-12-27",
+  "sources": [
+    {
+      "id": "S01",
+      "classification": "direct_historical_document_inspected",
+      "label": "The WebMem Field Guide, final marketplace-polish edition",
+      "date": "2026-05-25",
+      "locator": "Sections 3–4, pages 5–7; sections 11–14, pages 16–19",
+      "summary": "Canonical synchronization prior to publication; human/agent views, versioned state, receipts and compact macro workflow triggers. The guide contains proposed product components as well as methodology; it does not prove every component was implemented.",
+      "public_boundary": "Sanitized paraphrase only; keep original in authorized custody; no document, original command expansion, private URI or source attachment published."
+    },
+    {
+      "id": "S02",
+      "classification": "operator_supplied_genesis_authority",
+      "label": "BRS-WORKFORGE-GENESIS-001, revision 1.0",
+      "date": "2026-12-27",
+      "locator": "Sections 2, 7–10, 12–14",
+      "summary": "Operator authorizes the eighteen-domain registry, proposed seven-level curriculum, authority hierarchy and inheritance requirements; no actual modules implemented.",
+      "public_boundary": "Only normalized product requirements and original illustrative teaching examples; no private conversation or raw work order."
+    },
+    {
+      "id": "S03",
+      "classification": "direct_historical_operator_message_inspected",
+      "label": "December 7–8 instruction compilation and PascalCase workflow",
+      "date": "2026-12-08",
+      "locator": "Operator discussion of macro to interactive configuration to YAML; saved project history",
+      "summary": "Operator explicitly described the reusable PascalCase macro, interactive configuration system and YAML hierarchy technique; original string and domain-specific material withheld.",
+      "public_boundary": "Sanitized historical description only."
+    },
+    {
+      "id": "S04",
+      "classification": "secondary_historical_reconstruction",
+      "label": "December 27 WorkForge strategy recovery",
+      "date": "2026-12-27",
+      "locator": "Methodology reconstruction reviewed alongside operator direction",
+      "summary": "Reports May WebMem, July Genes/Capsules/AI Operator Vault, November PascalCase and December activation/work-order chronology. Original July artifacts and exact November macro text not located in reviewed sources; chronology not treated as primary evidence.",
+      "public_boundary": "No raw private conversation, private IDs or original macro payloads; exact historical artifacts unresolved."
+    },
+    {
+      "id": "S05",
+      "classification": "public_pinned_predecessor",
+      "label": "BARROS Operating Architecture",
+      "url": "https://github.com/Apotheosys1982/barros-operating-architecture/blob/81d2e98dd1444d38d18aa25d0e69a2bc9088ac96/AGENTS.md",
+      "summary": "Human/agent roles, cumulative evaluation and verification boundaries.",
+      "public_boundary": "Link and paraphrase only."
+    },
+    {
+      "id": "S06",
+      "classification": "public_pinned_predecessor",
+      "label": "CognitionForge runtime domain contract",
+      "url": "https://github.com/Apotheosys1982/barros-cognitionforge/blob/5068c89ebdee0644fccf5943f37ee799e2a0405c/CONTRACT.md",
+      "summary": "Bounded proposals, domain-owned procedures, explicit context and validation.",
+      "public_boundary": "Link and paraphrase only; no dependency redistribution."
+    },
+    {
+      "id": "S07",
+      "classification": "public_pinned_predecessor",
+      "label": "Fieldnote local-AI release and dependency record",
+      "url": "https://github.com/Apotheosys1982/barros-fieldnote/blob/d8dd81c997fd30589abb190e07332902139aa741/RELEASE-NOTES.md",
+      "summary": "Guide-first access, explicit size disclosure, cache state, no automatic download.",
+      "public_boundary": "Link and paraphrase only."
+    },
+    {
+      "id": "S08",
+      "classification": "public_pinned_predecessor",
+      "label": "Surface design and interaction contract",
+      "url": "https://github.com/Apotheosys1982/barros-surface/blob/c4e3eefecc1052304eaa195ab325a23559a24651/ARCHITECTURE.md",
+      "summary": "Components, ownership boundaries and qualified UI baseline.",
+      "public_boundary": "Link and paraphrase only."
+    },
+    {
+      "id": "S09",
+      "classification": "public_pinned_predecessor",
+      "label": "EIL-134 cumulative inheritance and EIL-135 release controls",
+      "url": "https://github.com/Apotheosys1982/barros-intervention-ledger/blob/b9428d80c25518cc5af705d0434f9346e286243e/skills/eil-architectural-inheritance/SKILL.md",
+      "summary": "Canonical capability owner, two independent consumers, unseen inputs, actual runtime participation, substitution/negative checks, fresh evidence, retained delivery.",
+      "public_boundary": "Link and paraphrase only."
+    },
+    {
+      "id": "S10",
+      "classification": "public_pinned_predecessor",
+      "label": "Operating Architecture documentary receipt",
+      "url": "https://github.com/Apotheosys1982/barros-operating-architecture/blob/81d2e98dd1444d38d18aa25d0e69a2bc9088ac96/BLACKBOX.json",
+      "summary": "Source inventory, boundaries and separate independent qualification.",
+      "public_boundary": "Link and paraphrase only."
+    },
+    {
+      "id": "S11",
+      "classification": "direct_historical_operator_message_recovered_by_research",
+      "label": "December 15 CareerForge reusable macro",
+      "date": "2026-12-15",
+      "locator": "Operator prompt-restoration example",
+      "summary": "A reusable recipe restored prior instructions but carried a fixed version that later became stale. Teaches source revision verification, not perfect macros. No native shortcut installation proved.",
+      "public_boundary": "Sanitized paraphrase only; private chat and original payload remain withheld."
+    },
+    {
+      "id": "S12",
+      "classification": "direct_historical_operator_message_recovered_by_research",
+      "label": "December 19 YAML-style hierarchy request",
+      "date": "2026-12-19",
+      "locator": "Operator clarification of human-readable hierarchy versus production YAML",
+      "summary": "Operator distinguished readable outline from executable structured configuration. Separate semantic clarity and machine validation.",
+      "public_boundary": "Sanitized paraphrase only; no original prompt or private links."
+    }
+  ],
+  "unresolved": [
+    "Exact July Genes and Capsules materials and complete AI Operator Vault registry not recovered from primary artifacts in Genesis; contemporary guide mentions AI Operator Vault as a configuration example, not registry qualification.",
+    "Exact November PascalCase historical macro payload and first-use chronology remain unresolved.",
+    "Actual Apple text replacement installation, device shortcut behavior and efficacy are unverified; document technique only.",
+    "Full historical macro/skill corpus and individual reuse permissions remain pending. No original private payload published."
+  ],
+  "publication_rule": "Only sanitized provenance labels and allowed public links. Original historical private materials remain in authorized custody."
+}

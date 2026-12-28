@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "status": "predecessor documentary findings; not WorkForge benchmark",
+  "comparison_protocol": {
+    "same_environment": true,
+    "fresh_input": true,
+    "independent_expected_outcome": true,
+    "negative_controls": true,
+    "thresholds": "deferred until matched tests; any unverified baseline explicit"
+  },
+  "baseline_records": [
+    {
+      "id": "BL-OA",
+      "source": "https://github.com/Apotheosys1982/barros-operating-architecture/blob/81d2e98dd1444d38d18aa25d0e69a2bc9088ac96/BLACKBOX.json",
+      "observed_report": "Genesis documentation, 24 pre-Genesis public repositories, 16 preliminary competency records and 12 inspected receipts; no portfolio requalification.",
+      "required_workforge": "Sanitized registry, exact inventory, independent recovery, honest implementation status."
+    },
+    {
+      "id": "BL-CF",
+      "source": "https://github.com/Apotheosys1982/barros-cognitionforge/blob/5068c89ebdee0644fccf5943f37ee799e2a0405c/BLACKBOX.md",
+      "observed_report": "rc.10 reported 43/43 Node tests, 500 inventory checks; prior comparison uses replay.",
+      "required_workforge": "Pin authorized runtime; two consumers, permitted proposals, validated responses, context, cancellation, disabled-model path; no replacement or stale proof."
+    },
+    {
+      "id": "BL-FN",
+      "source": "https://github.com/Apotheosys1982/barros-fieldnote/blob/d8dd81c997fd30589abb190e07332902139aa741/BLACKBOX.md",
+      "observed_report": "rc.20 release source 2ce3bf18ab050c8954499cb89658e09f578551b8; local suite and fresh Chrome/WebKit consent/host checks reported; 48 served application files inspected; positive worker/storage cases simulated; no physical phone or new inference.",
+      "required_workforge": "No unsolicited download, informed grant, corrupted or evicted cache, cancel/remove, recovery; model-free lesson. Compare actual hardware separately."
+    },
+    {
+      "id": "BL-SF",
+      "source": "https://github.com/Apotheosys1982/barros-surface/blob/c4e3eefecc1052304eaa195ab325a23559a24651/BLACKBOX.md",
+      "observed_report": "v0.1.0 tests 320, 360, 390, 650, 768, 1024, 1081, 1440 CSS px; 9 specified contrast pairs each theme, minima 5.50 and 6.93; synthetic gallery; physical iPhone and screen-reader not qualified.",
+      "required_workforge": "Same applicable responsive/focus/contrast controls, actual beginner task and separate physical and assistive tech checks."
+    },
+    {
+      "id": "BL-EIL",
+      "source": "https://github.com/Apotheosys1982/barros-intervention-ledger/blob/b9428d80c25518cc5af705d0434f9346e286243e/RELEASE-NOTES.md",
+      "observed_report": "v1.4.0 134 records and two fixture consumers, substitution/discarded output/stale proof rejected; v1.4.1 135 records, 31 procedures/skills, 28 standards, 51 lineage links, release positive + 13 rejection controls.",
+      "required_workforge": "Actual participation of one pinned owner across two distinct consumers, unseen inputs, retained delivery and negative control rejection."
+    }
+  ],
+  "unavailable": [
+    "WorkForge runtime/performance, real learner outcomes, live inference and physical device tests not yet performed",
+    "Complete dependency licenses and exact release package/integration permissions require subsequent owner review",
+    "Predecessor tests not independently replayed by TERMINUS under Genesis"
+  ]
+}
