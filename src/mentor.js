@@ -81,6 +81,11 @@ const run = executive({
             'Write your own brief for the changed case. ' +
               findArticle(task.lesson).oracle,
         }
+      // Exact learner quantities take precedence over authored sample outputs.
+      if (!task.app && /[0-9]/.test(q) && !/exact prompt/i.test(q)) {
+        const observed = reconciliation(q,task.prior)
+        if (observed) return {text:observed,blocked:true}
+      }
       if (task.reader && task.brief) return { text: task.brief }
       if (task.reader) return { text: task.guidance.text }
       const { app, snapshot } = task

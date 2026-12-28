@@ -143,3 +143,10 @@ test('Short, sourced explanations and changed questions stay in scope', async ()
     assert.ok(next.text.includes(a.oracle), a.id)
   }
 })
+test('A changed record outranks the authored example and a compound question keeps the boundary',async()=>{
+ const first=await answer('We expected 48 badges but received 53 badges. What difference should I investigate?', 'WF-M01',[],false,null,null,'chat')
+ assert.match(first.text,/Hold 5 badges/)
+ assert.match((await answer('Actually 48 badges arrived.','WF-M01',[first],false,null,null,'chat')).text,/Counts match/)
+ const mixed=await answer('Explain net vs gross and fixture checks','WF-M13',[],false,null,null,'workshop-2-4-transfer')
+ assert.match(mixed.text,/absolute values.*unassessed/)
+})

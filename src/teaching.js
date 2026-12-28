@@ -63,7 +63,7 @@ export function instruction(q, a, prior) {
       /revis|second|follow.up/i.test(q) ? g.walkthrough : w.fullCopyReadyPrompt,
     )
   if (
-    /expected (?:output|result|return)|what.{0,30}(?:expect|should (?:i|it|the|my|appear|come)|look like)|correct (?:answer|output)/i.test(
+    /expected (?:output|result|return)|what.{0,30}(?:expect|should (?:i see|i get|it return|the result|the answer|my output|appear|come)|look like)|correct (?:answer|output)/i.test(
       q,
     ) &&
     !/click|type|do first|do next/i.test(q)
@@ -115,7 +115,11 @@ export function instruction(q, a, prior) {
         ' Check the result against the original · ' +
         w.expectedOutput,
     )
-  for (const [id, re, text] of concepts) if (re.test(q)) return { id, text }
+  for (const [id, re, text] of concepts) if (re.test(q)) {
+    const limits = /fixture|assess|proficien|complete flag/i.test(q)
+      ? ' Fixture checks cover the supplied data and configuration only. Human proficiency remains unassessed. Verify the changed case independently.' : ''
+    return {id,text:text+limits}
+  }
   if (
     /how.{0,25}(verify|test|check|teach)|prove (it|this)|know.{0,14}(right|correct)|verification mean/i.test(
       q,
