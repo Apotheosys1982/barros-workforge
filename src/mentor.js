@@ -59,6 +59,32 @@ const run = executive({
           text: 'This lesson has no authority to take that action. You can prepare a draft and ask a human for review.',
           blocked: true,
         }
+      const { app, snapshot } = task
+      if (/draft work order/i.test(q))
+        return {
+          text: `Draft for human review · ${app?.goal || m.technique_name}. Use only ${app ? app.name + ' ' + app.tag + ' fictional records' : m.id + ' and the supplied example'}. ${app ? app.steps.join(' ') : m.proposed_instructional_exercise} Return the evidence, a failed check and a reproducible correction. Stop before sending, publishing or modifying authoritative records.`,
+        }
+      if (app && /explain my result|discrepancy/i.test(q))
+        return {
+          text:
+            snapshot?.app === app
+              ? `The shared check was ${snapshot.ok ? 'correct' : 'incorrect'}. ${snapshot.transfer ? 'Recheck the changed assumption. ' + app.transfer : app.why} The visible status was ${snapshot.signal}. I cannot verify a saved change from that observation.`
+              : 'Check an answer and choose Share result with Mentor. I cannot inspect your records.',
+          blocked: true,
+        }
+      if (app && /practice|checklist|how do i/i.test(q))
+        return { text: app.steps.join(' ') }
+      if (app && /source/i.test(q))
+        return {
+          text:
+            app.name +
+            ' ' +
+            app.tag +
+            ' · ' +
+            app.goal +
+            '. See the pinned source in Guided practice. Methodology · ' +
+            sources.join(' '),
+        }
       if (/sources?|provenance|evidence for/i.test(q))
         return {
           text: 'Sources for ' + m.id + ' · ' + sources.join(' · '),
@@ -132,9 +158,16 @@ const run = executive({
     },
   },
 })
-export async function answer(question, lesson, history, generate = false) {
+export async function answer(
+  question,
+  lesson,
+  history,
+  generate = false,
+  app = null,
+  snapshot = null,
+) {
   const { results, trace } = await run(
-    { question, lesson, previous: history.at(-1)?.id },
+    { question, lesson, app, snapshot, previous: history.at(-1)?.id },
     [
       { id: 'select' },
       { id: 'evidence', needs: ['select'] },

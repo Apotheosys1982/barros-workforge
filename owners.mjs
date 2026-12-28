@@ -73,12 +73,89 @@ fs.writeFileSync(
     .join('\n\n'),
 )
 for (const file of fs.readdirSync('brand')) {
-  if (/\.png$|^manifest\.webmanifest$|^_headers$/.test(file)) fs.copyFileSync('brand/'+file, 'public/'+file)
+  if (/\.png$|^manifest\.webmanifest$|^_headers$/.test(file))
+    fs.copyFileSync('brand/' + file, 'public/' + file)
 }
 const version = JSON.parse(fs.readFileSync('package.json')).version
-fs.writeFileSync('public/version.json',JSON.stringify({
-  product:'BARROS WorkForge', version, status:'public preview',
-  source:'https://github.com/Apotheosys1982/barros-workforge/releases/tag/v'+version
-},null,2))
+fs.writeFileSync(
+  'public/version.json',
+  JSON.stringify(
+    {
+      product: 'BARROS WorkForge',
+      version,
+      status: 'evaluation candidate',
+      source:
+        'https://github.com/Apotheosys1982/barros-workforge/tree/engineering/playground-004',
+    },
+    null,
+    2,
+  ),
+)
 // Embed the same reviewed board renderer in self-contained learner files.
-await build({entryPoints:['src/standalone.js'], bundle:true, format:'iife', outfile:'src/board.local', minify:true})
+await build({
+  entryPoints: ['src/standalone.js'],
+  bundle: true,
+  format: 'iife',
+  outfile: 'src/board.local',
+  minify: true,
+})
+
+// Scope the pinned Fieldnote drawing and conversation rules to this workspace.
+const source = (file) => fs.readFileSync(owners + 'fieldnote/' + file, 'utf8')
+const art = source('src/landscape.js')
+assert(art.includes("document.querySelector('canvas')"))
+fs.writeFileSync(
+  'src/fieldnote.local.js',
+  'export function landscape(canvas){\n' +
+    art.replace("document.querySelector('canvas')", 'canvas') +
+    '\n}',
+)
+const rules = source('static/style.css').split('\n')
+function scope(lines) {
+  return lines
+    .map((i) =>
+      rules[i - 1].replace(
+        /([^{}]+){/g,
+        (_, selectors) =>
+          selectors
+            .split(',')
+            .map((s) => '.conversation ' + s.trim())
+            .join(',') + '{',
+      ),
+    )
+    .join('\n')
+}
+fs.writeFileSync(
+  'src/fieldnote.local.css',
+  scope([
+    24, 25, 29, 30, 31, 32, 33, 34, 35, 37, 38, 39, 41, 42, 58, 59, 60, 76, 77,
+    78, 79,
+  ]) +
+    '\n@media(max-width:760px){' +
+    scope([66, 68, 69, 70, 71, 72]) +
+    '}',
+)
+
+// Fieldnote rc.20 owns the timing, grapheme segmentation, motion preference,
+// scroll following, skip/abort and thinking lights. No owner code in Git.
+const field = source('src/app.js')
+function section(first, after) {
+  const i = field.indexOf(first),
+    j = field.indexOf(after, i + 1)
+  assert(i >= 0 && j > i, 'Fieldnote renderer contract changed')
+  return field.slice(i, j)
+}
+fs.appendFileSync(
+  'src/fieldnote.local.js',
+  `
+export function fieldConversation(log,input,$){
+ ${section('function scrollLog()', 'function entry(')}
+ ${section('function visibleText(', 'function display(')}
+ function thinking(current){
+ ${section("const wait=document.createElement('bdi')", 'const run=job=')}
+ return ()=>clearInterval(blink)
+ }
+ return {thinking,reveal}
+}
+`,
+)

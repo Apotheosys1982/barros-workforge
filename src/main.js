@@ -7,6 +7,10 @@ import '@fontsource-variable/dm-sans/index.css'
 import '@fontsource/newsreader/latin-400.css'
 import '@fontsource/newsreader/latin-400-italic.css'
 import './style.css'
+import './fieldnote.local.css'
+import './workspace.css'
+import { landscape, fieldConversation } from './fieldnote.local.js'
+import { gallery, lab, launch, relatedLab, activeApp } from './playground.js'
 import { academy, isAcademy, academyTopic, academyHint } from './academy.js'
 import {
   createIcons,
@@ -131,12 +135,15 @@ const nav = () =>
     ['practice', 'Prompt Lab'],
     ['studios', 'Studios'],
     ['academy', 'Academy'],
+    ['playground', 'Playground'],
+    ['chat', 'Chat'],
   ]
     .map(([id, title]) =>
       link(
         id,
         title,
         route() === id ||
+          (id === 'playground' && activeApp(route())) ||
           (id === 'academy' && (isAcademy(route()) || isWorkshop(route()))) ||
           (id === 'studios' && Object.hasOwn(spaces, route())) ||
           (id === 'library' && method(route())) ||
@@ -155,7 +162,7 @@ function shell() {
  <button aria-label="WorkForge Mentor" class="guide" data-act="guide">${icon('compass')}<span>Mentor</span></button>
  <button class="mobile" aria-label="Menu" data-act="menu">${icon('menu')}</button></div></div>`
   $('footer').innerHTML =
-    `<div class="wrap"><span>BARROS &nbsp; / &nbsp; WorkForge · Preview 4.1</span><a href="https://github.com/Apotheosys1982/barros-workforge/releases/tag/v0.1.0-preview.4.1">Source &amp; release notes</a><a href="/notices.txt">Notices</a><button data-act="settings">${icon('settings-2')} Progress &amp; storage</button><button data-act="ai">Local AI · ${esc(state.phase)}</button></div><p role="status" id="notice">${storageError ? 'Storage unavailable. Check progress settings.' : ''}</p>`
+    `<div class="wrap"><span>BARROS &nbsp; / &nbsp; WorkForge · Preview 5 candidate</span><a href="https://github.com/Apotheosys1982/barros-workforge/releases/tag/v0.1.0-preview.4.1">Preview 4.1 baseline</a><a href="/notices.txt">Notices</a><button data-act="settings">${icon('settings-2')} Progress &amp; storage</button><button data-act="ai">Local AI · ${esc(state.phase)}</button></div><p role="status" id="notice">${storageError ? 'Storage unavailable. Check progress settings.' : ''}</p>`
 }
 const picks = [
   [
@@ -254,8 +261,8 @@ function note(m) {
      return `<p><b>${id} · ${s.url ? `<a href="${s.url}" rel="noreferrer">${esc(s.label)}</a>` : esc(s.label)}</b><br>${esc(s.summary)}</p>`
    })
    .join('')}<p>${esc(m.applicable_limitations)}</p></details>
- ${m.applied_pathways?.includes('WF-EXEC-01')?link('executive','Practice in Executive Operations Studio','primary'):''}
- <h2>Related techniques</h2>${related.map((x) => link(x.id, esc(x.technique_name) + icon('arrow-right'), 'entry')).join('')}</article>`
+ ${m.applied_pathways?.includes('WF-EXEC-01') ? link('executive', 'Practice in Executive Operations Studio', 'primary') : ''}
+ ${relatedLab(m.id)}<h2>Related techniques</h2>${related.map((x) => link(x.id, esc(x.technique_name) + icon('arrow-right'), 'entry')).join('')}</article>`
 }
 const six = [
   [
@@ -401,7 +408,29 @@ function settings() {
  <button data-act="delete">Clear all progress</button>`,
   )
 }
+let turn
+function interrupt() {
+  epoch++
+  turn?.controller.abort()
+  turn = null
+  if (asking && state.phase === 'Generating') stop()
+  asking = false
+}
+let releaseLab,
+  snapshot,
+  chatLesson = 'WF-M01',
+  transient = [],
+  lastRoute
 function render() {
+  if (asking) interrupt()
+  releaseLab?.()
+  releaseLab = null
+  snapshot = null
+  transient = []
+  if (lastRoute && lastRoute !== 'chat' && !activeApp(lastRoute))
+    chatLesson = method(lastRoute)?.id || chatLesson
+  lastRoute = route()
+
   modal.close()
   modal.className = ''
   const r = route(),
@@ -411,25 +440,48 @@ function render() {
     data.last = r
     if (remember) save()
   }
+  document.body.classList.toggle('chatMode', r === 'chat')
   shell()
-  main.innerHTML = isWorkshop(r)
-    ? workshop(r)
-    : isAcademy(r)
-      ? academy(r)
-      : r === 'studios' || Object.hasOwn(spaces, r)
-        ? studio()
-        : m
-          ? note(m)
-          : isLesson
-            ? lesson(r)
-            : r === 'library'
-              ? library()
-              : home()
+  const app = activeApp(r)
+  main.innerHTML = app
+    ? lab(app)
+    : r === 'playground'
+      ? gallery()
+      : r === 'chat'
+        ? '<section class="wrap chatpage"></section>'
+        : isWorkshop(r)
+          ? workshop(r)
+          : isAcademy(r)
+            ? academy(r)
+            : r === 'studios' || Object.hasOwn(spaces, r)
+              ? studio()
+              : m
+                ? note(m)
+                : isLesson
+                  ? lesson(r)
+                  : r === 'library'
+                    ? library()
+                    : home()
   document.title =
     (main.querySelector('h1')?.innerText || 'Home').replace('\n', ' ') +
     ' · WorkForge'
   document.querySelectorAll('canvas').forEach((c) => draw(c, +c.dataset.art))
   if (r === 'library') results()
+  if (app)
+    releaseLab = launch(app, (receipt) => {
+      snapshot = receipt
+      transient = []
+      guide()
+    })
+  if (r === 'chat') guide()
+  else if (
+    m ||
+    isLesson ||
+    isWorkshop(r) ||
+    isAcademy(r) ||
+    Object.hasOwn(spaces, r)
+  )
+    chatLesson = focusId()
   afterCourse()
   mounted()
   icons()
@@ -486,7 +538,10 @@ document.addEventListener('click', (e) => {
       nav() +
         '<button data-act="ai">Local AI</button><button data-act="settings">Progress & storage</button>',
     )
-  if (action === 'guide') guide()
+  if (action === 'guide') {
+    if (route() === 'chat') $('#mentor textarea')?.focus()
+    else guide()
+  }
   if (action === 'search') search()
   if (action === 'settings') settings()
   if (action === 'save') {
@@ -528,7 +583,6 @@ document.addEventListener('click', (e) => {
   }
 })
 window.addEventListener('hashchange', render)
-render()
 
 import {
   state,
@@ -540,6 +594,15 @@ import {
 } from './intelligence.js'
 const mb = (n) => (n / 1e6).toFixed(1) + ' MB'
 function refreshAI() {
+  if ($('#chatModel')) {
+    $('#chatModel').textContent =
+      state.phase === 'Off'
+        ? 'Study guide'
+        : state.phase === 'Ready'
+          ? 'Local AI ready'
+          : state.phase
+    $('#localOption').hidden = state.phase !== 'Ready'
+  }
   const status = $('#model-status')
   if (route() === 'compare' && $('#launch-live'))
     $('#launch-live').hidden = !['Ready', 'Generating'].includes(state.phase)
@@ -621,10 +684,13 @@ refreshAI()
 
 import { answer } from './mentor.js'
 const chatKey = 'workforge:mentor:' + registry.version
-let chats = {},
+const archiveKey = chatKey + ':archive'
+let archived = [],
+  chats = {},
   keepChat = false,
   epoch = 0,
-  asking = false
+  asking = false,
+  pendingText = ''
 try {
   const raw = JSON.parse(localStorage.getItem(chatKey))
   if (
@@ -644,39 +710,69 @@ try {
   ) {
     chats = raw
     keepChat = true
+    const older = JSON.parse(localStorage.getItem(archiveKey) || '[]')
+    if (Array.isArray(older))
+      archived = older
+        .filter(
+          (o) =>
+            o &&
+            method(o.id) &&
+            Array.isArray(o.list) &&
+            o.list.length > 0 &&
+            o.list.length <= 24 &&
+            o.list.every(
+              (x) =>
+                x &&
+                method(x.id) &&
+                typeof x.question === 'string' &&
+                typeof x.text === 'string',
+            ),
+        )
+        .slice(0, 20)
   }
 } catch {}
 function persistChat() {
   try {
-    if (keepChat) localStorage.setItem(chatKey, JSON.stringify(chats))
-    else localStorage.removeItem(chatKey)
+    if (keepChat) {
+      localStorage.setItem(chatKey, JSON.stringify(chats))
+      localStorage.setItem(archiveKey, JSON.stringify(archived))
+    } else {
+      localStorage.removeItem(chatKey)
+      localStorage.removeItem(archiveKey)
+    }
   } catch {
     keepChat = false
     alert('Conversation storage unavailable. Check browser storage settings.')
   }
 }
 function clearChat() {
-  epoch++
+  interrupt()
   chats = {}
+  archived = []
   keepChat = false
   persistChat()
 }
 const focusId = () =>
-  isWorkshop(route())
-    ? currentTopic()
-    : isAcademy(route())
-      ? academyTopic()
-      : Object.hasOwn(spaces, route())
-        ? studioId()
-        : method(route())?.id ||
-          (['practice', 'build'].includes(route()) ? 'WF-M02' : 'WF-M01')
+  route() === 'chat'
+    ? chatLesson
+    : activeApp(route())?.lesson ||
+      (isWorkshop(route())
+        ? currentTopic()
+        : isAcademy(route())
+          ? academyTopic()
+          : Object.hasOwn(spaces, route())
+            ? studioId()
+            : method(route())?.id ||
+              (['practice', 'build'].includes(route()) ? 'WF-M02' : 'WF-M01'))
 function guide() {
   const id = focusId(),
     m = method(id),
-    thread = chats[id] || []
-  panel(
-    'WorkForge Mentor',
-    `${isAcademy(route()) ? `<p>${esc(academyHint())}</p>` : ''}<small>Current lesson · ${m.id}</small><h3>${esc(m.technique_name)}</h3>
+    app = activeApp(route()),
+    full = route() === 'chat',
+    thread = app ? transient : chats[id] || []
+  const body = full
+    ? ''
+    : `${app ? `<h3>${app.name} · ${app.goal}</h3><p>${snapshot ? 'Shared exercise result · ' + snapshot.signal + ' · ' + (snapshot.ok ? 'correct answer' : 'revise answer') : 'Guide only · no record access'}</p>` : ''}${isAcademy(route()) ? `<p>${esc(academyHint())}</p>` : ''}<small>Current lesson · ${m.id}</small><h3>${esc(m.technique_name)}</h3>
  <p>${esc(m.definition)}</p>${link(id, 'Open lesson and sources ' + icon('arrow-right'), 'textlink')}
  <div role="log">${thread
    .map(
@@ -685,13 +781,89 @@ function guide() {
  ${t.generated ? `<div class="generated"><b>Local interpretation · unverified</b><p>${esc(t.generated)}</p></div>` : ''}`,
    )
    .join('')}</div>
- <div class="actions suggest">${['Show an example', 'Worked case', 'Change one assumption', 'Suggest an exercise', 'Sources', 'Return to lesson'].map((q) => `<button data-suggest="${q}">${q}</button>`).join('')}</div>
+ <div class="actions suggest">${(app ? ['Practice checklist', 'Explain my result', 'Draft work order', 'Sources'] : ['Show an example', 'Worked case', 'Change one assumption', 'Suggest an exercise', 'Sources', 'Return to lesson', 'Draft work order']).map((q) => `<button data-suggest="${q}">${q}</button>`).join('')}</div>
  <form id="mentor"><label>Ask about this technique<textarea name="question" required maxlength="350" placeholder="What should I pay attention to?"></textarea></label>
  ${state.phase === 'Ready' ? '<label><input type="checkbox" name="model">Also generate a local explanation</label>' : '<small>Model off · Guided answers from the library</small>'}
  <div class="actions"><button class="primary" ${asking ? 'disabled' : ''}>${asking ? 'Working…' : 'Ask Mentor'}</button><button type="button" data-act="ai">Local AI</button>
  ${asking ? '<button type="button" data-chat="cancel">Cancel</button>' : ''}</div></form>
- <label><input type="checkbox" id="keep" ${keepChat ? 'checked' : ''}>Remember conversations on this device</label>
- <button data-chat="reset">Reset this lesson</button><button data-chat="delete">Delete all chats</button>`,
+ ${
+   app
+     ? 'Session only · close the guide to clear shared context.'
+     : `<label><input type="checkbox" id="keep" ${keepChat ? 'checked' : ''}>Remember conversations on this device</label>
+ <button data-chat="reset">Reset this lesson</button><button data-chat="delete">Delete all chats</button>`
+ }`
+  if (full) {
+    const room = $('.chatpage')
+    const live = thread.length || asking
+    room.className = 'chatpage conversation' + (live ? ' live' : '')
+    room.innerHTML = `
+ <div class="chatbar">
+ <button id="chooseTopic" title="Change lesson">${icon('book-open')}<span>${esc(m.technique_name)}</span>${icon('chevron-right')}</button>
+ <button id="chatPrefs" aria-label="Chat settings">${icon('settings-2')}</button>
+ <button data-chat="new" aria-label="New chat">${icon('pen-line')} New chat</button></div>
+ <div class="thread">
+ ${live ? '' : `<div id="intro"><canvas aria-hidden="true"></canvas><h1>What would you like to learn?</h1><p>Ask about AI, work through a problem or refine an instruction.</p></div>`}
+ <div id="history" role="log" aria-live="polite" aria-label="Conversation" tabindex="0" ${live ? '' : 'hidden'}>${thread.map((t) => `<article class="user">${esc(t.question)}</article><article><small>WorkForge Mentor</small>${esc(t.text)}${t.generated ? `<section class="generated"><small>On-device interpretation · unverified</small>${esc(t.generated)}</section>` : ''}<br>${link(t.id, 'Source · ' + t.id + ' ↗', 'textlink')}</article>`).join('')}${asking ? `<article class="user">${esc(pendingText)}</article><article><small>WorkForge Mentor</small><span id="streamText"></span></article>` : ''}</div>
+ <form id="mentor">
+ <textarea aria-label="Message WorkForge Mentor" name="question" placeholder="Message WorkForge Mentor…" maxlength="350" rows="2" required ${asking ? 'disabled' : ''}></textarea>
+ <div class="tools"><button type="button" id="setup" data-act="ai">${icon('compass')}<span id="chatModel"></span></button>
+ <label id="localOption" hidden><input type="checkbox" name="model"> Use local AI</label>
+ <button id="send" type="submit" aria-label="${asking ? 'Stop response' : 'Send message'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${asking ? 'M6 6H18V18H6Z' : 'M12 21V3m-8 8 8-8 8 8'}" fill="none" stroke="currentColor"/></svg></button></div></form>
+ <div id="suggest">${(live
+   ? [
+       ['Sources', 'Sources'],
+       ['Change one assumption', 'Change one assumption'],
+       ['Draft work order', 'Draft work order'],
+     ]
+   : [
+       ['Show an example', 'Show an example'],
+       ['Suggest an exercise', 'Practice a skill'],
+       ['Draft work order', 'Draft a work order'],
+     ]
+ )
+   .map(
+     ([q, title], i) =>
+       `<button data-suggest="${q}">${icon(['book-open', 'compass', 'pen-line'][i])}${title}</button>`,
+   )
+   .join('')}</div>
+ </div><button id="privacyNote">${keepChat ? 'Chat history saved on this device' : 'Session only · Chat history off'}</button>`
+    if (asking) {
+      for (const el of room.querySelectorAll(
+        '#setup,#chatPrefs,#privacyNote,#chooseTopic',
+      ))
+        el.disabled = true
+    }
+    if (!live) landscape($('#intro canvas'))
+    icons()
+    $('#chooseTopic').onclick = () => {
+      panel(
+        'Lesson context',
+        `<label>Each lesson has its own thread<select id="chatLesson">${methods.map((x) => `<option value="${x.id}" ${x.id === id ? 'selected' : ''}>${x.id} · ${esc(x.technique_name)}</option>`).join('')}</select></label><p>${esc(m.definition)}</p>${link(id, 'Read this lesson →', 'textlink')}${relatedLab(id)}`,
+      )
+      $('#chatLesson').onchange = (e) => {
+        if (asking) interrupt()
+        chatLesson = e.target.value
+        modal.close()
+        guide()
+        $('#mentor textarea').focus()
+      }
+    }
+    $('#chatPrefs').onclick = $('#privacyNote').onclick = () =>
+      panel(
+        'Chat settings',
+        `<label class="inlineCheck"><input type="checkbox" id="keep" ${keepChat ? 'checked' : ''}> Remember conversations on this device</label><p>Each lesson keeps 24 exchanges. New chat archives the previous thread. The latest 20 archived threads are available here. This storage is separate from progress and is not encrypted. Playground observations stay out of saved history.</p>${archived.length ? '<h3>Previous chats</h3>' : ''}${archived.map((x, i) => `<button class="entry" data-restore-chat="${i}">${x.id} · ${esc(x.list[0].question.slice(0, 65))}</button>`).join('')}<button data-chat="delete">Delete all chats</button>`,
+      )
+    refreshAI()
+    const log = $('#history')
+    log.scrollTop = log.scrollHeight
+    return
+  }
+  panel(
+    'WorkForge Mentor',
+    body +
+      (app
+        ? ''
+        : '<p><a class="textlink" href="#chat">Open full Chat →</a></p>'),
   )
   if (thread.length) $('#mentor').scrollIntoView({ block: 'end' })
 }
@@ -699,6 +871,10 @@ document.addEventListener('change', (e) => {
   if (e.target.id === 'keep') {
     keepChat = e.target.checked
     persistChat()
+    if ($('#privacyNote'))
+      $('#privacyNote').textContent = keepChat
+        ? 'Chat history saved on this device'
+        : 'Session only · Chat history off'
   }
 })
 document.addEventListener('click', (e) => {
@@ -707,14 +883,30 @@ document.addEventListener('click', (e) => {
     $('#mentor textarea').value = b.dataset.suggest
     $('#mentor').requestSubmit()
   }
-  if (!b?.dataset.chat) return
-  if (b.dataset.chat === 'cancel') {
-    epoch++
-    stop()
-    asking = false
+  if (b?.dataset.restoreChat !== undefined) {
+    const [entry] = archived.splice(Number(b.dataset.restoreChat), 1)
+    if (!entry) return
+    interrupt()
+    if (chats[entry.id]?.length)
+      archived.unshift({ id: entry.id, list: chats[entry.id] })
+    chatLesson = entry.id
+    chats[entry.id] = entry.list
+    persistChat()
+    modal.close()
+    guide()
+    return
   }
-  if (b.dataset.chat === 'reset') {
-    epoch++
+  if (!b?.dataset.chat) return
+  if (route() === 'chat' && modal.open) modal.close()
+  if (b.dataset.chat === 'cancel') {
+    interrupt()
+  }
+  if (b.dataset.chat === 'new' && chats[focusId()]?.length) {
+    archived.unshift({ id: focusId(), list: chats[focusId()] })
+    archived.length = Math.min(20, archived.length)
+  }
+  if (['reset', 'new'].includes(b.dataset.chat)) {
+    interrupt()
     delete chats[focusId()]
     persistChat()
   }
@@ -728,25 +920,111 @@ document.addEventListener('click', (e) => {
 document.addEventListener('submit', async (e) => {
   if (e.target.id !== 'mentor') return
   e.preventDefault()
+  if (asking && route() === 'chat') {
+    if (turn?.skip) turn.skip()
+    else {
+      interrupt()
+      guide()
+    }
+    return
+  }
   const form = e.target,
     q = form.question.value.trim(),
     id = focusId(),
     seq = epoch
   if (!q || asking) return
   const model = !!form.elements.model?.checked
+  pendingText = q
   asking = true
+  const run = (turn = { controller: new AbortController() })
   guide()
+  const stream = $('#streamText')
+  const renderer =
+    stream && fieldConversation($('#history'), $('#mentor textarea'), $)
+  const clear = renderer?.thinking(stream)
+  run.controller.signal.addEventListener('abort', () => clear?.(), {
+    once: true,
+  })
   try {
-    const response = await answer(q, id, chats[id] || [], model)
+    const app = activeApp(route())
+    const response = await answer(
+      q,
+      id,
+      app ? transient : chats[id] || [],
+      model,
+      app,
+      snapshot,
+    )
+    clear?.()
+    if (renderer && epoch === seq) {
+      const text =
+        response.text +
+        (response.generated
+          ? '\n\nOn-device interpretation · unverified\n' + response.generated
+          : '')
+      await renderer.reveal(stream, { text }, run)
+    }
     if (epoch === seq) {
-      chats[id] = [...(chats[id] || []), response].slice(-24)
-      persistChat()
+      if (app) transient = [...transient, response].slice(-12)
+      else {
+        chats[id] = [...(chats[id] || []), response].slice(-24)
+        persistChat()
+      }
     }
   } finally {
+    clear?.()
+    if (turn !== run) return
+    turn = null
     asking = false
-    if (modal.open && $('#mentor')) {
+    if ((modal.open || route() === 'chat') && $('#mentor')) {
       guide()
       $('#mentor textarea').focus({ preventScroll: true })
     }
   }
+})
+
+render()
+
+modal.addEventListener('close', () => {
+  if (!modal.open && activeApp(route())) {
+    snapshot = null
+    transient = []
+    if (asking) interrupt()
+  }
+})
+document.addEventListener('keydown', (e) => {
+  if (
+    e.target.matches('#mentor textarea') &&
+    e.key === 'Enter' &&
+    !e.shiftKey &&
+    !e.isComposing
+  ) {
+    e.preventDefault()
+    e.target.form.requestSubmit()
+  }
+})
+
+// Mobile browsers can resize the visual viewport independently of the layout.
+function fitConversation() {
+  if (route() !== 'chat') return
+  const view = window.visualViewport
+  if (!view || view.scale !== 1) return
+  document.body.style.setProperty('--chatHeight', view.height + 'px')
+  document.body.classList.toggle('compactChat', view.height < 530)
+}
+window.visualViewport?.addEventListener('resize', fitConversation)
+window.addEventListener('hashchange', fitConversation)
+fitConversation()
+document.addEventListener('input', (e) => {
+  if (!e.target.matches('.conversation textarea')) return
+  const box = e.target
+  box.style.height = 'auto'
+  box.style.height =
+    Math.min(
+      box.scrollHeight,
+      Math.max(
+        64,
+        Math.min(175, (window.visualViewport?.height || innerHeight) * 0.27),
+      ),
+    ) + 'px'
 })

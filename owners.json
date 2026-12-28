@@ -17,7 +17,10 @@
       "src/study-context.js": "f23046387199273dbdb7d0b0131faca7e5b8cb0ecc96ac75d0a1e82c506996cb",
       "src/dialogue.js": "244dd5bf82fc08ff227c0000f49af168bf6b431dc993ee28feb769145a59dc2c",
       "src/runtime/academic.js": "748e1699dbbfb5cbb60761922c2fe879653b51f63f1abbfeccedffa944ad81bf",
-      "vendor/barros-cooperative-runtime-0.1.0-rc.10.tgz": "80d533007499c367922096d81ab5a9788cf3869e12efadbdb77c06506b56bfa2"
+      "vendor/barros-cooperative-runtime-0.1.0-rc.10.tgz": "80d533007499c367922096d81ab5a9788cf3869e12efadbdb77c06506b56bfa2",
+      "src/landscape.js": "14166eb2845642d741ddeafa8a08e5b8cad83c8e1993689a396a1dbb098ccc22",
+      "static/style.css": "c54bf95ea1c0a61495089a9548757c9d78cf30b779d2d60e425fc7a50ff1949a",
+      "src/app.js": "9e39326cf2cfac39a4b7531b925ba686d0e42fcfb00dcd90c7263038936e53d7"
     }
   },
   "surface": {

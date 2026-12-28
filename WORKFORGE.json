@@ -1,11 +1,11 @@
 {
   "product": "BARROS WorkForge",
   "repository": "Apotheosys1982/barros-workforge",
-  "version": "v0.1.0-preview.4.1",
-  "work_order": "BRS-WORKFORGE-ORCHESTRATION-003",
+  "version": "v0.1.0-preview.5-candidate.1",
+  "work_order": "BRS-WORKFORGE-PLAYGROUND-004",
   "date_local": "2026-12-28",
-  "scope": "Executive operations, workshop recovery and applied dashboard learning",
-  "status": "public_preview",
+  "scope": "Playground and dedicated resident chat alongside existing learning pathways",
+  "status": "evaluation_candidate",
   "authority": {
     "executive": "John P. Barros III",
     "strategy_review": "Mission Control",

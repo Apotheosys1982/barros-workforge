@@ -6,3 +6,6 @@ dist/
 public/
 .netlify/
 evidence/
+
+src/fieldnote.local.js
+src/fieldnote.local.css
