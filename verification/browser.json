@@ -1,0 +1,36 @@
+[
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "viewports": [
+      320,
+      360,
+      390,
+      650,
+      768,
+      1024,
+      1081,
+      1440
+    ],
+    "remote": [],
+    "errors": [],
+    "lesson": "0/7 → 5/7 → 7/7, exported 2, resumed and cleared"
+  },
+  {
+    "engine": "chromium",
+    "version": "159.0.8154.113",
+    "viewports": [
+      320,
+      360,
+      390,
+      650,
+      768,
+      1024,
+      1081,
+      1440
+    ],
+    "remote": [],
+    "errors": [],
+    "lesson": "0/7 → 5/7 → 7/7, exported 2, resumed and cleared"
+  }
+]

@@ -1,3 +1,7 @@
+## What’s new in BARROS WorkForge v0.1.0-preview.1
+
+The first [live Netlify demo](https://barros-workforge.netlify.app/) adds 22 methodology notes to the original 18, a guided prompting module with two exercises, a lesson-aware mentor, optional local inference and linked operator studios. Installable branding and a social sharing card accompany the mobile layout. [Release notes and limitations](RELEASE-NOTES.md).
+
 # Changelog
 
 ## v0.0.1-genesis — December 27, 2026 (Pacific)

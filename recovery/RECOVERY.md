@@ -1,15 +1,42 @@
-# Reproduce Genesis publication
+# Recover WorkForge Preview 1
 
-Start in a clean directory with anonymous GitHub read access.
+For immediate use, [open the hosted studio](https://barros-workforge.netlify.app/). For source review, use the [versioned release](https://github.com/Apotheosys1982/barros-workforge/releases/tag/v0.1.0-preview.1). Verify the attached ZIP against its companion SHA-256 file before extracting it. Alternatively, recover the exact tag.
 
-```sh
-git clone https://github.com/Apotheosys1982/barros-workforge.git workforge-recovered
-cd workforge-recovered
+~~~sh
+git clone --branch v0.1.0-preview.1 --single-branch https://github.com/Apotheosys1982/barros-workforge.git
+cd barros-workforge
 git rev-parse HEAD
-git ls-remote origin refs/heads/main
-sha256sum -c verification/SHA256SUMS
-```
+shasum -a 256 -c verification/SHA256SUMS
+~~~
 
-Compare HEAD to the externally reported canonical publication commit (or verified version ref); if main has advanced, detach the exact historical commit before validating. Confirm `git ls-files` lists exactly the inventory paths plus `verification/SHA256SUMS`. Independently compare the inventory file bytes to the publication receipt. Hash inventory excludes itself and Git metadata only. The immutable Git commit supplies commit identity; do not write its own SHA into a hashed file. Validate JSON, stable IDs, prerequisites, source refs and status. Do not install software, download models or recover private artifacts for Genesis.
+The inventory excludes only itself and Git metadata. Compare the tag with the release revision. A missing or modified file requires investigation.
 
-Public predecessor links are references, not vendored dependencies; recover their pinned source for inspection only. Any execution/adaptation requires applicable permissions and a separately authorized work order. Report unresolved access or mismatch; never silently overwrite or regenerate a receipt to make a failing check pass.
+## Local build for authorized developers
+
+Review [the rights notice](../NOTICE.md) before recovering dependencies. The build uses Node 22.22.3, npm, Git and the exact [owner locks](../owners.json). Use a clean workspace. The recovery command creates adjacent checkouts in workforge-owners and stops on revision drift. The flag records that the caller already has permission. It grants none.
+
+~~~sh
+node recovery/local.mjs --authorized-owners
+npm ci --ignore-scripts --no-fund --no-audit
+npm test
+mkdir -p evidence
+node tests/inheritance.mjs
+npm run build
+node tests/deployment.mjs
+npm start
+~~~
+
+The deployment test compares dist with the public demo and records observed hashes. Review any difference against [the release inventory](../verification/served.json). The application starts locally at http://127.0.0.1:4191. The local build and server do not initiate a model download.
+
+## Browser checks
+
+Install compatible Chrome and Playwright WebKit first. In a separate shell, in the same checkout, run the following checks sequentially with synthetic fixtures. Keep one tab at a time. Unset WF_URL to use the local preview for browser and council tests. The phone test defaults to the public demo.
+
+~~~sh
+export WF_URL=https://barros-workforge.netlify.app
+npm run browser
+node tests/phone.mjs
+node tests/council.mjs --cycle
+~~~
+
+The hosted URL may advance. For this exact deployment use [the Netlify snapshot](https://6b321aee2adf0b37a001b366--barros-workforge.netlify.app/) while available. Its canonical sharing URL points to the primary demo. Neither snapshots nor other devices share the same storage. Do not acquire additional model copies to check a release.

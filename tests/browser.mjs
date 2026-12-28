@@ -1,7 +1,7 @@
 import { chromium, webkit } from 'playwright'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-const origin = process.env.WF_URL || 'http://127.0.0.1:5176'
+const origin = process.env.WF_URL || 'http://127.0.0.1:4191'
 const results = []
 for (const engine of [webkit, chromium]) {
   const chrome = engine === chromium

@@ -1,4 +1,10 @@
-# Target architecture — not implemented
+# WorkForge Preview 1
+
+[Current runtime responsibilities](docs/RUNTIME.md) · [Dependency pins](owners.json) · [Observed tests](verification/ACCEPTANCE.md)
+
+The following diagram records the original proposal. Use the current runtime summary for implemented behavior.
+
+## Genesis design proposal
 
 ```mermaid
 flowchart TD

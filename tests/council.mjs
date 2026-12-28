@@ -31,7 +31,7 @@ for (const engine of [chromium, webkit]) {
       if (desktop)
         await p.screenshot({ path: 'evidence/' + k + '.png', fullPage: true })
     }
-    await p.goto('http://127.0.0.1:4191/#council')
+    await p.goto((process.env.WF_URL || 'http://127.0.0.1:4191') + '/#council')
     for (const k of ['objective', 'constraints', 'revision'])
       await fill(k, inputs[k])
     await act('convene')

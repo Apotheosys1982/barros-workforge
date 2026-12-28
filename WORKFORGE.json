@@ -1,16 +1,16 @@
 {
   "product": "BARROS WorkForge",
   "repository": "Apotheosys1982/barros-workforge",
-  "version": "v0.0.1-genesis",
-  "work_order": "BRS-WORKFORGE-GENESIS-001",
-  "date_local": "2026-12-27",
-  "scope": "public documentation-only genesis",
-  "status": "genesis_documentary",
+  "version": "v0.1.0-preview.1",
+  "work_order": "BRS-WORKFORGE-PRODUCT-001",
+  "date_local": "2026-12-28",
+  "scope": "Browser application and phone demo",
+  "status": "public_preview",
   "authority": {
     "executive": "John P. Barros III",
     "strategy_review": "Mission Control",
-    "publication": "TERMINUS",
-    "engineering": "Codex; separate authorization required"
+    "publication": "Preview only under executive direction",
+    "engineering": "Codex"
   },
   "primary_actions": [
     "LEARN",
@@ -18,13 +18,15 @@
     "BUILD"
   ],
   "levels": 7,
-  "methodology_domains": 18,
-  "implementation_status": "not_started",
+  "methodology_domains": 40,
+  "implementation_status": "preview",
   "model_downloaded": false,
   "production_deployed": false,
   "commercial_outreach": false,
   "registry": "methodology/REGISTRY.json",
-  "handoff": "handoffs/CODEX-GENESIS-HANDOFF.md",
-  "receipt": "verification/GENESIS-RECEIPT.json",
-  "inventory": "verification/SHA256SUMS"
+  "handoff": "docs/RUNTIME.md",
+  "receipt": "BLACKBOX.json",
+  "inventory": "verification/SHA256SUMS",
+  "demo": "https://barros-workforge.netlify.app/",
+  "models": "No weights bundled. Optional user download only."
 }

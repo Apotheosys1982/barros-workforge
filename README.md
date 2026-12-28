@@ -1,23 +1,47 @@
-# BARROS WorkForge
+<p align="center"><img src="brand/apple-touch-icon.png" alt="WorkForge monogram" width="86" height="86"></p>
+<h1 align="center">BARROS WorkForge</h1>
+<p align="center"><strong>Learn to direct intelligence.</strong><br>Practice the craft of working with AI in your browser.</p>
+<p align="center">
+  <a href="https://barros-workforge.netlify.app/"><img src="docs/badges/demo.svg" alt="Open live demo"></a>
+  <a href="https://github.com/Apotheosys1982/barros-workforge/releases/tag/v0.1.0-preview.1"><img src="docs/badges/release.svg" alt="Preview 1 release"></a>
+  <a href="docs/START.md"><img src="docs/badges/guide.svg" alt="Read quick start"></a>
+  <a href="recovery/RECOVERY.md"><img src="docs/badges/verify.svg" alt="Verify recovery"></a>
+</p>
 
-**Applied AI operator development** · v0.0.1-genesis · Documentation-only Genesis
+[![WorkForge in Chrome, showing the learning library and the original WorkForge wire sculpture](docs/screens/home.webp)](https://barros-workforge.netlify.app/)
 
-[![Genesis v0.0.1](https://img.shields.io/badge/genesis-v0.0.1--genesis-2f645a)](CHANGELOG.md) [![Scope](https://img.shields.io/badge/scope-documentation--only-64748b)](verification/ACCEPTANCE.md) [![Methodology](https://img.shields.io/badge/methodology-18%20proposed%20domains-356b60)](methodology/REGISTRY.json)
+**[Try the live Netlify demo](https://barros-workforge.netlify.app/)** · [Open Prompt Lab](https://barros-workforge.netlify.app/#practice) · [Mobile view](docs/screens/mobile.webp) · [What’s new](RELEASE-NOTES.md)
 
-Learn to communicate with, direct, evaluate, configure and govern AI in the profession you already know. WorkForge is intended to bring John P. Barros III's actual AI operating methodology into a beginner-accessible browser experience. It is not occupational training, an accredited program, or a working application yet.
+## Start with a real decision
 
-| Start here | Purpose |
+A fictional distributor ordered ten units and received eight. A previous rule allowed automatic closure. The current rule requires human review. Can you brief an AI so it reports the shortage without approving anything?
+
+1. [Read the six parts of a clear prompt](https://barros-workforge.netlify.app/#learn). Open each line to see what it prevents.
+2. [Try the exercise](https://barros-workforge.netlify.app/#practice). Pick the old rule first. Read the feedback, revise the instruction and export a reusable template.
+3. Switch to workshop seating to try different quantities, a different audience and another output format.
+
+No account, API key or model download is needed. Use fictional material throughout.
+
+## Choose a workspace
+
+| Workspace | What you can do |
 |---|---|
-| [Product](specifications/PRODUCT.md) · [Experience](specifications/EXPERIENCE.md) | Learn, Practice, Build |
-| [Methodology registry](methodology/REGISTRY.json) · [Evidence](methodology/PROVENANCE.json) | Eighteen proposed domains, provenance and original synthetic examples |
-| [Seven levels](curriculum/LEARNING-PROGRESSION.md) | Plain prompting to governed agent operations |
-| [Architecture](ARCHITECTURE.md) · [Dependency candidates](architecture/DEPENDENCIES.json) | Inherit and qualify existing BARROS capabilities |
-| [Commercial scope](commercial/POSITIONING.md) | Implementation, workforce enablement and fractional operations |
-| [Agent instructions](AGENTS.md) · [Codex handoff](handoffs/CODEX-GENESIS-HANDOFF.md) | Separate engineering authority |
-| [Acceptance](verification/ACCEPTANCE.md) · [Recovery](recovery/RECOVERY.md) | Documentary integrity only |
+| [Learning Library](https://barros-workforge.netlify.app/#library) | Browse 40 reading notes across seven levels. Follow related techniques, examples and sources. |
+| Mentor | Open the compass from any lesson. Ask for a source, an example or an exercise. Opt in separately to local generation. |
+| [Prompt comparison](https://barros-workforge.netlify.app/#compare) | Compare required phrases and, with a ready model, run two drafts sequentially. |
+| [Macro Studio](https://barros-workforge.netlify.app/#macro) and [Operator Vault](https://barros-workforge.netlify.app/#vault) | Preview PascalCase shortcuts, preserve the original wording and recover saved versions from JSON. |
+| [Council Studio](https://barros-workforge.netlify.app/#council) and [Configuration](https://barros-workforge.netlify.app/#configuration) | Write separate assessments, challenge a proposal, retain dissent and export a draft YAML order. |
+| [Orchestration](https://barros-workforge.netlify.app/#orchestration) and [Verification](https://barros-workforge.netlify.app/#verification) | Simulate a handoff, alter evidence, identify a mismatch and capture a corrective procedure. |
 
-**Status:** No application code, runtime integration, model weights, deployment, enrollment, assessment efficacy, or customer outcomes are delivered here. Historical private examples remain in authorized custody. The registry defines proposed lessons, not completed modules.
+## On your phone
 
-The governing public [BARROS Operating Architecture](https://github.com/Apotheosys1982/barros-operating-architecture/blob/81d2e98dd1444d38d18aa25d0e69a2bc9088ac96/AGENTS.md) retains human executive authority. Public inspection grants no additional rights; see [NOTICE](NOTICE.md).
+Open [WorkForge](https://barros-workforge.netlify.app/) in Safari. Choose **Share → Add to Home Screen**. Leave the model off for the lightest experience. The shortcut needs a connection to open the site. [Phone and storage guide](docs/START.md).
 
-Work order: BRS-WORKFORGE-GENESIS-001.
+## What this preview covers
+
+One guided module has two exercises. The other techniques are reading and self-study material. The mentor distinguishes source-based guidance from generated interpretations. Neither simulated reviewers nor matching file hashes establish independent acceptance. The studios have no external execution authority.
+
+[Architecture](ARCHITECTURE.md) · [Methodology](methodology/REGISTRY.json) · [Provenance and open gaps](methodology/PROVENANCE.json) · [Qualification](verification/ACCEPTANCE.md) · [Live build identity](https://barros-workforge.netlify.app/version.json) · [Build and recovery](recovery/RECOVERY.md)
+
+**BARROS · AI Systems Implementation & Workforce Enablement**
+Methodology and product direction by John P. Barros III. [Rights and notices](NOTICE.md) · [ShieldCN badge sources](docs/badges/sources.txt)

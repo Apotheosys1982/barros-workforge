@@ -1,3 +1,5 @@
+**Historical Genesis handoff.** See the [current runtime boundaries](../docs/RUNTIME.md) and [release checks](../verification/ACCEPTANCE.md).
+
 # Codex technical intake — no implementation authority
 
 Canonical repository: [Apotheosys1982/barros-workforge](https://github.com/Apotheosys1982/barros-workforge) · main · v0.0.1-genesis. Recover the canonical published commit with `git ls-remote https://github.com/Apotheosys1982/barros-workforge.git refs/heads/main` and verify the exact reported checkpoint against [SHA256SUMS](../verification/SHA256SUMS). This file necessarily cannot contain its own final commit hash; TERMINUS reports final SHA outside the commit. Do not commence until John issues separate authorization.

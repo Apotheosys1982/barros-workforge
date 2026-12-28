@@ -1,3 +1,7 @@
+## Preview 1 status
+
+The [public demonstration](https://barros-workforge.netlify.app/) implements the foundational task and selected studio paths. [Observed results](verification/ACCEPTANCE.md) supersede the status of the original milestones below. Next priorities are physical-device and assistive technology verification, review of generated answer quality and expansion of the guided exercises.
+
 # Roadmap
 
 | Milestone | Output | Gate |
