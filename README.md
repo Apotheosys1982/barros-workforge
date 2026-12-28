@@ -1,12 +1,18 @@
 ## What’s new in WorkForge 0.1.0-instruction.9.2
 
-Open **Learning Library → Operational Dashboards → Find an overbilled order**. Give the first prompt to a coding assistant you trust, then use **Load revision** to request a new calculation. Compare the two files against a case where a zero balance hides two errors.
+[Open the evaluation on your phone](https://review009b--barros-workforge.netlify.app/) · [Try a dashboard revision](https://review009b--barros-workforge.netlify.app/#B04-01) · [Chat](https://review009b--barros-workforge.netlify.app/#chat) · [Playground](https://review009b--barros-workforge.netlify.app/#playground)
 
-Across twelve books you can now edit a follow-up instruction, compare both results and save evidence for a different task. Six chapters include paired HTML downloads. Studio prompts connect sample controls to the underlying AI task. You can study the authored examples without a model. Running your own prompt and showing independent skill require separate evidence.
+Since Preview 4.1, WorkForge has added a dedicated chat workspace, four isolated application demonstrations, a synthesis studio for comparing advice, and twelve linked textbooks covering 60 chapters. The 40 original technique links still work. Study the examples without downloading a model.
 
-[Reading guide](docs/READING.md) · Engineering candidate only. Physical phone and independent learner acceptance remain open.
+In the dashboard chapter, choose **Load revision**. Ask your coding assistant for the second file and test whether a zero balance can hide two errors. Six chapters offer paired HTML downloads. You can now save a worksheet with the instructions you tried, the changes you observed and a new test. A supplied example or completed worksheet does not certify proficiency.
 
-## What’s new in WorkForge 0.1.0-instruction.9.1
+### Review and recovery
+
+This engineering prerelease uses separate Netlify review addresses. The four demonstrations require the linked review host. The original [009-B source](https://github.com/Apotheosys1982/barros-workforge/tree/0f2b314f66cd3a03710ad8f5e4778b6917210c0b) and [immutable build](https://6b32e2e3660dd9858d97cc62--barros-workforge.netlify.app/) are provided for comparison. The immutable build retains the earlier host restriction. Use the evaluation link above for the applications. The [stable preview](https://barros-workforge.netlify.app/) remains on 4.1.
+
+See [review instructions](https://github.com/Apotheosys1982/barros-workforge/blob/engineering/review-009b/docs/REVIEW-009B.md) for recovery and checksums. Physical iPhone, VoiceOver, live model operation and unaided novice reproduction remain open. Use fictional inputs only.
+
+# What’s new in WorkForge 0.1.0-instruction.9.1
 
 Choose **Start here** to read a complete email, change its quantities and check the result. Browse twelve books with sixty chapters, including all forty existing techniques. Open **Find an overbilled order** to edit the billing data, download a working HTML file and recover your changes from a JSON backup. The Mentor can show the current chapter’s exact prompt without a model. Dashboard practice starts from worked examples and the review studio checks additional contradictions.
 

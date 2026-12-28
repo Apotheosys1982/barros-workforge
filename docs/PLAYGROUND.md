@@ -1,6 +1,6 @@
 # What’s new in WorkForge Preview 5 candidate 2
 
-[Open Chat](https://mentor005--barros-workforge.netlify.app/#chat) · [Open Playground](https://mentor005--barros-workforge.netlify.app/#playground) · [Stable Preview 4.1](https://barros-workforge.netlify.app/)
+[Open Chat](https://review009b--barros-workforge.netlify.app/#chat) · [Open Playground](https://review009b--barros-workforge.netlify.app/#playground) · [Stable Preview 4.1](https://barros-workforge.netlify.app/)
 
 This is a separate evaluation build. Keep one tab open. Start with the guide and use fictional records only. The separate preview domain has its own storage, so a cached model on another origin will not appear here. There is no need to download another copy.
 
@@ -73,7 +73,7 @@ node tests/inheritance.mjs
 node tests/browser.mjs
 ~~~
 
-The host verifies reviewed digests before listening. Do not repin to make a failed check pass. Use node playground/serve.mjs --stage for static draft directories. Isolate each directory outside the repository before any authorized Netlify upload to prevent project-level header precedence. Run node tests/recover-preview.mjs to compare anonymous responses with staged assets. Production rollback requires no changes because 4.1 remains live. Candidate links depend on five separate draft origins.
+The host verifies reviewed digests before listening. Do not repin to make a failed check pass. Use node playground/serve.mjs --stage for static draft directories. Isolate each directory outside the repository before any authorized Netlify upload to prevent project-level header precedence. Run node tests/recover-preview.mjs to compare anonymous responses with staged assets. The 009-B review uses five isolated review addresses. See [hosted review](REVIEW-009B.md). Preview 4.1 remains unchanged.
 
 ## Independent review
 
