@@ -498,6 +498,35 @@ export async function advance(prev, event) {
         /\bC\b|phone|device|review/i.test(f.dissent),
         'Retain the evidence-backed objection and its gate.',
       )
+    s.assessment = {
+      source: ref(s),
+      supported: false,
+      independentReview: 'required',
+      narrative: 'unresolved',
+      authority: 'none',
+      fileIntegrity: 'not checked',
+      checkedFields:
+        s.index === 0
+          ? {
+              status: f.status,
+              scheduling: f.schedule,
+              disputes: f.disputes,
+              unknown: f.unknown,
+              routing: f.routing,
+            }
+          : s.index === 1
+            ? { promotion: f.promotion, learning: f.learning }
+            : Object.fromEntries(
+                ['variance', 'total', 'hours']
+                  .filter((k) => f[k] !== undefined)
+                  .map((k) => [k, f[k]]),
+              ),
+      claims: present(s).map(({ id }) => ({
+        slot: id,
+        excerpt: s.data[4]['line' + id],
+        support: 'unverified',
+      })),
+    }
     s.decision = {
       revision: ref(s) + '/' + s.id + '/' + s.revision,
       objective: s.data[0].objective,
@@ -548,6 +577,8 @@ export async function advance(prev, event) {
       s.order.yaml,
     )
     check(!findings.length, findings.join(', '))
+    s.assessment.fileIntegrity = 'matched'
+    s.assessment.finding = 'unresolved'
   }
   s.data.push(structuredClone(f))
   s.stage++
@@ -580,6 +611,10 @@ export async function restore(raw) {
     s = await advance(s, x.events[i])
     i += s.events.length - before
   }
-  check(json(s) === data, 'Replay disagrees with the checkpoint.')
+  // Recompute holds on old event journals, never trust imported conclusions.
+  if (!Object.hasOwn(x, 'assessment') && s.assessment) {
+    const { assessment, ...legacy } = s
+    check(json(legacy) === data, 'Replay disagrees with the checkpoint.')
+  } else check(json(s) === data, 'Replay disagrees with the checkpoint.')
   return s
 }

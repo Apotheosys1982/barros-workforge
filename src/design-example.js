@@ -38,7 +38,13 @@ export const assets = [
   '180.png',
   'preview.png',
 ]
-export function design(name) {
+const originalReview = demo
+  .replace('<button id="clear">Clear sample</button>', '')
+  .replace(/^byId\('clear'\).*$/m, '')
+const originalPage =
+  page.slice(0, page.indexOf('<meta property=')) +
+  '<h1>Desk Notes</h1><p>Local identity before adding sharing metadata.</p></html>'
+export function design(name, original = false) {
   if (
     name === 'review.html' ||
     name === 'index.html' ||
@@ -48,9 +54,13 @@ export function design(name) {
       new Blob(
         [
           name === 'review.html'
-            ? demo
+            ? original
+              ? originalReview
+              : demo
             : name === 'index.html'
-              ? page
+              ? original
+                ? originalPage
+                : page
               : JSON.stringify(manifest, null, 2),
         ],
         {

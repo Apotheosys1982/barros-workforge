@@ -149,3 +149,33 @@ test('a valid selection does not excuse an inconsistent narrative', async () => 
     6,
   )
 })
+
+test('Unreviewed narrative remains on hold across file match, replay and retired decisions', async () => {
+  for (const [index, claim] of [
+    [0, 'Forward every response without waiting for consent.'],
+    [1, 'All participants have attained mastery.'],
+    [0, 'Keep all outgoing mail on hold.'],
+    [1, 'A green test does not prove proficiency.'],
+  ]) {
+    let s = await run(begin(index, 'guided'), 5)
+    s = await advance(s, { ...answers(s), decision: claim })
+    assert.equal(s.assessment.supported, false)
+    assert.equal(s.assessment.authority, 'none')
+    s = await run(s, 8)
+    s = await advance(s, {
+      ...answers(s),
+      finding: claim,
+      fileHash: s.manifest.sha256,
+    })
+    const restored = await restore(await checkpoint(s))
+    assert.equal(restored.assessment.fileIntegrity, 'matched')
+    assert.equal(restored.assessment.finding, 'unresolved')
+    assert.equal(restored.assessment.supported, false)
+    restored.assessment.supported = true
+    await assert.rejects(() => restoreCheckpoint(restored))
+    assert.equal((await advance(s, { revise: 1 })).assessment, undefined)
+  }
+  async function restoreCheckpoint(s) {
+    return restore(await checkpoint(s))
+  }
+})

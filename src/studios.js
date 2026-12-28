@@ -1,6 +1,6 @@
 import { brief, pathsByStudio } from './brief.js'
 import { compile, roles, digest, inspect, checkAssignment } from './review.js'
-import { synthesis } from './synthesis-ui.js'
+import { synthesis, synthesisTopic } from './synthesis-ui.js'
 import { bindOperations, operations, opsTopic } from './operations.js'
 import { cases as sectors } from './executive.js'
 import { parseMacro } from '../experimental/reference.ts'
@@ -49,7 +49,11 @@ let fields = {},
   runId = 0
 const route = () => location.hash.slice(1)
 export const studioId = () =>
-  route() === 'executive' ? opsTopic() : topics[route()] || 'WF-M01'
+  route() === 'synthesis'
+    ? synthesisTopic()
+    : route() === 'executive'
+      ? opsTopic()
+      : topics[route()] || 'WF-M01'
 function validate(a) {
   if (
     !Array.isArray(a) ||

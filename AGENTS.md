@@ -1,3 +1,7 @@
+## Hosted correction review
+
+Follow [R2 testing](docs/REVIEW-R2.md). Preserve the immutable reset, distinct original and revised downloads, review holds and prior evidence. Never infer approval from the stage index or file checksum. Keep each new hosted test distinct from stable production.
+
 ## Instructional candidate 9.1
 
 Preserve the single chapter store, the 40 method URLs and the original evidence. Run npm test, tests/reading.mjs, the retained studio and accessibility suites and the existing role-only gate. Human reproduction is mandatory for instructional release. Never put participant records or review vocabularies in this checkout. See [reading guide](docs/READING.md).

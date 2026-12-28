@@ -1,3 +1,4 @@
+import { explainSteps, comparison, gitLab } from './walkthrough.js'
 import { bindEvidence, worksheet, evidence } from './direction.js'
 import { assets, design } from './design-example.js'
 import { articles, book, books, findArticle, glossary } from './books.js'
@@ -125,7 +126,8 @@ export function article(a, extra = '') {
  <div class="prose"><h1 tabindex="-1" id="part0">${e(a.title)}</h1><p class="lead">${e(a.plainLanguageSummary)}</p>
  <p><b>AI skill · ${e(a.competency)}</b></p><p><b>What you’ll make</b> · ${tool ? 'A small working browser tool.' : 'A reusable instruction and a checked draft.'} Use this page without an account or model.</p>
  <button class="textlink" data-read="terms">Explain the terms ↓</button>
- <figure aria-label="Worked transformation"><div>${e(g.revision ? 'Initial request' : g.original)}</div><span aria-hidden="true">→</span><div>${e(g.revision ? 'Revised behavior' : g.change)}</div><figcaption>Direct the change in words. Compare the results against the source.</figcaption></figure>
+ <figure aria-label="Worked transformation"><div>${e(g.revision ? w.expectedOutput : g.original)}</div><span aria-hidden="true">→</span><div>${e(g.revision ? g.expectedResult : g.change)}</div><figcaption>Direct the change in words. Compare the results against the source.</figcaption></figure>
+ ${explainSteps(a)}
  ${email ? '<p><b>Why “Write an email about my order” falls short</b> · It leaves the AI guessing who will read it, what arrived and whether to act. The next message supplies the quantities, limits the length and asks a person to decide.</p>' : ''}
  ${heading(1, 'See the complete example')}
  <p>1. Choose <b>Copy prompt</b>. You can follow the whole example here. If you have an approved ${tool || a.book === 'B06' ? 'coding assistant' : 'AI chat'}, paste the fictional request there and submit it yourself. Keep the first response as version 1. Never include private data.</p>
@@ -148,7 +150,8 @@ export function article(a, extra = '') {
  <details id="fixture-view"><summary>Inspect the revised reference here</summary><div class="portable"></div></details>`
      : ''
  }
- ${a.book === 'B06' ? '<h3>Authored reference files</h3><p>Save these in one folder. Inspect the source and compare names and dimensions before opening. The example address is fictional.</p><div class="actions">' + (a.id === 'B06-01' ? ['review.html'] : assets).map((n) => control('asset-' + n, n)).join('') + '</div>' : ''}
+ ${a.book === 'B06' ? comparison(a, assets, control) : ''}
+ ${a.id === 'B10-01' ? gitLab : ''}
  <p>Without an AI tool, compare the authored examples and describe the change. Leave the real run unobserved.</p>
  ${worksheet()}
  ${heading(4, 'Transfer the skill')}
@@ -240,8 +243,9 @@ export function setupReader() {
     }
     if (k.startsWith('asset-')) {
       const link = document.createElement('a')
-      link.download = k.slice(6)
-      link.href = design(link.download)
+      const original = k.startsWith('asset-old-')
+      link.download = k.slice(original ? 10 : 6)
+      link.href = design(link.download, original)
       link.click()
       setTimeout(() => URL.revokeObjectURL(link.href), 5000)
       return

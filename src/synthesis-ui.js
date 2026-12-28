@@ -42,6 +42,29 @@ function control({ key, label, options, value, min }) {
   const v = drafts[key] ?? value
   return `<label>${e(label)}${options ? `<select name="${key}">${options.map((x) => `<option ${v === x ? 'selected' : ''}>${e(x)}</option>`).join('')}</select>` : min > 1 || key === 'text' || key === 'packet' ? `<textarea name="${key}" maxlength="4000" rows="${key === 'text' ? 6 : 2}">${e(v)}</textarea>` : `<input name="${key}" maxlength="4000" value="${e(v)}">`}</label>`
 }
+const steps = [
+  'Frame a decision and define success',
+  'Identify current evidence and reject stale context',
+  'Assign distinct responsibilities to reviewers',
+  'Collect separate assessments before discussion',
+  'Compare each claim to its source',
+  'Synthesize a conditional verdict preserving dissent',
+  'Specify the human decision and forbidden actions',
+  'Write a scoped work order with independent tests',
+  'Compare the file and facts separately. Turn any failure into a regression test',
+]
+export const synthesisTopic = () =>
+  [
+    'WF-M02',
+    'WF-M03',
+    'WF-M31',
+    'WF-M34',
+    'WF-M36',
+    'WF-M32',
+    'WF-M29',
+    'WF-M13',
+    'WF-M17',
+  ][Math.min(8, s.stage)]
 function reading([stage, title, idea, example, task, test, refs, id]) {
   return `<details class="syn-read" ${s.stage === stage ? 'open' : ''}><summary>${id.slice(-2)} · ${e(title)}</summary><p>${e(idea)}</p><blockquote>${e(example)}</blockquote>
  ${brief(refs[0], 'Prepare a review draft. ' + example + ' ' + task + ' State what is missing. Do not act.', test, 'Challenge the strongest unsupported assumption and return a revision showing what evidence would change the recommendation.')}<b>Your turn</b><p>${e(task)}</p><b>Review standard</b><p>${e(test)}</p>${refs.map((id) => `<a class="textlink" href="#${id}">${id}</a>`).join(' ')}</details>`
@@ -70,12 +93,13 @@ function panel() {
  <label>Response source<select id="syn-mode">${options(['Guided · offline simulation', 'Manual · bring your own model'], +(s.mode === 'byom'))}</select></label>
  ${button('start', 'Start over')}</div>
  <p>Fictional material only. No real transactions. ${s.mode === 'guided' ? 'Three authored cards simulate advice.' : 'You choose external tools separately. Review the packet before sharing. Origin is user-attested.'} No provider requests or proof of independence. Semantic review pending.</p>
+ ${s.assessment ? '<section class="ai-brief" role="status"><h3>Evidence hold · no supported verdict</h3><p>Only the structured fields below were checked. No sentence in the recommendation, dissent or final finding has been independently verified. Treat all prose as a proposal, including claims of approval. Obtain a separate review against the original record before relying on it.</p>' + pre(s.assessment) + '</section>' : ''}
  <div class="syn-strip"><strong>${i} of 9 · Revision ${s.revision}</strong><span>${available.length}/3 replies ${available.length < 3 ? '· partial' : ''}</span><span>${i > 6 ? 'Simulated draft only' : 'Hold'} · human review pending</span></div>
  <div class="syn-layout"><aside><h2>Field guide</h2>${lessons.map(reading).join('')}<a href="#executive" class="textlink">Executive Operations</a> · <a class="textlink" href="#council">Council Studio</a> · <a class="textlink" href="#practice">Prompt Lab</a> · <a class="textlink" href="#academy">Dashboard Academy</a></aside>
  <div class="syn-main">
  <h2 tabindex="-1" id="syn-stage">${i < 9 ? i + 1 + ' / ' + stages[i] : 'Review your evidence'}</h2>
  <p>${e(s.data[0]?.question || c[1])}</p>
- ${brief('B09-01', 'Review this fictional brief independently. ' + c[1] + ' Current ' + c[2] + ': ' + c[3] + ' ' + c[4] + ' Return a recommendation, counterargument and evidence. No external action.', 'Check each assertion against ' + c[2] + '. ' + c[4], c[7] + ' Return a second verdict and identify changed evidence.')}
+ ${brief(synthesisTopic(), steps[Math.min(i, 8)] + '. ' + c[1] + ' Current ' + c[2] + ': ' + c[3] + ' ' + c[4] + ' Return that draft with a counterexample and evidence. No external action.', 'Check each assertion against ' + c[2] + '. ' + c[4], c[7] + ' Return a second verdict and identify changed evidence.')}
  <p>Walk through a complete example in <a class="textlink" href="#B09-01">Weigh evidence over votes</a>. Then compare the active record below, draft your decision and challenge it with the changed premise.</p>
  ${
    i < 9
@@ -245,7 +269,11 @@ async function action(id) {
       share('retire', s)
     s = next
     render(
-      id === 'restore' ? 'Exercise replayed. No real permission granted.' : '',
+      id === 'restore'
+        ? 'Exercise replayed. No real permission granted.'
+        : s.assessment
+          ? 'Evidence hold. Narrative claims remain unresolved. Only simulation may continue.'
+          : '',
     )
   } finally {
     busy = false

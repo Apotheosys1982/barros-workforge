@@ -1,3 +1,19 @@
+## What’s new in WorkForge 0.1.0-instruction.9.3
+
+[Open the phone review](https://review009c--barros-workforge.netlify.app/) · [Try the counter](https://review009c--barros-workforge.netlify.app/#B03-01) · [Ask Mentor](https://review009c--barros-workforge.netlify.app/#chat) · [Practice with four apps](https://review009c--barros-workforge.netlify.app/#playground)
+
+- The counter resets to 2 even after loading another count. The cash lesson now demonstrates the difference between a pending receipt and settled money.
+- Ask the built-in guide how HTML, CSS and JavaScript work together, why a zero balance can hide $100 of discrepancies, or which deals belong in a win rate. Questions about the first step, exact prompt and expected result get different answers.
+- Fourteen foundation chapters explain how to predict an outcome, test a changed instruction and recognize a failure. Inspect examples of code, validation rules and sharing metadata. Compare two real captures of the same dashboard data.
+- Download the [keyboard example](https://review009c--barros-workforge.netlify.app/#B06-01) and [web identity folder](https://review009c--barros-workforge.netlify.app/#B06-02) in both versions. The [Git exercise](https://review009c--barros-workforge.netlify.app/#B10-01) includes a tiny offline repository with two different revisions.
+- Workshop and synthesis links now follow the method being practiced. A matching file can still contain a false recommendation. Unreviewed writing stays on hold even after a successful file comparison.
+
+### Evaluation scope
+
+This is the second 009-B review build. [Reproduction and limitations](https://github.com/Apotheosys1982/barros-workforge/blob/engineering/review-009b-r2/docs/REVIEW-R2.md) · [Earlier review](https://review009b--barros-workforge.netlify.app/) · [Stable Preview 4.1](https://barros-workforge.netlify.app/).
+
+The earlier review introduced dedicated Chat, the four application demonstrations, synthesis and twelve textbooks. Retain synthetic inputs and use one tab. No model download is necessary. A file match, a simulation or a completed worksheet cannot establish independent proficiency. Human novice trials, physical iPhone, VoiceOver and full local model qualification remain open. Stable production is unchanged.
+
 ## What’s new in WorkForge 0.1.0-instruction.9.2
 
 [Open the evaluation on your phone](https://review009b--barros-workforge.netlify.app/) · [Try a dashboard revision](https://review009b--barros-workforge.netlify.app/#B04-01) · [Chat](https://review009b--barros-workforge.netlify.app/#chat) · [Playground](https://review009b--barros-workforge.netlify.app/#playground)

@@ -100,18 +100,3 @@ for (const a of articles) {
 }
 export const byRoute = (r) =>
   findArticle(['learn', 'practice', 'build'].includes(r) ? 'WF-M01' : r)
-export function coaching(a) {
-  return [
-    a.title,
-    a.plainLanguageSummary,
-    'First, choose Copy prompt under Observe. Without a model, read the reference here.',
-    a.workedExample.fullCopyReadyPrompt,
-    'Synthetic example · authored reference',
-    a.workedExample.expectedOutput,
-    'Next, choose Load revision. Give the revised request to the same assistant, save its second output separately and compare both.',
-    a.tryWithGuidance.walkthrough,
-    a.oracle,
-    a.tryWithGuidance.expectedResult,
-    'Choose Restore example to undo.',
-  ].join('\n\n')
-}

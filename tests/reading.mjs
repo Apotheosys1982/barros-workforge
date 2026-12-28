@@ -117,7 +117,7 @@ for (const engine of [chromium, webkit]) {
         await p.waitForSelector('dialog [role=log] aside')
         assert.ok(
           (await p.textContent('dialog [role=log]')).includes(
-            a.workedExample.fullCopyReadyPrompt,
+            'Copy prompt',
           ),
         )
         await shot('mentor')
@@ -136,8 +136,8 @@ for (const engine of [chromium, webkit]) {
         a.id,
       )
       const checks = {
-        'B03-01': /Packed · 7/,
-        'B03-02': /Packed · 7/,
+        'B03-01': /Packed · 4/,
+        'B03-02': /Packed · 5/,
         'B04-01': /\+\$50\.00/,
         'B04-02': /66\.67%/,
         'B04-03': /25 min/,

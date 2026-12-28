@@ -46,7 +46,7 @@ export function mount(root, kind, chapter, revised = true) {
         : null
   const $ = (q) => root.querySelector(q)
   let previous = null
-  let start = '2'
+
   let rows = structuredClone(initial),
     history = [],
     generation = 0
@@ -152,7 +152,21 @@ export function mount(root, kind, chapter, revised = true) {
       ? '<button data-tool="bad">Download wrong version</button>'
       : '') +
     (counter ? '<button data-tool="add">Add one</button>' : '') +
-    '<button data-tool="change">Try the change</button><button data-tool="reset">Reset test data</button><button data-tool="export">Save JSON backup</button><label>Restore JSON <input type="file" accept=".json"></label></div><p class="file-note" role="status"></p><div class="tool-history"></div>'
+    '<button data-tool="change">' +
+    (counter
+      ? chapter === 'B03-01'
+        ? 'Load count 4'
+        : 'Load count 5'
+      : order
+        ? 'Set A billed to 12'
+        : sales
+          ? 'Mark C won'
+          : queue
+            ? 'Set B to 30'
+            : revised
+              ? 'Mark B pending'
+              : 'Set expense to 125') +
+    '</button><button data-tool="reset">Reset test data</button><button data-tool="export">Save JSON backup</button><label>Restore JSON <input type="file" accept=".json"></label></div><p class="file-note" role="status"></p><div class="tool-history"></div>'
   if (queue && !revised) $('[data-equality]').parentElement.hidden = true
   const note = $('.file-note')
   const btn = (k) => $('[data-tool="' + k + '"]')
@@ -370,9 +384,8 @@ export function mount(root, kind, chapter, revised = true) {
     retire()
     if (queue) $('[data-equality]').checked = false
     if (tool === 'reset' || tool === 'original') {
-      if (tool === 'original') start = '2'
       rows = structuredClone(initial)
-      if (counter) rows[0][0] = start
+
       history = []
     }
     if (tool === 'add') rows[0][0] = String(Number(rows[0][0]) + 1)
@@ -382,9 +395,9 @@ export function mount(root, kind, chapter, revised = true) {
       else if (sales) rows[2][1] = 'won'
       else if (queue) rows[1][2] = '30'
       else if (counter) {
-        rows[0][0] = '7'
-        if (chapter === 'B03-01') start = '7'
-      } else rows[2][2] = '125'
+        rows[0][0] = chapter === 'B03-01' ? '4' : '5'
+      } else if (revised) rows[1][1] = 'pending'
+      else rows[2][2] = '125'
     }
     draw()
   }

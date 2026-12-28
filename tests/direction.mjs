@@ -121,13 +121,23 @@ for (const engine of [chromium, webkit]) {
           /Synthetic software control prediction/,
         )
       }
+      if (id === 'B10-01')
+        await download('a[download="inventory.bundle"]', 'inventory.bundle')
       if (id === 'B06-01') {
+        await download(action('asset-old-review.html'), 'review-original.html')
         await download(action('asset-review.html'), 'review.html')
+        await open('review-original.html')
+        assert.equal(await p.locator('#clear').count(), 0)
+        await p.click('#inspect')
+        assert.match(await p.innerText('[role=status]'), /B needs review/)
         await open('review.html')
         if (mobile) await p.tap('#inspect')
         else {
           await p.keyboard.press('Tab')
-          assert.equal(await p.evaluate(() => document.activeElement.id), 'inspect')
+          assert.equal(
+            await p.evaluate(() => document.activeElement.id),
+            'inspect',
+          )
           await p.keyboard.press('Enter')
         }
         assert.match(await p.innerText('[role=status]'), /B needs review/)
@@ -136,11 +146,27 @@ for (const engine of [chromium, webkit]) {
         assert.equal(await p.evaluate(() => document.activeElement.id), 'reset')
         await p.keyboard.press('Enter')
         assert.match(await p.innerText('[role=status]'), /1 of 3/)
-        assert.equal(await p.evaluate(() => document.activeElement.id), 'inspect')
+        assert.equal(
+          await p.evaluate(() => document.activeElement.id),
+          'inspect',
+        )
         await p.keyboard.press('Enter')
         assert.match(await p.innerText('[role=status]'), /B needs review/)
       }
       if (id === 'B06-02') {
+        for (const name of [
+          'index.html',
+          'site.webmanifest',
+          '180.png',
+          '192.png',
+          '512.png',
+        ]) {
+          await download(action('asset-old-' + name), 'first/' + name)
+        }
+        assert.doesNotMatch(
+          fs.readFileSync(out + 'first/index.html', 'utf8'),
+          /og:|twitter:|ld\+json/,
+        )
         for (const n of [
           'index.html',
           'site.webmanifest',
@@ -175,7 +201,18 @@ for (const engine of [chromium, webkit]) {
           await p.innerText('.tool-result'),
           /Gross|All deals|Forecast|At boundary/,
         )
+        if (id.startsWith('B03')) {
+          await tool('change')
+          await tool('reset')
+          await metric(/Packed · 2/)
+          assert.equal(await p.locator('[data-tool=undo]').count(), 0)
+        }
         await open(id + '-v2.html')
+        if (id.startsWith('B03')) {
+          await tool('change')
+          await tool('reset')
+          await metric(/Packed · 2/)
+        }
         if (id === 'B04-01') {
           await metric(/Gross \$2,250.00/)
           await tool('offset')
@@ -209,7 +246,7 @@ for (const engine of [chromium, webkit]) {
           await metric(/At least 30 min · B/)
         }
         if (id === 'B04-04') {
-          await p.selectOption('[data-cell="1,1"]', 'pending')
+          await tool('change')
           await metric(/Balance −\$10.00 · Forecast \+\$25.00/)
           await p.selectOption('[data-cell="1,1"]', 'income')
           await metric(/Balance \+\$25.00 · Forecast \+\$25.00/)

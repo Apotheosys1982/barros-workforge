@@ -470,7 +470,7 @@
       "title": "Commission a keyboard-friendly page",
       "plainLanguageSummary": "A generated mockup can conceal broken controls. Ask for a runnable page and define what happens on focus, activation and an empty result. Test the small screen before trusting a desktop rendering.",
       "workedExample": {
-        "fullCopyReadyPrompt": "Return one offline HTML page with inline CSS and JavaScript for three synthetic invoices. Only B needs review. Display the total and exception count. Use a real Inspect button that reveals B without approving it. No network.",
+        "fullCopyReadyPrompt": "Return one offline HTML page with inline CSS and JavaScript for three synthetic invoices. Only B needs review. Display the total and exception count. Use a real Inspect button that reveals B without approving it. No network. Include a Reset button. Save as review.html. Only the revision should include Clear sample.",
         "expectedOutput": "Three invoices, one exception. Tab to Inspect and press Enter to reveal B.",
         "artifact": "text"
       },
@@ -1102,8 +1102,8 @@
       "title": "Ask a coding agent to verify a Git revision",
       "plainLanguageSummary": "Git records project snapshots. A branch can move, while a commit identifies a specific snapshot. An agent must show which version it examined. The names Q2 and Q3 below are fictional labels, not real commit hashes.",
       "workedExample": {
-        "fullCopyReadyPrompt": "Prepare a read-only GitHub recovery brief. Ticket specifies Q2, current branch Q3. Q2 fixture expects IDs A,B. Q3 expects A,C. Require an immutable source link, observed revision, comparison and a stop on mismatch. Do not execute or publish.",
-        "expectedOutput": "Retrieve the ticket’s pinned commit, confirm Q2, compare A,B and attach the observed source. No result may be asserted yet.",
+        "fullCopyReadyPrompt": "Prepare a read-only GitHub recovery brief. Ticket specifies Q2, current branch Q3. Q2 fixture expects IDs A,B. Q3 expects A,C. Require an immutable source link, observed revision, comparison and a stop on mismatch. Do not execute or publish. Use the attached fictional inventory.bundle. In a new empty workspace clone it without checkout. Use only read-only Git inspection after cloning. Resolve tag Q2 against pin 378d7a289656467e6c280e15c732f2588b480f3a. Show the exact contents of items.txt at that commit and SHA-256 of its bytes. Contrast Q3. Stop on a mismatch or missing Git. Never execute project files, change tags, contact a remote service or assert checks you did not run.",
+        "expectedOutput": "Retrieve the ticket’s pinned commit, confirm Q2, compare A,B and attach the observed source. No result may be asserted yet. Q2 contains A and B on separate lines with a final newline. SHA-256 daee1cd25194ae952d046ad9b9c81d3c07dc5332440b58d6d7461b248be56712. Q3 contains A and C.",
         "artifact": "text"
       },
       "tryWithGuidance": {

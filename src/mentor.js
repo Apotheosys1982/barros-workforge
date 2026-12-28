@@ -1,4 +1,5 @@
-import { findArticle, coaching, byRoute } from './books.js'
+import { instruction } from './teaching.js'
+import { findArticle, byRoute } from './books.js'
 import { reconciliation } from './reconcile.js'
 import cases from '../curriculum/cases.json' with { type: 'json' }
 import chapters from '../curriculum/chapters.json' with { type: 'json' }
@@ -28,8 +29,8 @@ const lookup = (id) =>
   })
 const run = executive({
   select: {
-    run: ({ task: { question, previous, lesson, reader } }) => {
-      if (reader) return lesson
+    run: ({ task: { question, previous, lesson, reader, guidance } }) => {
+      if (reader) return guidance.id
       const explicit = question.match(/\bWF-M\d+\b/i)?.[0].toUpperCase()
       const hit = terms.find(([pattern]) => pattern.test(question))
       if (/return|go back|original lesson/i.test(question)) return lesson
@@ -69,8 +70,19 @@ const run = executive({
           text: 'This lesson has no authority to take that action. You can prepare a draft and ask a human for review.',
           blocked: true,
         }
+      if (
+        task.reader &&
+        /^(workshop|synthesis)/.test(task.route) &&
+        /first|next|prompt|instruction/i.test(q)
+      )
+        return {
+          text:
+            task.activeBrief ||
+            'Write your own brief for the changed case. ' +
+              findArticle(task.lesson).oracle,
+        }
       if (task.reader && task.brief) return { text: task.brief }
-      if (task.reader) return { text: coaching(findArticle(task.lesson)) }
+      if (task.reader) return { text: task.guidance.text }
       const { app, snapshot } = task
       if (/draft work order/i.test(q))
         return {
@@ -191,6 +203,19 @@ export async function answer(
   route = '',
   brief = '',
 ) {
+  const context =
+    route === 'chat' &&
+    history.at(-1)?.id &&
+    !/return|go back|original lesson/i.test(question)
+      ? history.at(-1).id
+      : lesson
+  const guidance =
+    !app &&
+    (byRoute(route) ||
+      route === 'chat' ||
+      /^B[0-9]/.test(lesson) ||
+      /^workshop|^synthesis/.test(route)) &&
+    instruction(question, findArticle(context))
   const { results, trace } = await run(
     {
       question,
@@ -200,13 +225,15 @@ export async function answer(
       brief,
       prior: history.at(-1)?.question || '',
       previous: history.at(-1)?.id,
-      reader:
-        !app &&
-        !!findArticle(lesson) &&
-        (!!byRoute(route) || route === 'chat' || /^B[0-9]/.test(lesson)) &&
-        /exact prompt|what.*click|expected (output|result|return)|first step|next step|what.*next|how.*(start|recover|restore)|what.*(type|paste|copy|expect)|which.*button|show an example/i.test(
-          question,
-        ),
+      guidance,
+      reader: !!guidance,
+      route,
+      activeBrief:
+        typeof document === 'undefined'
+          ? ''
+          : document.querySelector(
+              '#course .ai-brief pre, .syn-main .ai-brief pre',
+            )?.textContent,
     },
     [
       { id: 'select' },

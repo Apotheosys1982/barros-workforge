@@ -215,3 +215,5 @@
 .ai-brief p {
   margin: 0.75rem 0;
 }
+
+.prose figure div, .prose li, .prose p {min-width:0;overflow-wrap:anywhere}

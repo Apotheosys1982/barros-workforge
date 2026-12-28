@@ -8,7 +8,7 @@ import apps from './registry.json' with { type: 'json' }
 const stage = process.argv.includes('--stage')
 const ip = '127.0.0.1',
   host = stage
-    ? 'https://review009b--barros-workforge.netlify.app'
+    ? 'https://review009c--barros-workforge.netlify.app'
     : 'http://127.0.0.1:4840'
 const hash = (b) => createHash('sha256').update(b).digest('hex')
 const lock = new URL('./artifacts.json', import.meta.url)
@@ -190,7 +190,7 @@ function mount(app) {
     fs.cpSync(dir, target, { recursive: true })
     const file = path.join(target, '_headers')
     const peers = apps
-      .map((a) => 'https://wf009b-' + a.id + '--barros-workforge.netlify.app')
+      .map((a) => 'https://wf009c-' + a.id + '--barros-workforge.netlify.app')
       .join(' ')
     fs.writeFileSync(
       file,

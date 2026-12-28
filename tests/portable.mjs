@@ -27,7 +27,7 @@ for (const engine of [chromium, webkit]) {
     const download = async (sel) =>
       (await Promise.all([p.waitForEvent('download'), p.click(sel)]))[0]
     for (const [id, expected] of Object.entries({
-      'B03-01': /Packed · 8/,
+      'B03-01': /Packed · 5/,
       'B03-02': /Packed · 3/,
       'B04-01': /−\$25.00/,
       'B04-02': /Unknown/,
@@ -63,7 +63,7 @@ for (const engine of [chromium, webkit]) {
       assert.match(before, expected)
       const backup = await download('[data-tool=export]')
       await click('reset')
-      if (id === 'B03-01') assert.match(await result(), /Packed · 7/)
+      if (id === 'B03-01') assert.match(await result(), /Packed · 2/)
       assert.notEqual(await result(), before)
       await p.setInputFiles('input[type=file]', await backup.path())
       await p.waitForSelector('.file-note:text("Restored")')

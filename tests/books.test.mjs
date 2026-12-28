@@ -49,12 +49,14 @@ test('the registered guide teaches every active chapter and respects refusals', 
     ]) {
       const r = await answer(q, a.id, [], false, null, null, a.id)
       assert.equal(r.id, a.id)
-      assert.ok(
-        r.text.includes(a.workedExample.fullCopyReadyPrompt) &&
-          r.text.includes(a.workedExample.expectedOutput) &&
-          r.text.includes('Restore example'),
-        a.id,
-      )
+      if (q.includes('exact'))
+        assert.equal(r.text, a.workedExample.fullCopyReadyPrompt)
+      else if (q.includes('Expected'))
+        assert.ok(r.text.includes(a.workedExample.expectedOutput))
+      else if (q.includes('first')) {
+        assert.match(r.text, /Copy prompt/)
+        assert.ok(r.text.length < 230)
+      } else assert.match(r.text, /Load revision/)
     }
   }
   assert.match(
@@ -95,4 +97,49 @@ test('manual actions and even a full claimed comparison never award competence',
         a.oracle &&
         a.independentTransfer.includes('AI instruction'),
     )
+})
+test('Short, sourced explanations and changed questions stay in scope', async () => {
+  let history = []
+  for (const [q, re] of [
+    [
+      'What is a prompt? Explain in one sentence and show a small example.',
+      /message.*Synthetic example/,
+    ],
+    [
+      'What do HTML, CSS and JavaScript each do?',
+      /structure.*appearance.*behavior/,
+    ],
+    ['Can I open the file without a coding agent?', /Downloads.*plain-text/],
+    ['Why do offsetting amounts still show a gross difference?', /\$0.*\$100/],
+    ['Which denominator did the report use?', /50%.*33.33%/],
+    ['Is JSON-LD a validator?', /metadata.*validator/],
+    ['What is the weather forecast?', /cannot verify/],
+  ]) {
+    const r = await answer(q, 'WF-M01', history, false, null, null, 'chat')
+    assert.match(r.text, re)
+    history.push(r)
+  }
+  for (const a of articles) {
+    const r = await answer(
+      'Where should I begin first?',
+      a.id,
+      [],
+      false,
+      null,
+      null,
+      a.id,
+    )
+    assert.match(r.text, /Copy prompt/)
+    assert.equal(r.id, a.id)
+    const next = await answer(
+      'How can I check this independently?',
+      a.id,
+      [r],
+      false,
+      null,
+      null,
+      a.id,
+    )
+    assert.ok(next.text.includes(a.oracle), a.id)
+  }
 })
