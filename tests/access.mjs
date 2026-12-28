@@ -1,0 +1,61 @@
+import { chromium } from 'playwright'
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+const b = await chromium.launch({ channel: 'chrome' })
+try {
+  const p = await b.newPage({
+    viewport: { width: 390, height: 844 },
+    reducedMotion: 'reduce',
+    hasTouch: true,
+  })
+  const log = []
+  await p.goto('http://127.0.0.1:4191', { waitUntil: 'networkidle' })
+  await p.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' })
+  for (const theme of ['light', 'dark']) {
+    if (theme === 'dark') await p.tap('[data-act=theme]')
+    for (const r of [
+      'home',
+      'library',
+      'WF-M40',
+      'learn',
+      'practice',
+      'compare',
+      'macro',
+      'vault',
+      'council',
+      'configuration',
+      'orchestration',
+      'verification',
+    ]) {
+      await p.evaluate((id) => (location.hash = id), r)
+      await p.waitForTimeout(65)
+      const v = await p.evaluate(async () =>
+        (
+          await window.axe.run(document, {
+            runOnly: {
+              type: 'tag',
+              values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'],
+            },
+          })
+        ).violations.map((v) => [
+          v.id,
+          v.nodes.map((n) => n.target).slice(0, 3),
+        ]),
+      )
+      if (v.length) console.log(r, JSON.stringify(v))
+      log.push({ theme, r, v })
+      for (const width of [320, 360, 390, 650, 768, 1024, 1081, 1440]) {
+        await p.setViewportSize({ width, height: 844 })
+        const overflow = await p.evaluate(
+          () => document.documentElement.scrollWidth - innerWidth,
+        )
+        if (overflow > 0) console.log('overflow', r, width, overflow)
+        assert(overflow <= 0)
+      }
+      await p.setViewportSize({ width: 390, height: 844 })
+    }
+  }
+  fs.writeFileSync('evidence/access.json', JSON.stringify(log, null, 2))
+} finally {
+  await b.close()
+}

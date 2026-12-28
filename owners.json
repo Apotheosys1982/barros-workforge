@@ -1,0 +1,29 @@
+{
+  "cognitionforge": {
+    "commit": "5068c89ebdee0644fccf5943f37ee799e2a0405c",
+    "files": {
+      "src/executive.js": "0b25cfefc7a6a17f645c114b8537eeaf11c0fbe39643b10200fdf6b27477285f",
+      "src/response-policy.js": "9da6ea796901b6e64bc581b517188ed5a624b4ab1dc60b9722aee731adf024ae"
+    }
+  },
+  "fieldnote": {
+    "commit": "d8dd81c997fd30589abb190e07332902139aa741",
+    "files": {
+      "src/worker.js": "6806a2e77aa3a68da1ba25503d6657be12f53f0b69dc2bffac9a6b93ecc30bfe",
+      "src/model.js": "a47d13bae0def1aad46dc56bfb79b25cd0be974ccc37e60f1d83a86121e999a4",
+      "src/qwen-assets.json": "5dbc2563488e4e2ccee6bbc48b37239734172baee86529818f880d1255fafb54",
+      "src/phone-model.js": "ab9d3af12656a3b863deef2eeff6731025be7a810940fd25fc331bf1ab7eba89",
+      "src/phone-worker.js": "fcf46197af33970d5dc389df83a530007347432921d696c930651d1ca3e387f6",
+      "src/study-context.js": "f23046387199273dbdb7d0b0131faca7e5b8cb0ecc96ac75d0a1e82c506996cb",
+      "src/dialogue.js": "244dd5bf82fc08ff227c0000f49af168bf6b431dc993ee28feb769145a59dc2c",
+      "src/runtime/academic.js": "748e1699dbbfb5cbb60761922c2fe879653b51f63f1abbfeccedffa944ad81bf",
+      "vendor/barros-cooperative-runtime-0.1.0-rc.10.tgz": "80d533007499c367922096d81ab5a9788cf3869e12efadbdb77c06506b56bfa2"
+    }
+  },
+  "surface": {
+    "commit": "cded9061060dd1646ea1ddb68174a91eb2a36584",
+    "files": {
+      "src/tokens.css": "221d452ae822cec7b5f0f55e0d3901268e74daf7b9f0bdee5d83432cef88d788"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "WF.Macro.Structure",
+  "revision": "1.0.0",
+  "input": {"type":"string","description":"A single unmodified directive in UTF-8. No normalization or trimming."},
+  "output": {
+    "$schema":"https://json-schema.org/draft/2020-12/schema",
+    "type":"object","required":["ok","code","name","units"],"additionalProperties":false,
+    "properties":{"ok":{"type":"boolean"},"code":{"type":"string"},"name":{"type":"string"},"units":{"type":"array"}},
+    "oneOf":[
+      {"properties":{"ok":{"const":true},"code":{"const":"OK"},"name":{"pattern":"^[A-Z][A-Za-z0-9]*$"},"units":{"minItems":1,"maxItems":64,"items":{"type":"string","pattern":"^[A-Z][A-Za-z0-9]*$"}}}},
+      {"properties":{"ok":{"const":false},"code":{"enum":["TYPE","LIMIT","PREFIX","TOKEN","MISSING_UNIT","UNIT_LIMIT"]},"name":{"const":""},"units":{"maxItems":0}}}
+    ]
+  },
+  "abi":{"name":"validate","params":["address","length"],"result":"u32","wasm":"(i32,i32)->i32","native":"(uint8_t*,uint64_t)->uint32_t","imports":[]},
+  "codes":["OK","LIMIT","PREFIX","TOKEN","MISSING_UNIT","UNIT_LIMIT","TYPE"],
+  "limits":{"utf8Bytes":4096,"units":64,"scratchBytes":4097},
+  "reference":"reference.ts","fixtures":"fixtures.mjs","implementation":"kernel/kernel.blood","comparator":"comparator.cpp",
+  "promotion":"research-only"
+}

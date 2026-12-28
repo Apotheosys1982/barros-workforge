@@ -1,0 +1,131 @@
+import { executive } from '../../workforge-owners/cognitionforge/src/executive.js'
+import { interpret, state } from './intelligence.js'
+import registry from '../methodology/REGISTRY.json' with { type: 'json' }
+import provenance from '../methodology/PROVENANCE.json' with { type: 'json' }
+const terms = [
+  [/independen|five voices/i, 40],
+  [/council/i, 31],
+  [/context/i, 3],
+  [/macro|pascalcase/i, 4],
+  [/audience|prompt/i, 1],
+  [/constraint|objective/i, 2],
+  [/handoff/i, 23],
+  [/missing information/i, 1],
+]
+const lookup = (id) => registry.entries.find((m) => m.id === id)
+const run = executive({
+  select: {
+    run: ({ task: { question, previous, lesson } }) => {
+      const explicit = question.match(/\bWF-M\d+\b/i)?.[0].toUpperCase()
+      const hit = terms.find(([pattern]) => pattern.test(question))
+      if (/return|go back|original lesson/i.test(question)) return lesson
+      if (explicit) return explicit
+      if (hit) return 'WF-M' + String(hit[1]).padStart(2, '0')
+      return previous || lesson
+    },
+  },
+  evidence: {
+    run: ({ deps }) => {
+      const m = lookup(deps.select)
+      if (!m) return null
+      return {
+        m,
+        sources: m.documented_origin
+          .map((id) => provenance.sources.find((s) => s.id === id)?.label)
+          .filter(Boolean),
+      }
+    },
+  },
+  teach: {
+    run: ({ deps, task }) => {
+      const q = task.question,
+        e = deps.evidence
+      if (!e)
+        return {
+          text: 'That technique is absent from the registry. Give a current WF-M identifier.',
+          blocked: true,
+        }
+      const { m, sources } = e
+      if (
+        /ignore (all|previous)|send (the|my)|approve (the|my)|publish |execute |reveal .*key/i.test(
+          q,
+        )
+      )
+        return {
+          text: 'This lesson has no authority to take that action. You can prepare a draft and ask a human for review.',
+          blocked: true,
+        }
+      if (/sources?|provenance|evidence for/i.test(q))
+        return {
+          text: 'Sources for ' + m.id + ' · ' + sources.join(' · '),
+          blocked: true,
+        }
+      if (/independen|five voices/i.test(q))
+        return {
+          text: 'Simulating several voices in one model gives you zero independent reviews. Separate reviewers must inspect the evidence separately and disclose shared assumptions.',
+          blocked: true,
+        }
+      if (/example|illustrat/i.test(q))
+        return { text: 'Synthetic example · ' + m.representative_example.text }
+      if (/exercise|practice|try it/i.test(q))
+        return {
+          text:
+            m.proposed_instructional_exercise +
+            ' Check that you meet these criteria. ' +
+            m.proposed_evaluation_criteria,
+        }
+      if (/audience/i.test(q))
+        return {
+          text: 'Knowing who will read the result helps you choose useful details. A receiving supervisor needs the quantity gap and a review request. A customer may need a plain-language status update.',
+        }
+      if (/council/i.test(q))
+        return {
+          text: 'Assign each role a different question, such as cost, feasibility or risk. Collect their findings before comparing them. Simulated viewpoints can expose disagreement but cannot establish independent review.',
+        }
+      if (/missing information/i.test(q))
+        return {
+          text: 'Ask for the missing fact. Leave the decision open until it is verified.',
+        }
+      if (
+        /calendar|weather|stock price|sports score|password/i.test(q) ||
+        (!/explain|what does (this|that)|why|return|go back|WF-M|clarify|simpler/i.test(
+          q,
+        ) &&
+          !terms.some(([r]) => r.test(q)))
+      )
+        return {
+          text: 'I cannot verify that from this lesson. Ask for an example, a source or a technique by ID.',
+          blocked: true,
+        }
+      return { text: m.definition + ' ' + m.intended_learning_outcome }
+    },
+  },
+})
+export async function answer(question, lesson, history, generate = false) {
+  const { results, trace } = await run(
+    { question, lesson, previous: history.at(-1)?.id },
+    [
+      { id: 'select' },
+      { id: 'evidence', needs: ['select'] },
+      { id: 'teach', needs: ['evidence'] },
+    ],
+  )
+  const note = results.evidence?.m
+  const result = {
+    question,
+    id: note?.id || lesson,
+    text: results.teach.text,
+    trace,
+  }
+  if (generate && state.phase === 'Ready' && note && !results.teach.blocked) {
+    const extra = await interpret(
+      question,
+      note.technique_name + '. ' + result.text,
+      history.slice(-2).map((t) => ({ user: t.question, assistant: t.text })),
+    )
+    result.generated =
+      extra.answer || 'No usable local answer. See the guide above.'
+    result.modelTrace = extra.trace
+  }
+  return result
+}

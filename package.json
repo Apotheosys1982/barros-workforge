@@ -1,0 +1,38 @@
+{
+  "name": "workforge-product",
+  "version": "0.1.0-preview.1",
+  "description": "Browser-native WorkForge instructional preview",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "dev": "vite",
+    "build": "node verify.mjs && vite build",
+    "predev": "node owners.mjs",
+    "prebuild": "node owners.mjs",
+    "start": "vite preview --host 127.0.0.1 --port 4191 --strictPort",
+    "browser": "node tests/browser.mjs",
+    "prebrowser": "mkdir -p evidence"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^6.0.0",
+    "@fontsource/newsreader": "^6.0.1",
+    "@mlc-ai/web-llm": "0.2.89",
+    "@noble/hashes": "2.0.1",
+    "@wllama/wllama": "4.1.0",
+    "@wllama/wllama-compat": "4.1.0",
+    "esbuild": "0.28.2",
+    "lucide": "^1.96.0",
+    "playwright": "^1.65.2",
+    "vite": "^7.3.8",
+    "yaml": "^2.9.1"
+  },
+  "private": true,
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@napi-rs/canvas": "^1.2.1",
+    "prettier": "^3.10.3"
+  }
+}

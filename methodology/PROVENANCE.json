@@ -103,13 +103,63 @@
       "locator": "Operator clarification of human-readable hierarchy versus production YAML",
       "summary": "Operator distinguished readable outline from executable structured configuration. Separate semantic clarity and machine validation.",
       "public_boundary": "Sanitized paraphrase only; no original prompt or private links."
+    },
+    {
+      "id": "S13",
+      "classification": "operator_supplied_amendment",
+      "label": "Genesis 002 including structured deliberation",
+      "locator": "Methodology and Studio requirements",
+      "summary": "Authority for proposed curriculum and illustrative role mappings. Historical deployment, platform equivalence and independent reviewer participation require separate proof.",
+      "public_boundary": "Sanitized method only. Withhold underlying material, identifiers and private links."
+    },
+    {
+      "id": "S14",
+      "classification": "restricted_governance_inspected",
+      "label": "Private coordination practice",
+      "locator": "Operating instructions, review guide and package register",
+      "summary": "A shared queue associates work with versioned evidence and review decisions. Reading a package confers no project authority.",
+      "public_boundary": "Sanitized method only. Withhold underlying material, identifiers and private links."
+    },
+    {
+      "id": "S15",
+      "classification": "historical_document_inspected",
+      "label": "Operator Vault starter bundle v1.0.0",
+      "locator": "File harness introduction",
+      "summary": "Onboarding through guided inspection, approval, recovery and continuity receipts. This edition cannot establish the complete July lineage.",
+      "public_boundary": "Sanitized method only. Withhold underlying material, identifiers and private links."
+    },
+    {
+      "id": "S16",
+      "classification": "historical_document_inspected",
+      "label": "Project review handoff",
+      "locator": "Review condition in a technical delivery handoff",
+      "summary": "A joint simulated review spanning strategic, commercial and technical perspectives was requested. This supports the review pattern only. No proof of completed independent assessments or exact activation definitions.",
+      "public_boundary": "Sanitized method only. Withhold underlying material, identifiers and private links."
+    },
+    {
+      "id": "S17",
+      "classification": "public_pinned_predecessor",
+      "label": "Ledger reviewer contract",
+      "url": "https://github.com/Apotheosys1982/barros-intervention-ledger/blob/b9428d80c25518cc5af705d0434f9346e286243e/docs/INHERITANCE.md",
+      "summary": "Independent challenges, live verification, retained controls and limitations of the synchronous adapter.",
+      "public_boundary": "Link and paraphrase only."
+    },
+    {
+      "id": "S18",
+      "classification": "public_pinned_predecessor",
+      "label": "Ledger v1.4.1 release record",
+      "url": "https://github.com/Apotheosys1982/barros-intervention-ledger/blob/b9428d80c25518cc5af705d0434f9346e286243e/RELEASE-NOTES.md",
+      "summary": "Delivery regression, anonymous access, retry and artifact agreement. Consumer qualification remains separate.",
+      "public_boundary": "Link and paraphrase only."
     }
   ],
   "unresolved": [
     "Exact July Genes and Capsules materials and complete AI Operator Vault registry not recovered from primary artifacts in Genesis; contemporary guide mentions AI Operator Vault as a configuration example, not registry qualification.",
     "Exact November PascalCase historical macro payload and first-use chronology remain unresolved.",
     "Actual Apple text replacement installation, device shortcut behavior and efficacy are unverified; document technique only.",
-    "Full historical macro/skill corpus and individual reuse permissions remain pending. No original private payload published."
+    "Full historical macro/skill corpus and individual reuse permissions remain pending. No original private payload published.",
+    "S16 corroborates a request for simulated review. Original council definitions, panel proceedings and direct CareerForge macro history were not independently recovered here. S11 remains inherited evidence.",
+    "S15 narrows the Vault gap. Original July Genes and Capsules, complete inventory and rights remain unresolved."
   ],
   "publication_rule": "Only sanitized provenance labels and allowed public links. Original historical private materials remain in authorized custody."
 }
