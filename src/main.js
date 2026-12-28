@@ -155,7 +155,7 @@ function shell() {
  <button aria-label="WorkForge Mentor" class="guide" data-act="guide">${icon('compass')}<span>Mentor</span></button>
  <button class="mobile" aria-label="Menu" data-act="menu">${icon('menu')}</button></div></div>`
   $('footer').innerHTML =
-    `<div class="wrap"><span>BARROS &nbsp; / &nbsp; WorkForge · Preview 4</span><a href="https://github.com/Apotheosys1982/barros-workforge/releases/tag/v0.1.0-preview.4">Source &amp; release notes</a><a href="/notices.txt">Notices</a><button data-act="settings">${icon('settings-2')} Progress &amp; storage</button><button data-act="ai">Local AI · ${esc(state.phase)}</button></div><p role="status" id="notice">${storageError ? 'Storage unavailable. Check progress settings.' : ''}</p>`
+    `<div class="wrap"><span>BARROS &nbsp; / &nbsp; WorkForge · Preview 4.1</span><a href="https://github.com/Apotheosys1982/barros-workforge/releases/tag/v0.1.0-preview.4.1">Source &amp; release notes</a><a href="/notices.txt">Notices</a><button data-act="settings">${icon('settings-2')} Progress &amp; storage</button><button data-act="ai">Local AI · ${esc(state.phase)}</button></div><p role="status" id="notice">${storageError ? 'Storage unavailable. Check progress settings.' : ''}</p>`
 }
 const picks = [
   [

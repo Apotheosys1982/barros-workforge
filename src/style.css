@@ -812,6 +812,8 @@ textarea {
   }
 }
 
-footer {padding-bottom: max(24px, env(safe-area-inset-bottom))}
+/* Reserve the bottom edge for the public hosting badge. */
+footer {padding-bottom: calc(80px + env(safe-area-inset-bottom))}
+html {scroll-padding-bottom: 76px}
 footer a {display:inline-flex;align-items:center;min-height:44px}
 footer a:hover {text-decoration:underline}
