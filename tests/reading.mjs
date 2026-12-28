@@ -102,6 +102,7 @@ for (const engine of [chromium, webkit]) {
         a.id + ' overflow',
       )
       if (!mobile) {
+        await p.waitForTimeout(220)
         const txt = await get(action('download'))
         assert.ok(
           fs
@@ -121,6 +122,7 @@ for (const engine of [chromium, webkit]) {
         )
         await shot('mentor')
         await p.keyboard.press('Escape')
+        await p.click('#fixture-view summary')
         await p
           .locator('.portable')
           .evaluate((e) => e.scrollIntoView({ block: 'center' }))
@@ -141,7 +143,12 @@ for (const engine of [chromium, webkit]) {
         'B04-03': /25 min/,
         'B04-04': /−\$10\.00/,
       }
-      if (checks[a.id]) await metric(checks[a.id])
+      if (checks[a.id]) {
+        if (!(await p.isVisible('.portable')))
+          await p.click('#fixture-view summary')
+        await p.click('[data-tool=change]')
+        await metric(checks[a.id])
+      }
       if (a.id === 'B04-03') {
         await metric(/None/)
         await p.check('[data-equality]')

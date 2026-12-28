@@ -1,3 +1,4 @@
+import { brief, pathsByStudio } from './brief.js'
 import {
   trace,
   paths,
@@ -198,24 +199,25 @@ function check() {
    ['zero', 'Start at zero'],
    ['crop', 'Cut off the low end'],
  ])}</div>
- <div class="actions">${button('grade', 'Check work', true)}${button('tab0', 'Inspect rows')}${button('tab1', 'Review foundations')}</div>
+ <div class="actions">${button('grade', 'Check fixture', true)}${button('tab0', 'Inspect rows')}${button('tab1', 'Review foundations')}</div>
  <div id="result" role="status">${
    !s.checked
      ? ''
      : grade(p, s)
          .map((x) => `<p>${x}</p>`)
          .join('') ||
-       `<aside>${s.t ? 'Transfer exercise passed. This checks the sample only.' : 'Exercise passed. Export it before trying the transfer case.'}</aside>`
+       `<aside>${s.t ? 'Changed fixture checks passed. No AI performance observed.' : 'Reference checks passed. Export the fixture and test your own generated file.'}</aside>`
  }</div>`
 }
 function workspace() {
   const f = scenario(p, s.t),
     d = source(p)
   return `${link('academy', 'All dashboards')}<div class="eyebrow">${p.id} / ${f ? f.title : 'Gallery example'} · Synthetic</div><h1>${p.name}</h1><p class="lede">${p.decision}. Designed for ${p.users.toLowerCase()}.</p>
+ ${brief({ operations: 'B04-03', transactions: 'B04-01', crm: 'B04-02' }[p.kind] || 'WF-M13', 'Build a responsive, offline HTML dashboard with no external dependencies. ' + p.decision + '. ' + rule(p) + ' ' + p.visual + '. Show all IDs and explain flagged rows. Include filters by day and status, empty states and reset. Reject duplicate IDs. No real actions. Return the full file. Synthetic records: ' + JSON.stringify(records(p, s.t)), rule(p) + ' ' + p.failure + '. Compare the visible IDs to the original data and recompute the metric separately.', 'Keep the same input and calculation. Add a count of excluded records and suppress totals on invalid input. Return revised HTML and a test with a duplicate ID.')}
  <details><summary>Why this project? · ${d.problem}</summary><p>${d.industry} · ${d.requirement}. ${d.source}, ${d.date}. ${d.classification}. ${d.status}.</p><p>${p.visual}. ${p.failure}.</p>${p.prerequisites.map((x) => link(x, x)).join(' ')}</details>
- ${f ? `<a class="primary" href="#workshop-${[2, 4, 13].indexOf(Number(p.id.slice(-2)))}-0">Build your own version →</a>` : ''}<div class="switches">${['Dashboard', 'Engineering basics', 'Prompt Lab', ...(f ? ['Check work'] : [])].map((x, i) => button('tab' + i, x, i === tab)).join('')}</div>
- <div class="workbench">${tab === 0 ? `${f ? `<p><b>Assignment</b> · ${f.task}</p>` : ''}${bench()}${literacy()}` : tab === 1 ? foundations() : tab === 2 ? prompt() : check()}</div>
- <p>${lessons.filter((l, i) => s.choices[i] === l[4]).length} / 4 foundations · ${!f ? 'Example only' : s.checked && !grade(p, s).length ? 'Passed this case' : 'Practice in progress'}</p>
+ ${f ? `<a class="primary" href="#workshop-${[2, 4, 13].indexOf(Number(p.id.slice(-2)))}-0">Build your own version →</a>` : ''}<div class="switches">${['Dashboard', 'Engineering basics', 'Prompt Lab', ...(f ? ['Check fixture'] : [])].map((x, i) => button('tab' + i, x, i === tab)).join('')}</div>
+ <div class="workbench">${tab === 0 ? `${f ? `<p><b>Reference test</b> · ${f.task}</p>` : ''}${bench()}${literacy()}` : tab === 1 ? foundations() : tab === 2 ? prompt() : check()}</div>
+ <p>${lessons.filter((l, i) => s.choices[i] === l[4]).length} / 4 foundations · ${!f ? 'Example only' : s.checked && !grade(p, s).length ? 'Sample checks only' : 'Practice in progress'}</p>
  <details><summary>Follow the project from discovery to transfer</summary><ol>${sequence.map((x, i) => `<li><b>${x}</b> · ${['Identify the delayed decision above.', 'Inspect the source and unit definitions.', 'Choose evidence and safeguards in Engineering basics.', 'Set the constraints in Prompt Lab.', 'Challenge the draft in Council Studio.', 'Use the synthetic dashboard as a working reference for a coding agent.', 'Compare the queue with the source.', 'Repair the filters and retry any failed checks.', 'Export a local package and check recovery.', 'Try a new case or switch dashboards.'][i]}</li>`).join('')}</ol></details>
  <div class="actions">${button('save', 'Export exercise')}${f ? button('switch', s.t ? 'Original case' : 'Transfer case') : ''}${button('reset', 'Reset case')}</div>
  <p>Session only. Export before reloading. Use synthetic inputs. Recovery replaces this case in memory.</p>${upload}`

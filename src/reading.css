@@ -173,3 +173,45 @@
     padding: 0.6rem;
   }
 }
+.reader .direction {
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--soft);
+  margin: 1.5rem 0;
+  border-left: 3px solid var(--accent);
+}
+.reader .direction label {
+  display: block;
+  margin-top: 1rem;
+}
+.reader .direction select {
+  max-width: 100%;
+  width: 100%;
+}
+.reader #fixture-view summary {
+  font-weight: 650;
+  cursor: pointer;
+}
+.reader .prose .actions button {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.ai-brief {
+  border-left: 3px solid var(--accent);
+  padding: 0.5rem 1rem;
+  margin: 1.5rem 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  max-width: 75ch;
+}
+.ai-brief pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  background: var(--soft);
+  padding: 1rem;
+  max-height: 17rem;
+  overflow: auto;
+}
+.ai-brief p {
+  margin: 0.75rem 0;
+}

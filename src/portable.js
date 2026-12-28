@@ -1,6 +1,6 @@
 // This self-contained entry point also runs in the exported offline file.
 // The file contains fixed project code only. Imported records never become HTML.
-export function mount(root, kind, chapter) {
+export function mount(root, kind, chapter, revised = true) {
   const counter = kind === 'counter',
     order = kind === 'orders',
     sales = kind === 'sales',
@@ -40,9 +40,12 @@ export function mount(root, kind, chapter) {
     : queue
       ? ['open', 'closed']
       : kind === 'cash'
-        ? ['income', 'expense']
+        ? revised
+          ? ['income', 'expense', 'pending']
+          : ['income', 'expense']
         : null
   const $ = (q) => root.querySelector(q)
+  let previous = null
   let start = '2'
   let rows = structuredClone(initial),
     history = [],
@@ -133,12 +136,24 @@ export function mount(root, kind, chapter) {
     ...(queue ? { inclusive: $('[data-equality]').checked } : {}),
   })
   root.innerHTML =
-    '<p>Local exercise · Edit any field to recalculate. Save a backup before reloading. No external actions.</p><div class="tool-result" role="status"></div><div class="tool-rows"></div><div class="tool-bar">' +
+    '<p>Authored test fixture · ' +
+    (revised ? 'Revised' : 'Original') +
+    ' reference. Compare with your coding agent’s file. Save a backup before reloading. No external actions.</p><div class="tool-result" role="status"></div><div class="tool-rows"></div><div class="tool-bar">' +
     (queue
       ? '<label><input type="checkbox" data-equality> Include 30</label>'
       : '') +
+    (revised && order
+      ? '<button data-tool="offset">Cancellation test</button>'
+      : '') +
+    (revised && chapter === 'B03-01'
+      ? '<button data-tool="undo" disabled>Undo last count</button>'
+      : '') +
+    (revised && chapter === 'B03-02'
+      ? '<button data-tool="bad">Download wrong version</button>'
+      : '') +
     (counter ? '<button data-tool="add">Add one</button>' : '') +
     '<button data-tool="change">Try the change</button><button data-tool="reset">Reset test data</button><button data-tool="export">Save JSON backup</button><label>Restore JSON <input type="file" accept=".json"></label></div><p class="file-note" role="status"></p><div class="tool-history"></div>'
+  if (queue && !revised) $('[data-equality]').parentElement.hidden = true
   const note = $('.file-note')
   const btn = (k) => $('[data-tool="' + k + '"]')
   function draw() {
@@ -179,6 +194,7 @@ export function mount(root, kind, chapter) {
     update()
   }
   function update() {
+    if (btn('undo')) btn('undo').disabled = previous === null
     const status = $('.tool-result')
     btn('export').disabled = true
     if (counter) btn('add').disabled = true
@@ -214,7 +230,11 @@ export function mount(root, kind, chapter) {
         ' rows · ' +
         rows.filter((r) => r[2] - r[1] !== 0).length +
         ' flagged · ' +
-        money(values.reduce((x, y) => x + y, 0))
+        money(values.reduce((x, y) => x + y, 0)) +
+        (revised
+          ? ' · Gross ' +
+            money(values.reduce((x, y) => x + Math.abs(y), 0)).replace('+', '')
+          : '')
       rows.forEach((r, i) => {
         const diff = r[2] - r[1],
           held = history.some((h) => h[2] && h[0] === r[0])
@@ -245,6 +265,14 @@ export function mount(root, kind, chapter) {
         ' · Win rate ' +
         (won + lost ? ((100 * won) / (won + lost)).toFixed(2) + '%' : 'Unknown')
     }
+    if (sales && revised)
+      status.textContent +=
+        ' · All deals ' +
+        (
+          (100 * rows.filter((r) => r[1] === 'won').length) /
+          rows.length
+        ).toFixed(2) +
+        '%'
     if (queue) {
       const inclusive = $('[data-equality]').checked
       const live = rows.filter((r) => r[1] === 'open')
@@ -263,8 +291,12 @@ export function mount(root, kind, chapter) {
           .map((r) => r[0])
           .join(', ') || 'None')
     }
+    if (queue && revised)
+      status.textContent +=
+        ' · At boundary ' +
+        rows.filter((r) => r[1] === 'open' && Number(r[2]) === 30).length
     if (kind === 'cash') {
-      const [a, b] = choices.map((c) =>
+      const [a, b, pending] = choices.map((c) =>
         rows.filter((r) => r[1] === c).reduce((sum, r) => sum + cents(r[2]), 0),
       )
       status.textContent =
@@ -273,7 +305,8 @@ export function mount(root, kind, chapter) {
         ' · Spending ' +
         money(-b) +
         ' · Balance ' +
-        money(a - b)
+        money(a - b) +
+        (revised ? ' · Forecast ' + money(a - b + pending) : '')
     }
   }
   function retire() {
@@ -290,6 +323,7 @@ export function mount(root, kind, chapter) {
     if (!ev.target.dataset.cell) return
     const [i, j] = ev.target.dataset.cell.split(',')
     retire()
+    previous = null
     rows[i][j] = ev.target.value
     update()
   }
@@ -302,16 +336,36 @@ export function mount(root, kind, chapter) {
       return
     }
     if (!tool) return
-    if (tool === 'export') {
+    if (tool === 'export' || tool === 'bad') {
       validate(snapshot())
       const a = document.createElement('a')
       a.href = URL.createObjectURL(
-        new Blob([JSON.stringify(snapshot())], { type: 'application/json' }),
+        new Blob(
+          [
+            JSON.stringify(
+              tool === 'bad' ? { ...snapshot(), version: 0 } : snapshot(),
+            ),
+          ],
+          { type: 'application/json' },
+        ),
       )
-      a.download = kind + '-backup.json'
+      a.download = kind + (tool === 'bad' ? '-invalid.json' : '-backup.json')
       a.click()
       setTimeout(() => URL.revokeObjectURL(a.href), 5000)
       return
+    }
+    if (tool === 'undo' && previous !== null) {
+      rows[0][0] = previous
+      previous = null
+      retire()
+      draw()
+      return
+    }
+    previous = tool === 'add' ? rows[0][0] : null
+    if (tool === 'offset') {
+      rows = structuredClone(initial)
+      rows[0][2] = '12'
+      rows[1][2] = '0'
     }
     retire()
     if (queue) $('[data-equality]').checked = false
@@ -344,7 +398,8 @@ export function mount(root, kind, chapter) {
       const data = JSON.parse(await f.text())
       validate(data)
       if (token !== generation) return
-      if (queue) $('[data-equality]').checked = data.inclusive
+      if (queue) $('[data-equality]').checked = revised && data.inclusive
+      previous = null
       rows = data.rows
       history = data.history
       draw()

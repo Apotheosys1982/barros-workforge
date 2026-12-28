@@ -67,10 +67,10 @@ const run = executive({
 export const assess = (task) =>
   run(task, [{ id: 'inspect' }, { id: 'review', needs: ['inspect'] }])
 export function gallery() {
-  return `<section class="wrap lab"><small>WORKFORGE / APPLIED PRACTICE</small><h1>Playground</h1><p>Choose a decision to investigate. Work in one application at a time with fictional records. Leaving the workspace ends the session.</p>${apps.map((a, i) => `<a class="labrow" href="#play-${a.id}"><small>0${i + 1}</small><strong>${a.name}</strong><span>${a.goal}</span><span>Open ↗</span></a>`).join('')}</section>`
+  return `<section class="wrap lab"><small>WORKFORGE / APPLIED PRACTICE</small><h1>Playground</h1><p>Optional domain demonstrations. To practice AI direction, open the related lesson, request a change to a comparable tool and verify the generated result. Work in one application at a time with fictional records. Leaving the workspace ends the session.</p>${apps.map((a, i) => `<a class="labrow" href="#play-${a.id}"><small>0${i + 1}</small><strong>${a.name}</strong><span>${a.goal}</span><span>Open ↗</span></a>`).join('')}</section>`
 }
 export function lab(a) {
-  return `<section class="lab workbench"><div class="labtools"><a href="#playground">← Playground</a><h1>${a.name}</h1><small>${a.tag}</small><button id="toggleLab">Free explore</button><button id="resetLab">Reset workspace</button></div><div class="labgrid"><aside id="brief"><small>GUIDED PRACTICE · SYNTHETIC ONLY</small><h2>${a.goal}</h2><ol>${a.steps.map((s) => '<li>' + s + '</li>').join('')}</ol>
+  return `<section class="lab workbench"><div class="labtools"><a href="#playground">← Playground</a><h1>${a.name}</h1><small>${a.tag}</small><button id="toggleLab">Free explore</button><button id="resetLab">Reset workspace</button></div><div class="labgrid"><aside id="brief"><small>GUIDED PRACTICE · SYNTHETIC ONLY · Demonstration, no AI skill credit</small><h2>${a.goal}</h2><ol>${a.steps.map((s) => '<li>' + s + '</li>').join('')}</ol>
  ${a.id === 'fieldnote' ? '' : '<button id="sample">Download practice image</button>'}
  ${transferUI}<small>KNOWLEDGE CHECK · independent of the open record</small><form id="rubric"><label><span id="challenge">${a.check}</span><input name="value" maxlength="50" required autocomplete="off"></label><button class="primary" disabled>Check answer</button></form>
  <p role="status" id="judgment"></p><button id="transfer" hidden>Try another knowledge question</button>

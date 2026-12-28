@@ -41,3 +41,7 @@ Recover prior qualified behavior and owners before proposing changes. EIL-134 de
 Only use synthetic or explicitly approved inputs. Never reproduce private macros, original correspondence, keys, confidential customer data, private links or restricted software. An activation string does not grant execution permission. Keep model outputs as proposals until validated against explicit review criteria. Status claims must distinguish documented, proposed, implemented, tested, independently verified and executive accepted.
 
 Under the original documentary Genesis only: no application code, dependency installation/execution, model download, deployment, outreach, or unrelated repository mutations. Later Codex must have a separate work order. Return exact source identity, fresh acceptance evidence and unresolved items; never claim completion from handoff alone.
+
+## AI instruction and transfer
+
+For each route identify the AI skill, why it matters, exact instruction, revision, observable result, independent check with a failing case and transfer to a different setting. Test whether editing a sample alone can earn credit. Reject that path. Compare actual files across versions and reopen saved work. Keep role-only source, download and build checks in force. Run tests/direction.mjs against the local preview after the reading regressions. Report model-free reference use, learner-directed output and unassisted human transfer separately. No automated run confers instructional acceptance.

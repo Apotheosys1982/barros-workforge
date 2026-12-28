@@ -72,3 +72,27 @@ test('the registered guide teaches every active chapter and respects refusals', 
     /no authority/,
   )
 })
+import { evidence } from '../src/direction.js'
+test('manual actions and even a full claimed comparison never award competence', () => {
+  const manual = { mode: 'reference', hold: true, amount: 2250 }
+  assert.match(evidence(manual), /Reference study only/)
+  assert.match(evidence({ ...manual, mode: 'reported' }), /Missing evidence/)
+  const claim = {
+    mode: 'reported',
+    request: 'Show net',
+    revision: 'Show gross',
+    first: 'zero',
+    second: '100',
+    prediction: '100',
+    observation: 'compared rows',
+    reason: 'offset',
+  }
+  assert.match(evidence(claim), /Independent observation and transfer pending/)
+  assert.match(evidence({ ...claim, revision: claim.request }), /distinct/)
+  for (const a of articles)
+    assert.ok(
+      a.competency &&
+        a.oracle &&
+        a.independentTransfer.includes('AI instruction'),
+    )
+})

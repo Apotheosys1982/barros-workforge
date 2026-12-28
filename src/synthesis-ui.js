@@ -1,3 +1,4 @@
+import { brief, pathsByStudio } from './brief.js'
 import {
   cases,
   lessons,
@@ -42,7 +43,8 @@ function control({ key, label, options, value, min }) {
   return `<label>${e(label)}${options ? `<select name="${key}">${options.map((x) => `<option ${v === x ? 'selected' : ''}>${e(x)}</option>`).join('')}</select>` : min > 1 || key === 'text' || key === 'packet' ? `<textarea name="${key}" maxlength="4000" rows="${key === 'text' ? 6 : 2}">${e(v)}</textarea>` : `<input name="${key}" maxlength="4000" value="${e(v)}">`}</label>`
 }
 function reading([stage, title, idea, example, task, test, refs, id]) {
-  return `<details class="syn-read" ${s.stage === stage ? 'open' : ''}><summary>${id.slice(-2)} · ${e(title)}</summary><p>${e(idea)}</p><blockquote>${e(example)}</blockquote><b>Your turn</b><p>${e(task)}</p><b>Review standard</b><p>${e(test)}</p>${refs.map((id) => `<a class="textlink" href="#${id}">${id}</a>`).join(' ')}</details>`
+  return `<details class="syn-read" ${s.stage === stage ? 'open' : ''}><summary>${id.slice(-2)} · ${e(title)}</summary><p>${e(idea)}</p><blockquote>${e(example)}</blockquote>
+ ${brief(refs[0], 'Prepare a review draft. ' + example + ' ' + task + ' State what is missing. Do not act.', test, 'Challenge the strongest unsupported assumption and return a revision showing what evidence would change the recommendation.')}<b>Your turn</b><p>${e(task)}</p><b>Review standard</b><p>${e(test)}</p>${refs.map((id) => `<a class="textlink" href="#${id}">${id}</a>`).join(' ')}</details>`
 }
 function panel() {
   const c = cases[s.index],
@@ -73,6 +75,7 @@ function panel() {
  <div class="syn-main">
  <h2 tabindex="-1" id="syn-stage">${i < 9 ? i + 1 + ' / ' + stages[i] : 'Review your evidence'}</h2>
  <p>${e(s.data[0]?.question || c[1])}</p>
+ ${brief('B09-01', 'Review this fictional brief independently. ' + c[1] + ' Current ' + c[2] + ': ' + c[3] + ' ' + c[4] + ' Return a recommendation, counterargument and evidence. No external action.', 'Check each assertion against ' + c[2] + '. ' + c[4], c[7] + ' Return a second verdict and identify changed evidence.')}
  <p>Walk through a complete example in <a class="textlink" href="#B09-01">Weigh evidence over votes</a>. Then compare the active record below, draft your decision and challenge it with the changed premise.</p>
  ${
    i < 9

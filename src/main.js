@@ -202,7 +202,7 @@ function home() {
  <div class="eyebrow">The art of working with AI</div>
  <h1>Learn to direct<br><em>intelligence.</em></h1>
  <p>AI can help you write a message, check numbers or make a tool. Start with a three-line email, then build a dashboard that runs in your browser.</p>
- <div class="actions">${link('learn', 'Start here ' + icon('arrow-right'), 'primary')}${link('library', 'Browse all lessons', 'outline')}</div><a class="textlink" href="#B04-01">Try a working dashboard →</a> ${resume ? link(last, 'Resume reading', 'textlink') : ''}
+ <div class="actions">${link('learn', 'Start here ' + icon('arrow-right'), 'primary')}${link('library', 'Browse all lessons', 'outline')}</div><a class="textlink" href="#B04-01">Ask AI to build a dashboard →</a> ${resume ? link(last, 'Resume reading', 'textlink') : ''}
 
  </div><canvas aria-hidden="true" data-art="0"></canvas></div></section>
  <section class="wrap featured"><a class="buildlink" href="#workshop">Advanced dashboard workshop →</a><a class="entry" href="#executive"><span><b>Executive Operations Studio</b><br>Lead a simulated team through a real estate, distribution or training assignment.</span>→</a>${link('academy', 'Dashboard Academy · Prompt → Context → Harness → Graph ' + icon('arrow-right'), 'textlink')}<div class="row"><h2>Explore the methodology</h2>${link('library', 'View all 40 techniques ' + icon('arrow-right'), 'textlink')}</div>
@@ -266,7 +266,7 @@ function practice() {
   const t = current(),
     d = Object.assign(draft(), { ...baseDraft(t), ...draft() }),
     review = assess(t, d)
-  return `<p>Start from a complete draft. Change the shortfall by one and choose Check instruction. Read the correction, then restore the example.</p>
+  return `<p>Use the worked instruction in an approved AI chat. Save the reply, revise the instruction and compare the two drafts. The following controls check your specification only. Change the shortfall by one and choose Check instruction. Read the correction, then restore the example.</p>
  <label>Fictional exercise<select id="fixture">${tasks.map((x, i) => `<option value="${i}" ${i === index ? 'selected' : ''}>${x.title}</option>`).join('')}</select></label>
  <aside><b>${t.ref} · ${t.current}</b><p>${t.expected} ${t.unit} required, ${t.actual} available. Prepare ${t.format.toLowerCase()} for the ${t.audience.toLowerCase()} about the shortage. Ask for human review. Draft only.</p>
  <p>${t.stale} allowed automatic closure. ${t.current} replaces it. Ask before filling any gaps.</p></aside>
@@ -303,7 +303,7 @@ function check() {
   }
   $('#feedback').innerHTML = miss.length
     ? `${7 - miss.length} of 7 met. Review ${miss.map((x) => x.label.toLowerCase()).join(', ')}.`
-    : `All seven criteria met. ${link('build', 'Preview and export ' + icon('arrow-right'), 'primary')}`
+    : `All seven criteria met. AI use and transfer remain unobserved. ${link('build', 'Preview and export ' + icon('arrow-right'), 'primary')}`
   icons()
   $('#feedback').focus()
 }
@@ -349,7 +349,7 @@ function lesson(step) {
    .map(([id, title]) => link(id, title, step === id ? 'active' : ''))
    .join(
      '',
-   )}</div>${{ practice, build }[step]()}${link('WF-D02', 'Next project · Engineer a dashboard →', 'textlink')}</article>`
+   )}</div>${{ practice, build }[step]()}${link('B04-01', 'Next project · Direct a coding agent →', 'textlink')}</article>`
 }
 function panel(title, content) {
   modal.className = title === 'WorkForge Mentor' ? 'mentor' : ''

@@ -1,6 +1,6 @@
 {
   "name": "workforge-product",
-  "version": "0.1.0-instruction.9.1",
+  "version": "0.1.0-instruction.9.2",
   "description": "Browser-native WorkForge instructional preview",
   "scripts": {
     "screen": "python3 verification/role_only.py",

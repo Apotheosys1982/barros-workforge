@@ -1,3 +1,11 @@
+# What’s new in WorkForge 0.1.0-instruction.9.2
+
+Open **Learning Library → Operational Dashboards → Find an overbilled order**. Give the first prompt to a coding assistant you trust, then use **Load revision** to request a new calculation. Compare the two files against a case where a zero balance hides two errors.
+
+Across twelve books you can now edit a follow-up instruction, compare both results and save evidence for a different task. Six chapters include paired HTML downloads. Studio prompts connect sample controls to the underlying AI task. You can study the authored examples without a model. Running your own prompt and showing independent skill require separate evidence.
+
+[Reading guide](docs/READING.md) · Engineering candidate only. Physical phone and independent learner acceptance remain open.
+
 # What’s new in WorkForge 0.1.0-instruction.9.1
 
 Choose **Start here** to read a complete email, change its quantities and check the result. Browse twelve books with sixty chapters, including all forty existing techniques. Open **Find an overbilled order** to edit the billing data, download a working HTML file and recover your changes from a JSON backup. The Mentor can show the current chapter’s exact prompt without a model. Dashboard practice starts from worked examples and the review studio checks additional contradictions.

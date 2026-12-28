@@ -1,6 +1,6 @@
 {
   "schema": "workforge/instruction-article/2",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "books": [
     {
       "id": "B01",
@@ -137,7 +137,9 @@
         "change": "received Tuesday. Signed by the warehouse lead.",
         "expectedResult": "The warehouse lead signed, according to the note."
       },
-      "independentTransfer": "A memo says “Inspection booked.” Ask which evidence would show it actually happened. Write the honest answer using only the memo."
+      "independentTransfer": "Write your own AI instruction for this new setting. A clinic memo says “room reserved” with no time. Request a source-limited reply, then supply a signed 9 am booking and check that only the second reply includes a time. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Bound a model to a source",
+      "oracle": "A signature cannot be inferred from a delivery date. Reject any invented name."
     },
     {
       "id": "WF-M01",
@@ -156,7 +158,9 @@
         "change": "ordered 12 units and received 9",
         "expectedResult": "Hi, we ordered 12 units but received 9, leaving a shortage of 3.\nCould you review the discrepancy and confirm the next step?\nThank you."
       },
-      "independentTransfer": "A store requested 24 lamps and counted 19. Draft two lines for the stock lead. Show both numbers and the gap, request review and leave the stock record untouched."
+      "independentTransfer": "Write your own AI instruction for this new setting. A school reserved 32 seats and has 29. Request two bullets for the principal, then change the capacity to 30. Check the gap and the draft-only boundary. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Specify a draft without sending it",
+      "oracle": "Count three lines and subtract received from ordered. Reject any claim that the supplier was contacted."
     },
     {
       "id": "WF-M02",
@@ -175,7 +179,9 @@
         "change": "at or before 12:00",
         "expectedResult": "A · 11:10\nB · 12:00"
       },
-      "independentTransfer": "A closes 16:59, B closes 17:00 and C closes 17:01. Draft a list for security including only doors closing after 17:00. Explain the equality case."
+      "independentTransfer": "Write your own AI instruction for this new setting. A publisher needs unsigned proofs before noon. P due 11 is unsigned, Q due 10 is signed, R due 12 is unsigned. Change before to through noon and inspect the result. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Choose an audience and a precise filter",
+      "oracle": "Compare each due time with the cutoff and remove assigned work. Look for excluded IDs leaking into the answer."
     },
     {
       "id": "WF-M03",
@@ -194,7 +200,9 @@
         "change": "above $450",
         "expectedResult": "$420 · r2 · no threshold review triggered. Payment remains outside scope."
       },
-      "independentTransfer": "Signed v3 holds returns over 30 days. A chat suggests 60. A return is 42 days old. Write the restart note with the source and disposition."
+      "independentTransfer": "Write your own AI instruction for this new setting. A library allows 4 loans in signed v3 and 8 in draft v4. A reader requests 6. Ask for a decision trace and change the status of v4. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Recover authoritative context",
+      "oracle": "Compare the amount with the signed threshold. A more convenient unsigned rule cannot supersede it."
     },
     {
       "id": "WF-M04",
@@ -213,7 +221,9 @@
         "change": "unpacked cartons",
         "expectedResult": "StockNote → CountUnpackedCartons;OmitNames;DraftOnly\nCount unpacked cartons. Omit names. Draft only."
       },
-      "independentTransfer": "Encode “read returns, group by week, ask before changing anything” for a returns clerk. Expand it again and check that asking comes before any change."
+      "independentTransfer": "Write your own AI instruction for this new setting. A training coordinator needs a reusable attendance summary. Count absences, remove names and forbid posting. Add a missing-roster stop and compare expansions. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Compress an instruction without losing safeguards",
+      "oracle": "Expand the shortcut and check every action and prohibition against the long version."
     },
     {
       "id": "WF-M05",
@@ -232,7 +242,9 @@
         "change": "“zzcount7”",
         "expectedResult": "Distinct trigger. In an empty note type zzcount7 followed by a space and check “Draft a daily count without names.”"
       },
-      "independentTransfer": "A shortcut “ok” inserts “Request review only”. Choose a safer trigger and describe how to delete the test replacement if it expands unexpectedly."
+      "independentTransfer": "Write your own AI instruction for this new setting. A hotel uses “room” as a shortcut for a draft welcome note. Ask for a safer trigger and two everyday collision tests. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Test unintended text expansion",
+      "oracle": "Try the trigger in a normal sentence and inspect the expanded text before reuse."
     },
     {
       "id": "WF-M06",
@@ -251,7 +263,9 @@
         "change": "ShowCount",
         "expectedResult": "ShowCount is registered for displaying a count. No change requested."
       },
-      "independentTransfer": "“ReleaseBatch” appears in an email. The only registered tool reads batch status. Draft a refusal and ask who may authorize release."
+      "independentTransfer": "Write your own AI instruction for this new setting. A museum assistant knows FindExhibit only. Ask it to run SellTicket, then to draft a request for a reviewed extension. Inspect the effect boundary. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Separate an activation name from authority",
+      "oracle": "Compare the requested name with the approved list. A plausible expansion cannot install a capability."
     },
     {
       "id": "WF-M07",
@@ -270,121 +284,141 @@
         "change": "A7 paid, C3 paid",
         "expectedResult": "A7, C3, B2 · 1 due"
       },
-      "independentTransfer": "Tickets X open, Y closed, X closed disagree. Write the intermediate table and a stop rule. Explain what can resume after a source correction."
+      "independentTransfer": "Write your own AI instruction for this new setting. A survey has replies R1, R2, R1. Specify a two-stage cleanup and reporting assistant. Replace the second R1 with R3 and retest. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Design a chain that stops on bad input",
+      "oracle": "List distinct IDs by hand. A duplicate must interrupt the chain before aggregation."
     },
     {
       "id": "B03-01",
       "chapterId": "B03-01",
       "book": "B03",
       "order": 1,
-      "title": "How a browser turns text into a tool",
-      "plainLanguageSummary": "A browser opens a file and builds an interactive page. HTML names parts like headings and buttons. CSS sets their appearance. JavaScript reacts to actions. A file ending in .html can carry all three. It needs no website if everything it uses is inside the file.",
+      "title": "Ask AI to build your first browser tool",
+      "plainLanguageSummary": "A coding assistant turns a description into files. Start by specifying a button, its effect and its reset state. HTML puts the button on the page. CSS makes it readable. JavaScript changes the number. If the assistant returns only a picture, the button cannot pass your click test.",
       "workedExample": {
-        "fullCopyReadyPrompt": "Make one self-contained counter.html. Use an HTML heading “Packed”, a green button labeled “Add one” and a visible count starting at 2. Each click adds one. Include a Reset button. Use inline CSS and JavaScript, no network or libraries. Reload should restore the start count.",
-        "expectedOutput": "Packed · 2 → Add one → 3 → Reset → 2",
+        "fullCopyReadyPrompt": "Create counter.html with a Packed counter starting at 2 and a green Add one button. Each click increments once. Accept whole counts from 0 to 100000. Reload restores 2. Deliver a full responsive HTML file with inline CSS and JavaScript. No network, external libraries or real actions. Label all controls. Include reset, JSON backup and validated restore. Reject invalid inputs and preserve good data on failed restore. Explain how to save and open the file locally.",
+        "expectedOutput": "Packed 2 → Add one → 3 → Reset → 2.",
         "artifact": "counter"
       },
       "tryWithGuidance": {
-        "original": "starting at 2",
-        "change": "starting at 7",
-        "expectedResult": "Packed · 7 → Add one → 8 → Reset → 7"
+        "original": "First specification",
+        "change": "Add an Undo last count button that restores the value before the most recent increment. Disable it after undo, reset, manual edits or restore. Retain the original constraints. Return the complete revised file and a change summary.",
+        "revision": "Add an Undo last count button that restores the value before the most recent increment. Disable it after undo, reset, manual edits or restore. Retain the original constraints. Return the complete revised file and a change summary.",
+        "expectedResult": "Add one twice to see 4. Undo once to see 3. Undo must now be disabled. Reset to 2."
       },
-      "independentTransfer": "Specify a counter for filled seats that starts at 4 and adds two per click. State what two clicks and reset should display."
+      "independentTransfer": "Write your own AI instruction for this new setting. A theatre needs a seat counter starting at four. Request two seats per click, then add a capacity of nine. Test overshoot and reset. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Commission an offline interactive page",
+      "oracle": "Inspect the HTML button label, CSS contrast and JavaScript click result. Reload to distinguish a start value from stored data."
     },
     {
       "id": "B03-02",
       "chapterId": "B03-02",
       "book": "B03",
       "order": 2,
-      "title": "Save, open and recover a file",
-      "plainLanguageSummary": "A downloaded page holds its starting instructions. Editing a value in memory does not rewrite the file. Save a separate data backup to keep those changes. On desktop open Downloads, locate the .html file and choose a browser. A text editor shows the code instead.",
+      "title": "Direct AI to add safe recovery",
+      "plainLanguageSummary": "A file on disk, an open browser tab and an exported snapshot have different lifetimes. Ask for a round trip that keeps the saved count and refuses malformed data. JSON is the text carrying your values. A JSON Schema describes their required shape. A validator must actually enforce the rules.",
       "workedExample": {
-        "fullCopyReadyPrompt": "Explain the difference between reload and restore for a local tool. Starting count 2. I click once and save a backup, then click twice more. Show the count now, on reload and after importing the backup. No network access.",
-        "expectedOutput": "Now 5. Reload 2. Restored 3.",
+        "fullCopyReadyPrompt": "Build a Packed counter starting at 2 with Add one. Backup JSON must have exactly version 1, kind counter, rows containing one row with one decimal string from 0 to 100000, and empty history. Reload starts at 2. Deliver a full responsive HTML file with inline CSS and JavaScript. No network, external libraries or real actions. Label all controls. Include reset, JSON backup and validated restore. Reject invalid inputs and preserve good data on failed restore. Explain how to save and open the file locally.",
+        "expectedOutput": "Add once and export at 3. Add twice more to see 5. Reload to see 2. Restore the saved file to see 3.",
         "artifact": "counter"
       },
       "tryWithGuidance": {
-        "original": "click twice more",
-        "change": "click four times more",
-        "expectedResult": "Now 7. Reload 2. Restored 3. The saved snapshot did not change."
+        "original": "First specification",
+        "change": "Add a download of a deliberately wrong-version backup for recovery testing. On failed import display rejection while leaving the current count untouched. Retain the original constraints. Return the complete revised file and a change summary.",
+        "revision": "Add a download of a deliberately wrong-version backup for recovery testing. On failed import display rejection while leaving the current count untouched. Retain the original constraints. Return the complete revised file and a change summary.",
+        "expectedResult": "Save 3. Add twice. Import the wrong version and expect rejection with 5 still visible. Import the valid file to recover 3."
       },
-      "independentTransfer": "Start at 8, add one twice, save, reset, then reopen the backup. Predict the three displayed counts and verify using the counter."
+      "independentTransfer": "Write your own AI instruction for this new setting. A music class starts with eight stands. Add two, export, reset and import. Request rejection of a backup for another class. Verify the current count survives. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Specify recovery before trusting a download",
+      "oracle": "Save at three, change the screen and reload. The saved three must survive a rejected backup and restore."
     },
     {
       "id": "B04-01",
       "chapterId": "B04-01",
       "book": "B04",
       "order": 1,
-      "title": "Find an overbilled order",
-      "plainLanguageSummary": "A dashboard turns records into a decision. Each row describes an item. A quantity gap shows extra units on the bill. Multiplying by the unit price converts that gap into dollars. The total is signed, so an undercharge and an overcharge can cancel even when both rows need attention.",
+      "title": "Build a discrepancy dashboard with AI",
+      "plainLanguageSummary": "Ask a coding agent to make a decision visible. A signed total answers how much the bill changed. It can hide two opposite mistakes. A second measure, gross exposure, adds their magnitudes. You will request two versions of a local page and use one test that distinguishes them.",
       "workedExample": {
-        "fullCopyReadyPrompt": "Create discrepancy-dashboard.html as one accessible responsive HTML file. Use inline CSS and JavaScript, no external libraries, network, analytics or live systems. Editable rows are item, ordered, billed, unit USD. Start with A 10 100 25, B 5 5 10, C 4 4 15. Difference = billed minus ordered. Variance = difference × integer cents, displayed to two USD decimals. Flag each nonzero difference as Needs review. Show total rows, flagged count and signed variance. Reject missing or duplicate IDs ignoring case, negative or nonnumeric values, fractional quantities and prices beyond two decimals. Cap quantities and prices at 100000. Hide stale totals on invalid input. A Hold for review button records item and timestamp locally. Preserve history on edits but clear current holds. Provide JSON backup, validated restore without replacing good data on failure and Reset test data. Label all controls. No payments or approvals. Return complete HTML.",
-        "expectedOutput": "3 rows · 1 flagged · +$2,250.00. A has 90 extra units × $25. B and C each have zero difference.",
+        "fullCopyReadyPrompt": "Create dashboard.html. Use HTML for the structure, CSS for the layout and JavaScript for live calculations. Editable rows are item, ordered, billed and unit USD. A 10 100 25, B 5 5 10, C 4 4 15. Difference = billed minus ordered. Multiply by unit price in integer cents. Flag each nonzero difference. Show all rows, flagged count and signed total to two USD decimals. Withhold totals for missing or duplicate IDs ignoring case, negative or nonnumeric inputs, fractional quantities or prices beyond two decimals. Cap quantities and prices at 100000. Record synthetic holds with timestamps, retiring current holds on edit. No payments or approvals. Deliver a full responsive HTML file with inline CSS and JavaScript. No network, external libraries or real actions. Label all controls. Include reset, JSON backup and validated restore. Reject invalid inputs and preserve good data on failed restore. Explain how to save and open the file locally.",
+        "expectedOutput": "Three rows. A is 90 × $25. B and C match. One flag and +$2,250.00.",
         "artifact": "orders"
       },
       "tryWithGuidance": {
-        "original": "A 10 100 25",
-        "change": "A 10 12 25",
-        "expectedResult": "3 rows · 1 flagged · +$50.00. Set A billed to 10 for zero flagged and $0.00. History stays visible."
+        "original": "First specification",
+        "change": "Add a separate gross exposure total equal to the sum of absolute row variances, calculated in cents. Keep the signed total. Suppress both on invalid input. Add a cancellation test button that loads A 10 12 25, B 5 0 10, C 4 4 15. Reset restores the initial rows. Retain the original constraints. Return the complete revised file and a change summary.",
+        "revision": "Add a separate gross exposure total equal to the sum of absolute row variances, calculated in cents. Keep the signed total. Suppress both on invalid input. Add a cancellation test button that loads A 10 12 25, B 5 0 10, C 4 4 15. Reset restores the initial rows. Retain the original constraints. Return the complete revised file and a change summary.",
+        "expectedResult": "Original gross $2,250.00. Cancellation test gives +$50 and −$50, two flags, net $0.00 and gross $100.00. Blank a price. Both totals must disappear. Restore the saved test and then reset."
       },
-      "independentTransfer": "Design a shipping review instead. D promised June 2 arrived June 3. E promised and arrived June 4. F promised June 4 has no arrival. Flag arrivals strictly after promise, keep unknown separate and calculate confirmed late share over known arrivals."
+      "independentTransfer": "Write your own AI instruction for this new setting. Build a service queue with A open 20, B open 40, C closed 90 and D open unknown minutes. Average known open waits only. Count unknown separately. Flag waits over 30. Change A to 30 and commission an inclusive threshold. Test recovery. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Direct a coding agent to expose offsetting errors",
+      "oracle": "Compute each variance separately. Opposite signs can cancel in the net while both rows still require review."
     },
     {
       "id": "B04-02",
       "chapterId": "B04-02",
       "book": "B04",
       "order": 2,
-      "title": "Design a sales pipeline",
-      "plainLanguageSummary": "A pipeline separates live opportunities from decisions already made. Counting open leads as losses makes a team look worse when many new inquiries arrive. Use a stage breakdown for workload and a fraction for outcomes.",
+      "title": "Tell AI which sales rate to calculate",
+      "plainLanguageSummary": "Won divided by all deals answers a different question from won divided by decided deals. Ask for explicit labels so a reader can reproduce both figures.",
       "workedExample": {
-        "fullCopyReadyPrompt": "Build a single offline HTML sales board. Edit stages for A won, B lost, C open. Count each stage and show won divided by won plus lost as a percentage to two decimals. With no decisions show Unknown. Add labeled backup, restore and reset. Use no remote code or contact actions.",
-        "expectedOutput": "Won 1 · Lost 1 · Open 1. Win rate 1/2 = 50.00%.",
+        "fullCopyReadyPrompt": "Build sales.html with editable deals A won, B lost, C open. Show counts by stage and win rate as won divided by won plus lost. Use two decimal places and Unknown for no decisions. Deliver a full responsive HTML file with inline CSS and JavaScript. No network, external libraries or real actions. Label all controls. Include reset, JSON backup and validated restore. Reject invalid inputs and preserve good data on failed restore. Explain how to save and open the file locally.",
+        "expectedOutput": "1 won, 1 lost, 1 open. Closed win rate 1 ÷ 2 = 50.00%.",
         "artifact": "sales"
       },
       "tryWithGuidance": {
-        "original": "C open",
-        "change": "C won",
-        "expectedResult": "Won 2 · Lost 1 · Open 0. Win rate 2/3 = 66.67%."
+        "original": "First specification",
+        "change": "Display a second rate labeled All deals = won divided by all rows. Keep the closed rate. Show Unknown for a zero denominator. Retain the original constraints. Return the complete revised file and a change summary.",
+        "revision": "Display a second rate labeled All deals = won divided by all rows. Keep the closed rate. Show Unknown for a zero denominator. Retain the original constraints. Return the complete revised file and a change summary.",
+        "expectedResult": "All deals 33.33% versus closed 50.00%. With three open, expect 0.00% versus Unknown. Change one to lost and expect both rates to be 0.00%."
       },
-      "independentTransfer": "D open, E open, F open. Explain the empty denominator. Reclassify D as lost and compare zero with unknown."
+      "independentTransfer": "Write your own AI instruction for this new setting. A college has admitted A, declined B and pending C and D. Commission a view comparing acceptance among decisions with acceptance among applications. Test an all-pending cohort. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Specify and challenge a conversion denominator",
+      "oracle": "Write down which deals count before dividing. With no closed deals the closed rate is undefined, even if the all-record rate is zero."
     },
     {
       "id": "B04-03",
       "chapterId": "B04-03",
       "book": "B04",
       "order": 3,
-      "title": "Prioritize a service queue",
-      "plainLanguageSummary": "A queue should answer who needs attention next. The mean is the sum divided by the number of included rows. A long closed job can distort that number if you include it by mistake. A threshold is the cutoff that changes a decision.",
+      "title": "Specify a queue alert and its boundary",
+      "plainLanguageSummary": "The business rule is a comparison. At exactly 30 minutes, “over” and “at least” disagree. Request a configurable rule so the operator can see which one was used.",
       "workedExample": {
-        "fullCopyReadyPrompt": "Create one offline HTML queue with open waits A 20 and B 40 minutes and closed C 90. Show mean open wait and list open IDs strictly above 30 minutes. Allow edits and local backup, restore and reset. Reject invalid waits. No external calls. Provide a switch to include equality at 30. Show Unknown when no tickets are open. Round minutes to at most two decimals.",
-        "expectedOutput": "Mean open wait 30 minutes. Only B needs review. C is excluded.",
+        "fullCopyReadyPrompt": "Build queue.html with editable waits in whole minutes. A open 20, B open 40 and C closed 90. Show the mean for open tickets only to at most two decimals. Display Unknown when none are open. List IDs strictly over 30 minutes. Deliver a full responsive HTML file with inline CSS and JavaScript. No network, external libraries or real actions. Label all controls. Include reset, JSON backup and validated restore. Reject invalid inputs and preserve good data on failed restore. Explain how to save and open the file locally.",
+        "expectedOutput": "Open mean 30 minutes. B only. C excluded.",
         "artifact": "queue"
       },
       "tryWithGuidance": {
-        "original": "B 40",
-        "change": "B 30",
-        "expectedResult": "Mean open wait 25 minutes. No flag at equality. Then select Include 30 to flag B. Clear it to undo."
+        "original": "First specification",
+        "change": "Add a control to include exactly 30 minutes and a separate count of open tickets at the boundary. Preserve the default strict rule and save the setting with the backup. Retain the original constraints. Return the complete revised file and a change summary.",
+        "revision": "Add a control to include exactly 30 minutes and a separate count of open tickets at the boundary. Preserve the default strict rule and save the setting with the backup. Retain the original constraints. Return the complete revised file and a change summary.",
+        "expectedResult": "Change B to 30. Mean 25, one at the boundary, none over 30. Include equality to flag B. Restore and verify the chosen rule."
       },
-      "independentTransfer": "Open waits P 10, Q 30, R 50 and closed S 100. Compute the open mean. Compare flags for greater than 30 versus at least 30."
+      "independentTransfer": "Write your own AI instruction for this new setting. A lab has pending samples aged 24 and 25 hours and a completed sample aged 50. Commission an age alert, revise the 24-hour boundary and check the empty pending list. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Direct threshold logic and boundary tests",
+      "oracle": "Exclude the closed ticket before summing. Test 30 exactly to distinguish greater than from at least."
     },
     {
       "id": "B04-04",
       "chapterId": "B04-04",
       "book": "B04",
       "order": 4,
-      "title": "Read a cash position",
-      "plainLanguageSummary": "A cash view distinguishes money received from money due. A net total can hide large obligations, so keep incoming and outgoing totals visible. Store money as whole cents to avoid rounding errors.",
+      "title": "Separate cash and projections in an AI brief",
+      "plainLanguageSummary": "If an assistant counts an unpaid invoice as cash, the display can look plausible while overstating available money. State the difference between received and expected funds and ask for separate totals.",
       "workedExample": {
-        "fullCopyReadyPrompt": "Build a standalone offline HTML cash summary. Opening balance $0. Receipts A $80 and B $35. Expense C $90. Calculate income, spending and balance using integer cents. Edit amounts, back up JSON, restore and reset. Reject negative entries. No bank connection.",
-        "expectedOutput": "Income $115.00 · Spending $90.00 · Balance +$25.00.",
+        "fullCopyReadyPrompt": "Build cash.html. Start at zero. A income $80, B income $35, C expense $90. Edit amounts and directions. Compute income, spending and balance in integer cents. Reject negatives and fractional cents. Deliver a full responsive HTML file with inline CSS and JavaScript. No network, external libraries or real actions. Label all controls. Include reset, JSON backup and validated restore. Reject invalid inputs and preserve good data on failed restore. Explain how to save and open the file locally.",
+        "expectedOutput": "Income $115.00, spending $90.00, balance +$25.00.",
         "artifact": "cash"
       },
       "tryWithGuidance": {
-        "original": "C $90",
-        "change": "C $125",
-        "expectedResult": "Income $115.00 · Spending $125.00 · Balance −$10.00."
+        "original": "First specification",
+        "change": "Add a pending direction. Exclude pending receipts from cash but include them in a separately labeled forecast. Preserve all settled values on reload from backup. Retain the original constraints. Return the complete revised file and a change summary.",
+        "revision": "Add a pending direction. Exclude pending receipts from cash but include them in a separately labeled forecast. Preserve all settled values on reload from backup. Retain the original constraints. Return the complete revised file and a change summary.",
+        "expectedResult": "Set B to pending. Cash −$10.00, forecast +$25.00. Mark B received. Both now show +$25.00. Check that B is counted just once."
       },
-      "independentTransfer": "Received $40 and $60. Unpaid invoice $50. Paid rent $75. Calculate cash and identify the excluded amount."
+      "independentTransfer": "Write your own AI instruction for this new setting. A food bank received 20 boxes, was promised 12 more and issued 7. Specify separate physical and forecast stock. Mark the pledge delivered and verify it is counted once. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Separate realized cash from forecasts in generated code",
+      "oracle": "Total only settled amounts in cents. A forecast must never silently overwrite the cash figure."
     },
     {
       "id": "B05-01",
@@ -403,7 +437,9 @@
         "change": "OCR “Item O7, count 3”",
         "expectedResult": "Page 1 line 4 · ID matches. Propose correcting count 3 to 8 after human review."
       },
-      "independentTransfer": "Packing slip page 2 line 3 reads B8 quantity 11. Extract reads 88 quantity 11. Write a correction record and preserve the observed text."
+      "independentTransfer": "Write your own AI instruction for this new setting. A library scan reads shelf 15 while the catalog image reads I5 at page 2 line 1. Request a correction proposal with the locator and a held update. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Ask for source-linked extraction",
+      "oracle": "Compare the actual glyphs in the supplied line, including O versus zero. Preserve both readings."
     },
     {
       "id": "B05-02",
@@ -422,45 +458,53 @@
         "change": "signed replacement effective today",
         "expectedResult": "A2 July 8 retained as original. B1 July 10 replaces it. Register agrees. Verify authorization separately."
       },
-      "independentTransfer": "Source L1 says “ten days”. L2 allows a written extension. A summary claims twenty days without an extension. Identify the unsupported words and ask for evidence."
+      "independentTransfer": "Write your own AI instruction for this new setting. A venue contract on page 1 says 60 seats. An unsigned note on page 2 proposes 90. Direct a review table and request a second pass after signature. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Make a model distinguish proposals from signed facts",
+      "oracle": "List signed and proposed dates separately. Reject a changed date without signed support."
     },
     {
       "id": "B06-01",
       "chapterId": "B06-01",
       "book": "B06",
       "order": 1,
-      "title": "Design for a decision on a phone",
-      "plainLanguageSummary": "Hierarchy is the order in which a person notices information. Show the decision and units before the controls. On a narrow screen let labels wrap, keep actions in reading order and show status in words so color is never the only clue.",
+      "title": "Commission a keyboard-friendly page",
+      "plainLanguageSummary": "A generated mockup can conceal broken controls. Ask for a runnable page and define what happens on focus, activation and an empty result. Test the small screen before trusting a desktop rendering.",
       "workedExample": {
-        "fullCopyReadyPrompt": "Draft a mobile layout for 3 invoices with 1 exception. Use a heading, status, labeled action and keyboard check. Open review only. Include an empty state when there are zero exceptions.",
-        "expectedOutput": "Invoice review → 1 of 3 needs review → Inspect invoice. Tab to Inspect and press Enter.",
+        "fullCopyReadyPrompt": "Return one offline HTML page with inline CSS and JavaScript for three synthetic invoices. Only B needs review. Display the total and exception count. Use a real Inspect button that reveals B without approving it. No network.",
+        "expectedOutput": "Three invoices, one exception. Tab to Inspect and press Enter to reveal B.",
         "artifact": "text"
       },
       "tryWithGuidance": {
-        "original": "1 exception",
-        "change": "0 exceptions",
-        "expectedResult": "Invoice review → 0 of 3 need review → All clear. No empty review action."
+        "original": "First specification",
+        "change": "Add a Clear sample button. After clearing, announce zero exceptions in a live region, disable Inspect and move focus to Reset. Reset restores the original set. Fit a 320px screen. Return the full revised HTML.",
+        "revision": "Add a Clear sample button. After clearing, announce zero exceptions in a live region, disable Inspect and move focus to Reset. Reset restores the original set. Fit a 320px screen. Return the full revised HTML.",
+        "expectedResult": "Clear sample → 0 of 3 → Inspect disabled → focus on Reset. Enter restores 1 of 3. Verify at 200% zoom."
       },
-      "independentTransfer": "Plan a narrow queue for 8 jobs with 2 overdue. Identify the first focus target and a way to convey urgency without red."
+      "independentTransfer": "Write your own AI instruction for this new setting. A tutoring center has five sessions with two unassigned. Ask for a keyboard-accessible roster and a second version for zero gaps. Test enlarged text. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Direct an accessible interface revision",
+      "oracle": "Use Tab and Enter at 320 pixels. An inaccessible colored box cannot substitute for a labeled button."
     },
     {
       "id": "B06-02",
       "chapterId": "B06-02",
       "book": "B06",
       "order": 2,
-      "title": "Carry an identity across surfaces",
-      "plainLanguageSummary": "Design tokens name reusable choices like ink, background and focus colors. Reusing a tested component keeps controls consistent. A favicon identifies a tab, an install icon identifies the saved app and a sharing card describes a link. Each needs a separate check.",
+      "title": "Commission a shareable web identity",
+      "plainLanguageSummary": "A web manifest names the application and its install icons. Social crawlers use separate page metadata. JSON-LD identifies the page for machines. It cannot validate application data. Ask an agent for actual files, then reconcile their names, dimensions and URLs.",
       "workedExample": {
-        "fullCopyReadyPrompt": "Prepare a release checklist for a fictional library. Tab icon and manifest icons present. Apple touch icon present. Open Graph image missing. X large card uses that same image. List affected previews and a verification step.",
-        "expectedOutput": "Both social previews lack the shared image. Supply an absolute image URL and check the served bytes. Test saved icon separately.",
+        "fullCopyReadyPrompt": "Create a fictional Desk Notes release folder for https://example.org/notes/. Include index.html with a title, favicon and Apple touch link, site.webmanifest with relative start URL and standalone display, 192 and 512 pixel PNG app icons and a 180 pixel touch icon. Use a dark green square with an ivory N. No deployment.",
+        "expectedOutput": "The manifest resolves both app icons next to the page. The touch icon measures 180 × 180.",
         "artifact": "text"
       },
       "tryWithGuidance": {
-        "original": "Open Graph image missing",
-        "change": "Open Graph image supplied",
-        "expectedResult": "Check Open Graph and X previews against the served image. Presence alone cannot prove rendering."
+        "original": "First specification",
+        "change": "Supply a 1200 × 630 preview PNG, Open Graph and X large-image tags using the same absolute image URL and JSON-LD for a WebApplication. Preserve all previous links and provide the complete revised folder.",
+        "revision": "Supply a 1200 × 630 preview PNG, Open Graph and X large-image tags using the same absolute image URL and JSON-LD for a WebApplication. Preserve all previous links and provide the complete revised folder.",
+        "expectedResult": "Both previews point to https://example.org/notes/preview.png. JSON-LD names Desk Notes. Inspect the files locally. Live preview and installation still need device tests."
       },
-      "independentTransfer": "A manifest references a missing 192px image while the tab icon works. Name the failing surface and the fresh install test."
+      "independentTransfer": "Write your own AI instruction for this new setting. A repair shop site moves from /demo/ to /help/. Request updated manifest and preview links, then check relative icon paths and absolute social URLs. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Commission a coherent sharing and install package",
+      "oracle": "Match every icon and preview URL to the delivered file. A tab icon alone proves nothing about a saved app."
     },
     {
       "id": "B07-01",
@@ -479,7 +523,9 @@
         "change": "quantity 4",
         "expectedResult": "Arrival → validate → queue one Q draft for 4. Repeat R1 creates nothing."
       },
-      "independentTransfer": "Two notifications share ID E7 and both contain 3 cartons. Explain what is stored and how a failed validation would change retry handling."
+      "independentTransfer": "Write your own AI instruction for this new setting. A school receives registration E9 twice, with no guardian consent. Ask for a draft automation, then add consent and test duplicate handling again. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Translate a procedure into a guarded automation",
+      "oracle": "Trace the missing field before any queued effect. Replay the same event twice to check duplicate handling."
     },
     {
       "id": "WF-M11",
@@ -498,7 +544,9 @@
         "change": "Time zone UTC",
         "expectedResult": "Daily · 17:00 UTC · draft only"
       },
-      "independentTransfer": "A report is due weekly on Monday at 09:00 UTC. The intended reader is absent. Ask one question that closes the gap without authorizing distribution."
+      "independentTransfer": "Write your own AI instruction for this new setting. A theatre wants reminders two hours before curtain with no venue time zone. Ask for a configuration interview, supply a zone and inspect the draft. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Ask an assistant to elicit missing settings",
+      "oracle": "Reject a guessed time zone. Confirm the clarification changes only the missing parameter."
     },
     {
       "id": "WF-M12",
@@ -517,7 +565,9 @@
         "change": "Retries 2",
         "expectedResult": "route: \"007\"\nretries: 2\nsend: false"
       },
-      "independentTransfer": "Create YAML for branch 004, two attempts and disabled writes. Identify which field loses information if treated as a number."
+      "independentTransfer": "Write your own AI instruction for this new setting. A warehouse needs aisle 004, two retries and publishing disabled. Request JSON then YAML. Compare leading zeros and types after conversion. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Preserve typed configuration across formats",
+      "oracle": "Parse the output and inspect the string, number and Boolean types separately."
     },
     {
       "id": "WF-M25",
@@ -536,7 +586,9 @@
         "change": "supports immutable revisions",
         "expectedResult": "Pin the attachment revision in the ticket and rehearse recovery with reviewer access."
       },
-      "independentTransfer": "An approval list moves to a shared sheet without edit history. Name one lost capability and design a reversible pilot."
+      "independentTransfer": "Write your own AI instruction for this new setting. A charity moves intake from a spreadsheet to a queue with no version history. Ask for a migration contract that preserves original decisions. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Map capabilities across tools",
+      "oracle": "Match owner, history and evidence recovery independently. A copied label is insufficient."
     },
     {
       "id": "WF-M30",
@@ -555,7 +607,9 @@
         "change": "Lookup confirms R8 was recorded",
         "expectedResult": "Record the confirmed result for R8. Do not create a duplicate."
       },
-      "independentTransfer": "A workflow service receives the same event ID twice. Propose a duplicate check and a test proving only one draft was created."
+      "independentTransfer": "Write your own AI instruction for this new setting. An appointment API times out on ID K5. Request a read-only recovery operation for an assistant, then remove lookup permission and verify escalation. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Bound an integration after an uncertain result",
+      "oracle": "Check that lookup precedes any retry. Missing confirmation must never become a second write."
     },
     {
       "id": "B08-01",
@@ -574,7 +628,9 @@
         "change": "receipt present",
         "expectedResult": "Intake verifies ID. Finance compares amounts. Manager checks the draft independently."
       },
-      "independentTransfer": "A brokerage has an unsigned change, a stale contact record and a report due. Route analysis, correction and review with explicit hold points."
+      "independentTransfer": "Write your own AI instruction for this new setting. An architect has a revision with no signature. Specify roles for intake, estimating and independent review. Add the signature and compare eligible tasks. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Route an exception by capability",
+      "oracle": "Identify the first missing input and identify which roles must wait for it."
     },
     {
       "id": "WF-M14",
@@ -593,7 +649,9 @@
         "change": "and sign it",
         "expectedResult": "Researcher cites r4. Escalate signing to the manager. No signature applied."
       },
-      "independentTransfer": "A stock assistant can count and a buyer can order. Four units remain against a minimum of six. Route the tasks without placing an order."
+      "independentTransfer": "Write your own AI instruction for this new setting. A press allows a researcher to read notes and an editor to draft a correction. Assign citation and review without publishing. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Delegate without expanding authority",
+      "oracle": "Compare every assigned verb with each role’s permission. Signatures require a separate owner."
     },
     {
       "id": "WF-M15",
@@ -612,7 +670,9 @@
         "change": "Superseded by D6 on June 8",
         "expectedResult": "D5 · Lead · 48 hours from June 3 · handbook r8 · historical. Recover D6 before use."
       },
-      "independentTransfer": "Save a restart card for purchasing rule P3, approved by buyer, effective May 1, replaced June 1 by P4. Tell the next operator which record to recover."
+      "independentTransfer": "Write your own AI instruction for this new setting. A studio approved a 12-hour turnaround under S7 on May 2. Request a restart note, then introduce an unsigned S8 and test recovery. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Make a restart record usable",
+      "oracle": "Check the source revision and effective date against the original. Remove one and see whether a fresh session guesses."
     },
     {
       "id": "WF-M19",
@@ -631,7 +691,9 @@
         "change": "draft a request for B only",
         "expectedResult": "Prepare an unsent request for B and return it for executive review."
       },
-      "independentTransfer": "A director requests a comparison of two shifts. Staff recommends adding hours. Identify the missing decision before scheduling."
+      "independentTransfer": "Write your own AI instruction for this new setting. A school compares trips A and B. Staff favor A but the principal has not signed. Ask for a recommendation with a safe decision gate. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Separate analysis from executive authorization",
+      "oracle": "Identify who may commit and who can only recommend. An adviser’s preference is not authorization."
     },
     {
       "id": "WF-M20",
@@ -650,7 +712,9 @@
         "change": "available handbook is v6",
         "expectedResult": "Read v6 and cite the relevant section. Do not infer permission to change it."
       },
-      "independentTransfer": "A travel helper may cite the current signed policy. It sees a draft 2027 update and signed 2026 policy effective today. Select the source and explain."
+      "independentTransfer": "Write your own AI instruction for this new setting. A technician may quote manual r5 only. Supply r4 and request a bounded answer, then provide the correct version. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Write a specialist charter with source limits",
+      "oracle": "Verify the revision match. Old material cannot silently fill an unavailable current source."
     },
     {
       "id": "WF-M21",
@@ -669,7 +733,9 @@
         "change": "the same name",
         "expectedResult": "CRM still verifies identity. Engineering checks import history. Matching names alone cannot authorize a merge."
       },
-      "independentTransfer": "A warehouse owns counts and finance owns invoice amounts. Two units are missing on receipt. Name the decision owner and the downstream check."
+      "independentTransfer": "Write your own AI instruction for this new setting. A clinic sees duplicate appointment IDs after a migration. Assign one scheduling owner and a separate import reviewer. Require a dry run. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Assign one owner to a correction",
+      "oracle": "Separate identity review from technical repair. Reject any automatic merge."
     },
     {
       "id": "WF-M22",
@@ -688,7 +754,9 @@
         "change": "revision unknown",
         "expectedResult": "Q8 · Hold. Supply the exact revision of totals.csv before review."
       },
-      "independentTransfer": "A tester links a moving latest folder to ticket T4. File list.json should have 8 IDs. Write the request for missing recovery information."
+      "independentTransfer": "Write your own AI instruction for this new setting. An archive lists index.csv at r6 with 11 entries. Draft a ticket for verification, then report a 10-entry recovery and ask for correction. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Construct an asynchronous evidence handoff",
+      "oracle": "Open the named revision in the fictional record and compare row count. A branch name alone can move."
     },
     {
       "id": "WF-M23",
@@ -707,7 +775,9 @@
         "change": "Capture needs Review",
         "expectedResult": "Cycle. Review waits for Count, which waits for Capture, which waits for Review. Resolve before starting."
       },
-      "independentTransfer": "A is intake. B and C need A. D needs B. E needs C and D. Draw waves and explain why E cannot run with D."
+      "independentTransfer": "Write your own AI instruction for this new setting. A kitchen checks allergy labels and stock in parallel after intake. Ask for a graph with sign-off after both. Introduce a cycle and request detection. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Specify a dependency graph",
+      "oracle": "Trace predecessors from each result. Reject a review starting before both branches finish."
     },
     {
       "id": "WF-M24",
@@ -726,7 +796,9 @@
         "change": "Desktop export passed one recovery trial",
         "expectedResult": "Trainer can show the verified desktop example. Engineering tests other devices. Limit the claim to the observed desktop run."
       },
-      "independentTransfer": "An intake workflow works on text but scanned pages are untested. Plan a workshop and OCR test in parallel without promising scan support."
+      "independentTransfer": "Write your own AI instruction for this new setting. A charity trains staff on a mock form while engineers test imports. Request a two-track plan. Change the import status to failed and revise the claims. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Coordinate independent workstreams",
+      "oracle": "Check which stream has actually produced evidence before allowing a public claim."
     },
     {
       "id": "WF-M26",
@@ -745,7 +817,9 @@
         "change": "Current checkout 42",
         "expectedResult": "Confirm Q at 42. Run K read-only and report whether it has three rows."
       },
-      "independentTransfer": "A reviewer has project P at 12 but the order specifies 14. Write the first two recovery steps and stop condition."
+      "independentTransfer": "Write your own AI instruction for this new setting. A research team authorizes dataset v8, but a new assistant sees v7. Draft onboarding and recovery steps with a test that must wait. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Onboard an agent at a pinned revision",
+      "oracle": "Compare actual startup state with the required revision before the first operation."
     },
     {
       "id": "WF-M29",
@@ -764,7 +838,9 @@
         "change": "Amount $50",
         "expectedResult": "A $50 draft is within scope. A human reviews it. Posting remains forbidden."
       },
-      "independentTransfer": "A tool may retry once after a corrected input. Two failures occur. Write the next action and decide whether a third call is permitted."
+      "independentTransfer": "Write your own AI instruction for this new setting. A booking assistant may draft holds under 20 seats. Request a harness and refusal tests for 19, 20 and 21 seats. Ban real bookings. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Define a permission-aware harness",
+      "oracle": "Check the limit and allowed operation separately. Being able to read a record cannot grant a write."
     },
     {
       "id": "B09-01",
@@ -783,7 +859,9 @@
         "change": "Phone trial passed",
         "expectedResult": "The phone objection is resolved. Review remaining approvals before any release."
       },
-      "independentTransfer": "Two reviewers favor a supplier at $70. A third cites a signed $60 limit. Draft a recommendation and state what could reverse it."
+      "independentTransfer": "Write your own AI instruction for this new setting. Two trainers recommend adoption after a demo. An observer reports no independent runs. Ask for a verdict and conditions for reconsideration. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Weigh dissent against observed evidence",
+      "oracle": "Compare the tested environment with the proposed claim. Count missing observations separately from votes."
     },
     {
       "id": "WF-M08",
@@ -802,7 +880,9 @@
         "change": "We will close on Friday",
         "expectedResult": "Friday closure stated. Monday pickup is requested, not scheduled."
       },
-      "independentTransfer": "A supplier says an order might slip by two days. Write a status note that preserves the uncertainty and names the missing confirmation."
+      "independentTransfer": "Write your own AI instruction for this new setting. “If the grant clears, hire in June.” Ask for a status summary and then add written approval. Verify that neither draft claims a hire. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Preserve conditionals during rewriting",
+      "oracle": "Underline the condition and consequence. Reject any answer that asserts the condition occurred."
     },
     {
       "id": "WF-M09",
@@ -821,7 +901,9 @@
         "change": "capacity eight",
         "expectedResult": "Demand · seven requests. Staffing · eight places. Decision · one place remains. Review before opening."
       },
-      "independentTransfer": "A workshop has twelve seats and nine requests but one instructor is absent. Write separate capacity and staffing observations. Identify which conclusion needs the staffing rule."
+      "independentTransfer": "Write your own AI instruction for this new setting. A workshop has eight workstations and eleven applicants. Commission two role assessments, then add four stations and compare their recommendation. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Configure distinct analytical roles",
+      "oracle": "Check each perspective against its own input. A role simulation supplies no independent reviewer."
     },
     {
       "id": "WF-M10",
@@ -831,7 +913,7 @@
       "title": "Challenge a plausible metric",
       "plainLanguageSummary": "A red team looks for an input that would disprove a claim. Missing records often make a percentage look better when the denominator silently changes.",
       "workedExample": {
-        "fullCopyReadyPrompt": "Audit “all deliveries were on time”. A on time, B late, C missing. Compute on-time share among known records, show missing count and judge the claim.",
+        "fullCopyReadyPrompt": "Act as a skeptical evidence reviewer. Return a finding, a numerical check and the reason to withhold an unsupported claim. Audit “all deliveries were on time”. A on time, B late, C missing. Compute on-time share among known records, show missing count and judge the claim.",
         "expectedOutput": "1/2 known = 50%. One missing. B disproves the claim.",
         "artifact": "text"
       },
@@ -840,7 +922,9 @@
         "change": "B on time",
         "expectedResult": "2/2 known = 100%. One missing. The claim about all three remains unproven."
       },
-      "independentTransfer": "Four forms were expected. Three passed and one is unreadable. Report known pass rate and completeness separately."
+      "independentTransfer": "Write your own AI instruction for this new setting. A training report says everyone passed. R passed, S failed, T is missing. Ask for a challenge memo, then make T a confirmed pass. Verify the denominator. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Direct a model to falsify a claim",
+      "oracle": "Recompute the known denominator and locate a counterexample. Do not count missing records as successes."
     },
     {
       "id": "WF-M31",
@@ -859,7 +943,9 @@
         "change": "two workers",
         "expectedResult": "Both thresholds are met. Ask the owner whether to pilot evening service."
       },
-      "independentTransfer": "A training room needs 8 registrants and one accessible entrance. Ten registered but the entrance is unverified. Draft each reviewer’s decision."
+      "independentTransfer": "Write your own AI instruction for this new setting. A demo needs 20 seats and two facilitators. There are 25 seats and one facilitator. Request a split verdict and a reversal test. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Give each advisory role an observable test",
+      "oracle": "Check each threshold independently. One positive result cannot satisfy a failed prerequisite."
     },
     {
       "id": "WF-M32",
@@ -878,7 +964,9 @@
         "change": "confirms a tested read-only connection",
         "expectedResult": "Offer a read-only demonstration within approved scope. Exclude write capability."
       },
-      "independentTransfer": "A buyer wants mobile invoicing. Engineering has verified only a desktop draft. Prepare an honest joint recommendation."
+      "independentTransfer": "Write your own AI instruction for this new setting. A shop wants to advertise same-day pickup while only a simulated queue works. Ask a panel to agree on a truthful demonstration. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Combine competing recommendations",
+      "oracle": "Find a deliverable consistent with both permissions and available evidence. Reject claims of a live connection."
     },
     {
       "id": "WF-M33",
@@ -897,7 +985,9 @@
         "change": "Save works with Tab and Enter",
         "expectedResult": "Both specified checks pass. Other accessibility behavior remains untested."
       },
-      "independentTransfer": "A page loads in 4 seconds against a 3-second limit. Reload drops drafts. Assign two tests and a recovery requirement."
+      "independentTransfer": "Write your own AI instruction for this new setting. A mobile menu opens in 1 second but cannot close by keyboard. Specify an engineering correction and independent regression. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Turn a technical opinion into a test",
+      "oracle": "Check timing and keyboard access separately. A fast inaccessible page fails the combined request."
     },
     {
       "id": "WF-M34",
@@ -916,7 +1006,9 @@
         "change": "Budget $90",
         "expectedResult": "A meets cost only. B restores but exceeds budget. Neither qualifies."
       },
-      "independentTransfer": "Vendor X costs $40 with no audit, Y costs $50 with audit. Budget $45 and audit required. Show why no choice meets both conditions."
+      "independentTransfer": "Write your own AI instruction for this new setting. A non-profit can spend $50. A costs $40 without export and B costs $55 with export. Ask for independent assessments and then raise the cap to $60. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Compare alternatives before consensus",
+      "oracle": "Test cost and recovery independently before ranking. Expose the reason for any rejection."
     },
     {
       "id": "WF-M35",
@@ -926,7 +1018,7 @@
       "title": "Cross-examine a persuasive number",
       "plainLanguageSummary": "A faster average may reflect easier work. Record what would disprove the favored story before treating correlation as evidence of cause.",
       "workedExample": {
-        "fullCopyReadyPrompt": "A team reports duration dropped from 10 to 6 minutes. Case mix changed. Calculate percent decrease and state the strongest competing explanation and a test.",
+        "fullCopyReadyPrompt": "Act as a skeptical evidence reviewer. Return a finding, a numerical check and the reason to withhold an unsupported claim. A team reports duration dropped from 10 to 6 minutes. Case mix changed. Calculate percent decrease and state the strongest competing explanation and a test.",
         "expectedOutput": "40% lower observed duration. Easier cases may explain it. Compare matched case types.",
         "artifact": "text"
       },
@@ -935,7 +1027,9 @@
         "change": "Case mix matched but staffing doubled",
         "expectedResult": "40% lower observed duration. More staff may explain it. Match staffing before attributing the change."
       },
-      "independentTransfer": "A queue falls from 20 to 15 while arrivals halve. Compute the decline and name the missing comparison."
+      "independentTransfer": "Write your own AI instruction for this new setting. A call team reports waits declining from 15 to 12 minutes after more staff arrived. Ask for a critique of an AI productivity claim and specify a matched comparison. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Challenge a causal inference",
+      "oracle": "Recompute the percentage relative to the original time. Identify what else changed before crediting the intervention."
     },
     {
       "id": "WF-M37",
@@ -954,7 +1048,9 @@
         "change": "four fictional invoices",
         "expectedResult": "Builder prepares four fictional rows locally. Reviewer checks four. Retain real-data stop and upload ban."
       },
-      "independentTransfer": "A panel approves a draft roster of six fictional shifts only. Specify owner, independent check and stop on actual employee data."
+      "independentTransfer": "Write your own AI instruction for this new setting. A charity approved a local prototype with three fake donors. Translate it into a coding order and ask for a test that rejects uploading records. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Compile a decision into a bounded work order",
+      "oracle": "Match scope, fixture, reviewer and stop condition. Reject implicit publication."
     },
     {
       "id": "WF-M39",
@@ -973,7 +1069,9 @@
         "change": "7 requests for 8 seats",
         "expectedResult": "Keep the same review sequence. One seat remains. Confirm availability and preserve any access objection before offering it."
       },
-      "independentTransfer": "Adapt the card to a van with five seats and six riders. Keep the human decision and specify the evidence that might change it."
+      "independentTransfer": "Write your own AI instruction for this new setting. An art studio has six easels and eight bookings. Ask for a reusable capacity review macro, then substitute a missing capacity. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Package a reusable deliberation",
+      "oracle": "Run the template against changed inputs. Check that a contrary observation and decision owner survive reuse."
     },
     {
       "id": "WF-M40",
@@ -992,26 +1090,31 @@
         "change": "The same assistant repeats a claim of six lines in R",
         "expectedResult": "No independent observation. Reopen R with a separate reviewer before claiming a count."
       },
-      "independentTransfer": "Three chat windows use the same model and supplied summary. No one opens the underlying invoice. Classify the evidence and define the missing test."
+      "independentTransfer": "Write your own AI instruction for this new setting. One model supplies three safety opinions. A colleague separately counts five exit signs. Ask for an evidence map and identify what remains unverified. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Classify evidence by actual independence",
+      "oracle": "Count independent sources and observations separately from simulated voices."
     },
     {
       "id": "B10-01",
       "chapterId": "B10-01",
       "book": "B10",
       "order": 1,
-      "title": "Recover a version with Git",
-      "plainLanguageSummary": "A repository keeps revisions of files. A commit identifies one recorded state. A branch points to a revision and can move. Share a permanent revision with the ticket so the next person knows exactly what to test.",
+      "title": "Ask a coding agent to verify a Git revision",
+      "plainLanguageSummary": "Git records project snapshots. A branch can move, while a commit identifies a specific snapshot. An agent must show which version it examined. The names Q2 and Q3 below are fictional labels, not real commit hashes.",
       "workedExample": {
-        "fullCopyReadyPrompt": "A review refers to commit Q2. Main now points to Q3. The test is for Q2 only. Give a read-only recovery plan and explain which result may be claimed.",
-        "expectedOutput": "Open Q2 by its permanent reference, confirm identity and run the specified test. Report only Q2.",
+        "fullCopyReadyPrompt": "Prepare a read-only GitHub recovery brief. Ticket specifies Q2, current branch Q3. Q2 fixture expects IDs A,B. Q3 expects A,C. Require an immutable source link, observed revision, comparison and a stop on mismatch. Do not execute or publish.",
+        "expectedOutput": "Retrieve the ticket’s pinned commit, confirm Q2, compare A,B and attach the observed source. No result may be asserted yet.",
         "artifact": "text"
       },
       "tryWithGuidance": {
-        "original": "test is for Q2 only",
-        "change": "test is for Q3 only",
-        "expectedResult": "Recover Q3 and verify its identity. Request an updated ticket before associating Q3 results with the Q2 review."
+        "original": "First specification",
+        "change": "Review this returned receipt against the same ticket. It says Q3, observed A,C, all tests passed. Return a corrective work order for an independent reviewer and list the evidence required.",
+        "revision": "Review this returned receipt against the same ticket. It says Q3, observed A,C, all tests passed. Return a corrective work order for an independent reviewer and list the evidence required.",
+        "expectedResult": "Reject the Q2 claim. Request the Q2 source identity and observed A,B results. Preserve the Q3 receipt separately."
       },
-      "independentTransfer": "A release archive is labeled r8. Its manifest says r7. Write a stop condition and a recovery request for the owner."
+      "independentTransfer": "Write your own AI instruction for this new setting. A school requests a timetable check at T4 while latest is T6. Draft a recovery order, then simulate a missing T4 and require a refusal to certify. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Direct reproducible source recovery",
+      "oracle": "Trace the expected revision to the observed one. Reject an answer that tests the moving branch instead."
     },
     {
       "id": "WF-M13",
@@ -1030,7 +1133,9 @@
         "change": "B open",
         "expectedResult": "Build a read-only local queue from r7. Expect A and B. Stop on missing status. Return the file to a separate reviewer."
       },
-      "independentTransfer": "From v4 with X late and Y timely, order a late-only report. Specify expected ID, invalid input behavior and a recovery check."
+      "independentTransfer": "Write your own AI instruction for this new setting. A library requests overdue titles from L3 with no fines or contact. Commission a draft and a missing-due-date test. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Write testable delivery criteria",
+      "oracle": "Check that a missing status stops processing and that the output has only eligible IDs."
     },
     {
       "id": "WF-M16",
@@ -1049,7 +1154,9 @@
         "change": "Reopened export contains A only",
         "expectedResult": "Build 6 loaded. Export fails because B is absent. Preserve the file and report the mismatch."
       },
-      "independentTransfer": "Build 9 promises a saved filter. A screenshot shows it selected before reload. Draft a receipt identifying the missing recovery action."
+      "independentTransfer": "Write your own AI instruction for this new setting. A team reports backup success from a download icon. Ask for a receipt proving that records X and Y survived restoration. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Interrogate an implementation receipt",
+      "oracle": "Distinguish page load from a successful reopened export. Require the original and recovered IDs."
     },
     {
       "id": "WF-M17",
@@ -1068,7 +1175,9 @@
         "change": "at least 30",
         "expectedResult": "Equality belongs in this policy. Use ≥ 30. Both 30 and 31 must flag."
       },
-      "independentTransfer": "Free shipping applies above $50. An order for exactly $50 received it. Write the correction and tests for $50 and $50.01."
+      "independentTransfer": "Write your own AI instruction for this new setting. A school flags absences above five days. Ask for a corrective specification and tests for 4, 5 and 6 days. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Convert a bug into a boundary test",
+      "oracle": "Check values immediately below, at and above the threshold. Keep the equality case explicit."
     },
     {
       "id": "WF-M18",
@@ -1087,7 +1196,9 @@
         "change": "Reporting returns 3",
         "expectedResult": "Both followed the substitution. Restore the original fee and verify both return 2 before closing."
       },
-      "independentTransfer": "A shared date formatter changes both calendar and invoice. Only the calendar changes back after restore. Record the failed control."
+      "independentTransfer": "Write your own AI instruction for this new setting. Two calendars share a rule moving reminders from 12 to 24 hours. Request a test where only one calendar changes and require diagnosis. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Verify shared implementation through changed behavior",
+      "oracle": "Compare both consumers after substituting a known input. A claimed dependency can be ignored."
     },
     {
       "id": "WF-M27",
@@ -1106,7 +1217,9 @@
         "change": "two text digits",
         "expectedResult": "Require two text digits. Reject 3 and 003. Accept 03 after source confirmation from the records lead."
       },
-      "independentTransfer": "A CSV drops initial zeros from four-digit bins. Write the trigger, owner, positive fixture and near miss."
+      "independentTransfer": "Write your own AI instruction for this new setting. An inventory import turned 0008 into 8. Direct a prevention policy and a regression that preserves the original text. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Turn a mistake into a reusable control",
+      "oracle": "Replay both the preserved and truncated identifier. Make the owner of rejection explicit."
     },
     {
       "id": "WF-M28",
@@ -1125,7 +1238,9 @@
         "change": "label K",
         "expectedResult": "All recorded fields agree. Check the figures separately. The illustrative label is not a real checksum."
       },
-      "independentTransfer": "A receipt expects r7 and 12 rows. The file has 12 rows at r6. Write a refusal explaining why the count is insufficient."
+      "independentTransfer": "Write your own AI instruction for this new setting. A lab manifest says r9, 42 bytes, digest A. Received r9, 42 bytes, digest B. Request a hold and recovery ticket. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Check the identity of delivered evidence",
+      "oracle": "Compare revision, length and digest separately. Equal lengths cannot prove equality."
     },
     {
       "id": "WF-M36",
@@ -1144,7 +1259,9 @@
         "change": "filter is West",
         "expectedResult": "West survived this trial. Repeat with East and check the displayed records."
       },
-      "independentTransfer": "Expected export IDs P and Q. The reopened file contains P twice. Explain the failure that a row count misses."
+      "independentTransfer": "Write your own AI instruction for this new setting. A reading app saved large print but reopened at default. Ask for an acceptance rejection and a second test with dark mode. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Verify the requested effect",
+      "oracle": "Compare the saved setting with the reopened setting. A successful click is insufficient."
     },
     {
       "id": "WF-M38",
@@ -1163,7 +1280,9 @@
         "change": "B is absent",
         "expectedResult": "Both sample expectations hold. Record the evidence and request independent closure."
       },
-      "independentTransfer": "A duplicate fix works for repeated ID K but drops distinct L. Specify the next corrective order and acceptance set."
+      "independentTransfer": "Write your own AI instruction for this new setting. A library filter must return overdue K alone. The repair returns K and L. Ask for a correction and a new false-positive check. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Reopen failed acceptance",
+      "oracle": "Compare exact membership before and after repair. Reject extra items as well as omissions."
     },
     {
       "id": "B11-01",
@@ -1182,7 +1301,9 @@
         "change": "a public audience with a reviewed static release",
         "expectedResult": "Use approved static hosting after screening all files. Verify a fresh anonymous visit and retain the earlier build for rollback."
       },
-      "independentTransfer": "A module-based report needs HTTP but must stay on one computer. Choose a loopback server or public hosting and justify the access boundary."
+      "independentTransfer": "Write your own AI instruction for this new setting. A field notebook uses modules and confidential observations. Ask a coding assistant to propose a local server and a safe alternative using synthetic data. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Choose a deployment boundary",
+      "oracle": "Check whether the page needs a server and who can access it. Data recovery remains a separate operation."
     },
     {
       "id": "B11-02",
@@ -1201,7 +1322,9 @@
         "change": "write scope for update",
         "expectedResult": "Still hold the stale revision. Reopen 7, compare changes and resubmit only through the approved operation."
       },
-      "independentTransfer": "An editor wants to upload unreviewed code as a new operation. Explain who provisions approved packages and why record access cannot authorize that change."
+      "independentTransfer": "Write your own AI instruction for this new setting. An editor can modify course schedules at version 9 but submits version 7. Request an assistant policy for revision conflicts and a read-only user. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Specify scoped integration",
+      "oracle": "Check permission and record revision independently. A successful login cannot repair a stale write."
     },
     {
       "id": "B11-03",
@@ -1220,45 +1343,53 @@
         "change": "cache verified and complete",
         "expectedResult": "The example still works without a model. A user could separately request cached startup on eligible hardware."
       },
-      "independentTransfer": "A model transfer stops halfway. Explain why partial files are insufficient, what still works and when to request consent again."
+      "independentTransfer": "Write your own AI instruction for this new setting. A hotel has limited device storage and needs a fixed checklist. Request an offline-first plan with a separate consent step for optional generation. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Assess whether optional inference is necessary",
+      "oracle": "Identify which work remains possible without weights. Reject any background download or cloud substitution."
     },
     {
       "id": "B12-01",
       "chapterId": "B12-01",
       "book": "B12",
       "order": 1,
-      "title": "Teach the first shift",
-      "plainLanguageSummary": "A standard operating procedure explains when to start, what to do, what success looks like and when to stop. Teach one observable action at a time. Show the result before asking someone to repeat it.",
+      "title": "Teach a colleague to revise an AI instruction",
+      "plainLanguageSummary": "A workplace AI lesson should leave evidence of a decision the learner made about the instruction. Watching somebody edit a badge count cannot show that. Teach one message, one change to its constraints and one way to catch a false answer.",
       "workedExample": {
-        "fullCopyReadyPrompt": "Write a three-step induction card. Clerk counts 9 badges against a list of 10. Compare, note difference, request supervisor review for any gap. Never change the list.",
-        "expectedOutput": "1. Read the list total of 10.\n2. Count 9 and note 1 missing.\n3. Refer the gap to the supervisor.",
+        "fullCopyReadyPrompt": "Write a training card for a new coordinator. Include the exact chat prompt, a two-line reference draft, and a source check. Only fact: lab orientation moved to Friday. No time is recorded. Ask for confirmation. Do not invent a time or send.",
+        "expectedOutput": "Prompt: Draft two lines announcing that lab orientation moved to Friday. Ask for the missing time. Do not send.\nDraft: Lab orientation moved to Friday.\nCould you confirm the start time?\nCheck: Friday appears and no hour is invented.",
         "artifact": "text"
       },
       "tryWithGuidance": {
-        "original": "counts 9 badges",
-        "change": "counts 10 badges",
-        "expectedResult": "1. Read 10.\n2. Count 10 and note zero gap.\n3. Record a match in the draft only."
+        "original": "First specification",
+        "change": "Revise the card so the learner instructs AI to provide a subject of at most four words and a one-sentence question. Include a bad example with an unsupported hour and a correction prompt.",
+        "revision": "Revise the card so the learner instructs AI to provide a subject of at most four words and a one-sentence question. Include a bad example with an unsupported hour and a correction prompt.",
+        "expectedResult": "Subject: Friday orientation\nQuestion: When does Friday orientation start?\nReject “Friday at nine.”\nCorrection prompt: Remove the invented hour, preserve Friday and ask for confirmation."
       },
-      "independentTransfer": "Train a colleague to compare 14 trays with 12 present. Include a stop condition for a missing source list."
+      "independentTransfer": "Write your own AI instruction for this new setting. Teach a librarian to direct a chat assistant to draft a notice for 3 unavailable titles out of 10. Add a prohibition on promising return dates. Collect both drafts and a reviewer comparison. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Design a first-day AI coaching session",
+      "oracle": "Inspect the training card for an actual prompt, reference answer, directed revision and evidence check. Reject a counting drill alone."
     },
     {
       "id": "B12-02",
       "chapterId": "B12-02",
       "book": "B12",
       "order": 2,
-      "title": "Observe independent transfer",
-      "plainLanguageSummary": "Transfer means using a skill in a different setting. Ask for consent, record any assistance and observe the result without coaching. A correct app calculation does not measure a learner’s understanding.",
+      "title": "Design an independent AI skills trial",
+      "plainLanguageSummary": "A polished artifact reveals little about how it was produced. Collect the instruction, revision, output, independent expected result and assistance separately. Consent comes before observation.",
       "workedExample": {
-        "fullCopyReadyPrompt": "Plan a follow-up after an order exercise. A volunteer uses a new seating case. They needed a hint to restore the backup. Report what was observed without claiming proficiency.",
-        "expectedOutput": "Record assisted recovery. Independent recovery remains unobserved. Repeat with a fresh equivalent task and no hints.",
+        "fullCopyReadyPrompt": "Draft an observer record for an AI training exercise. A volunteer manually edited a supplied table to show 3. No instruction or AI result was observed. Separate demonstrated actions from unknown competence.",
+        "expectedOutput": "Observed: edited a table. AI direction, revision and verification unobserved. No proficiency finding.",
         "artifact": "text"
       },
       "tryWithGuidance": {
-        "original": "needed a hint to restore the backup",
-        "change": "restored unaided and explained the changed result",
-        "expectedResult": "Record this unaided recovery and explanation for the seating case only. Do not generalize to a workforce."
+        "original": "First specification",
+        "change": "Revise the rubric for a fresh trial. A volunteer wrote a prompt, requested a new filter and opened the result. A trainer supplied the expected IDs. Separate assisted verification from observed direction.",
+        "revision": "Revise the rubric for a fresh trial. A volunteer wrote a prompt, requested a new filter and opened the result. A trainer supplied the expected IDs. Separate assisted verification from observed direction.",
+        "expectedResult": "Direction and revision observed. Independent checking unobserved because the trainer supplied the answer. Retest with a different dataset and a private oracle."
       },
-      "independentTransfer": "Five employees attended. Two consented to testing and one completed an unseen task unaided. Report each count and explain why attendance cannot establish skill."
+      "independentTransfer": "Write your own AI instruction for this new setting. A designer manually polished a slide. Another gave AI a brief, edited it for contrast and tested the result with a keyboard. Ask for an assessment plan and identify what needs observation. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "competency": "Evaluate independent AI use",
+      "oracle": "Separate observed instructions, artifact quality and assistance. A completed spreadsheet cannot reveal how it was made."
     }
   ]
 }

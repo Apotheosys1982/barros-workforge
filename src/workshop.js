@@ -1,3 +1,4 @@
+import { brief, pathsByStudio } from './brief.js'
 import {
   projects,
   workedProject,
@@ -173,6 +174,7 @@ export function workshop(r) {
   return `<section class="wrap craft" id="course"><div class="courseTop"><a class="textlink" href="#academy">← Academy</a><label>Project<select id="chooseProject">${s.queue ? '<option selected disabled>Dispatch handoff</option>' : ''}${projects.map((x, i) => `<option value="${i}" ${j === i && !s.queue ? 'selected' : ''}>${x.title}</option>`).join('')}</select></label></div>
  <div class="eyebrow">${s.queue ? 'Evaluator exercise' : t ? 'Transfer project' : 'Build a dashboard'} · ${p.title}</div>
  <h1>${l.heading}</h1><p class="standfirst">${l.intro}</p>
+ ${s.queue || t ? '<p>Write your own coding-agent brief before using the reference controls. Preserve both files, your new requirement and a separate expected result. This worksheet checks configuration only.</p>' : brief(['B04-03', 'B04-02', 'B04-01'][j], 'Create one accessible offline HTML file with no network or external actions. ' + p.mission + ' ' + p.definition + ' Show the IDs behind the calculation. Synthetic register: ' + JSON.stringify([p.columns, ...p.rows]) + ' Return complete code with a reset and recovery instructions.', p.trap + ' ' + l.check, ['Rewrite the request for a second decision maker and explain what must stay fixed.', 'Add a check that rejects a stale source before calculating.', 'Provide a policy for unknown values and a negative test.', 'Trace the dependency graph and demonstrate a blocked step.', 'Revise the file to restore a backup without trusting invalid data.'][k])}
  ${!t ? `<div class="example"><b>Working reference · ${p.keys[0][0]} ${p.unit} · IDs ${p.keys[0][1]}</b><p>Start with the correct project. Choose Build, verify the project and open the working dashboard. Change one record, compare the result and restore it. The failure drill clears this draft so you can rebuild the rules.</p><a class="textlink" href="${route(4)}">Go to the working example →</a><pre>${esc(prompt(j, false, workedProject(j)))}</pre><div class="actions">${btn('worked', 'Restore worked project')}${btn('drill', 'Start failure drill')}</div></div>` : ''}
  <div class="rail">${lessonTitles.map((name, i) => `<a href="${i === 5 ? route(0, j, !t) : route(i)}" ${i === k ? 'aria-current="step"' : ''}><span id="mark${i}">${i === 5 ? '↗' : '0' + (i + 1)}</span>${i === 5 && t ? 'Original' : name}</a>`).join('')}</div>
  <p>Check marks show which parts of your draft meet the exercise rules. A reviewer still needs to assess your decisions.</p>

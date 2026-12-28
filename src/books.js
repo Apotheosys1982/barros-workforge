@@ -85,9 +85,14 @@ for (const a of articles) {
         : 'Save JSON backup. Restore JSON after reset.',
   })
   Object.assign(g, {
-    whatToDo: 'Replace “' + g.original + '” with “' + g.change + '”.',
+    whatToDo:
+      g.revision || 'Replace “' + g.original + '” with “' + g.change + '”.',
     startingArtifact: w.artifact,
-    walkthrough: w.fullCopyReadyPrompt.replace(g.original, g.change),
+    walkthrough: g.revision
+      ? w.fullCopyReadyPrompt +
+        '\n\nNow revise this specification. ' +
+        g.revision
+      : w.fullCopyReadyPrompt.replace(g.original, g.change),
     visibleWorkedAnswer: g.expectedResult,
     revert: w.reset,
     help: a.explain,
@@ -103,7 +108,9 @@ export function coaching(a) {
     a.workedExample.fullCopyReadyPrompt,
     'Synthetic example · authored reference',
     a.workedExample.expectedOutput,
-    'Next, choose Try the change. ' + a.tryWithGuidance.whatToDo,
+    'Next, choose Load revision. Give the revised request to the same assistant, save its second output separately and compare both.',
+    a.tryWithGuidance.walkthrough,
+    a.oracle,
     a.tryWithGuidance.expectedResult,
     'Choose Restore example to undo.',
   ].join('\n\n')

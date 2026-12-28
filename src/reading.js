@@ -1,3 +1,5 @@
+import { bindEvidence, worksheet, evidence } from './direction.js'
+import { assets, design } from './design-example.js'
 import { articles, book, books, findArticle, glossary } from './books.js'
 import { esc as e } from './board.js'
 import { mount } from './portable.js'
@@ -82,7 +84,7 @@ export function results() {
       .join('') +
     '</div>'
 }
-function portable(a) {
+function portable(a, revised) {
   const w = a.workedExample
   return (
     '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>' +
@@ -99,6 +101,8 @@ function portable(a) {
     JSON.stringify(w.artifact) +
     ',' +
     JSON.stringify(a.id) +
+    ',' +
+    revised +
     ')</script></html>'
   )
 }
@@ -119,27 +123,37 @@ export function article(a, extra = '') {
    .map((x) => chapterLink(x.id))
    .join('')}</aside>
  <div class="prose"><h1 tabindex="-1" id="part0">${e(a.title)}</h1><p class="lead">${e(a.plainLanguageSummary)}</p>
- <p><b>What you’ll make</b> · ${tool ? 'A small working browser tool.' : 'A reusable instruction and a checked draft.'} Use this page without an account or model.</p>
+ <p><b>AI skill · ${e(a.competency)}</b></p><p><b>What you’ll make</b> · ${tool ? 'A small working browser tool.' : 'A reusable instruction and a checked draft.'} Use this page without an account or model.</p>
  <button class="textlink" data-read="terms">Explain the terms ↓</button>
- <figure aria-label="Worked transformation"><div>${e(g.original)}</div><span aria-hidden="true">→</span><div>${e(g.change)}</div><figcaption>Change one input. Compare the two results below.</figcaption></figure>
+ <figure aria-label="Worked transformation"><div>${e(g.revision ? 'Initial request' : g.original)}</div><span aria-hidden="true">→</span><div>${e(g.revision ? 'Revised behavior' : g.change)}</div><figcaption>Direct the change in words. Compare the results against the source.</figcaption></figure>
  ${email ? '<p><b>Why “Write an email about my order” falls short</b> · It leaves the AI guessing who will read it, what arrived and whether to act. The next message supplies the quantities, limits the length and asks a person to decide.</p>' : ''}
  ${heading(1, 'See the complete example')}
- <p>1. Choose <b>Copy prompt</b>. You can follow the whole example here. If you have an approved ${tool ? 'coding assistant' : 'AI chat'}, paste the fictional request there and submit it yourself. Never include private data.</p>
+ <p>1. Choose <b>Copy prompt</b>. You can follow the whole example here. If you have an approved ${tool || a.book === 'B06' ? 'coding assistant' : 'AI chat'}, paste the fictional request there and submit it yourself. Keep the first response as version 1. Never include private data.</p>
  <pre id="exact">${e(w.fullCopyReadyPrompt)}</pre><div class="actions">${control('copy', 'Copy prompt')}${control('download', 'Download example')}</div><p id="copy-note" role="status"></p>
  <p>2. Compare your answer with this <b>authored reference</b>. Wording can differ. Check the facts and limits.</p><pre class="expected">${e(w.expectedOutput)}</pre>
- ${tool ? `<p>3. Use the running example. The numbers below come from this page’s code. ${a.id === 'B03-02' ? 'Choose Add one, then Save JSON backup. Add two more and refresh. Under Restore JSON choose the saved file. The count returns to 3 because only the first click was saved.' : 'Try the controls before downloading. The downloaded example always starts with the original data.'}</p><div class="portable"></div>` : ''}
- ${heading(2, 'Change one thing')}
- <p>${e(g.whatToDo)} ${a.id === 'B04-01' ? 'Hold row A before changing its billed quantity. After trying 12, type 10 in Billed. The flag should clear, with the earlier hold still in history.' : ''}</p>
+ <p><b>Check it yourself</b> · ${e(a.oracle)}</p>
+ ${heading(2, 'Direct a revision')}
+ <p>Read the revised request. Choose <b>Load revision</b> to edit it. Change a requirement in your own words, then copy your draft to the same assistant. Save its new output separately.</p>
+ <pre class="revision-prompt">${e(g.walkthrough)}</pre>
  ${email ? '<div class="split"><label>Ordered<input id="ordered" inputmode="numeric" value="10"></label><label>Received<input id="received" inputmode="numeric" value="8"></label></div>' : ''}
- <div class="actions">${control('change', 'Try the change')}${control('reset', 'Restore example')}</div>
+ <div class="actions">${control('change', 'Load revision')}${control('reset', 'Restore example')}</div>
  <label>Editable instruction<textarea id="edit-prompt" rows="6" maxlength="6000">${e(worksheets.get(a.id)?.prompt ?? w.fullCopyReadyPrompt)}</textarea></label>
- <p id="difference" role="status"></p><pre id="revision">${e(w.expectedOutput)}</pre>
- <p><b>Expected after the change</b> · ${e(g.expectedResult)}</p><p>${e(a.explain)}</p>
- ${heading(3, 'Keep your work')}
- <p>${tool ? 'Download the HTML below. On a desktop, open Downloads and double-click the file in a browser. Change a value, choose Save JSON backup, reset, then select that file under Restore JSON. Compare the recovered values. Opening local files on a phone varies by device.' : 'Edit the instruction above. Download your text and reopen it in a text editor. Compare it with the original before reusing it. A local edit does not generate a new AI answer.'}</p>
- <div class="actions">${tool ? control('html', 'Download working HTML') : ''}${control('save', 'Save my worksheet')}${nav(lab[b.id], 'Open related studio →')}</div>
- ${heading(4, 'Try a different case')}
- <p>Optional independent practice · ${e(a.independentTransfer)}</p><label>Your result and how you checked it<textarea id="transfer-answer" rows="3"></textarea></label><p>Use Save my worksheet to keep the response. Ask a reviewer to repeat your check and record any help you needed. No automatic proficiency score.</p>
+ <div class="actions">${control('copyedit', 'Copy my draft')}</div><p id="edit-note" role="status"></p><p id="difference"  role="status"></p><pre id="revision">${e(w.expectedOutput)}</pre>
+ <p><b>Expected after the revision</b> · ${e(g.expectedResult)}</p>
+ ${heading(3, 'Run and compare')}
+ ${tool || a.book === 'B06' ? `<p>Ask for complete files. Verify the code with a qualified reviewer before running it. Reject unexpected connections, tracking or requests for credentials. Save reviewed HTML without the surrounding code fences. Open each version locally in a desktop browser. If you cannot review code, study the supplied reference instead.</p>` : '<p>Place both responses beside the original facts. Look for a changed fact, a missing limit or an unsupported action. Ask the assistant to correct the first difference you can prove.</p>'}
+ ${
+   tool
+     ? `<h3>Authored comparison files</h3><p>These are fixed examples for checking behavior. Download each and open it from Downloads. Back up a change, reset and restore the JSON. Compare your agent’s output separately.</p><div class="actions">${control('original', 'Original HTML')}${control('html', 'Revised HTML')}</div>
+ <details id="fixture-view"><summary>Inspect the revised reference here</summary><div class="portable"></div></details>`
+     : ''
+ }
+ ${a.book === 'B06' ? '<h3>Authored reference files</h3><p>Save these in one folder. Inspect the source and compare names and dimensions before opening. The example address is fictional.</p><div class="actions">' + (a.id === 'B06-01' ? ['review.html'] : assets).map((n) => control('asset-' + n, n)).join('') + '</div>' : ''}
+ <p>Without an AI tool, compare the authored examples and describe the change. Leave the real run unobserved.</p>
+ ${worksheet()}
+ ${heading(4, 'Transfer the skill')}
+ <p>${e(a.independentTransfer)}</p><label>Your new instruction, test and evidence<textarea id="transfer-answer" rows="3"></textarea></label><p>Save a text copy for a reviewer. Only a separately observed attempt can establish independent use.</p>
+ <div class="actions">${control('save', 'Save my worksheet')}${nav(lab[b.id], 'Open related studio →')}</div>
  ${extra}
  <h2 id="partTerms" tabindex="-1">Terms and sources</h2><dl>${a.vocabulary.map((t) => '<dt>' + t + '</dt><dd>' + e(glossary[t]) + '</dd>').join('')}</dl>
  <small>${e(w.actualVsReferenceOrigin)} · ${a.id} · ${e(a.sourceRefs.join(', '))}</small>
@@ -156,8 +170,13 @@ export function setupReader() {
     editor = $('#edit-prompt'),
     message = $('#difference')
   if ($('.portable')) mount($('.portable'), w.artifact, a.id)
+  const read = bindEvidence(root, worksheets.get(a.id)?.proof)
+  root.addEventListener('input', () => {
+    worksheets.get(a.id).proof = read()
+  })
   function show() {
     worksheets.set(a.id, {
+      proof: read(),
       prompt: editor.value,
       transfer: $('#transfer-answer').value,
     })
@@ -219,6 +238,24 @@ export function setupReader() {
       $('#' + k).scrollIntoView()
       return
     }
+    if (k.startsWith('asset-')) {
+      const link = document.createElement('a')
+      link.download = k.slice(6)
+      link.href = design(link.download)
+      link.click()
+      setTimeout(() => URL.revokeObjectURL(link.href), 5000)
+      return
+    }
+    if (k === 'copyedit') {
+      try {
+        await navigator.clipboard.writeText(editor.value)
+        $('#edit-note').textContent = 'Draft copied.'
+      } catch {
+        editor.select()
+        $('#edit-note').textContent = 'Use Copy to keep your selected draft.'
+      }
+      return
+    }
     if (k === 'copy') {
       try {
         await navigator.clipboard.writeText(w.fullCopyReadyPrompt)
@@ -238,35 +275,40 @@ export function setupReader() {
         $('#received').value = change ? '9' : '8'
         email()
       } else show()
-      const button = $('.portable [data-tool="' + k + '"]')
-      if (button) {
-        if (change) button.click()
-        else
-          $('.portable').onclick({ target: { dataset: { tool: 'original' } } })
-      }
+      editor.focus()
       return
     }
     const file = document.createElement('a'),
-      html = k === 'html'
+      html = k === 'html' || k === 'original'
     const text = html
-      ? portable(a)
+      ? portable(a, k === 'html')
       : [
           a.title,
           w.actualVsReferenceOrigin,
           w.fullCopyReadyPrompt,
           w.expectedOutput,
-          g.whatToDo,
+          g.walkthrough,
+          a.oracle,
           g.expectedResult,
           a.independentTransfer,
-          ...(k === 'save' ? [editor.value, $('#transfer-answer').value] : []),
+          ...(k === 'save'
+            ? [
+                editor.value,
+                evidence(read()),
+                JSON.stringify(read(), null, 2),
+                $('#transfer-answer').value,
+              ]
+            : []),
         ].join('\n\n')
     file.href = URL.createObjectURL(
       new Blob([text], { type: html ? 'text/html' : 'text/plain' }),
     )
     file.download = html
-      ? a.id === 'B04-01'
-        ? 'discrepancy-dashboard.html'
-        : a.id + '.html'
+      ? k === 'original'
+        ? a.id + '-original.html'
+        : a.id === 'B04-01'
+          ? 'discrepancy-dashboard.html'
+          : a.id + '.html'
       : a.id + '-' + k + '.txt'
     file.click()
     setTimeout(() => URL.revokeObjectURL(file.href), 5000)

@@ -1,3 +1,4 @@
+import { brief, pathsByStudio } from './brief.js'
 import {
   begin,
   advance,
@@ -71,6 +72,7 @@ function lessonsView() {
   return `<div class="op-grid"><article><div class="eyebrow">Lesson ${num(lesson)} / 14 · ${method(m)}</div>
  <h2>${title}</h2><p>${reason}</p>
  <div class="op-note"><b>Worked example · fictional</b><p>${example}</p></div>
+ ${brief(method(m), 'Act as a planning assistant. ' + example + ' ' + assignment + ' Return a draft only, with evidence and a stopping condition.', why, 'Challenge your first draft against this case: ' + problem + ' Give a corrected recommendation with no external effects.')}
  <h3>Try the decision</h3><p>${problem}</p><p><b>Worked decision</b> · ${esc([left, right][correct])}. ${why}</p><p>Start from the worked draft, change one assumption and revise the next action. Use the buttons below to compare both choices.</p><label>${assignment}<textarea id="op-pad" maxlength="1500">${esc(pads[lesson] ?? example)}</textarea></label>
  <h3>Compare the alternatives</h3>
  <div class="actions">${btn('answer0', left)}${btn('answer1', right)}</div>
@@ -319,6 +321,7 @@ function lab() {
  <div class="op-grid"><article>
  <div class="eyebrow">Fictional exercise · ${c.name}</div><h2>${['Define the decision', 'Build your departments', 'Issue the work order', 'Challenge the receipt', 'Hand off the gap', 'Prevent a repeat', 'Decide what follows', 'Inspect your record'][n]}</h2>
  <p>${c.brief}</p>
+ ${brief(opsTopic(), 'Plan a simulated handoff. ' + c.brief + ' Source: ' + c.source + ' ' + JSON.stringify([c.fields, ...c.rows]) + ' Return a task assignment, scoped draft and independent acceptance test. Never send or change records.', c.test + ' ' + c.counter, 'Reassess your draft. ' + c.change.description + ' Keep the prior source and explain exactly which decisions must be revisited.')}
  <div class="op-note"><b>Worked example · warehouse training</b><p>${
    [
      '“Fix everything” has no finish line. Instead ask which shipments in register R2 lack a delivery check. Request a list of IDs only. Name the record you would need to answer your decision.',

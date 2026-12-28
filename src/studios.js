@@ -1,3 +1,4 @@
+import { brief, pathsByStudio } from './brief.js'
 import { compile, roles, digest, inspect, checkAssignment } from './review.js'
 import { synthesis } from './synthesis-ui.js'
 import { bindOperations, operations, opsTopic } from './operations.js'
@@ -218,6 +219,7 @@ export function studio() {
     )
   return `<section class="wrap page studio"><div class="eyebrow">WorkForge Studios</div>
  <h1>${spaces[id] || 'Interactive studios'}</h1>
+ ${brief(pathsByStudio[id])}
  ${
    id === 'studios'
      ? Object.keys(spaces)
