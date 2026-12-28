@@ -1,0 +1,471 @@
+[
+  {
+    "path": "WF-D02",
+    "title": "The handover queue",
+    "client": "Shift supervisor",
+    "mission": "At 4 pm, which open orders need a call before handover? Separate the owner with the most work from the owner of the oldest delay.",
+    "metric": "Mean open wait",
+    "unit": "minutes",
+    "definition": "Keep open work only. Flag waits strictly over 30 minutes. Divide total open minutes by the number of open orders.",
+    "obsolete": "Count every order at 20 minutes or more, even if closed.",
+    "trap": "A closed job can have the longest recorded wait. Including it can make yesterday’s delay look like today’s emergency.",
+    "example": "Two open jobs wait 12 and 36 minutes. One closed job took 90. All three average 46 minutes. The active queue averages (12 + 36) ÷ 2 = 24 minutes. The 36-minute job still needs attention. A good average can hide an urgent item.",
+    "challenge": "A print shop changes its priority rule to over 45 minutes. Use only open jobs. Check the job exactly at 45 and the closed rush order.",
+    "columns": [
+      "id",
+      "owner",
+      "item",
+      "status",
+      "minutes"
+    ],
+    "rows": [
+      [
+        "A",
+        "North",
+        "Labels",
+        "Open",
+        12
+      ],
+      [
+        "B",
+        "East",
+        "Toner",
+        "Closed",
+        90
+      ],
+      [
+        "C",
+        "East",
+        "Boxes",
+        "Open",
+        30
+      ],
+      [
+        "D",
+        "West",
+        "Mailers",
+        "Open",
+        67
+      ],
+      [
+        "E",
+        "North",
+        "Tape",
+        "Open",
+        36
+      ],
+      [
+        "F",
+        "North",
+        "Ink",
+        "Open",
+        15
+      ],
+      [
+        "G",
+        "West",
+        "Cards",
+        "Closed",
+        42
+      ],
+      [
+        "H",
+        "East",
+        "Film",
+        "Open",
+        20
+      ]
+    ],
+    "transfer": [
+      [
+        "A",
+        "Studio",
+        "Signs",
+        "Open",
+        45
+      ],
+      [
+        "B",
+        "Print",
+        "Maps",
+        "Closed",
+        180
+      ],
+      [
+        "C",
+        "Studio",
+        "Cards",
+        "Open",
+        54
+      ],
+      [
+        "D",
+        "Bindery",
+        "Books",
+        "Open",
+        21
+      ],
+      [
+        "E",
+        "Print",
+        "Flyers",
+        "Open",
+        60
+      ]
+    ],
+    "keys": [
+      [
+        30,
+        "DE"
+      ],
+      [
+        45,
+        "CE"
+      ]
+    ],
+    "wrong": "Include closed work",
+    "right": "Only open work",
+    "threshold": 30,
+    "second": 45,
+    "diagnostic": "Open A, C, D, E, F and H total 180 minutes. Dividing by eight counts two completed orders in the denominator. Compare each open wait with 30 separately."
+  },
+  {
+    "path": "WF-D04",
+    "title": "The pipeline review",
+    "client": "Sales manager",
+    "mission": "What share of decided deals did we win? Which open opportunities need an owner to intervene? Preserve multiple deals from the same contact.",
+    "metric": "Closed win rate",
+    "unit": "%",
+    "definition": "Divide won opportunities by won plus lost. Among New and Proposal, flag inactivity strictly over 14 days. Keep one row per opportunity ID.",
+    "obsolete": "Report wins divided by all opportunities. Use seven days of inactivity.",
+    "trap": "The sales team can open ten new leads without losing a deal. A falling ratio after that event describes a different question.",
+    "example": "One win, one loss and three open leads give 1 ÷ 5 = 20% conversion so far. Closed win rate is 1 ÷ (1 + 1) = 50%. Both percentages are valid. Only the second answers how often a decision goes our way.",
+    "challenge": "A membership office reviews renewal offers. Use decided renewals for the rate and flag open offers idle over 21 days. Do not merge two offers from one person.",
+    "columns": [
+      "id",
+      "owner",
+      "contact",
+      "stage",
+      "idleDays",
+      "dueDec",
+      "valueUSD"
+    ],
+    "rows": [
+      [
+        "A",
+        "East",
+        "Rae",
+        "Won",
+        20,
+        12,
+        820
+      ],
+      [
+        "B",
+        "North",
+        "Leon",
+        "New",
+        15,
+        29,
+        350
+      ],
+      [
+        "C",
+        "East",
+        "Ash",
+        "Lost",
+        35,
+        15,
+        70
+      ],
+      [
+        "D",
+        "West",
+        "rae",
+        "Proposal",
+        14,
+        20,
+        450
+      ],
+      [
+        "E",
+        "West",
+        "Gia",
+        "Won",
+        6,
+        22,
+        520
+      ],
+      [
+        "F",
+        "North",
+        "Tao",
+        "Proposal",
+        28,
+        16,
+        1300
+      ],
+      [
+        "G",
+        "East",
+        "Jo",
+        "New",
+        6,
+        30,
+        165
+      ],
+      [
+        "H",
+        "East",
+        "Kai",
+        "New",
+        2,
+        28,
+        80
+      ]
+    ],
+    "transfer": [
+      [
+        "A",
+        "Annual",
+        "Zee",
+        "New",
+        21,
+        19,
+        10
+      ],
+      [
+        "B",
+        "Monthly",
+        "Max",
+        "Won",
+        5,
+        10,
+        20
+      ],
+      [
+        "C",
+        "Annual",
+        "Eve",
+        "Lost",
+        49,
+        15,
+        10
+      ],
+      [
+        "D",
+        "Annual",
+        "Zee",
+        "Proposal",
+        24,
+        29,
+        30
+      ],
+      [
+        "E",
+        "Monthly",
+        "Ada",
+        "Lost",
+        35,
+        20,
+        10
+      ],
+      [
+        "F",
+        "Monthly",
+        "Ana",
+        "Lost",
+        28,
+        27,
+        30
+      ]
+    ],
+    "keys": [
+      [
+        66.67,
+        "BF"
+      ],
+      [
+        25,
+        "D"
+      ]
+    ],
+    "wrong": "All opportunities",
+    "right": "Decided opportunities",
+    "threshold": 14,
+    "second": 21,
+    "diagnostic": "A and E are wins. C is a loss. D has an overdue follow-up but exactly 14 idle days. Treat the contact match as a review hint, never as permission to merge."
+  },
+  {
+    "path": "WF-D13",
+    "title": "The invoice audit",
+    "client": "Purchasing reviewer",
+    "mission": "Which invoice lines need correction? Calculate gross disputed value without allowing overcharges to cancel credits. Hold incomplete lines.",
+    "metric": "Gross difference",
+    "unit": "USD",
+    "definition": "Check quantity and price independently. Sum the absolute line total differences in cents, excluding incomplete lines. Flag missing values and any field mismatch.",
+    "obsolete": "Sum signed differences. Fill missing entries with zero and close a line when totals agree.",
+    "trap": "Ten units at $2 and five at $4 both total $20. A total-only check misses both errors. A blank price cannot establish a dollar difference.",
+    "example": "One line is $8 high and another $5 low. Net change is +$3. The amount that needs investigation is |8| + |−5| = $13. A third line with a missing price remains on hold outside that sum.",
+    "challenge": "Reconcile rental days and daily rates. A changed duration can offset a changed rate exactly. Track incomplete charges separately from known exposure.",
+    "columns": [
+      "id",
+      "owner",
+      "item",
+      "source",
+      "ordered",
+      "unitCents",
+      "entered",
+      "priceCents"
+    ],
+    "rows": [
+      [
+        "A",
+        "West",
+        "Ink",
+        "PO-1",
+        10,
+        200,
+        5,
+        400
+      ],
+      [
+        "B",
+        "East",
+        "Clips",
+        "PO-2",
+        4,
+        500,
+        6,
+        500
+      ],
+      [
+        "C",
+        "West",
+        "Tape",
+        "PO-3",
+        3,
+        350,
+        3,
+        300
+      ],
+      [
+        "D",
+        "West",
+        "Foam",
+        "PO-4",
+        1,
+        400,
+        1,
+        null
+      ],
+      [
+        "E",
+        "North",
+        "Bins",
+        "PO-5",
+        2,
+        650,
+        2,
+        650
+      ],
+      [
+        "F",
+        "East",
+        "Paper",
+        "PO-6",
+        6,
+        100,
+        5,
+        100
+      ],
+      [
+        "G",
+        "North",
+        "Film",
+        "PO-7",
+        2,
+        80,
+        2,
+        80
+      ],
+      [
+        "H",
+        "East",
+        "Labels",
+        "PO-8",
+        4,
+        50,
+        4,
+        50
+      ]
+    ],
+    "transfer": [
+      [
+        "A",
+        "Fleet",
+        "Van",
+        "PO-1",
+        2,
+        6000,
+        2,
+        6000
+      ],
+      [
+        "B",
+        "Tools",
+        "Lift",
+        "PO-2",
+        4,
+        3000,
+        6,
+        2000
+      ],
+      [
+        "C",
+        "Fleet",
+        "Truck",
+        "PO-3",
+        5,
+        5000,
+        null,
+        5000
+      ],
+      [
+        "D",
+        "Tools",
+        "Drill",
+        "PO-4",
+        3,
+        900,
+        2,
+        900
+      ],
+      [
+        "E",
+        "Tools",
+        "Saw",
+        "PO-5",
+        1,
+        1100,
+        1,
+        1600
+      ]
+    ],
+    "keys": [
+      [
+        12.5,
+        "ABCDF"
+      ],
+      [
+        14,
+        "BCDE"
+      ]
+    ],
+    "wrong": "Net signed change",
+    "right": "Sum absolute differences",
+    "threshold": 0,
+    "second": 0,
+    "diagnostic": "B adds $10. C subtracts $1.50 and F subtracts $1. A has two wrong fields with no dollar difference. D stays on hold. Do not invent its price."
+  }
+]

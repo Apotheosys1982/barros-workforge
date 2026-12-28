@@ -80,3 +80,5 @@ fs.writeFileSync('public/version.json',JSON.stringify({
   product:'BARROS WorkForge', version, status:'public preview',
   source:'https://github.com/Apotheosys1982/barros-workforge/releases/tag/v'+version
 },null,2))
+// Embed the same reviewed board renderer in self-contained learner files.
+await build({entryPoints:['src/standalone.js'], bundle:true, format:'iife', outfile:'src/board.local', minify:true})

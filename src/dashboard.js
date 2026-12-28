@@ -35,7 +35,7 @@ export function records(p, t) {
     return { ...r, value: v }
   })
 }
-export function analyze(p, rows) {
+export function analyze(p, rows, limits = {}) {
   const seen = new Set()
   return rows.map((r, i) => {
     if (
@@ -70,7 +70,7 @@ export function analyze(p, rows) {
       )
         issues.push('Repeated contact')
       if (['Proposal', 'New'].includes(status)) {
-        if (r.idle > 14) issues.push('Stale')
+        if (r.idle > (limits.stale ?? 14)) issues.push('Stale')
         if (r.due < 28) issues.push('Overdue')
       }
     } else if (p.kind === 'transactions') {
@@ -91,7 +91,7 @@ export function analyze(p, rows) {
     } else if (p.kind === 'operations') {
       if (!['Open', 'Closed'].includes(status))
         throw Error('Invalid order status')
-      if (status === 'Open' && r.value > 30) issues.push('Late')
+      if (status === 'Open' && r.value > (limits.late ?? 30)) issues.push('Late')
     } else {
       const flag =
         p.direction === 'below' ? r.value < p.target : r.value > p.target

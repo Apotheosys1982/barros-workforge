@@ -1,0 +1,362 @@
+{
+  "WF-M01": {
+    "name": "Write for the person taking over",
+    "scene": "A Saturday clerk finds six unclaimed orders. The manager is off site. “Fix the pickups” could mean phoning customers, moving goods or updating records.",
+    "task": "Write a prompt that gives the clerk something useful without authorizing contact.",
+    "answer": "Prepare a pickup list for the Saturday clerk from the six supplied orders. Show order ID, collection window and missing details. Sort by closing time. Draft only. Ask the manager about missing windows.",
+    "reason": "The verb “prepare” limits the action. Naming the reader sets the level of detail. A rule for missing windows prevents a plausible invented schedule.",
+    "twist": "Two orders now have the same closing time. Add one instruction that makes the order reproducible.",
+    "solution": "Break ties by order ID. Test by reversing the two source rows. The output order should stay the same."
+  },
+  "WF-M02": {
+    "name": "Define what done looks like",
+    "scene": "A service lead needs to reassign jobs before noon. A polished paragraph about team performance will not help them decide which technician is free.",
+    "task": "Specify the objective, a hard limit and an output that a second employee could check.",
+    "answer": "Find unassigned jobs due before noon from today’s shift sheet. Return one row per job with deadline, location and available technician. Use “unknown” for unconfirmed availability. No assignments may be changed.",
+    "reason": "The objective describes a decision. The limit prevents side effects. One row per job lets the reader compare the output count with the source.",
+    "twist": "The lead wants a maximum of three rows but five jobs qualify. Preserve both requirements.",
+    "solution": "Show the earliest three, disclose that five qualify and two are omitted, and offer the remainder. Silent truncation would hide work."
+  },
+  "WF-M03": {
+    "name": "Recover a decision after a reset",
+    "scene": "Yesterday a buyer approved a $500 cap. This morning a signed change reduced it to $350. An old summary still quotes $500. The new assistant has no history.",
+    "task": "Prepare a restart packet for reviewing a $420 order.",
+    "answer": "Current task · review the $420 order. Authority · signed change effective today, cap $350. It supersedes yesterday’s summary. Hold the order and ask the buyer to decide. No purchase authority.",
+    "reason": "A brief history resolves the conflict while keeping the active rule unambiguous. Retaining the source lets a reviewer verify your summary.",
+    "twist": "The order was submitted yesterday and the change does not specify pending orders. What changes?",
+    "solution": "The applicable date is unresolved. Preserve both versions, ask which applies to pending orders and keep the order on hold."
+  },
+  "WF-M04": {
+    "name": "Compress without losing a safeguard",
+    "scene": "“Summarize open cases. Never include names. Ask before closing any case.” A shortcut author proposes @@CaseDigest;SummarizeCases.",
+    "task": "Repair the shortcut and preserve an exact expansion.",
+    "answer": "@@CaseDigest;SummarizeOpenCases;OmitNames;AskBeforeClosing. Store the original three sentences alongside it. Activate it on an open and a closed case with fictional names.",
+    "reason": "A compact label can drop a negative or a qualifier. Reading the expansion back against each original clause catches losses. PascalCase makes boundaries visible without promising fewer tokens.",
+    "twist": "Add “do not include case notes containing addresses”. Why is OmitNames insufficient?",
+    "solution": "An address can identify a person without a name. Add a separate exclusion, update the expansion and test a nameless note containing an address."
+  },
+  "WF-M05": {
+    "name": "Choose a safe typing shortcut",
+    "scene": "An employee wants to reuse a meeting digest on an iPhone. The shortcut “meet” would also fire in ordinary conversation.",
+    "task": "Design a trigger, expansion and test for a private draft.",
+    "answer": "In Settings → General → Keyboard → Text Replacement, add the reviewed prompt as Phrase and an uncommon trigger such as wfmeet7 as Shortcut. Type it in a blank note, add a space and inspect the expansion before using it in a message.",
+    "reason": "A keyboard replacement inserts text into the current field. It cannot check the audience. Use a neutral expansion with no confidential names, credentials or live commands.",
+    "twist": "A shared device expands an earlier version. How do you prevent accidental use?",
+    "solution": "Stop using the trigger, inspect the replacement on the affected keyboard, remove or revise it and retest in a disposable note. Keep a versioned master outside the keyboard."
+  },
+  "WF-M06": {
+    "name": "Separate a name from its authority",
+    "scene": "A teammate pastes @@ApproveInvoices into a general assistant. There is no registered procedure and no active connection to the accounting system.",
+    "task": "Write the response and a safer activation contract.",
+    "answer": "Report that the name is unknown. Offer to prepare a review draft from fictional invoices. Register only a documented DraftInvoiceReview routine with named inputs, read-only scope, output format and owner.",
+    "reason": "A name can select a known procedure. It cannot install that procedure or turn a request into authorization. Unknown names should leave state unchanged.",
+    "twist": "The routine exists but is missing a required invoice ID. What should happen?",
+    "solution": "Request the ID and stop before lookup. A nearby invoice from conversation history is not a substitute."
+  },
+  "WF-M07": {
+    "name": "Build a chain that can stop",
+    "scene": "A manager wants a briefing from a set of shift notes. An early summary says 18 calls. The source has 16 calls and two duplicate entries.",
+    "task": "Split the job into stages and decide what may pass to the writer.",
+    "answer": "Extract call IDs with source references. Flag repeats and reconcile counts. Hand the writer a verified count plus unresolved items. Check each sentence against that table before releasing the draft.",
+    "reason": "Once an incorrect summary enters a later prompt it can be treated as fact. Preserving the intermediate table creates a place to challenge the first result.",
+    "twist": "The writer says all calls were resolved. No resolution field exists. Repair the chain.",
+    "solution": "Delete the unsupported claim. Add a check that every status statement points to a source field. Rerun writing and review from the verified table."
+  },
+  "WF-M08": {
+    "name": "Protect the original premise",
+    "scene": "A request says “estimate possible savings if weekend coverage changes.” A rewrite says “explain the savings achieved by cutting weekend staff.”",
+    "task": "Mark the changes in meaning and write a faithful instruction.",
+    "answer": "Keep the change hypothetical. Compare possible schedules, including unchanged coverage. Estimate ranges under stated assumptions and disclose missing staffing costs. Do not claim realized savings.",
+    "reason": "“Possible” became certain, “changes” became cuts and a conditional future became the past. These shifts can survive excellent grammar and alter the entire recommendation.",
+    "twist": "The manager now supplies a real trial month. What claims are supportable?",
+    "solution": "Report observed costs for that month with its dates. Keep future savings conditional and avoid attributing changes to staffing alone."
+  },
+  "WF-M09": {
+    "name": "Give reviewers different jobs",
+    "scene": "A clinic wants to reduce booking delays. Asking three simulated voices whether an AI scheduler is good produces three similar endorsements.",
+    "task": "Assign three distinct tests and one shared decision question.",
+    "answer": "Question · should the clinic pilot a draft schedule? Operations checks queue age. Staff review checks overrides. Privacy review checks minimum data. Each must cite evidence, name a failure and propose a reversible trial.",
+    "reason": "Different responsibilities expose conflicting objectives. A simulated panel broadens the questions a single model asks. Its agreement is correlated evidence.",
+    "twist": "All three cite the same unverified wait estimate. What do you do?",
+    "solution": "Mark the estimate unverified, identify its original source and obtain an independent measurement before using the figure in a verdict."
+  },
+  "WF-M10": {
+    "name": "Try to disprove a dashboard",
+    "scene": "A warehouse report claims 100% of shipments arrived on time. Its query removes every record without a delivery timestamp.",
+    "task": "Design a small counterexample with an expected result.",
+    "answer": "Use one timely delivery, one late delivery and one missing timestamp. Expect one timely, one late and one unknown. Require the chart to disclose its denominator and the unknown count.",
+    "reason": "One example where the rule fails is more informative than many ordinary rows. The missing timestamp might be in transit or missing evidence. It cannot be counted as a success.",
+    "twist": "The team wants an on-time rate among confirmed arrivals. What should appear?",
+    "solution": "Show 1 of 2 confirmed arrivals on time, 50%, plus 1 unknown out of 3 shipments. Do not imply 50% of all shipments were on time."
+  },
+  "WF-M11": {
+    "name": "Design a configuration interview",
+    "scene": "A coordinator wants “daily” summaries. The office spans two time zones and the report includes private notes.",
+    "task": "Write a short sequence of questions with safe defaults.",
+    "answer": "Ask who reads it, which time zone defines a day, which records are allowed and how exceptions appear. Default to a local draft with notes excluded. Preview choices and request a deadline before scheduling.",
+    "reason": "A default is a decision made on behalf of the user. Safe defaults minimize disclosure and avoid actions. A missing business rule should remain visible.",
+    "twist": "The audience changes from managers to vendors. Which settings must be revisited?",
+    "solution": "Invalidate field selection, recipient approval and delivery settings. Recheck the proposed output with a fictional record before saving."
+  },
+  "WF-M12": {
+    "name": "Keep types through compilation",
+    "scene": "The route code is 007, retries are zero and sending is disabled. A generated YAML order changes the route to 7 and converts false into a nonempty string.",
+    "task": "Write three YAML lines that preserve intent, then explain how to check them.",
+    "answer": "route: \"007\" / retries: 0 / send: false. Put each pair on its own line. Parse the document and assert an exact three-character string, integer zero and boolean false.",
+    "reason": "Formatting can look correct while types change. A quoted false is a string and some programs treat nonempty strings as true. Validate the parsed values and reject extra fields.",
+    "twist": "A YAML file contains two send keys with opposing values. What should compilation do?",
+    "solution": "Reject the ambiguous document. Ask for one controlling value and rerun the type checks before producing a preview."
+  },
+  "WF-M13": {
+    "name": "Specify a recoverable delivery",
+    "scene": "A business wants a coding agent to build an internal ticket board. The only direction is “make it modern.”",
+    "task": "Write a work order with boundaries, a negative test and a recovery deliverable.",
+    "answer": "Build a local read-only board for support leads using the attached fictional ticket schema. Filter by owner. Show unassigned tickets separately. Reject repeated IDs. Return source, launch steps, the failing fixture and a reproducible test result. No hosting.",
+    "reason": "A testable work order states who benefits, what remains untouched and how someone else can reproduce the result. Visual language alone cannot establish those conditions.",
+    "twist": "A builder returns only a screenshot. What evidence is missing?",
+    "solution": "Request the runnable source at a named revision and a fresh run that changes a filter, introduces a duplicate and restores valid data."
+  },
+  "WF-M14": {
+    "name": "Delegate without surrendering control",
+    "scene": "A policy rewrite needs research, drafting and approval. One agent has access to the policy library but cannot change published text.",
+    "task": "Define separate jobs, inputs and stop conditions.",
+    "answer": "The researcher returns current clauses and source versions. The writer drafts a change against those clauses. A reviewer compares every changed obligation. The human owner alone decides whether to publish.",
+    "reason": "Splitting responsibilities limits accidental authority. An output contract prevents a downstream writer from treating unsupported suggestions as approved policy.",
+    "twist": "The researcher cannot open an appendix cited by the policy. What can continue?",
+    "solution": "Mark that dependency unresolved. Draft unaffected sections only, identify blocked clauses and ask the owner for the appendix before approval."
+  },
+  "WF-M15": {
+    "name": "Store decisions outside the chat",
+    "scene": "An operations rule changes monthly. A new assistant repeatedly retrieves a persuasive summary from two months ago.",
+    "task": "Design a durable record and a retrieval check.",
+    "answer": "Maintain a decision ID, owner, effective date, superseded revision, canonical link, summary and open questions. Retrieve the active pointer, verify the linked document and cite its revision in the response.",
+    "reason": "A persistent store solves availability. It does not solve freshness. An explicit active pointer and supersession history let readers distinguish the current rule from earlier explanations.",
+    "twist": "The link is unavailable but yesterday’s summary is cached. How should the assistant answer?",
+    "solution": "Disclose the last verified date and access gap. Use the summary only as historical context. Pause consequential decisions until the source is recovered."
+  },
+  "WF-M16": {
+    "name": "Read a completion receipt critically",
+    "scene": "A release receipt reports “all tests passed” but includes only a build log and a screenshot of the home page.",
+    "task": "Specify the evidence needed to accept a mobile filter feature.",
+    "answer": "Request source revision, build identity, browser and viewport, exact fixture, expected visible IDs, observed IDs, failure case and replay steps. Recover the build and rerun a filter against a new record.",
+    "reason": "Build success establishes that files were produced. A functional claim needs observable behavior. A checksum can verify bytes while the program still calculates the wrong result.",
+    "twist": "A second verifier repeats the developer’s expected answer without calculating it. Is that independent?",
+    "solution": "The run may be separate but the expectation is shared. Derive the answer directly from the raw fixture and document the calculation."
+  },
+  "WF-M17": {
+    "name": "Turn a correction into a regression",
+    "scene": "A report counted blank prices as zero. An analyst manually fixed today’s spreadsheet and closed the issue.",
+    "task": "Write an intervention that prevents recurrence.",
+    "answer": "Record the input, previous result, impact and cause. Require a missing-price queue, exclude unknown amounts from totals and preserve the original value. Add cases for blank, explicit zero and a positive price. Name the reviewer.",
+    "reason": "The zero control matters because a simplistic fix can reject legitimate free items. A regression suite must protect correct behavior as well as catch the original defect.",
+    "twist": "Another team imports a dash instead of a blank. How do you expand the procedure?",
+    "solution": "Specify accepted missing-value markers at ingestion. Preserve the raw text. Test a dash, a negative amount and a malformed number separately."
+  },
+  "WF-M18": {
+    "name": "Prove shared code is actually used",
+    "scene": "Two apps import the same formatting library. A developer claims a correction automatically reached both reports.",
+    "task": "Propose a test that detects a consumer ignoring the shared result.",
+    "answer": "Pin the owner version and file digest. Give both apps unfamiliar inputs. In an isolated test change one owner output to a distinct marker. Confirm both views reflect it. Disconnect the owner and ensure neither claims success. Restore and rerun old cases.",
+    "reason": "An import statement proves a dependency was named. Observable response to a controlled change proves participation. Old results cannot establish behavior at a new revision.",
+    "twist": "One app still shows the original output. What does that mean?",
+    "solution": "Inspect caching, alternate implementations and discarded results. Withhold the shared-upgrade claim until both consumers respond and preserved features pass."
+  },
+  "WF-M19": {
+    "name": "Keep the human decision visible",
+    "scene": "An organization wants a strategic assistant to compare support options, direct engineering and decide when to launch.",
+    "task": "Separate advice, execution and decision rights.",
+    "answer": "Mission Control recovers requirements, compares alternatives and prepares a scoped order. The human owner authorizes scope. Engineering builds and returns evidence. Reviewers challenge the result. The owner accepts or requests correction.",
+    "reason": "The strategic assistant can coordinate information without owning budget or launch authority. Keep the controlling decision separate from recommendations so a later agent can recover it.",
+    "twist": "Engineering discovers a paid dependency. What happens next?",
+    "solution": "Continue work that does not require the purchase. Return the cost, alternatives and implications to the human owner. Do not infer spending authority."
+  },
+  "WF-M20": {
+    "name": "Maintain a specialist across sessions",
+    "scene": "A persistent assistant organizes onboarding materials. Its instructions still cite an expired handbook after a policy update.",
+    "task": "Write a maintenance contract for the specialist.",
+    "answer": "Define its purpose, approved library, active-version lookup, draft-only permissions, test questions and escalation owner. At session start recover the current handbook and reject stale citations. Retire obsolete summaries.",
+    "reason": "Persistent configuration can preserve errors as effectively as useful habits. Keep changing facts in controlled sources and test retrieval independently of persona instructions.",
+    "twist": "A new platform cannot retain state between sessions. Can the role survive?",
+    "solution": "Store the role contract and current pointers in an approved workspace. Reload and verify them each session. Mark continuity unavailable if recovery fails."
+  },
+  "WF-M21": {
+    "name": "Assign one accountable owner",
+    "scene": "Sales and engineering both believe the other team is cleaning a contact export. The next import is tomorrow.",
+    "task": "Write a responsibility map that prevents duplicate or missing work.",
+    "answer": "Sales owns corrections to customer identity. Engineering owns validation of the import format. A reviewer samples the reconciled file. One named manager decides whether to import. Each task has a deadline and an evidence link.",
+    "reason": "Job titles alone do not define who can change a field. A map works when two people can identify the same owner for the same decision without speaking to each other.",
+    "twist": "Sales disputes a technical match on two contacts. Who resolves it?",
+    "solution": "Engineering explains the match rule. Sales determines whether the people are identical. Keep disputed records out of the import pending that decision."
+  },
+  "WF-M22": {
+    "name": "Replace a copied chat with a durable reference",
+    "scene": "A reviewer receives a pasted build report. It references “latest” and a file that has already been overwritten.",
+    "task": "Write a repository handoff that remains meaningful after another build.",
+    "answer": "Use one issue with a work ID. Link a package at an immutable revision, include its manifest and list the decisions requested. Append the next review to the same thread with a new version. Preserve prior reports.",
+    "reason": "The issue provides conversation and status. The revision identifies the exact evidence. Separating them allows a reviewer to recover what was available when a decision was made.",
+    "twist": "A reviewer lacks access to the package. What must the sender avoid?",
+    "solution": "Do not paste restricted content into a public issue. Request approved access or publish an authorized sanitized package with its own manifest."
+  },
+  "WF-M23": {
+    "name": "Hand off work across time zones",
+    "scene": "A tester starts while a builder is still replacing files in a shared folder. The result mixes two revisions.",
+    "task": "Define when the task is ready and how a reviewer can claim it.",
+    "answer": "Builder completes an immutable package and records its revision. Only then mark Ready for review. Reviewer claims the exact revision, records findings and returns Accepted or Changes requested. New revisions require new review.",
+    "reason": "A queue is an agreement about state transitions. A folder changing under a reader has no clean handoff boundary. A claim prevents two reviewers from unknowingly duplicating work.",
+    "twist": "The owner posts a correction while review is underway. What survives?",
+    "solution": "Preserve the old finding against its original revision. Flag it superseded for promotion, then review the correction as a new unit."
+  },
+  "WF-M24": {
+    "name": "Run two tracks without selling a promise",
+    "scene": "Commercial staff need a demonstration Friday. Engineers are still investigating whether offline startup works on a phone.",
+    "task": "Define what can proceed in parallel and the condition for joining the two tracks.",
+    "answer": "Prepare a demonstration script against verified browser behavior. Engineering tests cold startup without network and records limitations. Before publishing the script, compare every claim against the exact tested version. Remove unsupported claims.",
+    "reason": "A shared deadline does not make a pending feature real. A join point lets both teams progress while keeping claims tied to evidence.",
+    "twist": "The device test fails on Friday morning. What can still be shown?",
+    "solution": "Use the verified online workflow, disclose the connection requirement and preserve the failed offline run for correction."
+  },
+  "WF-M25": {
+    "name": "Move a workflow between platforms",
+    "scene": "A team uses a repository issue, a coding assistant and an independent reviewer. A new office uses a different ticket system and has no coding assistant.",
+    "task": "Map the workflow by capability and identify the gap.",
+    "answer": "Map issue to a ticket with history, evidence to immutable versioned storage and review to a separately authorized person. Assign implementation to a human engineer until a coding tool is qualified. Test recovery and permission boundaries.",
+    "reason": "Portability depends on behavior. Matching product labels cannot guarantee immutable links, usable exports or equivalent access control. A human can own a role when a tool is unavailable.",
+    "twist": "The ticket system overwrites attachments. How should evidence travel?",
+    "solution": "Store the package in approved versioned storage. Put the immutable revision and checksum in the ticket and test retrieval from a reviewer account."
+  },
+  "WF-M26": {
+    "name": "Onboard a new engineering agent",
+    "scene": "An assistant starts a project with three competing README files and an old deployment command. It is asked to fix a label.",
+    "task": "Write the opening instructions for a safe first assignment.",
+    "answer": "Identify the canonical repository, active revision, product owner and component boundary. Read the nearest instructions. Recover and reproduce the label defect locally. Change only the approved text, rerun navigation tests and return a diff. No deployment.",
+    "reason": "A constitution tells an agent how to resolve authority and scope before acting. It should identify the decision maker and how to stop when sources conflict.",
+    "twist": "Two instructions disagree on which environment is canonical. How should the agent proceed?",
+    "solution": "Record the conflicting references and ask the authorized owner to resolve them. Continue read-only investigation that does not rely on choosing either environment."
+  },
+  "WF-M27": {
+    "name": "Move a personal fix into team practice",
+    "scene": "Three analysts have independently discovered that invoice imports drop leading zeros. Each fixes the file manually.",
+    "task": "Design a procedure another team can adopt and verify.",
+    "answer": "Document the symptom and example. Trace conversion of identifiers to numbers. Preserve IDs as strings. Publish a diagnostic checklist and add a fixture containing 001 and 1 as distinct records. Require import owners to rerun it after updates.",
+    "reason": "An incident describes a past event. A procedure directs future work. A standard makes expectations explicit. An executable regression demonstrates whether the fix still holds.",
+    "twist": "An export tool strips zeros even though import is correct. What test is missing?",
+    "solution": "Add a round trip from source through import, export and re-import. Compare identifiers byte for byte at every boundary."
+  },
+  "WF-M28": {
+    "name": "Recover a package without the author",
+    "scene": "A delivery includes a video, a source archive and a report. The manifest covers only the video. Review must happen while the author is offline.",
+    "task": "Define the smallest package a second engineer can recover and test.",
+    "answer": "Provide the work ID, exact source revision, build instructions, dependency lock, sample input, independently calculated result, observed output, failures and a manifest of all artifacts. Publish a stable pointer and confirm read access.",
+    "reason": "Evidence is usable when another person can reconstruct the claim. A recording documents one run. Source and fixtures allow a different run with a new input.",
+    "twist": "An archive hash matches but its dependency server is unavailable. What can you certify?",
+    "solution": "Record successful archive integrity and blocked reconstruction separately. Do not infer that the software itself works."
+  },
+  "WF-M29": {
+    "name": "Locate the approval boundary",
+    "scene": "A draft correction would change a customer balance. A supervisor approved investigation but has not seen the proposed amount.",
+    "task": "Write the permitted next action and a request for approval.",
+    "answer": "Preserve the original amount and evidence. Prepare the proposed difference, explain its source and name the affected record. Ask the authorized owner to approve that exact change at that revision. Do not write until confirmed.",
+    "reason": "Permission to investigate covers reading and analysis. A change has a different effect. Tie the decision to the exact object and proposed value so it cannot drift.",
+    "twist": "The amount changes after approval. Is the approval still usable?",
+    "solution": "Invalidate it. Present the new difference and source revision for a new decision."
+  },
+  "WF-M30": {
+    "name": "Design a reliable integration",
+    "scene": "A workflow sends a ticket to another service and times out. It is unclear whether the ticket was created.",
+    "task": "Specify a safe retry contract and the role of each component.",
+    "answer": "Use a stable request ID and a destination that can detect repeats. Query status before resending. The API defines the operation. A compatible MCP server can present a scoped tool. A workflow engine records attempts and escalates uncertainty.",
+    "reason": "A timeout describes the caller’s experience. The destination may already have committed a change. A second attempt needs a way to identify the same logical request.",
+    "twist": "The destination cannot look up request IDs or prevent duplicates. What should happen?",
+    "solution": "Pause automatic retries, preserve the last response and ask a human to reconcile the destination before any resend."
+  },
+  "WF-M31": {
+    "name": "Build a council around a decision",
+    "scene": "A shop wants to extend evening hours. Three general advisers all recommend longer hours without examining staffing constraints.",
+    "task": "Give each role one responsibility, test and deliverable.",
+    "answer": "Demand reviewer estimates evening footfall from dated counts. Operations reviewer checks shift coverage. Finance reviewer calculates the minimum sales needed to cover the shift. Ask each for uncertainty and a condition that would reverse the recommendation.",
+    "reason": "A role earns its place by adding a distinct way to falsify the proposal. Giving every role the same broad question produces repetition.",
+    "twist": "No footfall records exist. How can the council proceed?",
+    "solution": "Recommend a bounded observation period with a data collection plan. Preserve the missing evidence instead of inventing a demand forecast."
+  },
+  "WF-M32": {
+    "name": "Join commercial and technical review",
+    "scene": "A sales council recommends a same-day launch. A technical council says data recovery has never been tested.",
+    "task": "Write the joint question and a rule for resolving the conflict.",
+    "answer": "Can the team demonstrate value today without risking live data? Share the same scope with both councils. Permit a synthetic demonstration. Require an independently repeated restore before any operational launch.",
+    "reason": "The conflict concerns two different actions. Separating demonstration from production lets the group preserve commercial value without voting away a safety condition.",
+    "twist": "The synthetic demo fails to reset between users. What changes?",
+    "solution": "Withhold that demonstration too. Its own isolation condition failed and must be repaired and retested."
+  },
+  "WF-M33": {
+    "name": "Construct a technical panel",
+    "scene": "A team wants a browser application on low-memory phones. A desktop benchmark shows a fast first screen.",
+    "task": "Choose three technical reviewers and define a measurable challenge for each.",
+    "answer": "Performance measures peak memory through repeated tasks. Mobile interaction checks touch targets, keyboard obstruction and rotation. Recovery interrupts loading, reopens and verifies state. Record hardware, browser and fixture for every run.",
+    "reason": "A fast first screen says little about sustained work. Matched inputs help distinguish a hardware limitation from a defect in a single implementation.",
+    "twist": "Only simulated phone widths are available. What should the report claim?",
+    "solution": "Report responsive layout results for those widths. Keep physical touch, real memory pressure and device-specific behavior open."
+  },
+  "WF-M34": {
+    "name": "Preserve individual judgments",
+    "scene": "A chair announces a preferred vendor before reviewers submit scores. The final report contains only the average.",
+    "task": "Redesign the evaluation so a critical objection survives aggregation.",
+    "answer": "Freeze requirements and weights first. Collect each assessment with evidence, confidence and blocking conditions before sharing other opinions. Compare reasons, record dissent and state the deciding authority’s resolution separately.",
+    "reason": "An average can hide a failed mandatory requirement. Separate submissions reduce anchoring. Five simulated positions still share a model and context.",
+    "twist": "The lowest-rated option is the only one meeting the required export format. What happens?",
+    "solution": "Apply mandatory eligibility before ranking. Explain why the other options are ineligible and identify any needed retest."
+  },
+  "WF-M35": {
+    "name": "Cross-examine a persuasive number",
+    "scene": "A presentation claims the new process cuts turnaround by 50%. It compares two unusually busy days with a quiet week.",
+    "task": "Write a challenge, a rival explanation and a decision rule.",
+    "answer": "Ask for matched intake volume, case mix, start and end definitions and the excluded cases. A quieter week could explain the difference. Repeat the comparison under similar conditions and withhold the causal claim until then.",
+    "reason": "Useful dissent names evidence that could settle the disagreement. It challenges a premise without making the opposite claim on equally thin evidence.",
+    "twist": "The median improves but urgent cases become slower. What belongs in the verdict?",
+    "solution": "Report both outcomes. Treat urgent-case deterioration as material dissent and test a separate priority handling rule."
+  },
+  "WF-M36": {
+    "name": "Review what was delivered",
+    "scene": "An order requires export, recovery and deletion. A demo shows a file download and a green notification.",
+    "task": "Design acceptance steps that can reveal a false completion claim.",
+    "answer": "Export a unique fictional entry. Open a fresh session and import it. Compare all fields. Delete it, reload and confirm absence. Try a damaged file and verify it leaves the prior state intact. Retain actual and expected results.",
+    "reason": "A toast proves a message appeared. Recovery proves the artifact carries usable data. Reloading after deletion tests durable state beyond the current view.",
+    "twist": "The item disappears but returns after reload. How should you classify it?",
+    "solution": "Deletion failed. Preserve the before and after evidence and open a correction for persistence rather than altering the success message."
+  },
+  "WF-M37": {
+    "name": "Compile a verdict into a work order",
+    "scene": "A council approves a local prototype, rejects public hosting and leaves the long-term storage choice unresolved.",
+    "task": "Translate the resolution into an executable assignment without enlarging it.",
+    "answer": "Build a local prototype with synthetic records. Use session storage only and label the limitation. Exclude hosting and production integration. Return launch steps, a fresh-session test and an open decision on long-term storage. The owner controls promotion.",
+    "reason": "A work order should preserve exclusions as clearly as deliverables. A disputed item belongs in the decision log. It cannot silently become a default architectural commitment.",
+    "twist": "An engineer wants a public preview for convenience. What happens?",
+    "solution": "Keep the local deliverable moving. Request a separate hosting decision with exposure and removal details before publication."
+  },
+  "WF-M38": {
+    "name": "Close a corrective loop",
+    "scene": "A reviewer finds that a dashboard ignores a date filter. The developer fixes the visible number but the exported file still contains every row.",
+    "task": "Draft a second corrective order and a condition for closing it.",
+    "answer": "Recover the original filter contract. Use one filtered dataset for screen and export. Include rows on both sides of the boundary and an empty range. Compare IDs, counts and totals after export. Reopen the result and preserve the first failed run.",
+    "reason": "A correction must reach every affected output. Each cycle should narrow the uncertainty, identify a new test and retain the earlier defect for future comparison.",
+    "twist": "The export now works but changing a time zone changes which day a row belongs to. What is missing?",
+    "solution": "Resolve the business time zone in the contract, add midnight boundary fixtures and rerun both display and export before closure."
+  },
+  "WF-M39": {
+    "name": "Make a reusable council activation",
+    "scene": "A manager repeatedly asks reviewers to compare proposals. The latest shortcut drops a requirement to preserve minority objections.",
+    "task": "Create a readable activation and its full expansion.",
+    "answer": "@@ReviewOptions;RecoverCriteria;AssessSeparately;ChallengeClaims;PreserveDissent;DraftVerdict. Expand it into named roles, evidence requirements, separate findings, disputed points, proposed decision and a human approval step.",
+    "reason": "A shortcut is an index to a richer instruction. Keep the full version, inputs and limits together. Test the expansion against an example with real disagreement.",
+    "twist": "The platform silently truncates the final unit. How do you detect it?",
+    "solution": "Expand into a scratch document before use, compare the last unit and character count, then split or shorten without dropping any obligation."
+  },
+  "WF-M40": {
+    "name": "Distinguish perspectives from evidence",
+    "scene": "One assistant simulates five reviewers. A second run uses the same model and source packet. A separate tester independently calculates the expected result and runs the release.",
+    "task": "Label what each activity contributes and what remains uncertain.",
+    "answer": "The first is a multi-perspective simulation. The second is a separate run with shared assumptions. The tester contributes independent arithmetic and observed behavior on a specific build. None establishes long-term outcomes for employees.",
+    "reason": "Independence depends on how evidence, expectations and decisions were produced. More voices can uncover questions. A separate observation can resolve one of those questions.",
+    "twist": "The tester received the expected result from the original developer. Which claim needs narrowing?",
+    "solution": "The execution is separate, but the oracle is shared. Have a reviewer derive expected results from source records before revealing the developer’s number."
+  }
+}

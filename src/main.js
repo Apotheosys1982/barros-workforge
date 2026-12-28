@@ -1,3 +1,6 @@
+import { fieldwork } from './fieldwork.js'
+import cases from '../curriculum/cases.json' with { type: 'json' }
+import { isWorkshop, workshop, currentTopic, afterCourse } from './workshop.js'
 import { spaces, studio, studioId, mounted } from './studios.js'
 import '../../workforge-owners/surface/src/tokens.css'
 import '@fontsource-variable/dm-sans/index.css'
@@ -134,7 +137,7 @@ const nav = () =>
         id,
         title,
         route() === id ||
-          (id === 'academy' && isAcademy(route())) ||
+          (id === 'academy' && (isAcademy(route()) || isWorkshop(route()))) ||
           (id === 'studios' && Object.hasOwn(spaces, route())) ||
           (id === 'library' && method(route())) ||
           (id === 'practice' && ['learn', 'build'].includes(route()))
@@ -152,7 +155,7 @@ function shell() {
  <button aria-label="WorkForge Mentor" class="guide" data-act="guide">${icon('compass')}<span>Mentor</span></button>
  <button class="mobile" aria-label="Menu" data-act="menu">${icon('menu')}</button></div></div>`
   $('footer').innerHTML =
-    `<div class="wrap"><span>BARROS &nbsp; / &nbsp; WorkForge · Preview 2</span><a href="https://github.com/Apotheosys1982/barros-workforge/releases/tag/v0.1.0-preview.2">Source &amp; release notes</a><a href="/notices.txt">Notices</a><button data-act="settings">${icon('settings-2')} Progress &amp; storage</button><button data-act="ai">Local AI · ${esc(state.phase)}</button></div><p role="status" id="notice">${storageError ? 'Storage unavailable. Check progress settings.' : ''}</p>`
+    `<div class="wrap"><span>BARROS &nbsp; / &nbsp; WorkForge · Preview 3</span><a href="https://github.com/Apotheosys1982/barros-workforge/releases/tag/v0.1.0-preview.3">Source &amp; release notes</a><a href="/notices.txt">Notices</a><button data-act="settings">${icon('settings-2')} Progress &amp; storage</button><button data-act="ai">Local AI · ${esc(state.phase)}</button></div><p role="status" id="notice">${storageError ? 'Storage unavailable. Check progress settings.' : ''}</p>`
 }
 const picks = [
   [
@@ -181,7 +184,7 @@ function home() {
  <div class="eyebrow">The art of working with AI</div>
  <h1>Learn to direct<br><em>intelligence.</em></h1>
  <p>Build practical skills for communicating with AI, guiding its work and evaluating the results.</p>
- <div class="actions">${link(resume ? last : 'learn', (resume ? 'Resume learning' : 'Begin learning') + icon('arrow-right'), 'primary')}${link('library', icon('book-open') + 'Explore library', 'outline')}</div>
+ <a class="buildlink" href="#workshop">Build your first working dashboard →</a><div class="actions">${link(resume ? last : 'learn', (resume ? 'Resume learning' : 'Begin learning') + icon('arrow-right'), 'primary')}${link('library', icon('book-open') + 'Explore library', 'outline')}</div>
  </div><canvas aria-hidden="true" data-art="0"></canvas></div></section>
  <section class="wrap featured">${link('academy', 'Dashboard Academy · Prompt → Context → Harness → Graph ' + icon('arrow-right'), 'textlink')}<div class="row"><h2>Explore the methodology</h2>${link('library', 'View all 40 techniques ' + icon('arrow-right'), 'textlink')}</div>
  <div class="cards">${picks.map(([title, sub, id], i) => link(id, `<div class="plate p${i}"><canvas aria-hidden="true" data-art="${i + 1}"></canvas></div><div class="caption"><h3>${title} ${icon('arrow-up-right')}</h3><p>${sub}</p></div>`)).join('')}</div></section>`
@@ -197,7 +200,7 @@ const levels = [
 ]
 function library() {
   return `<section class="wrap page"><div class="eyebrow">Seven learning levels</div><h1>Learning Library</h1>
- <p>Explore 40 techniques. Start with the guided lesson or open a reading note with a practice idea.</p>
+ <p>Start with a real project or practice one technique at a time.</p><a class="primary" href="#workshop">Build a dashboard from a brief →</a><p>Explore 40 techniques with worked cases.</p>
  ${link('academy', 'Apply these techniques in Dashboard Academy →', 'textlink')}<div class="filters"><label>Search techniques<input id="query" type="search" placeholder="Try context, councils or WF-M16"></label>
  <label>Learning level<select id="level"><option value="">All levels</option>${levels.map((s, i) => `<option value="${i + 1}">${i + 1} · ${s}</option>`).join('')}</select></label></div>
  <div id="results"></div></section>`
@@ -207,7 +210,18 @@ function results() {
   const matches = methods.filter(
     (m) =>
       (!$('#level').value || m.level === +$('#level').value) &&
-      [m.id, m.technique_name, m.definition, m.intended_learning_outcome]
+      [
+        m.id,
+        m.technique_name,
+        m.definition,
+        m.intended_learning_outcome,
+        cases[m.id].name,
+        m.id === 'WF-M23'
+          ? 'graph engineering'
+          : m.id === 'WF-M29'
+            ? 'harness engineering'
+            : '',
+      ]
         .join(' ')
         .toLowerCase()
         .includes(query),
@@ -218,7 +232,7 @@ function results() {
       .map((s, i) => {
         const group = matches.filter((m) => m.level === i + 1)
         return group.length
-          ? `<h2>${i + 1}. ${s}</h2>${group.map((m) => link(m.id, `<small>${m.id}</small><span><b>${esc(m.technique_name)}</b><br>${esc(m.intended_learning_outcome)}</span>${icon('chevron-right')}`, 'entry')).join('')}`
+          ? `<h2>${i + 1}. ${s}</h2>${group.map((m) => link(m.id, `<small>${m.id}</small><span><b>${esc(m.technique_name)}</b><br>${esc(cases[m.id].name)}</span>${icon('chevron-right')}`, 'entry')).join('')}`
           : ''
       })
       .join('')
@@ -229,11 +243,11 @@ function note(m) {
     (x) => m.prerequisites.includes(x.id) || x.prerequisites.includes(m.id),
   )
   return `<article class="wrap page narrow">${link('library', icon('chevron-left') + 'Library', 'textlink')}
- <div class="eyebrow">Level ${m.level} · ${m.id} · Reading note</div><h1>${esc(m.technique_name)}</h1>
+ <div class="eyebrow">Level ${m.level} · ${m.id} · Guided self-study</div><h1>${esc(m.technique_name)}</h1>
  <p>${esc(m.definition)}</p><h2>What you’ll practice</h2><p>${esc(m.intended_learning_outcome)}</p>
- <aside><b>Synthetic example</b><p>${esc(m.representative_example.text)}</p></aside>
+ ${fieldwork(m)}<aside><b>Another synthetic example</b><p>${esc(m.representative_example.text)}</p></aside>
  <h2>Try it yourself</h2><p>${esc(m.proposed_instructional_exercise)}</p><p><b>Check your work</b> · ${esc(m.proposed_evaluation_criteria)}</p>
- ${m.level === 1 ? link('learn', 'Start the guided lesson ' + icon('arrow-right'), 'primary') : '<p>Self-study only. Interactive assessment is proposed.</p>'}
+ ${m.level === 1 ? link('learn', 'Start the guided lesson ' + icon('arrow-right'), 'primary') : '<p>Ask a colleague to try your test on a different example.</p>'}
  <details><summary>Sources and limits</summary>${m.documented_origin
    .map((id) => {
      const s = provenance.sources.find((x) => x.id === id)
@@ -277,7 +291,7 @@ const six = [
 function learn() {
   return `<p>A prompt is an instruction you give an AI. Imagine a shipment arrives two units short. Your supervisor needs a draft about the difference.</p>
  <aside><b>Too vague</b><h3>“Write an email about my order.”</h3><p>Which order? Who will read it? Should the AI send anything?</p></aside>
- <h2>A clearer instruction</h2><p>Read the six lines together. Open each one to see why it matters.</p>
+ <a class="textlink" href="#workshop">Write your own brief in the project workshop →</a><h2>A clearer instruction</h2><p>Read the six lines together. Open each one to see why it matters.</p>
  ${six.map(([title, line, why]) => `<details><summary><small>${title}</small> ${line}</summary><p>${why}</p></details>`).join('')}
  <div class="actions">${link('practice', 'Try it in Prompt Lab ' + icon('arrow-right'), 'primary')}${link('WF-M01', 'Read the source note', 'textlink')}</div>`
 }
@@ -397,22 +411,25 @@ function render() {
     if (remember) save()
   }
   shell()
-  main.innerHTML = isAcademy(r)
-    ? academy(r)
-    : r === 'studios' || Object.hasOwn(spaces, r)
-      ? studio()
-      : m
-        ? note(m)
-        : isLesson
-          ? lesson(r)
-          : r === 'library'
-            ? library()
-            : home()
+  main.innerHTML = isWorkshop(r)
+    ? workshop(r)
+    : isAcademy(r)
+      ? academy(r)
+      : r === 'studios' || Object.hasOwn(spaces, r)
+        ? studio()
+        : m
+          ? note(m)
+          : isLesson
+            ? lesson(r)
+            : r === 'library'
+              ? library()
+              : home()
   document.title =
     (main.querySelector('h1')?.innerText || 'Home').replace('\n', ' ') +
     ' · WorkForge'
   document.querySelectorAll('canvas').forEach((c) => draw(c, +c.dataset.art))
   if (r === 'library') results()
+  afterCourse()
   mounted()
   icons()
   window.scrollTo(0, 0)
@@ -644,12 +661,14 @@ function clearChat() {
   persistChat()
 }
 const focusId = () =>
-  isAcademy(route())
-    ? academyTopic()
-    : Object.hasOwn(spaces, route())
-      ? studioId()
-      : method(route())?.id ||
-        (['practice', 'build'].includes(route()) ? 'WF-M02' : 'WF-M01')
+  isWorkshop(route())
+    ? currentTopic()
+    : isAcademy(route())
+      ? academyTopic()
+      : Object.hasOwn(spaces, route())
+        ? studioId()
+        : method(route())?.id ||
+          (['practice', 'build'].includes(route()) ? 'WF-M02' : 'WF-M01')
 function guide() {
   const id = focusId(),
     m = method(id),
@@ -665,7 +684,7 @@ function guide() {
  ${t.generated ? `<div class="generated"><b>Local interpretation · unverified</b><p>${esc(t.generated)}</p></div>` : ''}`,
    )
    .join('')}</div>
- <div class="actions suggest">${['Show an example', 'Suggest an exercise', 'Sources', 'Return to lesson'].map((q) => `<button data-suggest="${q}">${q}</button>`).join('')}</div>
+ <div class="actions suggest">${['Show an example', 'Worked case', 'Change one assumption', 'Suggest an exercise', 'Sources', 'Return to lesson'].map((q) => `<button data-suggest="${q}">${q}</button>`).join('')}</div>
  <form id="mentor"><label>Ask about this technique<textarea name="question" required maxlength="350" placeholder="What should I pay attention to?"></textarea></label>
  ${state.phase === 'Ready' ? '<label><input type="checkbox" name="model">Also generate a local explanation</label>' : '<small>Model off · Guided answers from the library</small>'}
  <div class="actions"><button class="primary" ${asking ? 'disabled' : ''}>${asking ? 'Working…' : 'Ask Mentor'}</button><button type="button" data-act="ai">Local AI</button>

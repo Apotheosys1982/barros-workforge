@@ -51,7 +51,7 @@ const upload =
 function gallery() {
   return `<div class="eyebrow">WorkForge &nbsp; / &nbsp; Applied learning</div><h1>Dashboard Academy</h1>
  <p class="lede">Start with a business decision. Learn to brief a coding agent, inspect its work and catch a wrong answer before anyone acts on it.</p>
- <div class="track">${lessons.map(([name], i) => `<a href="#WF-D02" data-step="${i}"><small>0${i + 1} /</small> ${name}</a>`).join('')}</div>
+ <a href="#workshop" class="primary">Build a working dashboard →</a><div class="track">${lessons.map(([name], i) => `<a href="#WF-D02" data-step="${i}"><small>0${i + 1} /</small> ${name}</a>`).join('')}</div>
  <h2>Guided projects</h2><div class="projects">${paths
    .filter(guided)
    .map(
@@ -212,7 +212,7 @@ function workspace() {
     d = source(p)
   return `${link('academy', 'All dashboards')}<div class="eyebrow">${p.id} / ${f ? f.title : 'Gallery example'} · Synthetic</div><h1>${p.name}</h1><p class="lede">${p.decision}. Designed for ${p.users.toLowerCase()}.</p>
  <details><summary>Why this project? · ${d.problem}</summary><p>${d.industry} · ${d.requirement}. ${d.source}, ${d.date}. ${d.classification}. ${d.status}.</p><p>${p.visual}. ${p.failure}.</p>${p.prerequisites.map((x) => link(x, x)).join(' ')}</details>
- <div class="switches">${['Dashboard', 'Engineering basics', 'Prompt Lab', ...(f ? ['Check work'] : [])].map((x, i) => button('tab' + i, x, i === tab)).join('')}</div>
+ ${f ? `<a class="primary" href="#workshop-${[2, 4, 13].indexOf(Number(p.id.slice(-2)))}-0">Build your own version →</a>` : ''}<div class="switches">${['Dashboard', 'Engineering basics', 'Prompt Lab', ...(f ? ['Check work'] : [])].map((x, i) => button('tab' + i, x, i === tab)).join('')}</div>
  <div class="workbench">${tab === 0 ? `${f ? `<p><b>Assignment</b> · ${f.task}</p>` : ''}${bench()}${literacy()}` : tab === 1 ? foundations() : tab === 2 ? prompt() : check()}</div>
  <p>${lessons.filter((l, i) => s.choices[i] === l[4]).length} / 4 foundations · ${!f ? 'Example only' : s.checked && !grade(p, s).length ? 'Passed this case' : 'Practice in progress'}</p>
  <details><summary>Follow the project from discovery to transfer</summary><ol>${sequence.map((x, i) => `<li><b>${x}</b> · ${['Identify the delayed decision above.', 'Inspect the source and unit definitions.', 'Choose evidence and safeguards in Engineering basics.', 'Set the constraints in Prompt Lab.', 'Challenge the draft in Council Studio.', 'Use the synthetic dashboard as a working reference for a coding agent.', 'Compare the queue with the source.', 'Repair the filters and retry any failed checks.', 'Export a local package and check recovery.', 'Try a new case or switch dashboards.'][i]}</li>`).join('')}</ol></details>

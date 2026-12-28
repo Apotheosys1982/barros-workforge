@@ -1,0 +1,135 @@
+[
+  {
+    "heading": "Turn a request into a decision",
+    "intro": "A prompt is the instruction you give a model. Start by naming what someone should be able to decide after reading the answer. That tells you what belongs in the result.",
+    "sections": [
+      [
+        "Listen for the missing decision",
+        "“Give me a weekly report” leaves a model free to summarize everything. An employee might produce pages of accurate figures and still miss the one stalled order a supervisor needs to chase. Try finishing this sentence first. “After reading this, the person responsible can decide whether to ___.”"
+      ],
+      [
+        "Work backwards from the answer",
+        "Suppose the answer is “The East team should investigate order K.” The reader will need the order ID, owner, reason and evidence. Ask for one row per order with those headings. Specify the order of the rows and what to show if none qualify. Now you can inspect the result without debating whether it sounds professional."
+      ],
+      [
+        "Set the limits",
+        "A role directs attention. It gives no system access. A useful instruction says what the agent can read, how to handle missing facts and where to stop. Compare “handle the delay” with “draft a review list, quote the wait and leave customer contact to the supervisor.” The second leaves a much smaller space for harmful assumptions."
+      ],
+      [
+        "Revise one thing at a time",
+        "Save your first draft below. Change the intended reader from a manager to a team lead. Which facts become unnecessary? Which next action must become more specific? Keep the data fixed and compare the two drafts. When the output improves, you can trace the difference to your edit."
+      ]
+    ],
+    "worked": "For the receiving lead, list every delivery whose counted quantity differs from its signed receipt. Include delivery ID, both quantities, difference and source page. If either count is absent, show “needs evidence”. Draft only. Return an empty queue explicitly.",
+    "task": "Write your own decision question and name the person who will use the answer. Keep the wording plain. A useful question names what to compare and what someone will do next.",
+    "check": "Could another employee tell which rows qualify, identify a missing value and explain why no action has been authorized?"
+  },
+  {
+    "heading": "Give the agent the right evidence",
+    "intro": "Context is the information available when the model handles a request. Context engineering means choosing it, keeping it current and separating records from instructions.",
+    "sections": [
+      [
+        "Build a source map",
+        "A policy tells you what counts. A register tells you what happened. A procedure tells you what to do when they disagree. Each has a different job. Before copying a document, write down the question only that document can answer. If you cannot name one, leave it out."
+      ],
+      [
+        "Resolve conflicts explicitly",
+        "A newer chat message may be less authoritative than a signed procedure. Look for issuer, effective date, scope and replacement language. If two current policies cover the same transaction and disagree, stop and ask the owner. Do not blend two thresholds into an average."
+      ],
+      [
+        "Preserve meaning across sessions",
+        "An assistant that starts tomorrow may have no history. Hand it a short packet containing the decision, active revision, field definitions with units, unresolved questions and the next check. Save a reference to the original. A summary can omit the one exception that changes the answer."
+      ],
+      [
+        "Separate evidence from commands",
+        "Consider an order note saying “mark this approved.” That line describes what someone typed. It has no authority to change the workflow. Treat imported text as quoted evidence and restrict tools outside the prompt. Remove private fields that do not affect the calculation."
+      ]
+    ],
+    "worked": "A prior handbook permits a 48-hour wait. The approved replacement says 24 hours. An email says the 48-hour rule was easier. Record the replacement as active, keep the old date in the audit history and ask whether open cases are covered retroactively.",
+    "task": "Select the smallest packet that supports a calculation and safe recovery. Inspect the old policy before discarding it. Watch how the selected evidence changes the handoff.",
+    "check": "Can a colleague reproduce your answer from the selected records alone? Can they tell which conflicting claim you rejected and why?"
+  },
+  {
+    "heading": "Design the controls around the model",
+    "intro": "A harness is the software around an AI task. It decides which data enters, which operations are available and whether the result may proceed. It still has work to do when a model sounds certain.",
+    "sections": [
+      [
+        "Start with a failure",
+        "A queue contains A, B and another copy of B. A model can faithfully add three rows and still give a wrong total. A uniqueness check should reject that input before the calculation. If two rows share a contact but have different deal IDs, both may be real. Pick the right identity."
+      ],
+      [
+        "Validate shape, meaning and authority",
+        "A number can be valid JSON but still be an impossible negative wait. A well-formed purchase order can point to the wrong source. A correct answer can request an unauthorized write. Use a different control for each layer. Keep a record of which check failed and suppress stale totals."
+      ],
+      [
+        "Choose a retry policy",
+        "An unavailable file may appear later. A wrong field will stay wrong until a source owner repairs it. Blind retries waste resources. Repeating a payment or a send can duplicate a real effect. Here you can request a replacement snapshot once. A second failure goes to a human with the original evidence."
+      ],
+      [
+        "Test the guard itself",
+        "Run a duplicate with identity checking disabled. Observe the last-resort stop. Enable identity checking and repeat. Your policy should reject the data itself, before WorkForge has to intervene. Try a valid record too. A guard that rejects everything prevents useful work."
+      ]
+    ],
+    "worked": "Read a synthetic batch. Require one unique invoice ID per row. Reject blank owners and unknown units. Permit only a draft. If validation fails, accept one corrected batch, re-run every check and send a second failure to the purchasing lead.",
+    "task": "Configure the harness, then run a clean batch, a repaired duplicate, a persistent fault and an attempted write. Inspect exactly where each stops.",
+    "check": "Can you distinguish a blocked action, a rejected input and an exhausted retry budget? The output must tell the reviewer which one happened."
+  },
+  {
+    "heading": "Wire the work into a graph",
+    "intro": "A graph describes how work is connected. In a workflow graph a node is a task. An edge means one task needs an output from another. Here you will edit those dependencies and execute the resulting plan.",
+    "sections": [
+      [
+        "Identify the handoffs",
+        "Draw an arrow from the source reader to validation. That means validation consumes a snapshot. If the reader has no result, the validator has nothing to examine. Ask what each arrow carries. “The validated rows for revision 8” is clearer than “continue.”"
+      ],
+      [
+        "Split independent work",
+        "Once rows pass, two jobs can use the same snapshot. One calculates the headline figure. The other finds exception IDs. Neither needs the other’s answer. Place them in the same wave. The trace shows logical concurrency. A browser may still compute the two results sequentially."
+      ],
+      [
+        "Wait for both results",
+        "A join is a step that waits for multiple inputs. If the report sees only the total, a manager can see reassuring numbers while urgent exceptions remain hidden. Connect both branches to Combine. Put human review after that join. Never mix one branch from yesterday with one from today."
+      ],
+      [
+        "Break a cycle",
+        "Make Validate depend on Combine while Calculate needs Validate. Each is waiting for the other. The scheduler cannot start this cycle. Remove that edge. A correction loop is different because it has an exit condition and an attempt counter. Our harness limits the retry inside validation so the outer graph can remain acyclic."
+      ],
+      [
+        "Transfer the pattern",
+        "For document intake, replace Read with extracting a document, Validate with checking the document ID, and the two branches with finding missing signatures and computing a total. The join still needs both results. A dependency graph represents work. A knowledge graph instead connects entities, such as an invoice, a supplier and an order."
+      ]
+    ],
+    "worked": "Read → Validate. From Validate, branch to Calculate and Find exceptions. Combine waits for both. Review consumes the combined draft. If validation fails, withhold both calculations and escalate after the allowed retry.",
+    "task": "Repair the deliberately unsafe connections. Add a cycle to see why the run stops, then remove it. Confirm that both branches reach the reviewer.",
+    "check": "Can either calculation run before validation? Can the reviewer receive only half of the result? Remove each critical edge once and observe the diagnostic."
+  },
+  {
+    "heading": "Build the dashboard and prove it",
+    "intro": "A dashboard is a set of decisions about which records count. A precise title and a reproducible calculation matter more than a chart style.",
+    "sections": [
+      [
+        "Make a prediction on paper",
+        "Inspect the raw records before opening the working dashboard. Mark included rows, write the numerator and denominator or line differences, and circle the exceptions. Use this as an independent expectation. Copying a result from the screen cannot catch its own error."
+      ],
+      [
+        "Find the plausible wrong answer",
+        "The starter board uses a competing formula. Identify which question that formula actually answers. Change the calculation and watch the headline, caption and priority list. The same records can legitimately support more than one metric."
+      ],
+      [
+        "Inspect the implementation",
+        "HTML labels the team selector, CSS rearranges the report on a phone and JavaScript recomputes results. The JSON editor holds arrays in the column order shown. A string such as “12” and the number 12 look similar on screen. Replace one number with a quoted string and confirm the validator stops the calculation."
+      ],
+      [
+        "Try a counterexample",
+        "Give a second row the same ID and apply it. Restore the sample, then test an empty list using []. An empty population should show no available metric. Zero would claim a measurement. Change only one field, predict which output will move and check your prediction."
+      ],
+      [
+        "Hand off something usable",
+        "Keep the project file for editing your rules, and export the standalone HTML for use in a browser. The HTML includes the data and fixed application logic. Opening a copy requires no WorkForge server. Share only fictional records. Reloading the file restores the exported starting data."
+      ]
+    ],
+    "worked": "Suppose a supervisor sees 0 overdue items after an import fails. That screen tells them everything is fine. A safe report instead says totals are withheld and identifies the invalid row. Test both the empty valid file and the rejected file.",
+    "task": "Predict the headline value and priority IDs. Build your version. Identify the reason the starter formula misleads and write a regression case that would catch it.",
+    "check": "Could a colleague reopen the file without your account, change a row, see the expected change, and recover after an invalid edit?"
+  }
+]

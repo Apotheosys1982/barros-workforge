@@ -1,8 +1,12 @@
+import cases from '../curriculum/cases.json' with { type: 'json' }
+import chapters from '../curriculum/chapters.json' with { type: 'json' }
 import { executive } from '../../workforge-owners/cognitionforge/src/executive.js'
 import { interpret, state } from './intelligence.js'
 import registry from '../methodology/REGISTRY.json' with { type: 'json' }
 import provenance from '../methodology/PROVENANCE.json' with { type: 'json' }
 const terms = [
+  [/graph engineering|dependency graph|workflow graph/i, 23],
+  [/harness/i, 29],
   [/independen|five voices/i, 40],
   [/council/i, 31],
   [/context/i, 3],
@@ -64,6 +68,24 @@ const run = executive({
         return {
           text: 'Simulating several voices in one model gives you zero independent reviews. Separate reviewers must inspect the evidence separately and disclose shared assumptions.',
           blocked: true,
+        }
+      if (
+        /graph engineering|dependency graph|workflow graph|harness/i.test(q)
+      ) {
+        const ch = chapters[/harness/i.test(q) ? 2 : 3]
+        return { text: ch.intro + ' ' + ch.worked }
+      }
+      if (/changed case|change one assumption/i.test(q))
+        return { text: cases[m.id].twist + ' ' + cases[m.id].solution }
+      if (/worked case/i.test(q))
+        return {
+          text:
+            'Synthetic example · ' +
+            cases[m.id].scene +
+            ' ' +
+            cases[m.id].answer +
+            ' ' +
+            cases[m.id].reason,
         }
       if (/example|illustrat/i.test(q))
         return { text: 'Synthetic example · ' + m.representative_example.text }

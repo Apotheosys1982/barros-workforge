@@ -18,6 +18,12 @@ try {
     for (const r of [
       'home',
       'academy',
+      'workshop',
+      'workshop-0-1',
+      'workshop-1-2',
+      'workshop-2-3',
+      'workshop-2-4',
+      'WF-M04',
       'WF-D02',
       'WF-D04',
       'WF-D13',
