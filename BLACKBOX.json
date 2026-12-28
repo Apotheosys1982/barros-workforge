@@ -1,10 +1,10 @@
 {
-  "version": "v0.1.0-preview.1",
+  "version": "v0.1.0-preview.2",
   "status": "public_preview",
-  "work_order": "BRS-WORKFORGE-PRODUCT-001",
+  "work_order": "BRS-WORKFORGE-APPLIED-002",
   "demo": "https://barros-workforge.netlify.app/",
-  "application_commit": "b3d4c0f2f61870234f21b1361b8bafd71fd9e91c",
-  "netlify_deploy": "6b321aee2adf0b37a001b366",
+  "application_commit": "126af73dee6700e965426d3307e1b2180099fa57",
+  "netlify_deploy": "6b3226349f1ef46d03bb2baf",
   "methodology_domains": 40,
   "guided_modules": 1,
   "exercise_fixtures": 2,
@@ -20,8 +20,16 @@
   "receipts": [
     "verification/browser.json",
     "verification/served.json",
-    "verification/ACCEPTANCE.md"
+    "verification/ACCEPTANCE.md",
+    "verification/academy.json",
+    "verification/access.json",
+    "verification/inheritance.json",
+    "verification/candidate.json"
   ],
   "recovery": "recovery/RECOVERY.md",
-  "inventory": "verification/SHA256SUMS"
+  "inventory": "verification/SHA256SUMS",
+  "guided_dashboard_paths": 3,
+  "gallery_examples": 12,
+  "applied_cases": 6,
+  "candidate": "6b32260887ff66584ea18c5e"
 }

@@ -1,0 +1,162 @@
+[
+  {
+    "theme": "light",
+    "r": "home",
+    "v": []
+  },
+  {
+    "theme": "light",
+    "r": "academy",
+    "v": []
+  },
+  {
+    "theme": "light",
+    "r": "WF-D02",
+    "v": []
+  },
+  {
+    "theme": "light",
+    "r": "WF-D04",
+    "v": []
+  },
+  {
+    "theme": "light",
+    "r": "WF-D13",
+    "v": []
+  },
+  {
+    "theme": "light",
+    "r": "library",
+    "v": []
+  },
+  {
+    "theme": "light",
+    "r": "WF-M40",
+    "v": []
+  },
+  {
+    "theme": "light",
+    "r": "learn",
+    "v": []
+  },
+  {
+    "theme": "light",
+    "r": "practice",
+    "v": []
+  },
+  {
+    "theme": "light",
+    "r": "compare",
+    "v": []
+  },
+  {
+    "theme": "light",
+    "r": "macro",
+    "v": []
+  },
+  {
+    "theme": "light",
+    "r": "vault",
+    "v": []
+  },
+  {
+    "theme": "light",
+    "r": "council",
+    "v": []
+  },
+  {
+    "theme": "light",
+    "r": "configuration",
+    "v": []
+  },
+  {
+    "theme": "light",
+    "r": "orchestration",
+    "v": []
+  },
+  {
+    "theme": "light",
+    "r": "verification",
+    "v": []
+  },
+  {
+    "theme": "dark",
+    "r": "home",
+    "v": []
+  },
+  {
+    "theme": "dark",
+    "r": "academy",
+    "v": []
+  },
+  {
+    "theme": "dark",
+    "r": "WF-D02",
+    "v": []
+  },
+  {
+    "theme": "dark",
+    "r": "WF-D04",
+    "v": []
+  },
+  {
+    "theme": "dark",
+    "r": "WF-D13",
+    "v": []
+  },
+  {
+    "theme": "dark",
+    "r": "library",
+    "v": []
+  },
+  {
+    "theme": "dark",
+    "r": "WF-M40",
+    "v": []
+  },
+  {
+    "theme": "dark",
+    "r": "learn",
+    "v": []
+  },
+  {
+    "theme": "dark",
+    "r": "practice",
+    "v": []
+  },
+  {
+    "theme": "dark",
+    "r": "compare",
+    "v": []
+  },
+  {
+    "theme": "dark",
+    "r": "macro",
+    "v": []
+  },
+  {
+    "theme": "dark",
+    "r": "vault",
+    "v": []
+  },
+  {
+    "theme": "dark",
+    "r": "council",
+    "v": []
+  },
+  {
+    "theme": "dark",
+    "r": "configuration",
+    "v": []
+  },
+  {
+    "theme": "dark",
+    "r": "orchestration",
+    "v": []
+  },
+  {
+    "theme": "dark",
+    "r": "verification",
+    "v": []
+  }
+]

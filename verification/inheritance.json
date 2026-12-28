@@ -1,0 +1,105 @@
+{
+  "owner": "0b25cfefc7a6a17f645c114b8537eeaf11c0fbe39643b10200fdf6b27477285f",
+  "nonce": "711e9e04-5ef5-4e42-9724-19d181dcee70",
+  "number": 15,
+  "earned": 92,
+  "calls": [
+    {
+      "id": "teach",
+      "probe": "normal",
+      "waves": [
+        [
+          "select"
+        ],
+        [
+          "evidence"
+        ],
+        [
+          "teach"
+        ]
+      ]
+    },
+    {
+      "id": "validate",
+      "probe": "normal",
+      "waves": [
+        [
+          "entities",
+          "constraints"
+        ],
+        [
+          "evidence",
+          "balance"
+        ],
+        [
+          "validate"
+        ]
+      ]
+    },
+    {
+      "id": "teach",
+      "probe": "patch",
+      "waves": [
+        [
+          "select"
+        ],
+        [
+          "evidence"
+        ],
+        [
+          "teach"
+        ]
+      ]
+    },
+    {
+      "id": "validate",
+      "probe": "patch",
+      "waves": [
+        [
+          "entities",
+          "constraints"
+        ],
+        [
+          "evidence",
+          "balance"
+        ],
+        [
+          "validate"
+        ]
+      ]
+    },
+    {
+      "id": "teach",
+      "probe": "disconnect",
+      "waves": [
+        [
+          "select"
+        ],
+        [
+          "evidence"
+        ],
+        [
+          "teach"
+        ]
+      ]
+    },
+    {
+      "id": "validate",
+      "probe": "disconnect",
+      "waves": [
+        [
+          "entities",
+          "constraints"
+        ],
+        [
+          "evidence",
+          "balance"
+        ],
+        [
+          "validate"
+        ]
+      ]
+    }
+  ],
+  "limits": "Self-run async instrumentation at domain boundary. No independent certification."
+}

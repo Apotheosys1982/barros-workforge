@@ -1,4 +1,4 @@
-# Preview 1 verification
+# Preview 2 verification
 
 The [hosted application](https://barros-workforge.netlify.app/) identifies itself in [version.json](https://barros-workforge.netlify.app/version.json). See [browser results](browser.json), [served hashes](served.json), [source inventory](SHA256SUMS) and [recovery](../recovery/RECOVERY.md).
 
@@ -20,3 +20,26 @@ Independent product and visual acceptance, physical iPhone operation, full assis
 ## Historical scope
 
 The [original documentary gates](https://github.com/Apotheosys1982/barros-workforge/blob/v0.0.1-genesis/verification/ACCEPTANCE.md) apply at the Genesis tag. This preview uses the expanded 40-entry curriculum. Its content version is distinct from the application release number.
+## Applied 002 evaluation gates
+
+Scope is the browser evaluation release. Independent human acceptance and actual workplace effectiveness remain separate. [Dashboard browser run](academy.json) · [Accessibility sample](access.json) · [Owner controls](inheritance.json) · [Netlify candidate](candidate.json)
+
+| Gate | Result | Evidence |
+|---|---|---|
+| G00 | PASS | 87 prior source checks, methodology unchanged, verified owner revisions |
+| G01 | PASS | 15 sanitized observations or inferences. Historical outreach is secondary evidence. No direct employer validation. |
+| G02 | PASS | All 15 views opened, filtered and inspected in both engines |
+| G03 | PASS | Edited constraints survived prompt, JSON and macro export in both engines |
+| G04 | PASS | Open orders, average 32.5 minutes and late B. Empty and invalid controls. |
+| G05 | PASS | 25% won, late opportunity B, repeated normalized contacts. Strict idle threshold tested separately. |
+| G06 | PASS | Two discrepancies plus an incomplete line. Denied approval, recorded routing and match approval. |
+| G07 | PASS | Record inspector, negative input, zero-based comparison, JSON and schema examples, delivery selection and web literacy walkthrough |
+| G08 | PASS | Seven unit tests including changed source, disallowed history, missing fields, malformed data, wrong scale, wrong filters, stale disposition and unseen values |
+| G09 | PASS | Repair average 27, sponsorship conversion 40%, two incomplete rentals. Automated case outcomes only. |
+| G10 | PASS | 32 Chromium route/theme scans, 8 widths, keyboard row selection, WebKit mobile layout and 6 recoveries per engine. No sampled axe violations. |
+| G11 | PASS | Original lesson, library, export, consent-free startup, touch retry, progress deletion and council handoff cycle. Inference unchanged and not re-downloaded. |
+| G12 | PASS | Clean application archive rebuilt with pinned dependencies. Candidate matched all 36 files and public alias passed the exact host adjustments described above. Verify final tag and ZIP separately against publication receipt. |
+
+Mac17,5 with 8 GiB memory. Main JavaScript 263.26 kB (82.30 kB gzip), CSS 15.70 kB (4.89 kB gzip). Hosted Academy runs took 9.83 s for Chrome and 14.80 s for WebKit including navigation and downloads. These are automation durations, not learner timings or peak memory measurements.
+
+Dark theme originally inverted the project card background while retaining light text. A fixed dark panel and repeat scan corrected this. A zero-based SVG bar avoids relying on inline styling under the existing content policy. A later hold supersedes earlier routing. The regression suite checks this last-decision rule. Prior proof does not grant acceptance of a future change.

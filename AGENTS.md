@@ -1,3 +1,7 @@
+## Applied releases
+
+Follow [applied review](skills/applied-review/SKILL.md) and the [Academy contract](docs/ACADEMY.md). Verify public packages against the exact release, preserving prior case revisions and the distinction between gallery views and assessed paths.
+
 ## Current product baseline
 
 Recover [the tagged preview](recovery/RECOVERY.md), [runtime owners](docs/RUNTIME.md) and [qualification limits](verification/ACCEPTANCE.md). Verify owner hashes, permissions and source inventory before work. Use isolated synthetic profiles and one tab. Never download a model without express consent. Only deploy the generated demo with explicit authorization. Keep generated owners, model files, private review material and browser data out of Git. Historical instructions below describe Genesis only.

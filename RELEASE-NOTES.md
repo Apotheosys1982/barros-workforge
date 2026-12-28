@@ -1,24 +1,21 @@
-# What’s new in BARROS WorkForge v0.1.0-preview.1
+# What’s new in BARROS WorkForge v0.1.0-preview.2
 
-[**Open the live Netlify demo**](https://barros-workforge.netlify.app/) · [Try Prompt Lab](https://barros-workforge.netlify.app/#practice) · [Phone guide](https://github.com/Apotheosys1982/barros-workforge/blob/v0.1.0-preview.1/docs/START.md)
+[Open Dashboard Academy](https://barros-workforge.netlify.app/#academy) · [Try Operations](https://barros-workforge.netlify.app/#WF-D02) · [Phone guide](https://github.com/Apotheosys1982/barros-workforge/blob/v0.1.0-preview.2/docs/START.md)
 
-The first working browser preview follows the documentation-only Genesis release. Start without an account or model download.
+- **Try three guided projects.** Find overdue orders, check a sales pipeline or compare an invoice with its source. Change filters and inspect the rows behind each number.
+- **Learn four engineering skills in sequence.** Start with a prompt, choose trusted context, set a harness that stops invalid work and follow the graph through correction or escalation. In Engineering basics, switch from a corrected duplicate to a persistent one.
+- **Brief a coding agent.** Choose local or hosted delivery, add a constraint and inspect the twelve-part work order. Export text, a JSON specification or a PascalCase recipe.
+- **Test your work.** Catch incorrect calculations, challenge missing data and try a different case. Export the exercise to resume later. Twelve additional dashboards offer working examples without assessed paths.
+- **Keep using Preview 1 features.** The library retains all 40 methods and seven levels. Existing progress, studios, optional mentor, app icon and social card remain available.
 
-- **Learn by revising a prompt.** Try the fictional order shortage or workshop seating exercise. Review seven decisions, fix a mistake and export a reusable instruction.
-- **Explore 40 techniques.** Search across seven levels. The 22 additions cover specialized roles, persistent handoffs, council design, independent review and institutional learning.
-- **Ask the mentor.** Request an example or a source from the current lesson. Optional on-device generation appears separately from the built-in guide.
-- **Build and test reusable instructions.** Compare two drafts, create a PascalCase shortcut and recover a prior version from the Operator Vault.
-- **Take a decision through review.** Record competing assessments, export a YAML order and test a simulated handoff with deliberately altered evidence.
-- **Save WorkForge to your phone.** In Safari choose Share → Add to Home Screen. The preview includes a custom app icon and a large social sharing card.
+## Technical notes and limitations
 
-## Compatibility and limits
+All Academy records are fictional. Exercise drafts stay in the current session unless exported. Recovery checks internal consistency. Approval is simulated. No external code runs on your behalf. Automated exercise results do not certify workplace competence.
 
-This preview has one guided module with two exercises. Other topics are self-study notes. Optional model downloads require roughly 753 MB or 986 MB plus runtime files. Browser storage is local to the device and origin. Generated answers can be incomplete. No external agent actions, accreditation or measured learning outcomes are claimed.
+Chrome and WebKit exercised the dashboard cases, exports and recovery. The public demo uses no model by default. Physical iPhone installation, actual social-network previews, screen reader testing, independent learning outcomes and executive acceptance remain open.
 
-Chrome and WebKit exercised the hosted lesson, export and progress recovery. Phone-width WebKit recovered after an interrupted reload. Physical iPhone and screen-reader qualification remain open. Local inference was tested separately on an 8 GB MacBook Neo. The Netlify tests did not download models.
+## Downloads and verification
 
-## Source and verification
+[Tagged source](https://github.com/Apotheosys1982/barros-workforge/tree/v0.1.0-preview.2) · [SHA-256 inventory](https://github.com/Apotheosys1982/barros-workforge/blob/v0.1.0-preview.2/verification/SHA256SUMS) · [Recovery](https://github.com/Apotheosys1982/barros-workforge/blob/v0.1.0-preview.2/recovery/RECOVERY.md) · [Live version](https://barros-workforge.netlify.app/version.json)
 
-[Tagged source](https://github.com/Apotheosys1982/barros-workforge/tree/v0.1.0-preview.1) · [SHA-256 inventory](https://github.com/Apotheosys1982/barros-workforge/blob/v0.1.0-preview.1/verification/SHA256SUMS) · [Recovery instructions](https://github.com/Apotheosys1982/barros-workforge/blob/v0.1.0-preview.1/recovery/RECOVERY.md) · [Live version](https://barros-workforge.netlify.app/version.json)
-
-The attached source ZIP and checksum cover the WorkForge tree. The source excludes model weights, user data and separately controlled BARROS dependencies. Building requires applicable permissions. Product direction and methodology by John P. Barros III. Engineering by Codex. Original documentary Genesis by TERMINUS.
+Verify the attached source ZIP with the companion checksum. The archive excludes weights, private evidence and separately controlled owners. Building requires applicable permissions. Product direction and methodology by John P. Barros III. Engineering by Codex. Documentary Genesis by TERMINUS.

@@ -1,6 +1,10 @@
+## What’s new in BARROS WorkForge v0.1.0-preview.2
+
+Explore 15 dashboards, learn prompt, context, harness and graph engineering, export a scoped brief and verify six cases. [Changes and limits](RELEASE-NOTES.md).
+
 ## What’s new in BARROS WorkForge v0.1.0-preview.1
 
-The first [live Netlify demo](https://barros-workforge.netlify.app/) adds 22 methodology notes to the original 18, a guided prompting module with two exercises, a lesson-aware mentor, optional local inference and linked operator studios. Installable branding and a social sharing card accompany the mobile layout. [Release notes and limitations](RELEASE-NOTES.md).
+The first [live Netlify demo](https://barros-workforge.netlify.app/) adds 22 methodology notes to the original 18, a guided prompting module with two exercises, a lesson-aware mentor, optional local inference and linked operator studios. Installable branding and a social sharing card accompany the mobile layout. [Release notes and limitations](docs/PREVIEW-1.md).
 
 # Changelog
 

@@ -3,7 +3,7 @@
 <p align="center"><strong>Learn to direct intelligence.</strong><br>Practice the craft of working with AI in your browser.</p>
 <p align="center">
   <a href="https://barros-workforge.netlify.app/"><img src="docs/badges/demo.svg" alt="Open live demo"></a>
-  <a href="https://github.com/Apotheosys1982/barros-workforge/releases/tag/v0.1.0-preview.1"><img src="docs/badges/release.svg" alt="Preview 1 release"></a>
+  <a href="https://github.com/Apotheosys1982/barros-workforge/releases/tag/v0.1.0-preview.2"><img src="docs/badges/release.svg" alt="Preview 2 release"></a>
   <a href="docs/START.md"><img src="docs/badges/guide.svg" alt="Read quick start"></a>
   <a href="recovery/RECOVERY.md"><img src="docs/badges/verify.svg" alt="Verify recovery"></a>
 </p>
@@ -11,6 +11,14 @@
 [![WorkForge in Chrome, showing the learning library and the original WorkForge wire sculpture](docs/screens/home.webp)](https://barros-workforge.netlify.app/)
 
 **[Try the live Netlify demo](https://barros-workforge.netlify.app/)** · [Open Prompt Lab](https://barros-workforge.netlify.app/#practice) · [Mobile view](docs/screens/mobile.webp) · [What’s new](RELEASE-NOTES.md)
+
+## [Dashboard Academy](https://barros-workforge.netlify.app/#academy)
+
+[![Dashboard Academy gallery](docs/screens/academy.webp)](https://barros-workforge.netlify.app/#academy)
+
+Go from **prompt → context → harness → graph** in one project. Inspect an order queue, trace a failed check through human review and export a work order with the original constraints. Practice with six cases across three guided paths. The twelve other dashboards are interactive examples.
+
+[Operations](docs/screens/WF-D02.webp) · [Sales and CRM](docs/screens/WF-D04.webp) · [Transaction review](docs/screens/WF-D13.webp) · [Phone gallery](docs/screens/academy-phone.webp) · [Graph exercise on mobile](docs/screens/graph-phone.webp) · [Curriculum and assessment guide](docs/ACADEMY.md)
 
 ## Start with a real decision
 
@@ -39,7 +47,7 @@ Open [WorkForge](https://barros-workforge.netlify.app/) in Safari. Choose **Shar
 
 ## What this preview covers
 
-One guided module has two exercises. The other techniques are reading and self-study material. The mentor distinguishes source-based guidance from generated interpretations. Neither simulated reviewers nor matching file hashes establish independent acceptance. The studios have no external execution authority.
+The foundational guided module has two exercises alongside the new applied paths. The 40 methodology notes remain available for self-study. The mentor distinguishes source-based guidance from generated interpretations. Neither simulated reviewers nor matching file hashes establish independent acceptance. The studios have no external execution authority.
 
 [Architecture](ARCHITECTURE.md) · [Methodology](methodology/REGISTRY.json) · [Provenance and open gaps](methodology/PROVENANCE.json) · [Qualification](verification/ACCEPTANCE.md) · [Live build identity](https://barros-workforge.netlify.app/version.json) · [Build and recovery](recovery/RECOVERY.md)
 

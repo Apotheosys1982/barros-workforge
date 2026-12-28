@@ -1,10 +1,10 @@
 {
   "product": "BARROS WorkForge",
   "repository": "Apotheosys1982/barros-workforge",
-  "version": "v0.1.0-preview.1",
-  "work_order": "BRS-WORKFORGE-PRODUCT-001",
+  "version": "v0.1.0-preview.2",
+  "work_order": "BRS-WORKFORGE-APPLIED-002",
   "date_local": "2026-12-28",
-  "scope": "Browser application and phone demo",
+  "scope": "Dashboard Academy and browser learning studio",
   "status": "public_preview",
   "authority": {
     "executive": "John P. Barros III",
@@ -28,5 +28,9 @@
   "receipt": "BLACKBOX.json",
   "inventory": "verification/SHA256SUMS",
   "demo": "https://barros-workforge.netlify.app/",
-  "models": "No weights bundled. Optional user download only."
+  "models": "No weights bundled. Optional user download only.",
+  "guided_dashboard_paths": 3,
+  "gallery_examples": 12,
+  "applied_cases": 6,
+  "curriculum": "curriculum/academy.json"
 }

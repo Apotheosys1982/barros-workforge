@@ -1,9 +1,9 @@
-# Recover WorkForge Preview 1
+# Recover WorkForge Preview 2
 
-For immediate use, [open the hosted studio](https://barros-workforge.netlify.app/). For source review, use the [versioned release](https://github.com/Apotheosys1982/barros-workforge/releases/tag/v0.1.0-preview.1). Verify the attached ZIP against its companion SHA-256 file before extracting it. Alternatively, recover the exact tag.
+For immediate use, [open the hosted studio](https://barros-workforge.netlify.app/). For source review, use the [versioned release](https://github.com/Apotheosys1982/barros-workforge/releases/tag/v0.1.0-preview.2). Verify the attached ZIP against its companion SHA-256 file before extracting it. Alternatively, recover the exact tag.
 
 ~~~sh
-git clone --branch v0.1.0-preview.1 --single-branch https://github.com/Apotheosys1982/barros-workforge.git
+git clone --branch v0.1.0-preview.2 --single-branch https://github.com/Apotheosys1982/barros-workforge.git
 cd barros-workforge
 git rev-parse HEAD
 shasum -a 256 -c verification/SHA256SUMS
@@ -34,9 +34,10 @@ Install compatible Chrome and Playwright WebKit first. In a separate shell, in t
 
 ~~~sh
 export WF_URL=https://barros-workforge.netlify.app
+node tests/academy.mjs
 npm run browser
 node tests/phone.mjs
 node tests/council.mjs --cycle
 ~~~
 
-The hosted URL may advance. For this exact deployment use [the Netlify snapshot](https://6b321aee2adf0b37a001b366--barros-workforge.netlify.app/) while available. Its canonical sharing URL points to the primary demo. Neither snapshots nor other devices share the same storage. Do not acquire additional model copies to check a release.
+Run node tests/access.mjs locally with WF_URL set to your loopback server. Inspect every violation in evidence/access.json. The hosted URL may advance. For this exact deployment use [the Netlify snapshot](https://6b3226349f1ef46d03bb2baf--barros-workforge.netlify.app/) while available. Its canonical sharing URL points to the primary demo. Neither snapshots nor other devices share the same storage. Do not acquire additional model copies to check a release.

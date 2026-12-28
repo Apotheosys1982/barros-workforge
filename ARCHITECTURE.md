@@ -1,6 +1,8 @@
-# WorkForge Preview 1
+# WorkForge Preview 2
 
 [Current runtime responsibilities](docs/RUNTIME.md) · [Dependency pins](owners.json) · [Observed tests](verification/ACCEPTANCE.md)
+
+The [applied curriculum](docs/ACADEMY.md) connects sanitized demand to scenarios, filterable artifacts, decision traces and portable exercise receipts. Existing runtime ownership stays unchanged.
 
 The following diagram records the original proposal. Use the current runtime summary for implemented behavior.
 
