@@ -1,3 +1,7 @@
+## Playground candidate
+
+[Conversation renderer, isolation, authority and recovery](docs/PLAYGROUND.md#architecture-and-recovery)
+
 # WorkForge Preview 4
 
 [Executive Operations](docs/EXECUTIVE.md) uses the existing browser shell, Surface tokens, lesson-aware mentor and work order contract. The pinned CognitionForge executive resolves a fixed dependency plan. Learner choices can introduce a controlled cycle to practice rejection. The approved procedures read only synthetic fixtures. Imports reconstruct local decisions using bounded replay. No URL, procedure or permission comes from model output.

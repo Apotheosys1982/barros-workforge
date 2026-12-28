@@ -1,3 +1,7 @@
+## What’s new in WorkForge Preview 5 candidate 1
+
+Try a full-screen conversation with a mobile composer, reviewed text reveal, archived threads and four isolated application exercises. See [what changed and how to try it](docs/PLAYGROUND.md). Production stays on Preview 4.1.
+
 ## What’s new in BARROS WorkForge v0.1.0-preview.4.1
 
 The hosting badge now opens on the live demo, with extra footer clearance. [Release notes](RELEASE-NOTES.md)

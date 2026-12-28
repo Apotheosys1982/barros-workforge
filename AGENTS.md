@@ -1,3 +1,7 @@
+## Playground candidate
+
+Follow [owner recovery, chat checks and the one-tab trial](docs/PLAYGROUND.md). Keep the application origins separate. Never run chat-cached.mjs on a personal profile. The isolated test expects a preexisting eligible GPU cache and never selects acquisition.
+
 ## Executive pathway
 
 Preserve all 40 technique definitions. Follow [the executive guide](docs/EXECUTIVE.md) and [review protocol](docs/REVIEW-PROTOCOL.md). Run npm test and node tests/operations.mjs. Reject forged replay, stale context, unsafe capability or simulated approval crossing a studio boundary. Preserve pre-repair evidence. Keep exercise data fictional and release claims distinct from independent learner outcomes.

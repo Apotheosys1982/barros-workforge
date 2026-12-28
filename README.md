@@ -1,3 +1,7 @@
+[**Preview 5 evaluation · Chat**](https://mentor004--barros-workforge.netlify.app/#chat) · [Playground](https://mentor004--barros-workforge.netlify.app/#playground) · [Guide, screenshots and limits](docs/PLAYGROUND.md)
+
+The release badges below refer to the current production preview.
+
 <p align="center"><img src="brand/apple-touch-icon.png" alt="WorkForge monogram" width="86" height="86"></p>
 <h1 align="center">BARROS WorkForge</h1>
 <p align="center"><strong>Learn to direct intelligence.</strong><br>Practice the craft of working with AI in your browser.</p>
