@@ -9,12 +9,18 @@ try {
     hasTouch: true,
   })
   const log = []
-  await p.goto('http://127.0.0.1:4191', { waitUntil: 'networkidle' })
+  await p.goto(process.env.WF_URL || 'http://127.0.0.1:4191', {
+    waitUntil: 'networkidle',
+  })
   await p.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' })
   for (const theme of ['light', 'dark']) {
     if (theme === 'dark') await p.tap('[data-act=theme]')
     for (const r of [
       'home',
+      'academy',
+      'WF-D02',
+      'WF-D04',
+      'WF-D13',
       'library',
       'WF-M40',
       'learn',

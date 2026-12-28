@@ -1,0 +1,320 @@
+{
+  "revision": 1,
+  "entries": [
+    {
+      "id": "WF-R1",
+      "industry": "Software",
+      "problem": "Daily reporting",
+      "requirement": "Build reporting tools with coding agents",
+      "pathway": "Operations",
+      "artifact": "Exception queue",
+      "source": "December outreach summary",
+      "date": "2026-12-27",
+      "classification": "Secondary account of requirement",
+      "capabilities": [
+        "WorkForge",
+        "CognitionForge"
+      ],
+      "prerequisites": [
+        "WF-M02",
+        "WF-M03",
+        "WF-M16"
+      ],
+      "status": "Proposed BARROS exercise, no employer validation"
+    },
+    {
+      "id": "WF-R2",
+      "industry": "Insurance",
+      "problem": "Executive KPIs",
+      "requirement": "Prepare repeatable agency scorecards",
+      "pathway": "Executive",
+      "artifact": "Target comparison",
+      "source": "December outreach summary",
+      "date": "2026-12-27",
+      "classification": "Secondary account of requirement",
+      "capabilities": [
+        "WorkForge",
+        "CognitionForge"
+      ],
+      "prerequisites": [
+        "WF-M02",
+        "WF-M03",
+        "WF-M16"
+      ],
+      "status": "Proposed BARROS exercise, no employer validation"
+    },
+    {
+      "id": "WF-R3",
+      "industry": "Real estate",
+      "problem": "Lead management",
+      "requirement": "Maintain contact integrity and route leads",
+      "pathway": "CRM",
+      "artifact": "Pipeline review",
+      "source": "December outreach summary",
+      "date": "2026-12-26",
+      "classification": "Secondary account of requirement",
+      "capabilities": [
+        "WorkForge",
+        "RealtyForge"
+      ],
+      "prerequisites": [
+        "WF-M02",
+        "WF-M03",
+        "WF-M16"
+      ],
+      "status": "Proposed BARROS exercise, no employer validation"
+    },
+    {
+      "id": "WF-R4",
+      "industry": "Accounting",
+      "problem": "Document intelligence",
+      "requirement": "Classify incoming documents",
+      "pathway": "Document intelligence",
+      "artifact": "OCR review table",
+      "source": "December outreach summary",
+      "date": "2026-12-27",
+      "classification": "Secondary account of requirement",
+      "capabilities": [
+        "WorkForge",
+        "ClaimsForge"
+      ],
+      "prerequisites": [
+        "WF-M02",
+        "WF-M03",
+        "WF-M16"
+      ],
+      "status": "Proposed BARROS exercise, no employer validation"
+    },
+    {
+      "id": "WF-R5",
+      "industry": "Distribution",
+      "problem": "Transaction reconciliation",
+      "requirement": "Compare proposed receipt lines with orders",
+      "pathway": "Transactions",
+      "artifact": "Mismatch ledger",
+      "source": "Applied 002 brief",
+      "date": "2026-12-28",
+      "classification": "Inferred need",
+      "capabilities": [
+        "WorkForge",
+        "ClaimsForge"
+      ],
+      "prerequisites": [
+        "WF-M02",
+        "WF-M03",
+        "WF-M16"
+      ],
+      "status": "Proposed BARROS exercise, no employer validation"
+    },
+    {
+      "id": "WF-R6",
+      "industry": "Field services",
+      "problem": "Dispatch",
+      "requirement": "Connect calls to schedules and invoicing",
+      "pathway": "Dispatch",
+      "artifact": "Assignment list",
+      "source": "December outreach summary",
+      "date": "2026-12-27",
+      "classification": "Secondary account of requirement",
+      "capabilities": [
+        "WorkForge",
+        "CognitionForge"
+      ],
+      "prerequisites": [
+        "WF-M02",
+        "WF-M03",
+        "WF-M16"
+      ],
+      "status": "Proposed BARROS exercise, no employer validation"
+    },
+    {
+      "id": "WF-R7",
+      "industry": "Manufacturing",
+      "problem": "Inventory",
+      "requirement": "Link inventory to lot documentation",
+      "pathway": "Inventory",
+      "artifact": "Stock exceptions",
+      "source": "December outreach summary",
+      "date": "2026-12-27",
+      "classification": "Secondary account of requirement",
+      "capabilities": [
+        "WorkForge",
+        "ClaimsForge"
+      ],
+      "prerequisites": [
+        "WF-M02",
+        "WF-M03",
+        "WF-M16"
+      ],
+      "status": "Proposed BARROS exercise, no employer validation"
+    },
+    {
+      "id": "WF-R8",
+      "industry": "Services",
+      "problem": "SOP development",
+      "requirement": "Create repeatable operational procedures",
+      "pathway": "Workflow automation",
+      "artifact": "Versioned playbook",
+      "source": "December outreach summary",
+      "date": "2026-12-27",
+      "classification": "Secondary account of requirement",
+      "capabilities": [
+        "WorkForge",
+        "CognitionForge"
+      ],
+      "prerequisites": [
+        "WF-M02",
+        "WF-M03",
+        "WF-M16"
+      ],
+      "status": "Proposed BARROS exercise, no employer validation"
+    },
+    {
+      "id": "WF-R9",
+      "industry": "Real estate",
+      "problem": "SOP to agent",
+      "requirement": "Translate procedures into working agents",
+      "pathway": "SOP to agent",
+      "artifact": "Tested instruction set",
+      "source": "December outreach summary",
+      "date": "2026-12-27",
+      "classification": "Secondary account of requirement",
+      "capabilities": [
+        "WorkForge",
+        "CognitionForge"
+      ],
+      "prerequisites": [
+        "WF-M02",
+        "WF-M03",
+        "WF-M16"
+      ],
+      "status": "Proposed BARROS exercise, no employer validation"
+    },
+    {
+      "id": "WF-R10",
+      "industry": "Insurance",
+      "problem": "Workforce instruction",
+      "requirement": "Support training and process improvement",
+      "pathway": "Workforce",
+      "artifact": "Skills tracker",
+      "source": "December outreach summary",
+      "date": "2026-12-27",
+      "classification": "Secondary account of requirement",
+      "capabilities": [
+        "WorkForge",
+        "CognitionForge"
+      ],
+      "prerequisites": [
+        "WF-M02",
+        "WF-M03",
+        "WF-M16"
+      ],
+      "status": "Proposed BARROS exercise, no employer validation"
+    },
+    {
+      "id": "WF-R11",
+      "industry": "Marketing",
+      "problem": "Commercial automation",
+      "requirement": "Apply software engineering to marketing operations",
+      "pathway": "Research and commercial intelligence",
+      "artifact": "Campaign report",
+      "source": "December outreach summary",
+      "date": "2026-12-27",
+      "classification": "Secondary account of requirement",
+      "capabilities": [
+        "WorkForge",
+        "CognitionForge"
+      ],
+      "prerequisites": [
+        "WF-M02",
+        "WF-M03",
+        "WF-M16"
+      ],
+      "status": "Proposed BARROS exercise, no employer validation"
+    },
+    {
+      "id": "WF-R12",
+      "industry": "Business systems",
+      "problem": "Application integration",
+      "requirement": "Recover failed transfers and avoid duplicate requests",
+      "pathway": "Workflow automation",
+      "artifact": "API retry ledger",
+      "source": "December outreach summary",
+      "date": "2026-12-27",
+      "classification": "Secondary account of requirement",
+      "capabilities": [
+        "WorkForge",
+        "CognitionForge"
+      ],
+      "prerequisites": [
+        "WF-M02",
+        "WF-M03",
+        "WF-M16"
+      ],
+      "status": "Proposed BARROS exercise, no employer validation"
+    },
+    {
+      "id": "WF-R13",
+      "industry": "Professional services",
+      "problem": "Knowledge management",
+      "requirement": "Connect internal tools and knowledge systems",
+      "pathway": "Advanced agent operations",
+      "artifact": "Source map",
+      "source": "December outreach summary",
+      "date": "2026-12-26",
+      "classification": "Secondary account of requirement",
+      "capabilities": [
+        "WorkForge",
+        "CognitionForge"
+      ],
+      "prerequisites": [
+        "WF-M02",
+        "WF-M03",
+        "WF-M16"
+      ],
+      "status": "Proposed BARROS exercise, no employer validation"
+    },
+    {
+      "id": "WF-R14",
+      "industry": "Technology services",
+      "problem": "AI governance",
+      "requirement": "Review workflows and governance across CRM and ERP",
+      "pathway": "Organizational AI governance",
+      "artifact": "Authority matrix",
+      "source": "December outreach summary",
+      "date": "2026-12-18",
+      "classification": "Secondary account of requirement",
+      "capabilities": [
+        "WorkForge",
+        "CognitionForge"
+      ],
+      "prerequisites": [
+        "WF-M02",
+        "WF-M03",
+        "WF-M16"
+      ],
+      "status": "Proposed BARROS exercise, no employer validation"
+    },
+    {
+      "id": "WF-R15",
+      "industry": "Construction",
+      "problem": "Internal development",
+      "requirement": "Modernize software-supported delivery",
+      "pathway": "Web application engineering",
+      "artifact": "Local reporting tool",
+      "source": "December outreach summary",
+      "date": "2026-12-27",
+      "classification": "Secondary account of requirement",
+      "capabilities": [
+        "WorkForge",
+        "CognitionForge"
+      ],
+      "prerequisites": [
+        "WF-M02",
+        "WF-M03",
+        "WF-M16"
+      ],
+      "status": "Proposed BARROS exercise, no employer validation"
+    }
+  ]
+}

@@ -1,0 +1,492 @@
+{
+  "revision": 1,
+  "sequence": [
+    "Discover",
+    "Understand",
+    "Configure",
+    "Prompt",
+    "Review",
+    "Build",
+    "Verify",
+    "Correct",
+    "Preserve",
+    "Apply"
+  ],
+  "planned": [
+    "Document intelligence",
+    "CRM and records",
+    "Workflow automation",
+    "SOP to agent",
+    "Research and commercial intelligence",
+    "Web application engineering",
+    "Organizational AI governance",
+    "Advanced agent operations"
+  ],
+  "paths": [
+    {
+      "id": "WF-D01",
+      "name": "Executive & strategic",
+      "users": "Directors",
+      "decision": "Choose which branch needs support",
+      "measure": "Target %",
+      "items": [
+        "North",
+        "South",
+        "West",
+        "East"
+      ],
+      "values": [
+        96,
+        108,
+        84,
+        102
+      ],
+      "target": 100,
+      "direction": "below",
+      "demand": "WF-R2",
+      "visual": "Compare with a common target line",
+      "failure": "Do not average unequal branch populations",
+      "kind": "gallery",
+      "prerequisites": [
+        "WF-M01",
+        "WF-M03",
+        "WF-M13",
+        "WF-M16"
+      ]
+    },
+    {
+      "id": "WF-D02",
+      "name": "Operations",
+      "users": "Shift leads",
+      "decision": "Route unresolved orders before handover",
+      "measure": "Minutes",
+      "items": [
+        "Picking",
+        "Packing",
+        "Intake",
+        "Dispatch"
+      ],
+      "values": [
+        20,
+        45,
+        12,
+        90
+      ],
+      "target": 30,
+      "direction": "above",
+      "demand": "WF-R1",
+      "visual": "Group by status, then inspect elapsed minutes",
+      "failure": "A closed item must leave the active queue",
+      "kind": "operations",
+      "prerequisites": [
+        "WF-M01",
+        "WF-M03",
+        "WF-M13",
+        "WF-M16"
+      ]
+    },
+    {
+      "id": "WF-D03",
+      "name": "Analytical",
+      "users": "Analysts",
+      "decision": "Investigate slow weeks",
+      "measure": "Cycle days",
+      "items": [
+        "Week 1",
+        "Week 2",
+        "Week 3",
+        "Week 4"
+      ],
+      "values": [
+        3,
+        8,
+        4,
+        7
+      ],
+      "target": 5,
+      "direction": "above",
+      "demand": "WF-R1",
+      "visual": "Keep weeks in time order",
+      "failure": "A spike alone cannot establish cause",
+      "kind": "gallery",
+      "prerequisites": [
+        "WF-M01",
+        "WF-M03",
+        "WF-M13",
+        "WF-M16"
+      ]
+    },
+    {
+      "id": "WF-D04",
+      "name": "Sales & CRM",
+      "users": "Sales leads",
+      "decision": "Find overdue opportunities and duplicate contacts",
+      "measure": "Value USD",
+      "items": [
+        "Atlas",
+        "Birch",
+        "Cove",
+        "Atlas"
+      ],
+      "values": [
+        300,
+        800,
+        450,
+        250
+      ],
+      "target": 0,
+      "direction": "above",
+      "demand": "WF-R3",
+      "visual": "Compare stage counts before checking conversion",
+      "failure": "Do not collapse separate opportunities for one contact",
+      "kind": "crm",
+      "prerequisites": [
+        "WF-M01",
+        "WF-M03",
+        "WF-M13",
+        "WF-M16"
+      ]
+    },
+    {
+      "id": "WF-D05",
+      "name": "Financial",
+      "users": "Bookkeepers",
+      "decision": "Chase overdue invoices",
+      "measure": "Days late",
+      "items": [
+        "INV7",
+        "INV8",
+        "INV9",
+        "INV10"
+      ],
+      "values": [
+        0,
+        13,
+        0,
+        42
+      ],
+      "target": 0,
+      "direction": "above",
+      "demand": "WF-R5",
+      "visual": "Use an aging bar for each invoice",
+      "failure": "Separate days late from dollar amounts",
+      "kind": "gallery",
+      "prerequisites": [
+        "WF-M01",
+        "WF-M03",
+        "WF-M13",
+        "WF-M16"
+      ]
+    },
+    {
+      "id": "WF-D06",
+      "name": "Customer service",
+      "users": "Support leads",
+      "decision": "Assign tickets beyond the response target",
+      "measure": "Wait min",
+      "items": [
+        "Chat",
+        "Email",
+        "Phone",
+        "Web"
+      ],
+      "values": [
+        4,
+        12,
+        22,
+        1
+      ],
+      "target": 10,
+      "direction": "above",
+      "demand": "WF-R6",
+      "visual": "Compare channels against a wait limit",
+      "failure": "Use the same time units",
+      "kind": "gallery",
+      "prerequisites": [
+        "WF-M01",
+        "WF-M03",
+        "WF-M13",
+        "WF-M16"
+      ]
+    },
+    {
+      "id": "WF-D07",
+      "name": "Inventory",
+      "users": "Buyers",
+      "decision": "Identify products below reorder level",
+      "measure": "Units",
+      "items": [
+        "Ink",
+        "Paper",
+        "Clips",
+        "Tape"
+      ],
+      "values": [
+        13,
+        2,
+        19,
+        4
+      ],
+      "target": 5,
+      "direction": "below",
+      "demand": "WF-R7",
+      "visual": "Mark the reorder point on a stock chart",
+      "failure": "Do not add incompatible pack units",
+      "kind": "gallery",
+      "prerequisites": [
+        "WF-M01",
+        "WF-M03",
+        "WF-M13",
+        "WF-M16"
+      ]
+    },
+    {
+      "id": "WF-D08",
+      "name": "Marketing",
+      "users": "Campaign owners",
+      "decision": "Investigate expensive campaigns",
+      "measure": "Cost per lead USD",
+      "items": [
+        "Search",
+        "Display",
+        "Print",
+        "Social"
+      ],
+      "values": [
+        12,
+        25,
+        45,
+        7
+      ],
+      "target": 20,
+      "direction": "above",
+      "demand": "WF-R11",
+      "visual": "Compare unit costs from zero",
+      "failure": "Exclude undefined costs when there are no leads",
+      "kind": "gallery",
+      "prerequisites": [
+        "WF-M01",
+        "WF-M03",
+        "WF-M13",
+        "WF-M16"
+      ]
+    },
+    {
+      "id": "WF-D09",
+      "name": "Project management",
+      "users": "Project leads",
+      "decision": "Escalate late milestones",
+      "measure": "Days late",
+      "items": [
+        "Design",
+        "Permits",
+        "Build",
+        "Review"
+      ],
+      "values": [
+        0,
+        4,
+        9,
+        0
+      ],
+      "target": 0,
+      "direction": "above",
+      "demand": "WF-R8",
+      "visual": "Order milestones by dependency",
+      "failure": "A finished task may still have finished late",
+      "kind": "gallery",
+      "prerequisites": [
+        "WF-M01",
+        "WF-M03",
+        "WF-M13",
+        "WF-M16"
+      ]
+    },
+    {
+      "id": "WF-D10",
+      "name": "Workforce & training",
+      "users": "Coaches",
+      "decision": "Schedule additional practice",
+      "measure": "Practice %",
+      "items": [
+        "Intake",
+        "Sales",
+        "Office",
+        "Service"
+      ],
+      "values": [
+        91,
+        70,
+        55,
+        85
+      ],
+      "target": 80,
+      "direction": "below",
+      "demand": "WF-R10",
+      "visual": "Show practice rates by team",
+      "failure": "Attendance cannot prove skill transfer",
+      "kind": "gallery",
+      "prerequisites": [
+        "WF-M01",
+        "WF-M03",
+        "WF-M13",
+        "WF-M16"
+      ]
+    },
+    {
+      "id": "WF-D11",
+      "name": "Compliance & risk",
+      "users": "Reviewers",
+      "decision": "Route aging evidence checks",
+      "measure": "Age days",
+      "items": [
+        "Consent",
+        "Access",
+        "Retention",
+        "Audit"
+      ],
+      "values": [
+        10,
+        44,
+        21,
+        58
+      ],
+      "target": 30,
+      "direction": "above",
+      "demand": "WF-R14",
+      "visual": "Rank by evidence age",
+      "failure": "Recent evidence still needs review",
+      "kind": "gallery",
+      "prerequisites": [
+        "WF-M01",
+        "WF-M03",
+        "WF-M13",
+        "WF-M16"
+      ]
+    },
+    {
+      "id": "WF-D12",
+      "name": "Dispatch & logistics",
+      "users": "Dispatchers",
+      "decision": "Reassign late routes",
+      "measure": "Delay min",
+      "items": [
+        "Loop A",
+        "Loop B",
+        "Loop C",
+        "Loop D"
+      ],
+      "values": [
+        0,
+        22,
+        4,
+        40
+      ],
+      "target": 15,
+      "direction": "above",
+      "demand": "WF-R6",
+      "visual": "Compare delays with a shared time scale",
+      "failure": "Normalize time zones before subtraction",
+      "kind": "gallery",
+      "prerequisites": [
+        "WF-M01",
+        "WF-M03",
+        "WF-M13",
+        "WF-M16"
+      ]
+    },
+    {
+      "id": "WF-D13",
+      "name": "Transaction review",
+      "users": "Order reviewers",
+      "decision": "Compare proposed quantities and unit prices against source lines",
+      "measure": "Source qty",
+      "items": [
+        "Ink",
+        "Paper",
+        "Clips",
+        "Tape"
+      ],
+      "values": [
+        10,
+        4,
+        8,
+        5
+      ],
+      "target": 0,
+      "direction": "above",
+      "demand": "WF-R5",
+      "visual": "Align source and entry side by side",
+      "failure": "Never interpret a blank price as zero",
+      "kind": "transactions",
+      "prerequisites": [
+        "WF-M01",
+        "WF-M03",
+        "WF-M13",
+        "WF-M16"
+      ]
+    },
+    {
+      "id": "WF-D14",
+      "name": "Technical monitoring",
+      "users": "Maintainers",
+      "decision": "Inspect slow services",
+      "measure": "Latency ms",
+      "items": [
+        "Search",
+        "Sync",
+        "Read",
+        "Write"
+      ],
+      "values": [
+        140,
+        290,
+        411,
+        88
+      ],
+      "target": 250,
+      "direction": "above",
+      "demand": "WF-R12",
+      "visual": "Compare services on one scale",
+      "failure": "Averages can hide slow requests",
+      "kind": "gallery",
+      "prerequisites": [
+        "WF-M01",
+        "WF-M03",
+        "WF-M13",
+        "WF-M16"
+      ]
+    },
+    {
+      "id": "WF-D15",
+      "name": "AI agent operations",
+      "users": "Supervisors",
+      "decision": "Route jobs missing review receipts",
+      "measure": "Missing receipts",
+      "items": [
+        "Intake",
+        "Draft",
+        "Review",
+        "Archive"
+      ],
+      "values": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "target": 0,
+      "direction": "above",
+      "demand": "WF-R9",
+      "visual": "Compare missing evidence per role",
+      "failure": "A receipt does not grant permission",
+      "kind": "gallery",
+      "prerequisites": [
+        "WF-M01",
+        "WF-M03",
+        "WF-M13",
+        "WF-M16"
+      ]
+    }
+  ]
+}

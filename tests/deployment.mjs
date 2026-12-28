@@ -30,7 +30,7 @@ for(const path of readdirSync('dist',{recursive:true}).sort()){
 }
 for(const ua of ['Twitterbot/1.0','facebookexternalhit/1.1']){
  const html=await (await fetch(root+'/',{headers:{'user-agent':ua}})).text()
- for(const token of ['summary_large_image','property="og:image"','name="twitter:image"',root+'/workforge-social.png','/apple-touch-icon.png','manifest.webmanifest'])assert(html.includes(token),token)
+ for(const token of ['summary_large_image','property="og:image"','name="twitter:image"','https://barros-workforge.netlify.app/workforge-social.png','/apple-touch-icon.png','manifest.webmanifest'])assert(html.includes(token),token)
 }
 writeFileSync('evidence/served.json',JSON.stringify(hashes,null,2)+'\n')
 console.log(Object.keys(hashes).length,'verified files including known host HTML changes and both metadata probes passed')

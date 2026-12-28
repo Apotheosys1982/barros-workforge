@@ -1,0 +1,11 @@
+{
+ "operations":[
+ {"title":"Order desk","task":"Filter to Open on 28 Dec. Report average minutes and identify the order above 30 minutes.","rows":[["Open",20],["Open",45],["Closed",12],["Open",90]],"expected":["Open","28",32.5,"B"]},
+ {"title":"Library repair requests","task":"Find Open repairs on 27 Dec. Report average minutes and the repair above 30 minutes.","rows":[["Closed",4],["Open",62],["Open",15],["Open",39],["Closed",8]],"expected":["Open","27",27,"D"]}],
+ "crm":[
+ {"title":"Studio contracts","task":"Keep all dates and stages. Compute won as a percentage of all opportunities and identify every stale open opportunity. Inspect repeated contacts before merging anything.","rows":[["Won","Sky",2,29],["Proposal","Lee",19,26],["New","Uma",1,30],["Lost"," sky ",21,20]],"expected":["","","25","B"]},
+ {"title":"Museum sponsorships","task":"Use the entire pipeline. Give the win percentage and list every stale open sponsorship in row order.","rows":[["New","Kim",17,25],["Won","Al",7,24],["Won","Bo",1,27],["Proposal","kim",23,29],["New","Joy",3,28]],"expected":["","","40","AD"]}],
+ "transactions":[
+ {"title":"Supply invoice","task":"Filter to Review. Count incomplete lines and list every quantity or price mismatch in row order. Route all exceptions before submitting.","rows":[[10,500,8,500],[4,300,4,310],[8,200,8,null],[5,600,5,600]],"expected":["Review","",1,"AB"]},
+ {"title":"Equipment hire • days and daily rates","task":"Filter to Review across all days. Count incomplete lines and identify rate or day mismatches in row order. Route each exception.","rows":[[2,3000,2,null],[8,500,8,500],[4,600,5,690],[1,500,null,500],[3,200,3,220]],"expected":["Review","",2,"CE"]}]
+}

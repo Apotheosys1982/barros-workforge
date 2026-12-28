@@ -4,6 +4,7 @@ import '@fontsource-variable/dm-sans/index.css'
 import '@fontsource/newsreader/latin-400.css'
 import '@fontsource/newsreader/latin-400-italic.css'
 import './style.css'
+import { academy, isAcademy, academyTopic, academyHint } from './academy.js'
 import {
   createIcons,
   ArrowRight,
@@ -126,12 +127,14 @@ const nav = () =>
     ['library', 'Learning Library'],
     ['practice', 'Prompt Lab'],
     ['studios', 'Studios'],
+    ['academy', 'Academy'],
   ]
     .map(([id, title]) =>
       link(
         id,
         title,
         route() === id ||
+          (id === 'academy' && isAcademy(route())) ||
           (id === 'studios' && Object.hasOwn(spaces, route())) ||
           (id === 'library' && method(route())) ||
           (id === 'practice' && ['learn', 'build'].includes(route()))
@@ -149,7 +152,7 @@ function shell() {
  <button aria-label="WorkForge Mentor" class="guide" data-act="guide">${icon('compass')}<span>Mentor</span></button>
  <button class="mobile" aria-label="Menu" data-act="menu">${icon('menu')}</button></div></div>`
   $('footer').innerHTML =
-    `<div class="wrap"><span>BARROS &nbsp; / &nbsp; WorkForge · Preview 1</span><a href="https://github.com/Apotheosys1982/barros-workforge/releases/tag/v0.1.0-preview.1">Source &amp; release notes</a><a href="/notices.txt">Notices</a><button data-act="settings">${icon('settings-2')} Progress &amp; storage</button><button data-act="ai">Local AI · ${esc(state.phase)}</button></div><p role="status" id="notice">${storageError ? 'Storage unavailable. Check progress settings.' : ''}</p>`
+    `<div class="wrap"><span>BARROS &nbsp; / &nbsp; WorkForge · Preview 2</span><a href="https://github.com/Apotheosys1982/barros-workforge/releases/tag/v0.1.0-preview.2">Source &amp; release notes</a><a href="/notices.txt">Notices</a><button data-act="settings">${icon('settings-2')} Progress &amp; storage</button><button data-act="ai">Local AI · ${esc(state.phase)}</button></div><p role="status" id="notice">${storageError ? 'Storage unavailable. Check progress settings.' : ''}</p>`
 }
 const picks = [
   [
@@ -180,7 +183,7 @@ function home() {
  <p>Build practical skills for communicating with AI, guiding its work and evaluating the results.</p>
  <div class="actions">${link(resume ? last : 'learn', (resume ? 'Resume learning' : 'Begin learning') + icon('arrow-right'), 'primary')}${link('library', icon('book-open') + 'Explore library', 'outline')}</div>
  </div><canvas aria-hidden="true" data-art="0"></canvas></div></section>
- <section class="wrap featured"><div class="row"><h2>Explore the methodology</h2>${link('library', 'View all 40 techniques ' + icon('arrow-right'), 'textlink')}</div>
+ <section class="wrap featured">${link('academy', 'Dashboard Academy · Prompt → Context → Harness → Graph ' + icon('arrow-right'), 'textlink')}<div class="row"><h2>Explore the methodology</h2>${link('library', 'View all 40 techniques ' + icon('arrow-right'), 'textlink')}</div>
  <div class="cards">${picks.map(([title, sub, id], i) => link(id, `<div class="plate p${i}"><canvas aria-hidden="true" data-art="${i + 1}"></canvas></div><div class="caption"><h3>${title} ${icon('arrow-up-right')}</h3><p>${sub}</p></div>`)).join('')}</div></section>`
 }
 const levels = [
@@ -195,7 +198,7 @@ const levels = [
 function library() {
   return `<section class="wrap page"><div class="eyebrow">Seven learning levels</div><h1>Learning Library</h1>
  <p>Explore 40 techniques. Start with the guided lesson or open a reading note with a practice idea.</p>
- <div class="filters"><label>Search techniques<input id="query" type="search" placeholder="Try context, councils or WF-M16"></label>
+ ${link('academy', 'Apply these techniques in Dashboard Academy →', 'textlink')}<div class="filters"><label>Search techniques<input id="query" type="search" placeholder="Try context, councils or WF-M16"></label>
  <label>Learning level<select id="level"><option value="">All levels</option>${levels.map((s, i) => `<option value="${i + 1}">${i + 1} · ${s}</option>`).join('')}</select></label></div>
  <div id="results"></div></section>`
 }
@@ -355,7 +358,9 @@ function lesson(step) {
   return `<article class="wrap narrow page"><div class="eyebrow">Level 1 · ${step === 'practice' ? 'Prompt Lab' : 'Prompting fundamentals'}</div><h1>Communicating clearly with AI</h1>
  <div class="tabs">${Object.entries(steps)
    .map(([id, title]) => link(id, title, step === id ? 'active' : ''))
-   .join('')}</div>${{ learn, practice, build }[step]()}</article>`
+   .join(
+     '',
+   )}</div>${{ learn, practice, build }[step]()}${link('WF-D02', 'Next project · Engineer a dashboard →', 'textlink')}</article>`
 }
 function panel(title, content) {
   modal.className = title === 'WorkForge Mentor' ? 'mentor' : ''
@@ -392,8 +397,9 @@ function render() {
     if (remember) save()
   }
   shell()
-  main.innerHTML =
-    r === 'studios' || Object.hasOwn(spaces, r)
+  main.innerHTML = isAcademy(r)
+    ? academy(r)
+    : r === 'studios' || Object.hasOwn(spaces, r)
       ? studio()
       : m
         ? note(m)
@@ -638,17 +644,19 @@ function clearChat() {
   persistChat()
 }
 const focusId = () =>
-  Object.hasOwn(spaces, route())
-    ? studioId()
-    : method(route())?.id ||
-      (['practice', 'build'].includes(route()) ? 'WF-M02' : 'WF-M01')
+  isAcademy(route())
+    ? academyTopic()
+    : Object.hasOwn(spaces, route())
+      ? studioId()
+      : method(route())?.id ||
+        (['practice', 'build'].includes(route()) ? 'WF-M02' : 'WF-M01')
 function guide() {
   const id = focusId(),
     m = method(id),
     thread = chats[id] || []
   panel(
     'WorkForge Mentor',
-    `<small>Current lesson · ${m.id}</small><h3>${esc(m.technique_name)}</h3>
+    `${isAcademy(route()) ? `<p>${esc(academyHint())}</p>` : ''}<small>Current lesson · ${m.id}</small><h3>${esc(m.technique_name)}</h3>
  <p>${esc(m.definition)}</p>${link(id, 'Open lesson and sources ' + icon('arrow-right'), 'textlink')}
  <div role="log">${thread
    .map(
