@@ -3,7 +3,7 @@
 <p align="center"><strong>Learn to direct intelligence.</strong><br>Practice the craft of working with AI in your browser.</p>
 <p align="center">
   <a href="https://barros-workforge.netlify.app/"><img src="docs/badges/demo.svg" alt="Open live demo"></a>
-  <a href="https://github.com/Apotheosys1982/barros-workforge/releases/tag/v0.1.0-preview.2"><img src="docs/badges/release.svg" alt="Preview 2 release"></a>
+  <a href="https://github.com/Apotheosys1982/barros-workforge/releases/tag/v0.1.0-preview.3"><img src="docs/badges/release.svg" alt="Preview 3 release"></a>
   <a href="docs/START.md"><img src="docs/badges/guide.svg" alt="Read quick start"></a>
   <a href="recovery/RECOVERY.md"><img src="docs/badges/verify.svg" alt="Verify recovery"></a>
 </p>
@@ -11,6 +11,14 @@
 [![WorkForge in Chrome, showing the learning library and the original WorkForge wire sculpture](docs/screens/home.webp)](https://barros-workforge.netlify.app/)
 
 **[Try the live Netlify demo](https://barros-workforge.netlify.app/)** · [Open Prompt Lab](https://barros-workforge.netlify.app/#practice) · [Mobile view](docs/screens/mobile.webp) · [What’s new](RELEASE-NOTES.md)
+
+## [Build a working dashboard](https://barros-workforge.netlify.app/#workshop)
+
+[![A written prompt and interactive workshop](docs/screens/workshop.webp)](https://barros-workforge.netlify.app/#workshop)
+
+Choose a project, write a brief and decide what evidence belongs in it. Set the failure policy, wire a [dependency graph](docs/screens/dependencies.webp) and test a competing calculation. Take home a standalone HTML file with editable records. Each of the 40 library techniques now has a [worked case](docs/screens/case.webp), changed assumption and revision exercise.
+
+[Walkthrough](docs/WORKSHOP.md) · [Phone view](docs/screens/workshop-phone.webp) · [Queue](docs/screens/artifact-0.webp) · [Pipeline on mobile](docs/screens/artifact-1-phone.webp) · [Reconciliation](docs/screens/artifact-2.webp)
 
 ## [Dashboard Academy](https://barros-workforge.netlify.app/#academy)
 

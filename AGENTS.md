@@ -1,3 +1,7 @@
+## Workshop review
+
+Replay the [portable project](docs/WORKSHOP.md) and run node tests/workshop.mjs. Open the exported files in the same tab. Check numeric results independently and change a record. A written answer is for human review. Do not infer learner proficiency or teaching effectiveness from passing software tests.
+
 ## Applied releases
 
 Follow [applied review](skills/applied-review/SKILL.md) and the [Academy contract](docs/ACADEMY.md). Verify public packages against the exact release, preserving prior case revisions and the distinction between gallery views and assessed paths.

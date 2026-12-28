@@ -1,0 +1,20 @@
+[
+  {
+    "engine": "chromium",
+    "version": "159.0.8154.113",
+    "scenarios": 6,
+    "offlineFiles": 6,
+    "cases": 40,
+    "errors": [],
+    "remote": []
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "scenarios": 6,
+    "offlineFiles": 6,
+    "cases": 40,
+    "errors": [],
+    "remote": []
+  }
+]

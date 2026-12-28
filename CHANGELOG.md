@@ -1,6 +1,10 @@
+## What’s new in BARROS WorkForge v0.1.0-preview.3
+
+Build and export working HTML, troubleshoot six new project cases, wire dependencies and practice each library technique with a new example. [Changes and limits](RELEASE-NOTES.md).
+
 ## What’s new in BARROS WorkForge v0.1.0-preview.2
 
-Explore 15 dashboards, learn prompt, context, harness and graph engineering, export a scoped brief and verify six cases. [Changes and limits](RELEASE-NOTES.md).
+Explore 15 dashboards, learn prompt, context, harness and graph engineering, export a scoped brief and verify six cases. [Changes and limits](docs/PREVIEW-2.md).
 
 ## What’s new in BARROS WorkForge v0.1.0-preview.1
 

@@ -1,4 +1,12 @@
-# Preview 2 verification
+# Preview 3 verification
+
+## Preview 3 workshop checks
+
+This release corrects the earlier treatment of short exercises as evidence of instructional sufficiency. Prior gates measured implementation behavior. Learner efficacy is unmeasured.
+
+- [Workshop](workshop.json) · In Chrome and WebKit, exercise the six new source and transfer assignments. Verify net versus gross, scoped averages and decided versus total conversion. Create and break a cycle, reject untrusted context and test the retry boundary. Export HTML, open via file URL, check team metrics, edit a record, reject invalid and duplicate input, clear and restore. Reject a stale project file and load the original. Enter three drafts in each of 40 cases. Sample text exports at 01, 20 and 40.
+- Ten Node tests plus two-consumer instrumentation. The trigger for the changed behavior is an explicit assignment configuration. Existing dashboard defaults remain unchanged. The original six guided cases, foundational lesson and approval cycle were rerun locally. Screen-size and theme scans covered 44 route/theme combinations. This is automated coverage.
+- A clean recovery matched the build. Candidate and live hashes are separately recorded. The primary JavaScript file measures 362.68 kB, 119.37 kB gzip. No model acquisition. The table below describes retained tests. Reproduction by Codex does not substitute for independent reviewer acceptance.
 
 The [hosted application](https://barros-workforge.netlify.app/) identifies itself in [version.json](https://barros-workforge.netlify.app/version.json). See [browser results](browser.json), [served hashes](served.json), [source inventory](SHA256SUMS) and [recovery](../recovery/RECOVERY.md).
 
@@ -20,7 +28,7 @@ Independent product and visual acceptance, physical iPhone operation, full assis
 ## Historical scope
 
 The [original documentary gates](https://github.com/Apotheosys1982/barros-workforge/blob/v0.0.1-genesis/verification/ACCEPTANCE.md) apply at the Genesis tag. This preview uses the expanded 40-entry curriculum. Its content version is distinct from the application release number.
-## Applied 002 evaluation gates
+## Preview 2 evaluation gates · historical software scope
 
 Scope is the browser evaluation release. Independent human acceptance and actual workplace effectiveness remain separate. [Dashboard browser run](academy.json) · [Accessibility sample](access.json) · [Owner controls](inheritance.json) · [Netlify candidate](candidate.json)
 

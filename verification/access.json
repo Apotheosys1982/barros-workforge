@@ -11,6 +11,36 @@
   },
   {
     "theme": "light",
+    "r": "workshop",
+    "v": []
+  },
+  {
+    "theme": "light",
+    "r": "workshop-0-1",
+    "v": []
+  },
+  {
+    "theme": "light",
+    "r": "workshop-1-2",
+    "v": []
+  },
+  {
+    "theme": "light",
+    "r": "workshop-2-3",
+    "v": []
+  },
+  {
+    "theme": "light",
+    "r": "workshop-2-4",
+    "v": []
+  },
+  {
+    "theme": "light",
+    "r": "WF-M04",
+    "v": []
+  },
+  {
+    "theme": "light",
     "r": "WF-D02",
     "v": []
   },
@@ -87,6 +117,36 @@
   {
     "theme": "dark",
     "r": "academy",
+    "v": []
+  },
+  {
+    "theme": "dark",
+    "r": "workshop",
+    "v": []
+  },
+  {
+    "theme": "dark",
+    "r": "workshop-0-1",
+    "v": []
+  },
+  {
+    "theme": "dark",
+    "r": "workshop-1-2",
+    "v": []
+  },
+  {
+    "theme": "dark",
+    "r": "workshop-2-3",
+    "v": []
+  },
+  {
+    "theme": "dark",
+    "r": "workshop-2-4",
+    "v": []
+  },
+  {
+    "theme": "dark",
+    "r": "WF-M04",
     "v": []
   },
   {

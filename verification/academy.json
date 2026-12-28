@@ -2,7 +2,7 @@
   {
     "engine": "chromium",
     "version": "159.0.8154.113",
-    "elapsedMs": 9833,
+    "elapsedMs": 8047,
     "examples": 15,
     "guided": 3,
     "transfer": 3,
@@ -13,7 +13,7 @@
   {
     "engine": "webkit",
     "version": "27.2",
-    "elapsedMs": 14802,
+    "elapsedMs": 12942,
     "examples": 15,
     "guided": 3,
     "transfer": 3,

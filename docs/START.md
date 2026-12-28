@@ -4,6 +4,10 @@
 
 [Open the live studio](https://barros-workforge.netlify.app/) and choose **Begin learning**. On a narrow screen, the three-line menu contains the library, Prompt Lab and studios. The compass opens Mentor. Search by a term such as “council” or an ID such as WF-M31.
 
+## Make a working file
+
+Open the [project workshop](https://barros-workforge.netlify.app/#workshop). Read each section or choose Go to the exercise. Pick a project and follow Prompt, Context, Harness, Graph and Build. Use Save project file to keep the draft. Download working HTML exports the dashboard itself. [Try a worked run](WORKSHOP.md).
+
 ## Build a brief
 
 Choose **Academy** from the menu. Open Operations, tap an ID and scroll the table horizontally to see its flags. Work through Engineering basics, then edit the Prompt Lab draft. Use Check work to compare your answer with the requested rows. Select Export exercise before leaving the page. The JSON specification is for a coding agent. Only the exercise file restores your session. [Follow the walkthrough](ACADEMY.md).

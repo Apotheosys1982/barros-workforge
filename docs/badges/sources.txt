@@ -1,4 +1,4 @@
 demo.svg https://shieldcn.dev/badge/Open-Live%20demo-185b50.svg?logo=lu:Play&variant=default&mode=light
-release.svg https://shieldcn.dev/badge/Release-Preview%202-795324.svg?logo=lu:Tag&variant=default&mode=light
+release.svg https://shieldcn.dev/badge/Release-Preview%203-795324.svg?logo=lu:Tag&variant=default&mode=light
 guide.svg https://shieldcn.dev/badge/Read-Quick%20start-284f78.svg?logo=lu:BookOpen&variant=default&mode=light
 verify.svg https://shieldcn.dev/badge/Verify-Recovery-534373.svg?logo=lu:Archive&variant=default&mode=light
