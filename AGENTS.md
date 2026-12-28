@@ -1,3 +1,7 @@
+## Executive pathway
+
+Preserve all 40 technique definitions. Follow [the executive guide](docs/EXECUTIVE.md) and [review protocol](docs/REVIEW-PROTOCOL.md). Run npm test and node tests/operations.mjs. Reject forged replay, stale context, unsafe capability or simulated approval crossing a studio boundary. Preserve pre-repair evidence. Keep exercise data fictional and release claims distinct from independent learner outcomes.
+
 ## Workshop review
 
 Replay the [portable project](docs/WORKSHOP.md) and run node tests/workshop.mjs. Open the exported files in the same tab. Check numeric results independently and change a record. A written answer is for human review. Do not infer learner proficiency or teaching effectiveness from passing software tests.

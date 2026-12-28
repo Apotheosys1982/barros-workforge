@@ -1,6 +1,6 @@
-# What’s new in WorkForge Preview 3 review candidate 1
+# Workshop changes in Preview 4
 
-This is an engineering candidate based on Preview 3. The public demo and its release inventory still describe the previous build.
+These corrections carry forward the reviewed Preview 3 workshop candidate.
 
 - In Harness and Graph, compare signed net change with gross disputed value. Equal and opposite differences cancel in net. They still count twice toward the gross amount when both lines have a discrepancy. Missing operands remain unknown. Return to Build to change the rule.
 - Verify the original fixture after building. The rail indicates draft structure. A separate result records the original fixture check. Neither establishes human proficiency. Revising the draft or editing the working register invalidates the check. Rebuild original data to verify again.

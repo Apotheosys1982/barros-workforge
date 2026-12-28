@@ -1,0 +1,44 @@
+[
+  {
+    "engine": "chromium",
+    "version": "159.0.8154.113",
+    "transfers": 3,
+    "lessons": 14,
+    "snapshots": [
+      "brief",
+      "case",
+      "lesson",
+      "stage1",
+      "stage2",
+      "stage3",
+      "stage4",
+      "stage5",
+      "stage6",
+      "history",
+      "dark"
+    ],
+    "errors": [],
+    "requests": []
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "transfers": 3,
+    "lessons": 14,
+    "snapshots": [
+      "brief",
+      "case",
+      "lesson",
+      "stage1",
+      "stage2",
+      "stage3",
+      "stage4",
+      "stage5",
+      "stage6",
+      "history",
+      "dark"
+    ],
+    "errors": [],
+    "requests": []
+  }
+]

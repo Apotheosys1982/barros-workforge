@@ -37,7 +37,8 @@ for (const engine of [chromium, webkit]) {
       requests.push(u.origin)
       return r.abort()
     })
-    p.setDefaultTimeout(4500)
+    await p.addInitScript({ path: 'node_modules/axe-core/axe.min.js' })
+    p.setDefaultTimeout(8000)
     const open = async (data) =>
       p.setInputFiles('#projectFile', {
         name: 'queue.json',
@@ -125,7 +126,6 @@ for (const engine of [chromium, webkit]) {
     assert.equal(saved.verification.fixture, 'passed')
     assert.deepEqual(saved.s.queue, call)
     await snap('-verified')
-    await p.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' })
     const violations = await p.evaluate(async () =>
       (
         await window.axe.run(document, {

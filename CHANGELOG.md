@@ -1,3 +1,7 @@
+## What’s new in BARROS WorkForge v0.1.0-preview.4
+
+Lead a simulated team, audit its claim and transfer the repair. Fourteen lessons, three sector exercises and a December case join the workshop recovery and dispatch corrections. [Release notes](RELEASE-NOTES.md)
+
 ## What’s new in BARROS WorkForge v0.1.0-preview.3
 
 Build and export working HTML, troubleshoot six new project cases, wire dependencies and practice each library technique with a new example. [Changes and limits](RELEASE-NOTES.md).

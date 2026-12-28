@@ -1,0 +1,98 @@
+[
+  {
+    "engine": "chromium",
+    "version": "159.0.8154.113",
+    "assignment": {
+      "type": "workforge.queue.v1",
+      "limit": 38,
+      "rows": [
+        [
+          "K",
+          "West",
+          "Relay",
+          "Open",
+          38
+        ],
+        [
+          "R",
+          "East",
+          "Boiler",
+          "Closed",
+          157
+        ],
+        [
+          "Z",
+          "East",
+          "Window",
+          "Open",
+          61
+        ],
+        [
+          "B",
+          "West",
+          "Bell",
+          "Open",
+          17
+        ],
+        [
+          "H",
+          "West",
+          "Cable",
+          "Open",
+          42
+        ]
+      ]
+    },
+    "observed": "39.5 ZH → 32.33 H → 39.5 ZH",
+    "errors": [],
+    "requests": []
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "assignment": {
+      "type": "workforge.queue.v1",
+      "limit": 38,
+      "rows": [
+        [
+          "K",
+          "West",
+          "Relay",
+          "Open",
+          38
+        ],
+        [
+          "R",
+          "East",
+          "Boiler",
+          "Closed",
+          157
+        ],
+        [
+          "Z",
+          "East",
+          "Window",
+          "Open",
+          61
+        ],
+        [
+          "B",
+          "West",
+          "Bell",
+          "Open",
+          17
+        ],
+        [
+          "H",
+          "West",
+          "Cable",
+          "Open",
+          42
+        ]
+      ]
+    },
+    "observed": "39.5 ZH → 32.33 H → 39.5 ZH",
+    "errors": [],
+    "requests": []
+  }
+]

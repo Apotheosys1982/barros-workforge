@@ -1,4 +1,8 @@
-# WorkForge Preview 3
+# WorkForge Preview 4
+
+[Executive Operations](docs/EXECUTIVE.md) uses the existing browser shell, Surface tokens, lesson-aware mentor and work order contract. The pinned CognitionForge executive resolves a fixed dependency plan. Learner choices can introduce a controlled cycle to practice rejection. The approved procedures read only synthetic fixtures. Imports reconstruct local decisions using bounded replay. No URL, procedure or permission comes from model output.
+
+The [workshop corrections](docs/WORKSHOP-REVIEW.md) document the separate dashboard checkpoint format and the source-backed runtime relationships.
 
 [Current runtime responsibilities](docs/RUNTIME.md) · [Dependency pins](owners.json) · [Observed tests](verification/ACCEPTANCE.md)
 

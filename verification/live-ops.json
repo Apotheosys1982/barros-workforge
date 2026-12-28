@@ -1,0 +1,246 @@
+[
+  {
+    "engine": "chromium",
+    "version": "159.0.8154.113",
+    "transfers": 3,
+    "lessons": 14,
+    "snapshots": [
+      "brief",
+      "case",
+      "lesson",
+      "stage1",
+      "stage2",
+      "stage3",
+      "stage4",
+      "stage5",
+      "stage6",
+      "history",
+      "dark"
+    ],
+    "hostFindings": [
+      {
+        "name": "brief",
+        "rule": "color-contrast",
+        "target": [
+          "#nl-badge-frame",
+          "a > span:nth-child(1)"
+        ],
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.38 (foreground color: #9e9eff, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "name": "case",
+        "rule": "color-contrast",
+        "target": [
+          "#nl-badge-frame",
+          "a > span:nth-child(1)"
+        ],
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.38 (foreground color: #9e9eff, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "name": "lesson",
+        "rule": "color-contrast",
+        "target": [
+          "#nl-badge-frame",
+          "a > span:nth-child(1)"
+        ],
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.38 (foreground color: #9e9eff, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "name": "stage1",
+        "rule": "color-contrast",
+        "target": [
+          "#nl-badge-frame",
+          "a > span:nth-child(1)"
+        ],
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.38 (foreground color: #9e9eff, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "name": "stage2",
+        "rule": "color-contrast",
+        "target": [
+          "#nl-badge-frame",
+          "a > span:nth-child(1)"
+        ],
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.38 (foreground color: #9e9eff, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "name": "stage3",
+        "rule": "color-contrast",
+        "target": [
+          "#nl-badge-frame",
+          "a > span:nth-child(1)"
+        ],
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.38 (foreground color: #9e9eff, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "name": "stage4",
+        "rule": "color-contrast",
+        "target": [
+          "#nl-badge-frame",
+          "a > span:nth-child(1)"
+        ],
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.38 (foreground color: #9e9eff, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "name": "stage5",
+        "rule": "color-contrast",
+        "target": [
+          "#nl-badge-frame",
+          "a > span:nth-child(1)"
+        ],
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.38 (foreground color: #9e9eff, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "name": "stage6",
+        "rule": "color-contrast",
+        "target": [
+          "#nl-badge-frame",
+          "a > span:nth-child(1)"
+        ],
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.38 (foreground color: #9e9eff, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "name": "history",
+        "rule": "color-contrast",
+        "target": [
+          "#nl-badge-frame",
+          "a > span:nth-child(1)"
+        ],
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.38 (foreground color: #9e9eff, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "name": "dark",
+        "rule": "color-contrast",
+        "target": [
+          "#nl-badge-frame",
+          "a > span:nth-child(1)"
+        ],
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.38 (foreground color: #9e9eff, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      }
+    ],
+    "errors": [],
+    "requests": []
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "transfers": 3,
+    "lessons": 14,
+    "snapshots": [
+      "brief",
+      "case",
+      "lesson",
+      "stage1",
+      "stage2",
+      "stage3",
+      "stage4",
+      "stage5",
+      "stage6",
+      "history",
+      "dark"
+    ],
+    "hostFindings": [
+      {
+        "name": "brief",
+        "rule": "color-contrast",
+        "target": [
+          "#nl-badge-frame",
+          "a > span:nth-child(1)"
+        ],
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.38 (foreground color: #9e9eff, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "name": "case",
+        "rule": "color-contrast",
+        "target": [
+          "#nl-badge-frame",
+          "a > span:nth-child(1)"
+        ],
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.38 (foreground color: #9e9eff, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "name": "lesson",
+        "rule": "color-contrast",
+        "target": [
+          "#nl-badge-frame",
+          "a > span:nth-child(1)"
+        ],
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.38 (foreground color: #9e9eff, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "name": "stage1",
+        "rule": "color-contrast",
+        "target": [
+          "#nl-badge-frame",
+          "a > span:nth-child(1)"
+        ],
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.38 (foreground color: #9e9eff, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "name": "stage2",
+        "rule": "color-contrast",
+        "target": [
+          "#nl-badge-frame",
+          "a > span:nth-child(1)"
+        ],
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.38 (foreground color: #9e9eff, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "name": "stage3",
+        "rule": "color-contrast",
+        "target": [
+          "#nl-badge-frame",
+          "a > span:nth-child(1)"
+        ],
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.38 (foreground color: #9e9eff, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "name": "stage4",
+        "rule": "color-contrast",
+        "target": [
+          "#nl-badge-frame",
+          "a > span:nth-child(1)"
+        ],
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.38 (foreground color: #9e9eff, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "name": "stage5",
+        "rule": "color-contrast",
+        "target": [
+          "#nl-badge-frame",
+          "a > span:nth-child(1)"
+        ],
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.38 (foreground color: #9e9eff, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "name": "stage6",
+        "rule": "color-contrast",
+        "target": [
+          "#nl-badge-frame",
+          "a > span:nth-child(1)"
+        ],
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.38 (foreground color: #9e9eff, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "name": "history",
+        "rule": "color-contrast",
+        "target": [
+          "#nl-badge-frame",
+          "a > span:nth-child(1)"
+        ],
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.38 (foreground color: #9e9eff, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "name": "dark",
+        "rule": "color-contrast",
+        "target": [
+          "#nl-badge-frame",
+          "a > span:nth-child(1)"
+        ],
+        "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.38 (foreground color: #9e9eff, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      }
+    ],
+    "errors": [],
+    "requests": []
+  }
+]

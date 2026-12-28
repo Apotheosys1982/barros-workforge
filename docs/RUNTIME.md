@@ -13,3 +13,7 @@ The [build lock](../owners.json) fixes owner revisions and source digests. The n
 The TypeScript reference in experimental/reference.ts validates macro syntax. The application bundles no Blood compiler or experimental WASM parser. The WASM files in the demo are optional inference dependencies.
 
 [Owner terms](../NOTICE.md) · [Qualification](../verification/ACCEPTANCE.md) · [Historical contracts](../architecture/DEPENDENCIES.json)
+
+## Executive studio
+
+[Executive Operations](EXECUTIVE.md) explains the pinned coordinator, simulated authority, review checklist and replay boundaries. [Workshop recovery](WORKSHOP-REVIEW.md) distinguishes the saved recipe from the standalone snapshot.

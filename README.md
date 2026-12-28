@@ -3,7 +3,7 @@
 <p align="center"><strong>Learn to direct intelligence.</strong><br>Practice the craft of working with AI in your browser.</p>
 <p align="center">
   <a href="https://barros-workforge.netlify.app/"><img src="docs/badges/demo.svg" alt="Open live demo"></a>
-  <a href="https://github.com/Apotheosys1982/barros-workforge/releases/tag/v0.1.0-preview.3"><img src="docs/badges/release.svg" alt="Preview 3 release"></a>
+  <a href="https://github.com/Apotheosys1982/barros-workforge/releases/tag/v0.1.0-preview.4"><img src="docs/badges/release.svg" alt="Preview 4 release"></a>
   <a href="docs/START.md"><img src="docs/badges/guide.svg" alt="Read quick start"></a>
   <a href="recovery/RECOVERY.md"><img src="docs/badges/verify.svg" alt="Verify recovery"></a>
 </p>
@@ -11,6 +11,14 @@
 [![WorkForge in Chrome, showing the learning library and the original WorkForge wire sculpture](docs/screens/home.webp)](https://barros-workforge.netlify.app/)
 
 **[Try the live Netlify demo](https://barros-workforge.netlify.app/)** · [Open Prompt Lab](https://barros-workforge.netlify.app/#practice) · [Mobile view](docs/screens/mobile.webp) · [What’s new](RELEASE-NOTES.md)
+
+## [Executive Operations Studio](https://barros-workforge.netlify.app/#executive)
+
+[![A brokerage team investigates a missing disclosure](docs/screens/ops-receipt.webp)](https://barros-workforge.netlify.app/#executive)
+
+Lead a fictional team from an executive brief to a reviewable decision. Work through 14 lessons, reconstruct the December 28 handoff, or investigate an incomplete report in three sectors. Preserve the failed attempt, route a repair and predict a changed result. No agent is contacted.
+
+[Walkthrough](docs/EXECUTIVE.md) · [Lesson](docs/screens/ops-lesson.webp) · [Mobile handoff](docs/screens/ops-history-mobile.webp) · [Dark theme](docs/screens/ops-night.webp) · [Independent review](docs/REVIEW-PROTOCOL.md)
 
 ## [Build a working dashboard](https://barros-workforge.netlify.app/#workshop)
 
@@ -24,7 +32,7 @@ Choose a project, write a brief and decide what evidence belongs in it. Set the 
 
 [![Dashboard Academy gallery](docs/screens/academy.webp)](https://barros-workforge.netlify.app/#academy)
 
-Go from **prompt → context → harness → graph** in one project. Inspect an order queue, trace a failed check through human review and export a work order with the original constraints. Practice with six cases across three guided paths. The twelve other dashboards are interactive examples.
+[Try an evaluator-supplied dispatch assignment](docs/WORKSHOP-REVIEW.md) or follow the built-in scenarios. Go from **prompt → context → harness → graph** in one project. Inspect an order queue, trace a failed check through human review and export a work order with the original constraints. Practice with six cases across three guided paths. The twelve other dashboards are interactive examples.
 
 [Operations](docs/screens/WF-D02.webp) · [Sales and CRM](docs/screens/WF-D04.webp) · [Transaction review](docs/screens/WF-D13.webp) · [Phone gallery](docs/screens/academy-phone.webp) · [Graph exercise on mobile](docs/screens/graph-phone.webp) · [Curriculum and assessment guide](docs/ACADEMY.md)
 
@@ -48,6 +56,8 @@ No account, API key or model download is needed. Use fictional material througho
 | [Macro Studio](https://barros-workforge.netlify.app/#macro) and [Operator Vault](https://barros-workforge.netlify.app/#vault) | Preview PascalCase shortcuts, preserve the original wording and recover saved versions from JSON. |
 | [Council Studio](https://barros-workforge.netlify.app/#council) and [Configuration](https://barros-workforge.netlify.app/#configuration) | Write separate assessments, challenge a proposal, retain dissent and export a draft YAML order. |
 | [Orchestration](https://barros-workforge.netlify.app/#orchestration) and [Verification](https://barros-workforge.netlify.app/#verification) | Simulate a handoff, alter evidence, identify a mismatch and capture a corrective procedure. |
+
+The evaluation site has an [open Netlify badge contrast finding](verification/ACCEPTANCE.md). Independent human outcomes and physical phone checks remain outstanding.
 
 ## On your phone
 

@@ -2,6 +2,8 @@
 
 # Your first WorkForge session
 
+To practice managing an AI team, open [Executive Operations Studio](https://barros-workforge.netlify.app/#executive). Start with **14 lessons** or try the [brokerage case](EXECUTIVE.md).
+
 [Open the live studio](https://barros-workforge.netlify.app/) and choose **Begin learning**. On a narrow screen, the three-line menu contains the library, Prompt Lab and studios. The compass opens Mentor. Search by a term such as “council” or an ID such as WF-M31.
 
 ## Make a working file

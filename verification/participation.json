@@ -1,0 +1,31 @@
+{
+  "browser": "159.0.8154.113",
+  "results": [
+    {
+      "mode": "original",
+      "color": "rgb(16, 41, 31)",
+      "ownerProfile": true,
+      "probeVisible": false,
+      "gpuRetained": true,
+      "mentor": "Instructional guide · WF-M16\n\nIn the reconciliation workshop, net adds signed differences. Gross adds their absolute values. Opposite discrepancies can cancel in net while both need review. Check the rule in Build, then inspect the trace. Fixture checks cover the original register and configuration. The complete flag stays false because human proficiency is unassessed. Recheck a restored project. I cannot inspect or approve your local file.\n\nSource note"
+    },
+    {
+      "mode": "substitute",
+      "color": "rgb(72, 115, 178)",
+      "ownerProfile": false,
+      "probeVisible": true,
+      "gpuRetained": true,
+      "mentor": "Instructional guide · WF-M16\n\nIn the reconciliation workshop, net adds signed differences. Gross adds their absolute values. Opposite discrepancies can cancel in net while both need review. Check the rule in Build, then inspect the trace. Fixture checks cover the original register and configuration. The complete flag stays false because human proficiency is unassessed. Recheck a restored project. I cannot inspect or approve your local file.\n\nSource note"
+    },
+    {
+      "mode": "disconnect",
+      "color": "rgb(0, 0, 0)",
+      "ownerProfile": false,
+      "probeVisible": false,
+      "gpuRetained": true,
+      "mentor": "Instructional guide · WF-M16\n\nIn the reconciliation workshop, net adds signed differences. Gross adds their absolute values. Opposite discrepancies can cancel in net while both need review. Check the rule in Build, then inspect the trace. Fixture checks cover the original register and configuration. The complete flag stays false because human proficiency is unassessed. Recheck a restored project. I cannot inspect or approve your local file.\n\nSource note"
+    }
+  ],
+  "attempted": [],
+  "tokenHash": "221d452ae822cec7b5f0f55e0d3901268e74daf7b9f0bdee5d83432cef88d788"
+}

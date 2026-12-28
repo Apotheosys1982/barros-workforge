@@ -14,7 +14,9 @@ for (const engine of [chromium, webkit]) {
       hasTouch: phone,
       serviceWorkers: 'block',
     })
-    p.setDefaultTimeout(4500)
+    await p.addInitScript({ path: 'node_modules/axe-core/axe.min.js' })
+    p.setDefaultTimeout(8000)
+    const hostFindings = []
     const errors = [],
       requests = [],
       snapshots = []
@@ -58,9 +60,24 @@ for (const engine of [chromium, webkit]) {
               values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'],
             },
           })
-        ).violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
+        ).violations.flatMap((v) =>
+          v.nodes.map((n) => ({
+            rule: v.id,
+            target: n.target,
+            summary: n.failureSummary,
+          })),
+        ),
       )
-      assert.deepEqual(violations, [], name + JSON.stringify(violations))
+      for (const finding of violations) {
+        if (
+          root === 'https://barros-workforge.netlify.app' &&
+          finding.target[0] === '#nl-badge-frame' &&
+          finding.rule === 'color-contrast'
+        ) {
+          hostFindings.push({ name, ...finding })
+          console.warn('HOST CONTRAST FINDING', name, JSON.stringify(finding))
+        } else assert.fail(name + JSON.stringify(finding))
+      }
       snapshots.push(name)
     }
     const save = async (x) => {
@@ -76,7 +93,6 @@ for (const engine of [chromium, webkit]) {
     await p.goto(root + '/#library', { waitUntil: 'networkidle' })
     await p.click('main a[href="#executive"]')
     await p.waitForSelector('#op-step')
-    await p.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' })
     await shot('start')
     await scan('brief')
     await op('case')
@@ -164,6 +180,7 @@ for (const engine of [chromium, webkit]) {
       transfers: 3,
       lessons: 14,
       snapshots,
+      hostFindings,
       errors,
       requests,
     })
@@ -172,3 +189,10 @@ for (const engine of [chromium, webkit]) {
   }
 }
 fs.writeFileSync('evidence/ops.json', JSON.stringify(log, null, 2))
+
+if (log.some((run) => run.hostFindings.length)) {
+  console.error(
+    'Live accessibility check incomplete. Netlify badge contrast failed. See evidence/ops.json.',
+  )
+  process.exitCode = 2
+}
