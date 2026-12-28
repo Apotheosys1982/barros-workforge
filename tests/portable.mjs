@@ -15,11 +15,12 @@ for (const engine of [chromium, webkit]) {
     const dir = 'evidence/files/' + engine.name() + '/'
     fs.mkdirSync(dir, { recursive: true })
     const bad = []
+    let exercisingFile = false
     p.on('pageerror', (e) => bad.push(e.message))
     p.on('request', (r) => {
       if (
         /^https?:/.test(r.url()) &&
-        (!r.url().startsWith(origin + '/') || p.url().startsWith('file:'))
+        (!r.url().startsWith(origin + '/') || exercisingFile)
       )
         bad.push(r.url())
     })
@@ -33,11 +34,13 @@ for (const engine of [chromium, webkit]) {
       'B04-03': /At least 30 min · B/,
       'B04-04': /−\$10.01/,
     })) {
+      exercisingFile = false
       await p.context().setOffline(false)
       await p.goto(origin + '/#' + id)
       const file = await download('[data-read=html]')
       const name = dir + file.suggestedFilename()
       await file.saveAs(name)
+      exercisingFile = true
       await p.context().setOffline(true)
       await p.goto(pathToFileURL(name).href)
       const click = (k) => p.click('[data-tool=' + k + ']')
