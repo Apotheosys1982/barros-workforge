@@ -1,11 +1,22 @@
-import { chromium } from 'playwright'
+import { chromium, webkit } from 'playwright'
 import assert from 'node:assert/strict'
 import { readFileSync, mkdirSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
+const phone = process.env.WF_PHONE === '1'
 const url = process.env.WF_PREVIEW || 'http://127.0.0.1:4840',
-  b = await chromium.launch({ channel: 'chrome' }),
-  p = await b.newPage()
+  b = phone
+    ? await webkit.launch()
+    : await chromium.launch({ channel: 'chrome' }),
+  p = await b.newPage(
+    phone
+      ? {
+          isMobile: true,
+          hasTouch: true,
+          viewport: { width: 390, height: 844 },
+        }
+      : {},
+  )
 mkdirSync('evidence/closure', { recursive: true })
 p.setDefaultTimeout(12000)
 try {
@@ -123,7 +134,14 @@ try {
     assert.equal(record.hintRequested, id === 'lex')
     assert.equal(record.humanAssessment, 'pending')
     console.log(record)
-    await p.screenshot({ path: 'evidence/closure/' + id + '-case.png' })
+    assert(
+      await p.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth + 1,
+      ),
+    )
+    await p.screenshot({
+      path: 'evidence/closure/' + (phone ? 'mobile-' : '') + id + '-case.png',
+    })
     if (id !== 'fieldnote') {
       await p.click('#newCase')
       assert.match(await check(answer, decision), /not observed/)

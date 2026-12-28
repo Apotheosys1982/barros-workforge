@@ -1,3 +1,7 @@
+## Candidate 2 review
+
+Keep the two evaluation drafts and stable site distinct. Read [acceptance and recovery](verification/acceptance-005/ACCEPTANCE.md). Recheck corrections with unfamiliar inputs, reject stale signals and distinguish a source observation, a scored field and a person's demonstrated proficiency. Preserve owner pins and reject changed edition anchors. Keep reviewer fixtures private.
+
 ## Playground candidate
 
 Follow [owner recovery, chat checks and the one-tab trial](docs/PLAYGROUND.md). Keep the application origins separate. Never run chat-cached.mjs on a personal profile. The isolated test expects a preexisting eligible GPU cache and never selects acquisition.

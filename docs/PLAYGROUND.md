@@ -1,8 +1,24 @@
-# What’s new in WorkForge Preview 5 candidate 1
+# What’s new in WorkForge Preview 5 candidate 2
 
-[Open Chat](https://mentor004--barros-workforge.netlify.app/#chat) · [Open Playground](https://mentor004--barros-workforge.netlify.app/#playground) · [Stable Preview 4.1](https://barros-workforge.netlify.app/)
+[Open Chat](https://mentor005--barros-workforge.netlify.app/#chat) · [Open Playground](https://mentor005--barros-workforge.netlify.app/#playground) · [Stable Preview 4.1](https://barros-workforge.netlify.app/)
 
 This is a separate evaluation build. Keep one tab open. Start with the guide and use fictional records only. The separate preview domain has its own storage, so a cached model on another origin will not appear here. There is no need to download another copy.
+
+## Try the corrections
+
+Ask the guide to reconcile 27 cartons ordered against 22 cartons received. Follow with “Actually 24 cartons arrived.” Check the revised hold and the evidence you would need before stating a cause. Give whole counts and keep corrections in the same conversation. The guide carries the preceding learner turn for explicit revisions. Restate both quantities after a detour.
+
+In ClaimsForge select an order, check it, correct the entry and review the simulated approval. Check the knowledge question at each step. The selected order has its own status, separate from the exercise score. Sharing samples the record again. A status observed earlier cannot establish a later change.
+
+In Fieldnote ask for a Miramar course prerequisite even if you have not completed it. Check the source date. Eligibility needs confirmation from the college.
+
+### Prepare an independent review
+
+Open **Independent case** in the practice panel and start a fresh case. For documents, save the new source and import it inside the workspace. The ordinary practice example is a different record. In Fieldnote use the assigned course. Leave the relevant source open, enter your finding, state a decision and explain what evidence could change it. Check the review. Correct any errors, then export the JSON before leaving.
+
+The review records the source reference, decision, rationale, checks, attempt number and whether you requested a hint. Keep the original source with it. Share only fictional information. A reviewer should reproduce the finding and assess your reasoning separately. The file is editable and cannot certify who performed an action.
+
+[Engineering checks and remaining limits](../verification/acceptance-005/ACCEPTANCE.md)
 
 ![Chat on desktop](screens/playground/chat-1440-welcome.png)
 
@@ -27,7 +43,7 @@ Each launch opens a dedicated evaluation origin and initializes a fresh exercise
 | [RealtyForge](screens/playground/desktop-realty-review.png) | Inspect a fictional transaction. Read the unsigned amendment and inspect the old deadline. | Reject ambiguity, preserve the original and draft a request without sending it. |
 | [Lex 4i](screens/playground/desktop-lex-review.png) | Inspect the timeline. Adding the practice image replaces sample evidence. Verify a false quotation and an exact one. | Cite the matched passage, save a revision, review and export the fictional PDF. |
 
-Check answer scores the displayed question. Try a different case changes the assumptions. Share result with Mentor transfers only the synthetic exercise outcome and a bounded visible-state label. Ask “Explain my result”. No raw records, filenames or answer text are shared. A visible label is an observation, not proof of an operation. Each app retains its own approval and export controls. Close the contextual mentor to clear the shared conversation.
+Check answer scores the displayed question. Try another knowledge question changes the assumptions without changing the application record. Share result with Mentor transfers only the synthetic exercise outcome and a bounded visible-state label. Ask “Explain my result”. No raw records, filenames or answer text are shared. A visible label is an observation, not proof of an operation. Each app retains its own approval and export controls. Close the contextual mentor to clear the shared conversation.
 
 ## Architecture and recovery
 
@@ -50,6 +66,8 @@ node playground/serve.mjs
 # Separate shell, same directory
 export WF_URL=http://127.0.0.1:4840
 node tests/playground.mjs
+node tests/reviews.mjs  # Chrome and command-line Tesseract
+node tests/cache-negative.mjs  # disposable Chrome storage
 node tests/chat-mobile.mjs
 node tests/inheritance.mjs
 node tests/browser.mjs

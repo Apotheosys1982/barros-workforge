@@ -1,4 +1,4 @@
-[**Preview 5 evaluation · Chat**](https://mentor004--barros-workforge.netlify.app/#chat) · [Playground](https://mentor004--barros-workforge.netlify.app/#playground) · [Guide, screenshots and limits](docs/PLAYGROUND.md)
+[**Preview 5 candidate 2 · Chat**](https://mentor005--barros-workforge.netlify.app/#chat) · [Playground](https://mentor005--barros-workforge.netlify.app/#playground) · [Guide, screenshots and limits](docs/PLAYGROUND.md)
 
 The release badges below refer to the current production preview.
 

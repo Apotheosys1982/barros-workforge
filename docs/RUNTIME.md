@@ -17,3 +17,11 @@ The TypeScript reference in experimental/reference.ts validates macro syntax. Th
 ## Executive studio
 
 [Executive Operations](EXECUTIVE.md) explains the pinned coordinator, simulated authority, review checklist and replay boundaries. [Workshop recovery](WORKSHOP-REVIEW.md) distinguishes the saved recipe from the standalone snapshot.
+
+## Playground observations and review artifacts
+
+Only the current frame at its registered origin can respond. WorkForge checks application ID, pinned commit, workspace revision, operation, exact keys and outstanding request ID. Editing, resetting or replacing a request invalidates the prior result. Each share resamples the owner. The ClaimsForge evaluation build exposes the selected record state on its detail element. Missing state returns unknown. Other applications make no order status claim.
+
+The independent review asks the frame to compare the exercise source with its visible review context. Only a Boolean returns for a source check. ClaimsForge and Lex display a 12-character digest prefix. RealtyForge exposes the full SHA-256 in the review dialog. Fieldnote uses the latest catalog reply. These are bounded instructional observations. Prefix comparisons, text in an open review and editable exports cannot authenticate actions. The Mentor receives no document or review rationale.
+
+The isolated build checks unmodified owner digests before applying narrowly anchored changes in playground/edition.mjs. The Fieldnote change preserves catalog checks, including school and transfer guards. Lex package 0.2.0-rc.2 at bf2611d differs from the release tag at ead5445. Keep the full commit in playground/registry.json authoritative. Carry the reviewed changes to the respective owners before upgrading. No owner repository was changed.

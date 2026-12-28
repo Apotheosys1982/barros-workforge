@@ -1,3 +1,7 @@
+## What’s new in WorkForge Preview 5 candidate 2
+
+The Mentor can revise a count when you correct a delivery. ClaimsForge shares the selected order’s observed state even when its history contains a mismatch. Fieldnote keeps prerequisite questions focused on the named course. Lex 4i now shows the package and source revision. All four workspaces support a source check and an exportable learner review. [Try the evaluation draft](docs/PLAYGROUND.md). Preview 4.1 stays on the stable site.
+
 ## What’s new in WorkForge Preview 5 candidate 1
 
 Try a full-screen conversation with a mobile composer, reviewed text reveal, archived threads and four isolated application exercises. See [what changed and how to try it](docs/PLAYGROUND.md). Production stays on Preview 4.1.
