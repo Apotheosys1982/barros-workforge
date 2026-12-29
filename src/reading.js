@@ -120,13 +120,68 @@ function fieldNotes(a) {
     '</p><button data-suggest>Draft a work order for this example</button></section>'
   )
 }
+const sequence = [
+  ['WF-M20', 'Give a specialist a recurring job'],
+  ['B12-01', 'Make six documents from one brief'],
+  ['WF-M40', 'Use accounts and independent advice'],
+  ['WF-M22', 'Hand work to a coding agent'],
+  ['B03-01', 'Build a browser tool'],
+  ['B06-02', 'Add icons and a share card'],
+  ['B06-01', 'Prepare the page for search'],
+  ['B11-01', 'Share a review build'],
+  ['WF-M27', 'Prevent a recurring mistake'],
+]
+function fieldGuide(g) {
+  if (!g) return ''
+  const example = (key, value, label) =>
+    '<pre id="' + key + '">' + e(value) + '</pre>' + copy(key, label)
+  return `<section class="field-guide" aria-label="Operator guide"><p>${e(g.summary)}</p>
+ ${
+   g.id === 'WF-M20'
+     ? `<p>Start with a real question. If the answer is a one-off email, simply <a href="#drafting">ask for a draft</a>. If the same request returns every week, keep the rules, source records and human approvals where another person can inspect them.</p>
+ <nav aria-label="Build your operating environment">${sequence.map(([id, label]) => '<a class="related" href="#' + id + '">' + label + '</a>').join('')}</nav>`
+     : ''
+ }
+ ${['B12-01', 'WF-M40'].includes(g.id) ? '<p><b>One case, two views.</b> Follow the same eight repair requests from <a href="#B12-01">source register and six documents</a> to <a href="#WF-M40">advisory review and a message held for approval</a>. One record remains unexplained. Ask the Assistant “What changed at the repair desk?”</p>' : ''}
+ <p>${e(g.conversation)}</p>
+ <h2>The full request</h2>${example('guide-prompt', g.prompt, 'Copy guide prompt')}
+ <h2>What you get</h2><div class="reply" id="guide-result">${e(g.result)}</div>
+ <div class="actions">${g.files.map((f, i) => control('guide-' + i, 'Download ' + e(f.name))).join('')}
+ ${g.archive ? '<a href="/' + e(g.archive) + '" download>Download the complete example · ZIP</a>' : ''}
+ ${g.site ? '<a href="/identity/before.html">Before</a><a href="/identity/">Working site</a>' : ''}</div>
+ ${g.id === 'B12-01' ? '<p><a class="related" href="/desk.pdf" download>Download the six-page review copy · PDF</a><a class="related" href="/desk.html">Read the printable collection</a></p>' : ''}
+ ${g.site ? '<figure class="card-sample"><img src="/identity/room-v1.png" loading="lazy" alt="Preview image supplied with the seat planner"><figcaption>Artwork in the package. Individual sites decide how to display it.</figcaption></figure>' : ''}
+ <p>${e(g.why)}</p>
+ ${g.steps.map((s, i) => '<h3>' + (i + 1) + '. ' + e(s.heading) + '</h3><p>' + e(s.text) + '</p>' + (s.code ? example('guide-step-' + i, s.code, 'Copy example ' + (i + 1)) : '')).join('')}
+ <h3>Ask for a revision</h3>${example('guide-revise', g.revision, 'Copy follow-up')}
+ <div class="reply">${e(g.revised)}</div>
+ <h3>Using the method elsewhere</h3><p>${e(g.transfer)}</p>
+ <h3>Keep exploring</h3>
+ ${sequence
+   .filter(
+     ([id], i) =>
+       i === (sequence.findIndex(([x]) => x === g.id) + 1) % sequence.length,
+   )
+   .map(
+     ([id, label]) =>
+       '<a class="related" href="#' + id + '">' + label + ' ↗</a>',
+   )
+   .join(
+     '',
+   )}<a class="related" href="#environment">All operator guides</a>${g.links.map((l) => '<a class="related" href="' + e(l.url) + '" rel="noreferrer">' + e(l.label) + ' ↗</a>').join('')}
+ <p>The Assistant can explain the guide here. For a copy, ask for the guide prompt or a guide file.</p>
+ </section>`
+}
 export function article(a) {
   const w = a.workedExample,
     g = a.tryWithGuidance,
     b = book(a.book)
   return `<article data-reader="${a.id}" class="chapter">
  <div class="kicker"><a href="#${b.id}">${e(b.title)}</a> / ${a.id}</div>
- <h1>${e(a.title)}</h1><p class="opening-text">${e(a.plainLanguageSummary)}</p>
+ <h1>${e(a.guide?.title || a.title)}</h1>
+ ${a.guide ? '<div class="actions guide-shortcuts"><button class="outline" data-to="guide-prompt">Full prompt</button><button class="outline" data-to="guide-result">Result and files</button><button class="outline" data-to="second-example">' + e(a.title) + '</button></div>' : ''}
+ ${fieldGuide(a.guide)}
+ ${a.guide ? '<h2 id="second-example">' + e(a.title) + ' · A second example</h2>' : ''}<p class="opening-text">${e(a.plainLanguageSummary)}</p>
  ${a.id === 'WF-M12' ? '<section id="machine-lesson"></section><label>Reopen a saved prompt packet<input type="file" id="open-packet" accept=".yaml,.yml"></label><p role="status" id="packet-status"></p>' : ''}
  ${a.id === 'WF-M01' ? '<p>A prompt is the message you give an AI. A draft is a suggestion you can edit before anyone sees it. In this example the assistant writes the words and you decide what happens next.</p>' : ''}
 
@@ -173,6 +228,13 @@ export function setupReader(a) {
   bindLab(root, a.id)
   if (root.querySelector('#lab-go')) root.querySelector('#lab-go').click()
   root.addEventListener('click', (ev) => {
+    if (ev.target.dataset.to) {
+      const n = document.getElementById(ev.target.dataset.to)
+      n.tabIndex = -1
+      n.focus({ preventScroll: true })
+      n.scrollIntoView({ block: 'start' })
+      return
+    }
     const { jump, pair } = ev.target.dataset
     if (jump !== undefined)
       document.getElementById('document-' + jump).scrollIntoView()
@@ -186,6 +248,10 @@ export function setupReader(a) {
     }
     const k = ev.target.dataset.read
     if (!k) return
+    if (k.startsWith('guide-')) {
+      const f = a.guide.files[Number(k.slice(6))]
+      return saveFile(f.name, f.content)
+    }
     if (a.id === 'B04-01' && ['original', 'html'].includes(k))
       return saveFile(
         k === 'html' ? 'dashboard-revised.html' : 'dashboard.html',

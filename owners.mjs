@@ -22,6 +22,7 @@ for (const [repo, { commit, files }] of Object.entries(pins)) {
     )
 }
 fs.mkdirSync('public', { recursive: true })
+fs.cpSync('curriculum/kits', 'public', { recursive: true })
 for (const id of ['worker', 'phone-worker']) {
   const result = await build({
     entryPoints: [owners + 'fieldnote/src/' + id + '.js'],

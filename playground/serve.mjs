@@ -104,6 +104,7 @@ function mount(app) {
     let key = new URL(req.url, host).pathname
     if (key === '/') key = '/' + (app?.page || 'index.html')
     let body
+    if (!app && key === '/identity/') key = '/identity/index.html'
     if (key === '/fresh/') key = '/fresh.html'
     if (app && key === '/fresh.html')
       body =

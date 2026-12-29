@@ -1,3 +1,4 @@
+import { guideFor, guideAnswer, guideExample } from './operator.js'
 import { everyday } from './everyday.js'
 import { foundation } from './foundation.js'
 import { reasoning } from './reasoning.js'
@@ -170,6 +171,12 @@ const procedures = {
         : undefined,
   },
 
+  guide: {
+    run: ({ task, deps }) =>
+      deps.prepare.allowed && task.guide === deps.prepare.id
+        ? guideAnswer(task.question, task.guide, task.prior)
+        : undefined,
+  },
   teach: {
     run: ({ deps, task }) => {
       const result = deps[task.op]
@@ -526,6 +533,7 @@ const dependencies = {
   drafting: ['prepare'],
   work: ['prepare'],
   counts: ['prepare'],
+  guide: ['prepare'],
   teach: ['evidence', 'prepare'],
 }
 function routeOperation(q, ctx) {
@@ -612,7 +620,14 @@ const domain = {
         /^B[0-9]/.test(lesson) ||
         /^workshop|^synthesis/.test(route)) &&
       instruction(question, findArticle(context), prior, route === 'chat')
-    const op = routeOperation(question, ctx)
+    const intent = routeOperation(question, ctx)
+    const guide =
+      !app &&
+      guidance &&
+      (intent === 'work' || (!ctx.imported && guideExample(question))) &&
+      !requestsEffect(question) &&
+      guideFor(question, context, prior)
+    const op = guide ? 'guide' : intent
     const direct =
       /^(?:show me how(?: to do (?:this|that))?(?: right now)?[.!?]*$|why\??$|give me the exact|demonstrate|return to|go back)/i.test(
         question,
@@ -689,7 +704,8 @@ const domain = {
       meaning,
       op,
       method,
-      taskSource,
+      guide,
+      taskSource: guide || taskSource,
       directAnswer,
       guidance,
       reader: !!guidance,
@@ -742,6 +758,7 @@ export const packHash = (a) =>
     a.id,
     a.book,
     a.chapterId,
+    a.guide,
     a.practice,
     a.workedExample,
     a.tryWithGuidance,

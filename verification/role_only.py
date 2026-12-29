@@ -28,6 +28,14 @@ def screen(name,data):
     label = normalized(name)
     if any(w in label for w in words):
         raise SystemExit("Publication held. Restricted filename.")
+    if name.lower().endswith('.zip'):
+        # Only locally generated, single-directory teaching kits belong here.
+        with zipfile.ZipFile(io.BytesIO(data)) as kit:
+            require(len(kit.namelist()) == len(set(kit.namelist())) <= 25)
+            require(sum(f.file_size for f in kit.infolist()) < 4000000)
+            for f in kit.infolist():
+                require(Path(f.filename).name == f.filename and not f.filename.lower().endswith('.zip'))
+                screen(name+'/'+f.filename,kit.read(f))
     image = name.lower().endswith((".png",".jpg",".jpeg",".webp"))
     if (identity,image) in seen:
         return

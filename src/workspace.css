@@ -542,3 +542,59 @@ header nav {
   border: 1px solid var(--line);
   border-radius: 8px;
 }
+.chapter .field-guide {
+  margin: 1.7rem 0 3rem;
+  padding: 1.75rem 0 2.25rem;
+  border-block: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.chapter .field-guide .kicker + p,
+.chapter .field-guide p {
+  white-space: pre-line;
+}
+.chapter .field-guide pre,
+.chapter .field-guide .reply {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.chapter .field-guide .actions {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+.chapter .field-guide .actions > * {
+  max-width: 100%;
+  white-space: normal;
+}
+.chapter .field-guide .card-sample {
+  display: block;
+  padding: 0;
+  border: 0;
+}
+.chapter .card-sample img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.4rem;
+}
+.chapter .card-sample figcaption {
+  margin-block: 0.6rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.chapter .guide-shortcuts {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.chapter .guide-shortcuts button {
+  white-space: normal;
+  text-align: left;
+  max-width: 100%;
+}
+.chapter :is(#guide-prompt, #guide-result, #second-example) {
+  scroll-margin-top: 1rem;
+}

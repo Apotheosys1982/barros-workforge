@@ -64,3 +64,7 @@ Learn presents a short concept and relatable example. Practice compares prompts 
 ## 009-B R3
 
 The canonical library owns chapter explanations and counterexamples. The reader and bounded Mentor retrieve the same material. The existing executive routes answers. The local index scores chapter terminology with document frequency and favors current context. Explicit navigation and supported calculations take precedence. These are bounded heuristics with no general semantic guarantee. The reader reuses the workshop graph and YAML parser. Synthesis projects a quarantined order through review.js and verifies it against the session copy at the consumer. See [the review protocol](docs/REVIEW-R3.md).
+
+### Operator guides
+
+The article store owns guide payloads alongside the existing chapter. Discovery, reader, artifact actions and context selection consume that same payload. The registered guide procedure follows selection, evidence retrieval and approval checks. Only trusted lesson material is downloadable from that procedure. Natural-language drafting and instructions for a separate agent retain distinct procedures. A received document, a generated explanation or a login cannot authorize external action. The source response remains visible when local interpretation is selected. See [operator materials and checks](docs/REVIEW-R4.md#build-a-working-environment).

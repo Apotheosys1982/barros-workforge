@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="planner.js"></script>
+</head>
+<body>
+  <main>
+    <header><img src="seat-32.png" width="32" height="32" alt=""> Fieldroom</header>
+    <h1>Tool</h1>
+    <p>Compare planned seats with confirmed bookings. Edit two counts to see a shortfall, a match or a surplus.</p>
+    <section aria-labelledby="counts">
+      <h2 id="counts">Room counts</h2>
+      <p id="limits">Use whole numbers from 0 to 10,000. These example counts reset when you reload.</p>
+      <div class="inputs">
+        <label>Planned seats<input id="planned" inputmode="numeric" aria-describedby="limits" value="36"></label>
+        <label>Confirmed bookings<input id="confirmed" inputmode="numeric" aria-describedby="limits" value="29"></label>
+      </div>
+      <output for="planned confirmed" aria-live="polite">Calculating…</output>
+      <noscript>Enable JavaScript to update the result.</noscript>
+      <button type="button">Restore example</button>
+    </section>
+    <h2>How the count works</h2>
+    <p>Subtract confirmed bookings from planned seats. A positive number means a shortfall in bookings. A negative number means bookings exceed the plan. Nothing is reserved here.</p>
+  </main>
+</body>
+</html>

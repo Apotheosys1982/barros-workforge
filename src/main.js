@@ -258,6 +258,9 @@ function tree(filter = '') {
   const rows = articles.filter((a) =>
     [
       a.title,
+      a.guide?.title,
+      a.guide?.summary,
+      a.guide?.facts.map((f) => f.terms).join(' '),
       methodFor(a)?.title,
       ...a.topics,
       a.id,
@@ -316,6 +319,14 @@ function tree(filter = '') {
       true,
     ) +
     group('Tools', tools, q || (!findArticle(page) && page !== 'home')) +
+    group(
+      'Operator guides',
+      rows
+        .filter((a) => a.guide)
+        .map((a) => link(a.id, a.guide.title))
+        .join(''),
+      !!q || !!findArticle(page)?.guide,
+    ) +
     group('Library', body, true) +
     (!body && !tools ? '<p>No matches</p>' : '')
 }
@@ -392,6 +403,7 @@ function render() {
       studios: 'macro',
     }[r] || r
   if (book(page)) page = articles.find((a) => a.book === page).id
+  if (page === 'environment') page = 'WF-M20'
   if (page === 'drafting') page = 'WF-M02'
   if (page === 'structured') page = 'WF-M12'
   app = activeApp(page)
@@ -406,16 +418,17 @@ function render() {
     articles[0]
   scope = active ? page : 'tool:' + page
   if (app) streams.delete(scope)
-  rail.innerHTML = `<div class="brand">${link('home', 'WorkForge')}<button id="shut" aria-label="Close menu">${icon('x')}</button></div><a class="newchat" href="#chat">Open chat</a><a href="#drafting">Drafting desk</a><a href="#structured">AI-to-AI prompts</a><input id="search" aria-label="Search the library and tools" placeholder="Search WorkForge"><div id="tree"></div>`
+  rail.innerHTML = `<div class="brand">${link('home', 'WorkForge')}<button id="shut" aria-label="Close menu">${icon('x')}</button></div><a class="newchat" href="#chat">Open chat</a><a href="#environment">Set up your AI workspace</a><a href="#drafting">Drafting desk</a><a href="#structured">AI-to-AI prompts</a><input id="search" aria-label="Search the library and tools" placeholder="Search WorkForge"><div id="tree"></div>`
   $('#bar').innerHTML =
     `<button id="menu" aria-label="Toggle navigation">${icon('menu')}</button><span>BARROS &nbsp; / &nbsp; WorkForge</span>${active ? '<button id="mark" aria-label="Bookmark chapter" aria-pressed="' + marks.has(page) + '">' + icon('bookmark') + '</button>' : ''}<button aria-label="Switch theme" id="theme">${icon(mode() ? 'sun' : 'moon')}</button><button id="prefs" aria-label="Conversation storage">${icon('settings-2')}</button>`
   $('#dock').innerHTML =
-    `<form id="ask"><div class="session"><span>${esc(app?.name || (page === 'chat' ? 'Free chat' : active?.title || spaces[page] || 'Dashboard'))} · ${context.id}</span><button type="button" id="ai" data-act="ai"></button><button type="button" id="fresh">New chat</button></div><small id="persistence">${eligible(scope) ? (persist ? 'Local history on' : 'This tab only') : 'Tool session'}</small><div class="compose"><textarea rows="1" maxlength="2000" id="question" aria-label="Ask WorkForge" placeholder="Ask WorkForge" autocapitalize="sentences" spellcheck="true"></textarea><button id="send" aria-label="Send">${icon('arrow-right')}</button><button type="button" id="cancel">Stop</button></div><label id="generation"><input type="checkbox" id="use-model"> Add a local model explanation</label></form>`
+    `<form id="ask"><div class="session"><span>${esc(app?.name || (page === 'chat' ? 'Free chat' : active?.guide?.title || active?.title || spaces[page] || 'Dashboard'))} · ${context.id}</span><button type="button" id="ai" data-act="ai"></button><button type="button" id="fresh">New chat</button></div><small id="persistence">${eligible(scope) ? (persist ? 'Local history on' : 'This tab only') : 'Tool session'}</small><div class="compose"><textarea rows="1" maxlength="2000" id="question" aria-label="Ask WorkForge" placeholder="Ask WorkForge" autocapitalize="sentences" spellcheck="true"></textarea><button id="send" aria-label="Send">${icon('arrow-right')}</button><button type="button" id="cancel">Stop</button></div><label id="generation"><input type="checkbox" id="use-model"> Add a local model explanation</label></form>`
   restoreKey(scope)
   tree()
   drawer(false)
   $('#search').oninput = (e) => tree(e.target.value)
-  $('#tree [aria-current]')?.scrollIntoView({ block: 'nearest' })
+  if (active?.guide) rail.scrollTop = 0
+  else $('#tree [aria-current]')?.scrollIntoView({ block: 'nearest' })
   main.innerHTML = active
     ? article(active)
     : app

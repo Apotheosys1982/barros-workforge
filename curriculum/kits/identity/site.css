@@ -1,0 +1,17 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #fbf7e9; color: #103c37; font: 1.08rem/1.55 system-ui, sans-serif }
+main { width: min(100%, 45rem); margin: auto; padding: clamp(1rem, 5vw, 3rem) }
+header { display: flex; align-items: center; gap: .7rem; font-weight: 700; letter-spacing: .04em }
+h1, h2 { line-height: 1.15; font-family: Georgia, serif; margin: 1.4rem 0 .6rem }
+h1 { font-size: clamp(2.2rem, 10vw, 4.4rem) }
+h2 { font-size: 1.6rem }
+p { margin: .45rem 0 1rem }
+section { margin-block: 2rem; padding: clamp(1rem, 4vw, 2rem); background: #103c37; color: #fbf7e9; border-radius: 1rem }
+section h2 { margin-top: 0 }
+.inputs { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)) }
+label, input { min-width: 0 }
+input, button { font: inherit; border-radius: .4rem; border: 0; color: #103c37; padding: .7rem }
+input { width: 100%; margin-top: .45rem; font-weight: 650 }
+output { display: block; font-size: 1.4rem; margin-block: 1rem }
+button { background: #f6ad59; font-weight: 650; cursor: pointer }
+:focus-visible { outline: .2rem solid white; outline-offset: .22rem }

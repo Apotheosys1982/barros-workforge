@@ -39,3 +39,23 @@ Verify SHA256SUMS from the matching review download with shasum -a 256 -c SHA256
 ## Capacity in a standalone file
 
 In the first prompt article, the library event has 27 planned chairs and 21 confirmed. The six-chair gap is a draft observation only. Download capacity.html, open it, change confirmed to 22 and choose Export JSON. Reopening the original page shows six again. Reopen JSON restores the saved counts and recalculates five. A malformed backup leaves the current pair in place. For a new file, ask for a capacity dashboard with both counts in the same unit. The built-in calculation runs without a model.
+
+## Build a working environment
+
+Open [Set up your AI workspace](https://review009f--barros-workforge.netlify.app/#environment) or use Operator guides in the library. Choose Full prompt, Result and files, or the chapter’s earlier example. All three are visible on the page. Ask for the guide file, use the full guide prompt in the composer, or use the ZIP for a multi-file example. No skill, scheduler or provider account is registered by these examples.
+
+| Goal | Read and try | A useful observation |
+|---|---|---|
+| Persistent support | [Specialist](https://review009f--barros-workforge.netlify.app/#WF-M20) · agents-kit.zip | The current decision chooses the brief version. Try the stale version separately. A local file check cannot prove a hosted skill ran. |
+| Draft and revise | [Documents](https://review009f--barros-workforge.netlify.app/#B12-01) · documents-kit.zip | Compare the two reports. The correction to four resolved leaves one unexplained request. Check every page against its editable source. |
+| Review across accounts | [Advisers](https://review009f--barros-workforge.netlify.app/#WF-M40) · connected-kit.zip | Open the same request records and inspect the advisory disagreement, held message, unavailable review and proposed follow-up. |
+| Pass work between people and agents | [Board](https://review009f--barros-workforge.netlify.app/#WF-M22) · board-kit.zip | A roster with the right row count can contain the wrong IDs. Read the issue history and run the comparison in a separate copy. |
+| Direct a coding agent | [Live drawing](https://review009f--barros-workforge.netlify.app/#B03-01) · rendering.html | Hold two places and request 20. Check both the drawing and text. The optional WebGL renderer can be unavailable. |
+| Publish a recognizable link | [Web identity](https://review009f--barros-workforge.netlify.app/#B06-02) · identity-kit.zip | Compare before.html, index.html and the actual image sizes. A link preview provider decides what renders. |
+| Describe a real page | [Search](https://review009f--barros-workforge.netlify.app/#B06-01) · same site | Inspect the structured description, then test an invalid number. The page code enforces the rule. This review host intentionally excludes indexing. |
+| Share a trial | [Netlify](https://review009f--barros-workforge.netlify.app/#B11-01) · index.html and revised.html | Compare rooms 3 and 5 and inspect the previous WorkForge draft receipt. Separate illustrative commands from the real receipt. |
+| Prevent repeat failures | [Intervention ledger](https://review009f--barros-workforge.netlify.app/#WF-M27) · ledger-kit.zip | Keep the failing zero and missing cases, apply the corrected rule and compare independently. |
+
+[Document review copy](https://review009f--barros-workforge.netlify.app/desk.pdf) · [Print HTML](https://review009f--barros-workforge.netlify.app/desk.html). For the document ZIP, inspect the files first. In a new Python environment install the pinned requirements with python3 -m pip install -r requirements.txt, run python3 render.py, and compare the outputs with SHA256SUMS. Use shasum -a 256 -c SHA256SUMS on macOS. Updated input must produce new evidence. The supplied PDF uses standard fonts and a reproducible creation timestamp. The hosted HTML links the complete archive. Local HTML links the individual sources.
+
+The canonical article owns its instructions, steps, files and answer references in curriculum/library.json. The registered guide procedure reads the selected chapter through the shared coordinator. Optional model interpretation receives the bounded answer and source. No upload, account operation or model download is needed. The static materials under curriculum/kits are copied during the normal build. Run npm test and then tests/operator-browser.mjs with Node against a staged review using WF_URL and WF_EVIDENCE. The browser test checks the rendered examples, downloaded bytes and interactive behavior. Account setup, independent learner use, physical devices and actual sharing surfaces require separate observations.

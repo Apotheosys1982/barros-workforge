@@ -2,6 +2,9 @@
 
 [Open WorkForge for review](https://review009f--barros-workforge.netlify.app/) · [Chat](https://review009f--barros-workforge.netlify.app/#chat) · [Browse the 12 books](https://review009f--barros-workforge.netlify.app/#B01-01) · [Stable Preview 4.1](https://barros-workforge.netlify.app/)
 
+- [Set up your AI workspace](https://review009f--barros-workforge.netlify.app/#environment). Start from an ordinary question, give a recurring job to a managed assistant and find out how to check whether it actually used a saved skill. Nine operator guides connect the examples inside the books.
+- Follow [eight repair requests](https://review009f--barros-workforge.netlify.app/#B12-01) through a source correction, [six editable documents and their PDF](https://review009f--barros-workforge.netlify.app/documents-kit.zip) and [an independent review example](https://review009f--barros-workforge.netlify.app/#WF-M40). Account operations, messages and advisory responses are illustrated with fictional records.
+- Take a [working Canvas and WebGL tool](https://review009f--barros-workforge.netlify.app/#B03-01) through development. Explore a [site with its own icons](https://review009f--barros-workforge.netlify.app/identity/), inspect search metadata and prepare a static draft. Inspect separate examples of a private GitHub handoff and an intervention ledger.
 - Ask a question in your own words. You can use keyboard dictation. The Assistant can explain the article, explore an idea, write a draft or make supported browser tools. All 60 chapters include a second worked situation with an instruction, result and correction. You can read both answers immediately.
 - In the [drafting desk](https://review009f--barros-workforge.netlify.app/#drafting), follow an email, proposal, procedure, technical guide or sourced report through a revision. Try “S2 corrected to 4” on the ticket report. One ticket becomes unexplained and stays open.
 - Open [the operational dashboard](https://review009f--barros-workforge.netlify.app/#B04-01), save the working HTML and change the billed count on row A from 100 to 12. The difference falls from $2,250 to $50. Seven additional prompts show how the same method applies elsewhere.
@@ -164,3 +167,5 @@ The foundational guided module has two exercises alongside the new applied paths
 
 **BARROS · AI Systems Implementation & Workforce Enablement**
 Methodology and product direction by the product owner. [Rights and notices](NOTICE.md) · [ShieldCN badge sources](docs/badges/sources.txt)
+
+[Mobile assistant setup](docs/screens/009-7/webkit-guide-WF-M20.png) · [Document production](docs/screens/009-7/chromium-guide-B12-01.png) · [Live drawing](docs/screens/009-7/webkit-capacity-canvas.png) · [Site example](docs/screens/009-7/chromium-shared-site.png)
