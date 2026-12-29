@@ -219,3 +219,6 @@
 .prose figure div, .prose li, .prose p {min-width:0;overflow-wrap:anywhere}
 
 .direction label[hidden]{display:none}
+
+/* Keep the intrinsic image width from expanding a mobile reader under the hosted style policy. */
+.prose img { display: block; max-width: 100%; height: auto; }

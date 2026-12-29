@@ -130,9 +130,9 @@ export function explainSteps(a) {
       )
   if (a.id === 'B04-01')
     html +=
-      '<h3>Same records, different answers</h3><p>Before the requested change, two flags are easy to overlook.</p><img width="640" style="max-width:100%;height:auto" src="' +
+      '<h3>Same records, different answers</h3><p>Before the requested change, two flags are easy to overlook.</p><img width="640" src="' +
       net1 +
-      '" alt="Original file. Two flags and a zero signed total."><p>After the revision, the same records expose $100 in differences.</p><img width="640" style="max-width:100%;height:auto" src="' +
+      '" alt="Original file. Two flags and a zero signed total."><p>After the revision, the same records expose $100 in differences.</p><img width="640" src="' +
       net2 +
       '" alt="Revised file. Two flags, zero signed total and $100 gross.">'
   return html + (a.workedExample.artifact !== 'text' ? files : '')

@@ -1,7 +1,8 @@
-## What’s new in WorkForge 0.1.0-instruction.9.4
+## What’s new in WorkForge 0.1.0-instruction.9.5
 
 [Open the evaluation](https://review009d--barros-workforge.netlify.app/) · [Try Chat](https://review009d--barros-workforge.netlify.app/#chat) · [Stable Preview 4.1](https://barros-workforge.netlify.app/)
 
+- The [dashboard comparison images](https://review009d--barros-workforge.netlify.app/#B04-01) now scale inside the phone reader under the hosted browser policy. This corrects the 9.4 evaluation.
 - Each of the 60 chapters now explains a concrete decision and gives you a way to challenge the result. See the [phone shortcut example](https://review009d--barros-workforge.netlify.app/#WF-M05) or ask Mentor about a changed input. Try “What percentage is resolved if I have 7 wins, 3 losses and 8 pending?”
 - Try five editable reference checks. [Parse YAML](https://review009d--barros-workforge.netlify.app/#WF-M12), [retry a simulated lookup](https://review009d--barros-workforge.netlify.app/#WF-M30), [break a dependency graph](https://review009d--barros-workforge.netlify.app/#WF-M23), [test a permission guard](https://review009d--barros-workforge.netlify.app/#WF-M29) or [reject a stale record](https://review009d--barros-workforge.netlify.app/#B11-02). These checks run locally with fictional inputs. Evidence fields appear when you choose to record your own AI run.
 - [Synthesis](https://review009d--barros-workforge.netlify.app/#synthesis) keeps unverified statements in a separate draft section. The YAML now carries evidence references, revision, held status and no execution authority. Save a new copy after recording your final finding. Older orders require a fresh file check.

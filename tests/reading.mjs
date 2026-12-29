@@ -95,6 +95,12 @@ for (const engine of [chromium, webkit]) {
         a.workedExample.expectedOutput,
       )
       assert.equal(await p.locator('[data-read^=part]').count(), 5)
+      if(a.id==='B04-01'){
+        const pictures=p.locator('.prose img')
+        assert.equal(await pictures.count(),2)
+        await pictures.evaluateAll(images=>images.forEach(img=>img.removeAttribute('style')))
+        assert(await pictures.evaluateAll(images=>images.every(img=>img.getBoundingClientRect().right<=innerWidth)))
+      }
       assert.ok(
         await p.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,
