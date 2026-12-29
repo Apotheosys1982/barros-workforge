@@ -202,7 +202,7 @@ export function graph(
       if (!edges[i].includes(n))
         issues.push(labels[i] + ' needs ' + labels[n] + ' as a direct input.')
   }
-  if (layers.length > labels.length - 1)
+  if (dependencies.length && layers.length > labels.length - 1)
     issues.push(
       'The two checks must be able to run in parallel. Remove the unnecessary dependency.',
     )

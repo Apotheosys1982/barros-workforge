@@ -1,6 +1,6 @@
 # What’s new in WorkForge Preview 5 candidate 2
 
-[Open Chat](https://review009d--barros-workforge.netlify.app/#chat) · [Open Playground](https://review009d--barros-workforge.netlify.app/#playground) · [Stable Preview 4.1](https://barros-workforge.netlify.app/)
+[Open Chat](https://review009e--barros-workforge.netlify.app/#chat) · [Open Playground](https://review009e--barros-workforge.netlify.app/#playground) · [Stable Preview 4.1](https://barros-workforge.netlify.app/)
 
 This is a separate evaluation build. Keep one tab open. Start with the guide and use fictional records only. The separate preview domain has its own storage, so a cached model on another origin will not appear here. There is no need to download another copy.
 

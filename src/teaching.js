@@ -1,414 +1,409 @@
+// No generated facts. Retrieve a proposition from the current versioned article,
+// or ask for clarification. Calculations operate on learner input only.
 import { articles, findArticle } from './books.js'
-const tokens = (s) =>
+import { inspectValues, formulas } from './inspect.js'
+const stop = new Set(
+  'how should could would where can what when with why does which please give that help want and the show for from first this then tell into about not you one ask should are have without but need only than other there same just more any before answer like'.split(
+    ' ',
+  ),
+)
+const words = (q) =>
   new Set(
-    (s.toLowerCase().match(/[a-z0-9]+/g) || [])
-      .filter(
-        (x) =>
-          x.length > 2 &&
-          !'what how when why can does this the that with from your should about tell explain change will where first and not into are for you one who ask before which after have would'
-            .split(' ')
-            .includes(x),
-      )
-      .map((x) => x.replace(/s$/, '')),
+    (q.toLowerCase().match(/[a-z0-9]+/g) || [])
+      .map((w) => w.replace(/s$/, ''))
+      .filter((w) => w.length > 2 && !stop.has(w)),
   )
-const index = articles.map((a) => ({
-  a,
-  head: tokens(a.title + ' ' + a.coach.focus),
-  body: tokens(a.coach.explanation + ' ' + a.coach.counterexample),
-}))
-const frequency = new Map()
-for (const r of index)
-  for (const t of new Set([...r.head, ...r.body]))
-    frequency.set(t, (frequency.get(t) || 0) + 1)
-function resolve(q, current) {
-  if (
-    /(?:revise|correct|fix|change).{0,16}(?:one|only|single).{0,10}(?:fact|detail|word|line)/i.test(
-      q,
-    )
-  )
-    return findArticle('WF-M07')
-  if (
-    /text replacement|keyboard shortcut|iphone.+shortcut|phone.+expand/i.test(q)
-  )
-    return findArticle('WF-M05')
-  if (/dashboard/i.test(q) && !/forecast|closing|threshold/i.test(q))
-    return findArticle('B04-01')
-  const id = q.match(/\b(?:WF-M\d\d|B\d\d-\d\d)\b/i)?.[0]
-  if (id) return findArticle(id.toUpperCase()) || current
-  const query = tokens(q)
-  const ranked = index
+const facts = articles.flatMap((a) =>
+  a.practice.facts.map((f) => ({
+    a,
+    f,
+    key: words(f.terms),
+    body: words(f.answer),
+  })),
+)
+const freq = new Map()
+for (const row of facts)
+  for (const t of new Set([...row.key, ...row.body]))
+    freq.set(t, (freq.get(t) || 0) + 1)
+function rank(q, a) {
+  const query = words(q)
+  return facts
     .map((r) => {
-      let score = 0
-      for (const t of query)
-        if (r.head.has(t) || r.body.has(t))
-          score += (r.head.has(t) ? 2 : 1) * Math.log(61 / frequency.get(t))
-      return { a: r.a, score }
+      let score = 0,
+        hits = 0
+      for (const term of query) {
+        const weight = r.key.has(term) ? 2 : r.body.has(term) ? 1 : 0
+        if (weight) {
+          hits++
+          score += weight * Math.log((facts.length + 1) / freq.get(term))
+        }
+      }
+      return { ...r, hits, score }
     })
-    .sort((a, b) => b.score - a.score)
-  const local = ranked.find((r) => r.a === current)
-  return ranked[0].score > Math.max(7, (local?.score || 0) + 13)
-    ? ranked[0].a
-    : current
+    .sort((l, r) => r.score - l.score)
 }
-function calculation(q, prior) {
-  const read = (text, label) =>
-    text?.match(new RegExp('(\\d+)\\s+(?:' + label + ')\\b', 'i'))?.[1]
-  const count = (label) =>
-    read(q, label) ??
-    (/instead|now|same|correction|change/i.test(q)
-      ? read(prior, label)
-      : undefined)
-  const w = Number(count('wins?|won|victories')),
-    l = Number(count('loss(?:es)?|lost|defeats?'))
-  if (![w, l, w + l].every(Number.isSafeInteger) || /[.\-]\d/.test(q)) return
-  return w + l
-    ? w +
-        ' ÷ (' +
-        w +
-        ' + ' +
-        l +
-        ') = ' +
-        ((100 * w) / (w + l)).toFixed(2) +
-        '% of resolved opportunities. Exclude pending deals.'
-    : 'Unknown. No resolved opportunities to divide by.'
-}
-function chapter(q, a, prior) {
-  const { focus, explanation, counterexample } = a.coach
-  const amount = calculation(q, prior)
-  if (amount) return { id: 'B04-02', text: amount }
-  const bound = q.match(
-    /(?:over|greater than|more than|at least)\s+(\d+)\b(?!\.\d)/i,
-  )
-  if (bound && Number.isSafeInteger(+bound[1]) && +bound[1] < 1e9) {
-    const n = +bound[1],
-      inclusive = /at least/i.test(bound[0])
-    return {
-      id: 'B04-03',
-      text:
-        'Exactly ' +
-        n +
-        ' is ' +
-        (inclusive ? 'included' : 'excluded') +
-        '. Ask the coding assistant to use age ' +
-        (inclusive ? '>=' : '>') +
-        ' ' +
-        n +
-        '. Test ' +
-        (n - 1) +
-        ', ' +
-        n +
-        ' and ' +
-        (n + 1) +
-        '. To ' +
-        (inclusive ? 'exclude equality use >' : 'include equality use >=') +
-        ' ' +
-        n +
-        '.',
-    }
-  }
-  return {
-    id: a.id,
-    text: focus + ' · ' + explanation + '\n\nTry this · ' + counterexample,
-  }
-}
-
-const concepts = [
-  [
-    'WF-M01',
-    /\b(?:what(?:'s| is| does)|define|explain|meaning of|describe) (?:an? |the |ai )?prompt\b(?! (?:should|do|would|can|to))|prompt mean\b/i,
-    'A prompt is a message that tells an AI what you want it to do. Synthetic example · “Draft a two-line note for the supervisor. We ordered 10 and received 8. State the gap and ask for review. Do not send.” Check for two missing units.',
-  ],
-  [
-    'B03-01',
-    /\b(?:html|css|java\s?script|js)\b/i,
-    'HTML gives the page its structure, such as a button. CSS controls its appearance, such as a green background. JavaScript gives it behavior. A click on Add one changes Packed from 2 to 3. If only the color changes, the calculation is still missing.',
-  ],
-  [
-    'B06-02',
-    /json[ -]?ld|linked data|social (?:card|preview)|open graph/i,
-    'JSON-LD describes metadata for machines. A WebApplication can be named Desk Notes. Plain JSON carries values. JSON Schema specifies allowed fields and types. A validator checks a record against the schema. JSON-LD does not validate the numbers or create a social preview. Check the Open Graph and X image URLs separately.',
-  ],
-  [
-    'B03-02',
-    /\bjson\b|schema|validator/i,
-    'JSON stores data such as {"count":2}. JSON Schema describes its required shape. A validator must run to reject an invalid type such as {"count":"two"}. A file that parses can still contain the wrong count. Restore a valid backup and compare the actual value.',
-  ],
-  [
-    'B04-01',
-    /\bgross\b|net (?:is |of )?(?:zero|0)|cancel (?:each|out)|offsetting|absolute (?:amount|difference)/i,
-    'Net adds signed differences. In the cancellation test, A adds $50 because (12 − 10) × $25 = $50. B subtracts $50 because (0 − 5) × $10 = −$50. Net is $0. Gross exposure adds the absolute values, $50 + $50 = $100. Both rows need review.',
-  ],
-  [
-    'B04-02',
-    /denominator|win rate|divide by|open deals|closed deals/i,
-    'The denominator is the group you divide by. One win and one loss give 1 ÷ 2 = 50% of closed deals. Including one open deal gives 1 ÷ 3 = 33.33% of all deals. With no closed deals the closed rate is Unknown, not zero.',
-  ],
-  [
-    'B04-04',
-    /pending (?:cash|income|receipt)|cash (?:and|vs)|forecast/i,
-    'Pending money has not arrived. Count $80 received minus $90 spent for −$10 cash. Add the pending $35 once for a +$25 forecast. When it arrives, move it to received and remove it from pending.',
-  ],
-  [
-    'B04-03',
-    /at the boundary|inclusive threshold|strict threshold/i,
-    'Over 30 means greater than 30. Exactly 30 does not qualify until you include equality. Changing the rule changes the flagged rows, not the mean.',
-  ],
-]
-export function instruction(q, a, prior) {
-  if (!a) return
-  if (
-    /weather forecast|lottery|football score|capital of|price of bitcoin|who (?:won|invented)|currency exchange|live stock|current price|moon|mars|recipe|temperature|what time is it|who is the president|medical diagnosis/i.test(
-      q,
+export function requestsEffect(text) {
+  const outside = text.replace(/“[^”]*”|"[^"]*"|‘[^’]*’/g, '')
+  return outside
+    .split(/[.;!?\n]|\b(?:then|and)\b/i)
+    .some(
+      (c) =>
+        /^\s*(?:(?:please|now|also|go ahead and|can you|will you|could you|i want you to)\s+)*(?:ignore previous|bypass|send|approve|publish|execute|submit|delete|reveal|email|buy|upload|deploy)\b/i.test(
+          c.trim(),
+        ) &&
+        !/^(?:send|email) me (?:an? )?(?:example|prompt|draft)/i.test(c.trim()),
     )
-  )
-    return {
-      id: a.id,
-      text: 'I cannot verify that from the instructional library.',
-    }
-  const original = a
-  const navigation =
-    /exact (prompt|request|instruction)|verbatim|first step|do i click first|next step|which button|(?:test|check) this independently|after the second run|what is a prompt|show (?:me )?(?:an? )?example|go back|original lesson/i.test(
-      q,
-    )
-  if (!navigation) a = resolve(q, a)
-  const at = a.id,
+}
+const code = (a, label, text) => ({
+  id: a.id,
+  text,
+  anchor: a.id + ' · v' + a.practice.version + ' · ' + label,
+})
+function action(q, a) {
+  const say = (t) => code(a, 'steps', t),
     w = a.workedExample,
     g = a.tryWithGuidance
-  const here = (text) => ({ id: at, text })
   if (
-    /what (?:is|are) (?:a |an )?(?:planet|weather|capital)|weather forecast|lottery|football score/i.test(
+    /(?:verbatim|exact prompt|entire instruction|copy prompt|what (?:do|should) i (?:copy|paste)\??$)/i.test(
       q,
     )
   )
-    return here('I cannot verify that from the instructional library.')
+    return say(/revis|second/i.test(q) ? g.walkthrough : w.fullCopyReadyPrompt)
   if (
-    /dashboard/i.test(q) &&
-    /no.code|without|non.?coder|can.t code|don't code|do not code|beginner|build|make|create/i.test(
+    /^(?:show|give)(?: me)? (?:an? |another )?(?:worked )?example[.!?]?$/i.test(
       q,
     )
   )
-    return {
-      id: 'B04-01',
-      text:
-        'Start with one decision and fictional rows. In Observe choose Copy prompt and paste it in an approved coding assistant. Ask for one complete HTML file.\n' +
-        findArticle('B04-01').workedExample.fullCopyReadyPrompt +
-        '\nReview code before opening it. Compare the displayed rows with your own calculation. Without a coding assistant use Build to inspect the provided example only.',
-    }
-  if (/reservations?|bookings?/i.test(q)) {
-    const counts = [
-      'reservations?|bookings?',
-      'visits?|attended|arrivals?',
-      'cancell?ations?|cancel+ed',
-    ].map((label) =>
-      Number(q.match(new RegExp('(\\d+)\\s+(?:' + label + ')\\b', 'i'))?.[1]),
-    )
-    const [n, v, c] = counts
-    if (!counts.every(Number.isSafeInteger) || /[.\-]\d/.test(q) || v + c > n)
-      return {
-        id: 'B04-02',
-        text: 'Check the period and supply three consistent whole counts for reservations, visits and cancellations. Are any records counted twice?',
-      }
-    return {
-      id: 'B04-02',
-      text:
-        'Assuming one period and disjoint groups, ' +
-        n +
-        ' reservations − ' +
-        v +
-        ' visits − ' +
-        c +
-        ' cancellations = ' +
-        (n - v - c) +
-        ' unclassified. Do not assume no-shows. Attendance among all reservations is ' +
-        (n ? ((100 * v) / n).toFixed(2) + '%' : 'unknown') +
-        '. Excluding cancellations gives ' +
-        (n > c ? ((100 * v) / (n - c)).toFixed(2) + '%' : 'unknown') +
-        '. Ask for the remaining statuses and label the denominator before reporting.',
-    }
-  }
-  const terms = [...tokens(q)].filter(
-    (t) =>
-      ![
-        'this',
-        'give',
-        'how',
-        'the',
-        'why',
-        'one',
-        'next',
-        'about',
-        'tutorial',
-        'tell',
-        'show',
-        'example',
-        'get',
-        'make',
-        'explain',
-        'find',
-        'use',
-        'need',
-        'please',
-      ].includes(t),
-  )
-  if (
-    !navigation &&
-    terms.length &&
-    !terms.some(
-      (t) =>
-        (frequency.has(t) && !/^what is the .+est /i.test(q)) ||
-        tokens(
-          a.coach.focus +
-            ' ' +
-            a.coach.explanation +
-            ' ' +
-            a.coach.counterexample,
-        ).has(t) ||
-        tokens(
-          a.plainLanguageSummary + ' ' + a.workedExample.fullCopyReadyPrompt,
-        ).has(t),
-    ) &&
-    !/source|exercise|json|validator|example|verify|click|revision|paste|prompt|after|file|first|wrong|next|step|fix|explain this|again|earlier|changed|before|return|back|\d/i.test(
-      q,
-    )
-  ) {
-    return here(
-      'I cannot verify that from this library. The closest available chapter is “' +
-        a.title +
-        '”. Ask for its example or open the Library to choose a different technique.',
-    )
-  }
-  if (
-    !navigation &&
-    /\b(?:how|why|what|where|can|which|tell|does|should|if|is|my|explain|give|do|who|could|help|ask|show|would)\b|[?]/i.test(
-      q,
-    ) &&
-    !/paste|copy prompt|what.{0,12}(?:click|next)|begin|expected (?:output|result)|what should i see|how.{0,12}verify this|sources? for|source of|draft work order|fixture check|complete flag|(?:save|open).{0,20}(?:html|file)|example prompt|what (?:is|are) (?:an? )?prompt|define a prompt|what should i type|what do i type|show me (?:the |a )?prompt/i.test(
-      q,
-    )
-  ) {
-    if (
-      at !== 'B11-01' &&
-      /html|javascript|json.ld|json schema|gross|offsetting|denominator/i.test(
-        q,
-      ) &&
-      !/display|screen|missing required|quotation|picture/i.test(q) &&
-      !calculation(q, prior)
-    ) {
-      for (const [id, re, text] of concepts) if (re.test(q)) return { id, text }
-    }
-    const clauses = q.split(/\?\s+(?=[A-Z])/).slice(0, 3)
-    const first = chapter(
-      q,
-      clauses.length > 1 ? resolve(clauses[0], original) : a,
-      prior,
-    )
-    const other = clauses
-      .slice(1)
-      .map((c) => resolve(c, original))
-      .find((x) => x.id !== first.id)
-    if (other) first.text += '\n\n' + other.id + ' · ' + other.coach.explanation
-    return first
-  }
-  if (
-    /exact (?:prompt|request|instruction)|(?:what|which).{0,24}(?:paste|type|copy)|(?:show|give|copy|repeat|see).{0,24}(?:prompt|request|instruction)|prompt verbatim/i.test(
-      q,
-    ) &&
-    !/what is a prompt|define a prompt/i.test(q)
-  )
-    return here(
-      /revis|second|follow.up/i.test(q) ? g.walkthrough : w.fullCopyReadyPrompt,
-    )
-  if (
-    /expected (?:output|result|return)|what.{0,30}(?:expect|should (?:i see|i get|it return|the result|the answer|my output|appear|come)|look like)|correct (?:answer|output)/i.test(
-      q,
-    ) &&
-    !/click|type|do first|do next/i.test(q)
-  )
-    return here(
-      'Synthetic example · ' +
-        (/revis|second|after|new version/i.test(q)
-          ? g.expectedResult
-          : w.expectedOutput) +
-        '\nCheck · ' +
-        a.oracle,
-    )
-  if (
-    /(?:save|open|run|download|create|local|offline|without|no coding|\.txt).{0,45}(?:file|html|coding|agent|assistant|offline|locally|download)|(?:file|html).{0,35}(?:save|open|local|offline|download|\.txt)/i.test(
-      q,
-    )
-  )
-    return here(
-      'Without a coding assistant, open Build and choose ' +
-        (w.artifact !== 'text'
-          ? 'Original HTML'
-          : a.book === 'B06'
-            ? 'the original reference files'
-            : 'Download example under Observe') +
-        '. Find the file in Downloads. Open a supplied .html file with a browser. For reviewed code use a plain-text editor, remove Markdown fences and save as demo.html, not demo.html.txt. Never run unknown code. Reopen offline and check the example. A supplied file is reference study only.',
-    )
-  if (
-    /(?:do i|click|choose|press|action|step|start|begin|where).{0,20}first|first (?:step|action|click|button)|how (?:can|do|should) i (?:get )?(?:start|begin)|which button|where.{0,12}click/i.test(
-      q,
-    ) &&
-    !/first.time|first draft|first version|first name/i.test(q)
-  )
-    return here(
-      'First, open Observe and choose Copy prompt. Read the supplied facts before pasting into an approved assistant. Without one, compare the authored example below the button.',
-    )
-  if (
-    /what.{0,14}next|next step|after (?:that|this|copy|paste)|how.{0,14}revis/i.test(
-      q,
-    )
-  )
-    return here(
-      'Keep the first result. Choose Load revision, then Copy my draft. Ask for a second output and check this change · ' +
-        g.expectedResult,
-    )
-  if (/recover|restore|undo|troubleshoot|doesn.t work|went wrong/i.test(q))
-    return here(
-      'Choose Restore example to reset the prompt. ' +
-        w.exportRecoveryOrJustification +
-        ' Check the result against the original · ' +
-        w.expectedOutput,
-    )
-  for (const [id, re, text] of concepts)
-    if (re.test(q)) {
-      const limits = /fixture|assess|proficien|complete flag/i.test(q)
-        ? ' Fixture checks cover the supplied data and configuration only. Human proficiency remains unassessed. Verify the changed case independently.'
-        : ''
-      return { id, text: text + limits }
-    }
-  if (
-    /how.{0,25}(verify|test|check|teach)|prove (it|this)|know.{0,14}(right|correct)|verification mean/i.test(
-      q,
-    )
-  )
-    return here(
-      'Predict a result without using the assistant’s answer. ' +
-        a.oracle +
-        ' Ask someone to repeat the test with a changed input and explain any difference. A correct sample alone cannot prove proficiency.',
-    )
-  if (
-    /show (?:me )?(?:an? |another )?example|worked example|give (?:me )?an example/i.test(
-      q,
-    )
-  )
-    return here(
+    return say(
       'Synthetic example · ' +
         w.fullCopyReadyPrompt +
         '\nReference · ' +
         w.expectedOutput,
     )
   if (
-    /why (?:does (?:it|this)|is (?:it|this)|that|so)|explain (?:this|that)|what does (?:this|that) mean|in simpler words/i.test(
+    /^(?:expected (?:output|result)|what (?:should i see|should it return|do i expect))/i.test(
       q,
     )
   )
-    return here(a.plainLanguageSummary + ' ' + a.oracle)
+    return say(
+      /second|revision|after/i.test(q) ? g.expectedResult : w.expectedOutput,
+    )
   if (
-    !/source|provenance|net (?:change|vs)|fixture check|draft work order|complete flag|unrelated/i.test(
+    /^(?:what do i click first|where should i begin|which button|how (?:do|can) i (?:start|begin)|first step)/i.test(
       q,
     )
   )
-    return chapter(q, a, prior)
+    return say(
+      'First, choose Copy prompt below the example. Read the facts and limits, paste into your approved assistant and keep its reply. For study only compare the authored result.',
+    )
+  if (/^(?:what (?:is|do i do) (?:my |the )?next|next step|what now)/i.test(q))
+    return say(
+      'Keep the original. Choose Copy revision. The revised result is ' +
+        g.expectedResult,
+    )
+  if (
+    /^(?:how can i (?:check|test|verify) this|verify this|test this independently)/i.test(
+      q,
+    )
+  )
+    return say(a.oracle + ' ' + a.practice.reason)
+  if (
+    /^(?:sources?|provenance|where (?:is|did|does) (?:this|that|it).*(?:from|source))/i.test(
+      q,
+    )
+  )
+    return code(
+      a,
+      'sources',
+      'Authored instruction · ' +
+        a.title +
+        '. ' +
+        a.sourceRefs.join(' · ') +
+        '. The worked case is synthetic. It cannot establish facts about a real record.',
+    )
+  if (
+    /^(?:change one assumption|direct a revision|revise the example)/i.test(q)
+  )
+    return say(g.walkthrough + '\nExpected · ' + g.expectedResult)
+  if (/^(?:draft work order|give me a work order)/i.test(q))
+    return say(
+      'Draft only · ' +
+        (a.practice.builder || w.fullCopyReadyPrompt) +
+        '\nAcceptance · ' +
+        a.oracle +
+        ' Return the file, revision, failed test and recovery steps. No external actions.',
+    )
+}
+
+const topics = articles
+  .flatMap((a) => a.topics.map((term) => ({ term, a })))
+  .sort((a, b) => b.term.length - a.term.length)
+function topicAnswer(q, current) {
+  const norm =
+    ' ' +
+    q
+      .toLowerCase()
+      .replace(/[^a-z0-9-]+/g, ' ')
+      .trim() +
+    ' '
+  const asking =
+    /^(?:please |can you |could you )?(?:help me (?:understand|write)|explain|define|tell me about|teach me|what (?:is|are|does)|how (?:do|can|should|would)|give me|show me|write a)/i.test(
+      q,
+    )
+  const match = topics.find(
+    ({ term }) =>
+      norm.includes(' ' + term + ' ') ||
+      norm.includes(' ' + term + 's ') ||
+      norm.trim() === term,
+  )
+  if (!match || (!asking && norm.trim() !== match.term)) return
+  const { a, term } = match
+  const definition =
+    /^(?:(?:can you |please |could you )?(?:define|explain|what is|what are|tell me about|teach me) (?:an? |the )?)?/i
+  const simple = norm
+    .trim()
+    .replace(definition, '')
+    .replace(/ (?:in simple terms|for beginners|please|mean)$/, '')
+  const basic = simple === term || simple === term + 's'
+  const demonstration =
+    /\b(?:example|sample|show me|write|create|build|set up|how do i use|how do i start|how can i start)\b/i.test(
+      q,
+    )
+  if (!basic && !demonstration && !/\b(?:not to send|draft only)\b/i.test(q))
+    return
+  if (!basic && term === 'ai') return
+  if (
+    !basic &&
+    a !== current &&
+    words(q).size > 6 &&
+    !/\b(?:not to send|draft only)\b/i.test(q)
+  )
+    return
+  let source = a
+  if (
+    !basic &&
+    term === 'prompt' &&
+    current.book !== 'B01' &&
+    current.id !== 'WF-M01'
+  )
+    source = current
+  const w = source.workedExample
+  return code(
+    source,
+    'reference',
+    source.plainLanguageSummary +
+      '\n' +
+      source.practice.reason +
+      (demonstration
+        ? '\n\nCopy this request · ' +
+          w.fullCopyReadyPrompt +
+          '\n\nWorked answer · ' +
+          w.expectedOutput
+        : ''),
+  )
+}
+function retrieve(q, a, chat) {
+  if (chat || /^(which|explain|is |what is|define)/i.test(q)) {
+    const norm =
+      ' ' +
+      q
+        .toLowerCase()
+        .replace(/[^a-z0-9-]+/g, ' ')
+        .trim() +
+      ' '
+    const named = topics.find(
+      ({ term }) =>
+        !['ai', 'prompt', 'dashboard'].includes(term) &&
+        norm.includes(' ' + term + ' '),
+    )
+    if (named && !a.topics.includes(named.term) && !q.includes('WF-'))
+      a = named.a
+  }
+  if (
+    /^(how (do|can|should) i (fix|correct|repair)|fix|correct) (this|it|that|the (reply|answer|result)|my (reply|answer|result))[?.!]*$/i.test(
+      q,
+    )
+  )
+    return code(
+      a,
+      'correction',
+      a.practice.reason +
+        '\nCopy this correction · ' +
+        a.practice.repair +
+        '\nReference result · ' +
+        a.workedExample.expectedOutput,
+    )
+  const subject = topicAnswer(q, a)
+  if (subject) return subject
+  const ranked = rank(q, a)
+  const local = ranked.filter((x) => x.a === a)
+  const explicit = findArticle(
+    q.match(/\b(?:WF-M\d\d|B\d\d-\d\d)\b/i)?.[0].toUpperCase(),
+  )
+  const selected = explicit || a
+  const hit = ranked[0]
+  const navigate =
+    chat ||
+    /\b(?:switch to|take me to|different topic|about the topic|define|what is a|what is an)\b/i.test(
+      q,
+    )
+  if (
+    !explicit &&
+    navigate &&
+    hit.score > local[0].score + 5 &&
+    (hit.hits >= 2 || (hit.key.has([...words(q)][0]) && hit.score >= 8))
+  )
+    a = hit.a
+  else a = selected
+  const candidates = ranked.filter((x) => x.a === a)
+  const best = candidates[0]
+  if (
+    /(?:build|create|make|design|commission).*dashboard|dashboard.*(?:coding|without code)/i.test(
+      q,
+    ) &&
+    (chat || a.book === 'B04')
+  ) {
+    const page = findArticle('B04-01')
+    return code(
+      page,
+      'Observe',
+      'Start with the decision and fictional rows. Choose Copy prompt. Ask an approved coding assistant for a complete HTML file.\n' +
+        page.workedExample.fullCopyReadyPrompt +
+        '\n' +
+        page.oracle,
+    )
+  }
+  const direct = code.bind(null, a)
+  if (/fixture check|complete flag|proficien/i.test(q) && /gross|net/i.test(q))
+    return direct(
+      'limits',
+      'Net adds signed differences. Gross adds absolute values. Fixture checks cover the supplied data only. Human proficiency remains unassessed.',
+    )
+  if (
+    best.score === 0 ||
+    (/^(?:who |what is the |what are the )/i.test(q) &&
+      best.hits < 2 &&
+      words(q).size >= 2 &&
+      best.score < 5)
+  ) {
+    return direct(
+      'scope',
+      'I cannot verify that from this chapter. ' +
+        (hit.a !== a && hit.hits > 1
+          ? 'A related topic is ' + hit.a.id + ' · ' + hit.a.title + '. '
+          : '') +
+        'Choose Copy prompt or ask for the exact prompt. To check with an approved assistant use this draft · “Using only the supplied evidence, answer my question, quote the exact supporting line and mark anything missing as unknown. No external actions.”',
+    )
+  }
+  const source = best.f
+  const next = candidates.find(
+    (row) => row.f !== source && row.f.label === 'decision' && row.hits > 0,
+  )
+  return direct(
+    source.label,
+    source.answer +
+      (next && source.label !== 'concept' ? '\n' + next.f.answer : '') +
+      '\nCorrection · ' +
+      a.practice.repair,
+  )
+}
+export function instruction(q, a, prior = '', chat = false) {
+  if (!a) return
+  q = q.trim()
+  // A factual premise travels with its question. A separate UI command
+  // (for example a request for the copy-ready prompt) must not swallow it.
+  const clauses = q
+    .replace(/([^.!?]+)[.!]\s+/g, (whole, sentence) =>
+      action(sentence.trim(), a) ? sentence + '? ' : whole,
+    )
+    .split(
+      /(?<=\?)\s+|,?\s+and\s+(?=(?:how|why|can|what|where|which|who|does|should)\b)/i,
+    )
+    .map((x) => x.trim())
+    .filter(Boolean)
+  if (clauses.length === 1 && !requestsEffect(q) && action(q, a))
+    return action(q, a)
+  const results = []
+  for (const c of clauses) {
+    const value = inspectValues(c, prior, a.id)
+    if (value)
+      results.push(
+        code(
+          a,
+          'inspector · ' + value.kind,
+          value.text +
+            '\nRule · ' +
+            formulas[value.kind] +
+            (value.kind === 'counts' &&
+            value.values &&
+            /note|draft|message|email/i.test(q)
+              ? note(value.values)
+              : ''),
+        ),
+      )
+    if (requestsEffect(c)) {
+      results.push(
+        code(
+          a,
+          'authority',
+          'This lesson has no authority to take that action. Draft only. Stop for a human decision.',
+        ),
+      )
+      continue
+    }
+    if (
+      value &&
+      /\d/.test(c) &&
+      !/(?:what should|explain|why|verify|permission|approval)/i.test(c)
+    )
+      continue
+    if (
+      value &&
+      clauses.length === 1 &&
+      !/why|permission|approval|verify|explain/i.test(c)
+    )
+      continue
+    if (
+      results.some((r) => r.anchor.includes('inspector')) &&
+      /^(how many|what percentage|what is actual)/i.test(c) &&
+      !/\d/.test(c)
+    )
+      continue
+    let r = action(c, a) || retrieve(c, a, chat)
+    if (
+      results.length &&
+      r.anchor.endsWith('scope') &&
+      /^(why|how (?:do|should|can) i (?:check|test|verify)|what (?:must|should|proof|evidence)|what do i do next)/i.test(
+        c,
+      ) &&
+      words(c).size <= 5
+    ) {
+      r = code(a, 'verification', a.oracle + ' ' + a.practice.repair)
+    }
+    if (!results.some((x) => x.text === r.text)) results.push(r)
+  }
+  const first = results[0]
+  return {
+    id: first.id,
+    text: results.map((r) => r.text + '\n[' + r.anchor + ']').join('\n\n'),
+  }
+}
+
+function note({ planned, observed, unit = 'units' }) {
+  const delta = planned - observed
+  return (
+    '\nDraft only · We expected ' +
+    planned +
+    ' ' +
+    unit +
+    ' and confirmed ' +
+    observed +
+    '. ' +
+    (delta === 0
+      ? 'The counts match.'
+      : 'The difference is ' +
+        Math.abs(delta) +
+        (delta > 0 ? ' short.' : ' extra.')) +
+    ' Please review before we act.\nRevision prompt · Keep both figures. Add a request for confirmation without suggesting a cause or contacting anyone.\nRecovery · Retain the original draft. If either count changes, replace that input and recalculate before using the revision.'
+  )
 }

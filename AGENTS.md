@@ -1,3 +1,7 @@
+# Current review rule
+
+The reader always gets the complete prompt, answer, explanation and revision. Keep all assessment forms, scoring and assignments outside the application. Use a single accessible rail and a single contextual composer. Existing older controls apply only to engineering evidence where they conflict. Verify rendered articles and downloaded tools independently. See docs/REVIEW-R4.md.
+
 ## Hosted correction review
 
 Follow [R2 testing](docs/REVIEW-R2.md). Preserve the immutable reset, distinct original and revised downloads, review holds and prior evidence. Never infer approval from the stage index or file checksum. Keep each new hosted test distinct from stable production.

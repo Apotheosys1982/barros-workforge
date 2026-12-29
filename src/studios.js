@@ -33,7 +33,7 @@ const descriptions = {
   synthesis:
     'Weigh conflicting advice, defend a decision and check its handoff.',
   executive:
-    'Lead four specialists through an assignment, a failed claim and an independent review exercise.',
+    'Lead four specialists through an assignment, a failed claim and an independent review.',
   compare: 'Compare two drafts against the same constraints.',
   macro: 'Create a reusable shortcut without losing the original wording.',
   vault: 'Save, recover and export versioned material on this device.',
@@ -239,13 +239,7 @@ export function studio() {
              `<a class="entry" href="#${k}"><span><b>${spaces[k]}</b><br>${descriptions[k]}</span>→</a>`,
          )
          .join('')
-     : `<div class="workspace"><div class="worknav">${Object.keys(spaces)
-         .map(
-           (k) =>
-             `<a class="${k === id ? 'selected' : ''}" href="#${k}">${spaces[k]}</a>`,
-         )
-         .join('')}</div>
- <div id="work"><div id="inputs">${views[id]()}</div><p id="message" role="status" tabindex="-1"></p><pre id="output" hidden></pre>
+     : `<div class="workspace"><div id="work"><div id="inputs">${views[id]()}</div><p id="message" role="status" tabindex="-1"></p><pre id="output" hidden></pre>
  <a class="textlink" href="#${studioId()}">Read related technique →</a></div></div>`
  }</section>`
 }
@@ -341,7 +335,7 @@ document.addEventListener('click', async (e) => {
         say('Generating ' + k.toUpperCase())
         const out = await interpret(
           f[k],
-          'Answer this fictional exercise. Draft only.',
+          'Respond to this fictional brief. Draft only.',
         )
         if (rev !== runId) return
         value +=
@@ -478,8 +472,8 @@ function council() {
  ${act('convene', 'Convene panel', true)}
  ${
    roster
-     ? `<h2>Individual assessments</h2>${roster.map(([name, duty, proof], i) => field('view' + i, name + ' · ' + duty + ' · ' + proof, '', 'area')).join('')}
- ${act('collect', 'Record initial assessments', true)}
+     ? `<h2>Individual opinions</h2>${roster.map(([name, duty, proof], i) => field('view' + i, name + ' · ' + duty + ' · ' + proof, '', 'area')).join('')}
+ ${act('collect', 'Record initial opinions', true)}
  ${
    fields.initial
      ? `<h2>Cross-examination</h2>
@@ -751,7 +745,7 @@ function verification() {
  ${
    review
      ? `<aside>${esc(review.status)}<p>${esc(review.findings.join(' · '))}</p></aside>
- ${field('finding', 'Reviewer assessment against the original directive', '', 'area')}
+ ${field('finding', 'Reviewer finding against the original directive', '', 'area')}
  ${field('correction', 'Correction or residual limitation')}
  ${field('policy', 'Preventive rule')}
  ${field('test', 'Regression case and expected result')}

@@ -67,9 +67,8 @@ export function grade(problem, values) {
         : values[i].toLowerCase() === v.toLowerCase(),
   )
 }
-export const transferUI = `<details id="casework"><summary>Independent case · create a review</summary><p>Use synthetic records only. Your report stays on this device. The source check shares a match flag with WorkForge, never the document.</p><button id="newCase">Start a fresh case</button>
-<form id="caseForm" hidden><p id="task"></p><button type="button" id="getSource">Save new source</button><label><span></span><input required name="finding" maxlength="100"></label><label><span></span><input required name="decision" maxlength="32"></label><label>What evidence supports this decision? What would change it?<textarea required minlength="20" maxlength="800" name="reason" rows="4"></textarea></label>
-<button type="button" id="caseHint">Get a hint</button><p id="hint"></p><button class="primary">Check review</button></form><p id="verdict" role="status"></p><button hidden id="report">Export review JSON</button></details>`
+export const transferUI = `<details id="casework"><summary>Source inspector</summary><p>Generate fictional material and compare its presence against the open record. Only a match flag comes back.</p><button id="newCase">Generate example</button>
+<div id="caseForm" hidden><p id="task"></p><button type="button" id="getSource">Save source</button><p id="hint"></p><button class="primary" id="inspect-source">Inspect open source</button></div><p id="verdict" role="status"></p><button hidden id="report">Export observation</button></details>`
 export function bindCase(app, frame, origin, revision, image) {
   const el = (id) => document.getElementById(id),
     form = el('caseForm'),
@@ -84,7 +83,7 @@ export function bindCase(app, frame, origin, revision, image) {
   function reset() {
     clear()
     epoch = crypto.randomUUID()
-    form.reset()
+
     form.hidden = true
     task = null
     el('hint').textContent = ''
@@ -115,27 +114,15 @@ export function bindCase(app, frame, origin, revision, image) {
       el('getSource').onclick = () => save(data, 'case-' + current + '.jpg')
     }
     el('getSource').hidden = !task.lines
-    el('task').textContent = task.instruction
-    form
-      .querySelectorAll('label span')
-      .forEach((x, i) => (x.textContent = task.fields[i]))
+    el('task').textContent = task.fields
+      .map((label, i) => label + ' · ' + task.expected[i])
+      .join(' / ')
+    el('hint').textContent = task.hint
     form.hidden = false
   }
-  el('caseHint').onclick = () => {
-    clear()
-    help = true
-    el('hint').textContent = task.hint
-  }
-  form.oninput = clear
-  form.onsubmit = (e) => {
-    e.preventDefault()
+  el('inspect-source').onclick = () => {
     clear()
     if (!task || form.hidden) return
-    if (form.elements.reason.value.trim().length < 20) {
-      el('verdict').textContent =
-        'Include a rationale of at least 20 characters.'
-      return
-    }
     request = crypto.randomUUID()
     frame.contentWindow.postMessage(
       { revision: revision(), request, source },
@@ -175,34 +162,18 @@ export function bindCase(app, frame, origin, revision, image) {
         'Source not observed. Open the assigned source in the requested review view and retry.'
       return
     }
-    const [finding, decision, reason] = ['finding', 'decision', 'reason'].map(
-      (k) => form.elements[k].value.trim(),
-    )
-    const checks = grade(task, [finding, decision])
-    attempt++
     record = {
-      schema: 'wf-review/1',
+      schema: 'wf-source/1',
       app: app.id,
       commit: app.commit,
       revision: m.revision,
       caseId: epoch,
       source,
-      task: task.instruction,
-      finding,
-      decision,
-      reason,
-      checks,
-      attempt,
-      hintRequested: help,
       sourceObserved: true,
-      humanAssessment: 'pending',
+      authority: 'none',
     }
     el('verdict').textContent =
-      (checks.every(Boolean)
-        ? 'Source observed and both fields match.'
-        : 'Recheck ' +
-          task.fields.filter((_, i) => !checks[i]).join(' and ') +
-          '.') + ' Rationale and proficiency require independent review.'
+      'Source observed. A match does not establish approval.'
     report.hidden = false
   }
   return { receive, reset }

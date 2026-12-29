@@ -72,7 +72,7 @@ await p.route('**/*', (route) => {
       url,
       ...['fieldnote', 'claims', 'realty', 'lex'].map((id, i) =>
         url.startsWith('https')
-          ? 'https://wf009d-' + id + '--barros-workforge.netlify.app'
+          ? 'https://wf009e-' + id + '--barros-workforge.netlify.app'
           : 'http://127.0.0.1:' + (4841 + i),
       ),
     ].includes(u.origin)

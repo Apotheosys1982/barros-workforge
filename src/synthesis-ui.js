@@ -84,7 +84,7 @@ function panel() {
   )
   const reply = (x) =>
     `<article><b>${x.id} · ${e(x.origin)}</b><p>${e(x.text || 'Unavailable')}</p>${x.provider ? `<p>${e(x.provider)} · ${e(x.model)} · ${e(x.assumptions)}</p>` : ''}</article>`
-  return `<div class="eyebrow">WF-SYN-01 · Advanced practice</div><h1 tabindex="-1">Strategic Synthesis</h1>
+  return `<div class="eyebrow">WF-SYN-01 · Decision tools</div><h1 tabindex="-1">Strategic Synthesis</h1>
  <p>How do you decide when advisers disagree? Trace each recommendation to evidence, then hand a defensible draft to a reviewer.</p>
  <div class="syn-tools"><label>Fictional case<select id="syn-case">${options(
    cases.map((r, i) => (i < 2 ? 'Benchmark · ' : '') + r[0]),
@@ -131,7 +131,7 @@ function panel() {
    .filter((j) => j <= i && i > 0)
    .map((j) => button('edit' + j, 'Revise ' + stages[j]))
    .join(' ')}${pre(s.events)}${pre(errorLog)}</details>
- <details><summary>Save or recover this exercise</summary><p>Committed steps only. Local files include raw replies and older revisions. Review before exporting. Files are unencrypted and cannot prove identity. Starting over clears this session only.</p>${button('save', 'Download checkpoint')}${file('restore', 'Restore checkpoint')}${button('restore', 'Validate and restore')}</details>
+ <details><summary>Save or recover this project</summary><p>Committed steps only. Local files include raw replies and older revisions. Review before exporting. Files are unencrypted and cannot prove identity. Starting over clears this session only.</p>${button('save', 'Download checkpoint')}${file('restore', 'Restore checkpoint')}${button('restore', 'Validate and restore')}</details>
  </div></div>`
 }
 export function synthesis(save, bridge) {
@@ -226,14 +226,14 @@ async function action(id) {
       return
     }
     if (id === 'order') return download('draft.yaml', s.order.yaml)
-    if (id === 'save') return download('exercise.json', await checkpoint(s))
+    if (id === 'save') return download('project.json', await checkpoint(s))
     let next
     if (id === 'restore' || id === 'start') {
       if (
         (s.events.length || Object.keys(drafts).length) &&
-        !confirm('Replace the current exercise? Unsaved work will be lost.')
+        !confirm('Replace the current project? Unsaved work will be lost.')
       ) {
-        render('Kept current exercise.')
+        render('Kept current project.')
         return
       }
       next =

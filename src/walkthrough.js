@@ -101,14 +101,7 @@ export function explainSteps(a) {
       lesson[1] +
       '</p><p>' +
       lesson[2] +
-      '</p><p><b>Test the limit.</b> ' +
-      lesson[3] +
-      '</p>'
-    : '<p><b>Before you ask</b> · Predict the effect of replacing “' +
-      esc(a.tryWithGuidance.original) +
-      '” with “' +
-      esc(a.tryWithGuidance.change) +
-      '”. Keep your prediction separate from the response.</p>'
+      '</p>' : ''
   if (a.id === 'B03-01')
     html +=
       '<h3>Read a smaller version first</h3>' +

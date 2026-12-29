@@ -56,7 +56,7 @@ test('the registered guide teaches every active chapter and respects refusals', 
       else if (q.includes('first')) {
         assert.match(r.text, /Copy prompt/)
         assert.ok(r.text.length < 230)
-      } else assert.match(r.text, /Load revision/)
+      } else assert.match(r.text, /Copy revision/)
     }
   }
   assert.match(

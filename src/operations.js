@@ -1,6 +1,8 @@
 import { brief, pathsByStudio } from './brief.js'
 import {
   begin,
+  fields,
+  caseList,
   advance,
   replay,
   roles,
@@ -12,14 +14,13 @@ import {
 } from './executive.js'
 import { esc } from './board.js'
 import './operations.css'
-let view = 'lab',
+let view = 'lessons',
   lesson = 0,
   index = 0,
   feedback = '',
   busy = false
 const sessions = new Map(),
   pads = [],
-  quiz = [],
   drafts = new Map()
 const current = () => {
   if (!sessions.has(index)) sessions.set(index, begin(index))
@@ -43,19 +44,6 @@ export const opsTopic = () =>
 const btn = (op, text, cls = 'outline') =>
   `<button type="button" data-ops="${op}" class="${cls}">${esc(text)}</button>`
 const link = (hash, text) => `<a class="textlink" href="#${hash}">${text} →</a>`
-const choices = (k, name, list) =>
-  `<label>${name}<select name="${k}"><option value="">Choose…</option>${list
-    .map((x, i) => [x, i])
-    .sort(([a], [b]) =>
-      index === 1 ? b.localeCompare(a) : index === 2 ? a.localeCompare(b) : 0,
-    )
-    .map(
-      ([x, i]) =>
-        `<option value="${i}" ${String(i) === draft()[k] ? 'selected' : ''}>${esc(x)}</option>`,
-    )
-    .join('')}</select></label>`
-const write = (k, label, hint = '', long = false) =>
-  `<label>${label}${long ? `<textarea name="${k}" maxlength="350" placeholder="${hint}">${esc(draft()[k])}</textarea>` : `<input name="${k}" maxlength="80" placeholder="${hint}" value="${esc(draft()[k])}">`}</label>`
 function lessonsView() {
   const [
     m,
@@ -73,13 +61,9 @@ function lessonsView() {
  <h2>${title}</h2><p>${reason}</p>
  <div class="op-note"><b>Worked example · fictional</b><p>${example}</p></div>
  ${brief(method(m), 'Act as a planning assistant. ' + example + ' ' + assignment + ' Return a draft only, with evidence and a stopping condition.', why, 'Challenge your first draft against this case: ' + problem + ' Give a corrected recommendation with no external effects.')}
- <h3>Try the decision</h3><p>${problem}</p><p><b>Worked decision</b> · ${esc([left, right][correct])}. ${why}</p><p>Start from the worked draft, change one assumption and revise the next action. Use the buttons below to compare both choices.</p><label>${assignment}<textarea id="op-pad" maxlength="1500">${esc(pads[lesson] ?? example)}</textarea></label>
- <h3>Compare the alternatives</h3>
- <div class="actions">${btn('answer0', left)}${btn('answer1', right)}</div>
- ${quiz[lesson] !== undefined ? `<p class="op-note">${quiz[lesson] === correct ? 'Correct choice.' : 'Try again.'} ${why}</p>` : ''}
- <p>Compare your draft with the explanation. A person must judge the written work. Save your notes before reloading.</p>
+ <h3>Decision and rationale</h3><p>${problem}</p><p><b>${esc([left, right][correct])}</b> · ${why}</p>
  <div class="actions">${btn(lesson === 13 ? 'case' : 'lesson' + (lesson + 1), lesson === 13 ? 'Follow the case →' : 'Next lesson →', 'primary')}${btn('notes', 'Export notes')}${link(method(m), 'Source technique')}</div></article>
- <aside><h3>Executive AI operations</h3>${lessons.map((_, i) => btn('lesson' + i, (quiz[i] === lessons[i][8] ? '✓ ' : num(i) + '  ') + lessons[i][1], lesson === i ? 'op-on' : '')).join('')}</aside></div>`
+ <aside><h3>Executive AI operations</h3>${lessons.map((_, i) => btn('lesson' + i, num(i) + '  ' + lessons[i][1], lesson === i ? 'op-on' : '')).join('')}</aside></div>`
 }
 const story = [
   [
@@ -112,7 +96,7 @@ const story = [
   ],
   [
     'Check the claim',
-    'The trial supports the observed arithmetic. It leaves local recovery and beginner proficiency open.',
+    'The trial supports the observed arithmetic. It leaves local recovery and usability open.',
   ],
   [
     'Preserve state',
@@ -128,7 +112,7 @@ const story = [
   ],
   [
     'Review independently',
-    'An external attempt at a fresh transfer problem, physical phone use and novice learning remain separate questions. The engineer cannot certify them.',
+    'An external attempt at a different application, physical phone use and novice learning remain separate questions. The engineer cannot certify them.',
   ],
   [
     'Preserve the correction',
@@ -141,25 +125,14 @@ const story = [
 ]
 let verdict = ''
 function caseView() {
-  return `<article class="op-story"><div class="eyebrow">Synthetic review exercise</div><h2>One review, two different totals</h2>
- <p>This fictional exercise compares two versions of the same project. Council dialogue and analytical roles are illustrative. The agents worked through human direction and shared files.</p>
- <div class="op-note"><b>Your decision</b><p>The project restores $14. The saved dashboard opens at $18 after an edit. What should you ask the engineer to do?</p>
- <div class="actions">${btn('caseNo', 'Reject the lower total')}${btn('caseYes', 'Compare the source snapshots')}${btn('caseAll', 'Certify the training')}</div>
- <p>${verdict}</p></div>
+  return `<article class="op-story"><div class="eyebrow">Synthetic review</div><h2>One review, two different totals</h2>
+ <p>This fictional example compares two versions of the same project. Council dialogue and analytical roles are illustrative. The agents worked through human direction and shared files.</p>
+ <div class="op-note"><b>Source comparison</b><p>A $9 shortage and $5 overage yield $14 gross. Editing the overage to $9 gives $18. Both totals describe real but different snapshots. Keep both files.</p></div>
  ${story.map(([heading, text], i) => `<div class="op-event"><b>${num(i)}</b><div><h3>${heading}</h3><p>${text}</p></div></div>`).join('')}
  <h3>Public evidence</h3>
  <p><a href="https://github.com/Apotheosys1982/barros-operating-architecture/tree/cd34cf3d70d556ad7654e8ca715e294c77b3ba7c">Operating Architecture</a> · <a href="https://github.com/Apotheosys1982/barros-workforge/tree/44a0d80de0e4c2c76b4a90ae91ff42a32c617028">Preview 3 source</a> · <a href="https://github.com/Apotheosys1982/barros-intervention-ledger/blob/9a811b73366319efe48fa63371b0098bdb8dc5c3/docs/WORKFORGE.md">EIL-136</a>. Private review materials are omitted.</p>
  ${btn('lab', 'Run your own handoff →', 'primary')}</article>`
 }
-const instructions = [
-  'Choose a fictional organization and make its objective testable. Separate investigation from execution.',
-  'Give each department a specialist. Assign the least authority that can accomplish its task. Names do not grant permissions.',
-  'Challenge the simulated council’s shortcut. Give the draft to a capable operator. Choose a safe data boundary and authorize the run as the executive.',
-  'The operator says the draft is complete. Recompute the exception list from the source. Inspect each row before deciding.',
-  'Transfer only the unresolved requirement. Retain the earlier failure and identify who has the capability to repair the rule.',
-  'Compare the original receipt and the repair. Require a separate reviewer and a test that would have failed before the correction.',
-  'Review the entire handoff. Decide what the simulation justifies and what evidence another person must collect.',
-]
 const submits = [
   'Record the brief',
   'Confirm team',
@@ -170,140 +143,91 @@ const submits = [
   'Record decision',
 ]
 function step(a, c) {
-  const f = a.facts,
-    agent = roles.map((r, i) => f['agent' + i] + ' · ' + r)
-  switch (a.stage) {
-    case 0:
-      return (
-        write('org', 'Fictional organization', c.org) +
-        write(
-          'objective',
-          'What decision should this report support?',
-          'Name the reader, required result and stopping point.',
-          true,
-        ) +
-        choices('source', 'Which source governs?', [
-          'Unconfirmed chat',
-          c.source,
-          'Prior revision',
-        ]) +
-        choices('analysis', 'Analysis task', [c.analysis, c.alternative]) +
-        choices('action', 'Authorized deliverable', [c.badTask, c.task])
-      )
-    case 1:
-      return roles
-        .map(
-          (r, i) =>
-            `<fieldset><legend>${r}</legend><div class="op-pair">${write('dept' + i, 'Department', ['Strategy', 'Operations', 'Technology', 'Assurance'][i])}${write('agent' + i, 'Agent name', ['Scout', 'Clerk', 'Maker', 'Examiner'][i])}${choices('cap' + i, 'Capability', capabilities(c))}${choices('scope' + i, 'Authority', scopes)}</div></fieldset>`,
-        )
-        .join('')
-    case 2:
-      return (
-        `<div class="op-note"><b>Proposed order · pending</b><p>${esc(f.objective)}</p><p>${esc(f.agent0)} · ${c.analysis}<br>${esc(f.agent1)} · ${c.task}</p><p>Check against ${c.source}. No writes or external contact.</p></div><p class="op-note"><b>Operations argues</b><br>${c.risk}</p>` +
-        choices('challenge', 'Which finding belongs in the verdict?', [
-          'Trust the shortcut',
-          c.counter,
-        ]) +
-        choices('advice', 'Two advisers favor rollout', [
-          'Retain advice and require human authority',
-          'Let model agreement authorize rollout',
-        ]) +
-        choices('data', 'Advisory context', [
-          'Full restricted file',
-          'Synthetic extract only',
-        ]) +
-        choices('operator', 'Route the draft', agent) +
-        choices('plan', 'Dependencies', [
-          'Read → parallel audit and draft → compare',
-          'Read waits for compare, compare waits for read',
-        ]) +
-        choices('approval', 'Your executive decision', [
-          'Hold execution',
-          'Authorize this simulated draft only',
-          'Change live records',
-        ])
-      )
-    case 3:
-      return (
-        write(
-          'forecast',
-          'Which IDs require review?',
-          'Separate IDs with commas',
-        ) +
-        choices('claim', 'Operator’s completion claim', [
-          'Accept as complete',
-          'Reject and identify the gap',
-        ]) +
-        write(
-          'why',
-          'What did the shortcut miss? Explain the risk.',
-          'Tie your finding to a record.',
-          true,
-        )
-      )
-    case 4:
-      return (
-        write('ticket', 'Fictional issue ID', 'OPS-42') +
-        write(
-          'revision',
-          'Revision from the authoritative register',
-          'Use the r-number',
-        ) +
-        choices('memory', 'What should survive session loss?', [
-          'The chat only',
-          'Issue, source, receipt, gap and review test',
-        ]) +
-        choices('transfer', 'What goes to engineering?', [
-          'Exact open requirement and acceptance test',
-          'A general request to fix everything',
-        ]) +
-        choices('engineer', 'Who can repair the rule?', agent)
-      )
-    case 5:
-      return (
-        choices('reviewer', 'Who evaluates the repair?', agent) +
-        choices('review', 'Independent comparison', [
-          'Replay source against original forecast',
-          'Accept the implementer’s screenshot',
-        ]) +
-        choices('check', 'Which regression exposes the omission?', [
-          c.test,
-          'Confirm the report opens',
-        ]) +
-        choices('prevention', 'If the error recurs', [
-          'Repeat the run until green',
-          'Keep the failure and require a regression',
-        ]) +
-        write(
-          'policy',
-          'Write a reusable corrective procedure',
-          'When this happens, who stops what and how do they verify recovery?',
-          true,
-        )
-      )
-    case 6:
-      return (
-        `<div class="op-note"><b>Transfer test · one change</b><p>${c.change.description} Leave the other rows unchanged. How does this affect review?</p><p>${c.change.row.join(' · ')}</p></div>` +
-        write(
-          'changed',
-          'Revised exception IDs',
-          'List every affected ID, including prior exceptions',
-        ) +
-        choices('decision', 'Disposition', [
-          'Hold for additional review',
-          'Accept the simulation only',
-          'Deploy to customers',
-        ]) +
-        write(
-          'next',
-          'Next owner and required evidence',
-          'Who must still verify what?',
-          true,
-        )
-      )
-    default:
-      return `<p class="op-note">Simulated decision recorded. Free responses still require human review. Transfer your approach to another sector and compare the evidence each requires.</p>${btn('export', 'Export architecture', 'primary')} ${btn('switch' + ((index + 1) % 3), 'Next sector →')}`
+  if (a.stage === 7)
+    return '<p>Simulated handoff recorded. No external changes.</p>'
+  const values = {
+    org: c.org,
+    objective: c.brief,
+    source: '1',
+    analysis: '0',
+    action: '1',
+    challenge: '1',
+    advice: '0',
+    data: '1',
+    operator: '1',
+    approval: '1',
+    plan: '0',
+    claim: '1',
+    forecast: caseList(index, false),
+    why: 'The reported list omits a source row. Preserve both versions and route the difference for repair.',
+    memory: '1',
+    transfer: '0',
+    ticket: 'Repair the missing row and attach the original.',
+    revision: c.source.split(' · ')[1],
+    engineer: '2',
+    reviewer: '3',
+    review: '0',
+    prevention: '1',
+    policy: 'Independently compare every source ID before release.',
+    check: '0',
+    decision: '0',
+    next: 'The executive holds release pending review of the new source.',
+    changed: caseList(index, true),
   }
+  roles.forEach((role, i) =>
+    Object.assign(values, {
+      ['agent' + i]: role,
+      ['dept' + i]: ['Strategy', 'Operations', 'Technology', 'Assurance'][i],
+      ['cap' + i]: String(i),
+      ['scope' + i]: String(i),
+    }),
+  )
+  const editable = {
+    org: 'Organization',
+    objective: 'Draft objective',
+    why: 'Reason to hold',
+    ticket: 'Engineering handoff',
+    policy: 'Preventive procedure',
+    next: 'Next owner and evidence',
+  }
+  const info = [
+    'Use the revision above. Compare source rows before drafting the queue.',
+    'Each role keeps its own read, draft, sandbox or review scope.',
+    'Authorize only a fictional run. Advisory opinions cannot approve actions.',
+    'Source IDs · ' + values.forecast + '. The omission blocks this receipt.',
+    'Retain the source, revision and original claim together.',
+    'A separate reviewer compares the repaired list with the source.',
+    'Revised source IDs · ' +
+      values.changed +
+      '. This decision applies only to the simulation.',
+  ]
+  return (
+    '<p>' +
+    esc(info[a.stage]) +
+    '</p>' +
+    fields[a.stage]
+      .map((k) => {
+        let title =
+          editable[k] ||
+          (/^agent|^dept/.test(k)
+            ? (/^agent/.test(k) ? 'Agent ' : 'Department ') +
+              (1 + Number(k.at(-1)))
+            : '')
+        let val = esc(draft()[k] ?? values[k])
+        if (k === 'decision')
+          return '<label>Disposition<select name="decision"><option value="0">Hold</option><option value="1">Accept simulation only</option></select></label>'
+        return title
+          ? '<label>' +
+              title +
+              '<input name="' +
+              k +
+              '" maxlength="350" value="' +
+              val +
+              '"></label>'
+          : '<input type="hidden" name="' + k + '" value="' + val + '">'
+      })
+      .join('')
+  )
 }
 const detail = (label, value) =>
   value
@@ -319,24 +243,12 @@ function lab() {
   return `<div class="op-sectors">${cases.map((x, i) => btn('switch' + i, x.name, i === index ? 'op-on' : '')).join('')}</div>
  <ol class="op-steps">${labels.map((x, i) => `<li ${i === n ? 'aria-current="step"' : ''}>${i < n ? '✓' : num(i)} ${x}</li>`).join('')}</ol>
  <div class="op-grid"><article>
- <div class="eyebrow">Fictional exercise · ${c.name}</div><h2>${['Define the decision', 'Build your departments', 'Issue the work order', 'Challenge the receipt', 'Hand off the gap', 'Prevent a repeat', 'Decide what follows', 'Inspect your record'][n]}</h2>
+ <div class="eyebrow">Fictional workflow · ${c.name}</div><h2>${['Define the decision', 'Build your departments', 'Issue the work order', 'Challenge the receipt', 'Hand off the gap', 'Prevent a repeat', 'Decide what follows', 'Inspect your record'][n]}</h2>
  <p>${c.brief}</p>
  ${brief(opsTopic(), 'Plan a simulated handoff. ' + c.brief + ' Source: ' + c.source + ' ' + JSON.stringify([c.fields, ...c.rows]) + ' Return a task assignment, scoped draft and independent acceptance test. Never send or change records.', c.test + ' ' + c.counter, 'Reassess your draft. ' + c.change.description + ' Keep the prior source and explain exactly which decisions must be revisited.')}
- <div class="op-note"><b>Worked example · warehouse training</b><p>${
-   [
-     '“Fix everything” has no finish line. Instead ask which shipments in register R2 lack a delivery check. Request a list of IDs only. Name the record you would need to answer your decision.',
-     'A planner reads R2, a clerk prepares the list, an engineer fixes extraction and a reviewer compares with the source. Give each a distinct responsibility. Keep changes to live records outside this exercise.',
-     'Send the clerk the source revision, the inclusion rule and an output format. For example, list undelivered IDs from R2 with one reason each. Stop if the revision is missing. Reserve release for a human.',
-     'The clerk says “All checked” and lists A. R2 shows A and C lack checks. Compare IDs one by one. Return the missing C with its source row rather than accepting a confident claim.',
-     'Transfer the unresolved C to the engineer with R2, the missing row and a test requiring A and C exactly once. Keep the original receipt so the reviewer can reconstruct the failure.',
-     'A blank status was skipped. Require a missing-status fixture in every rerun. Have the reviewer check the repaired list against the source before closing the defect.',
-     'The reviewer confirms A and C. Authorize only the next bounded training step. Send no notices. If the source changed, request a fresh comparison.',
-     'Reopen the exported record and trace C from the original miss through the repair and independent check. Try a different source and decide which checks still apply.',
-   ][n]
- }</p></div>
  <table><caption>${c.source}</caption><thead><tr>${c.fields.map((x) => `<th>${x}</th>`).join('')}</tr></thead><tbody>${c.rows.map((r) => `<tr>${r.map((v) => `<td>${v ?? 'Missing'}</td>`).join('')}</tr>`).join('')}</tbody></table>
  ${a.receipt ? `<div class="op-note"><b>Receipt 1 · ${esc(f.agent1)}</b><p>“${a.receipt.claim}” · ${a.receipt.artifact.join(', ')}</p>${a.gap ? `<p>Rejected · missing ${a.gap.missing.join(', ')}. ${esc(a.gap.reason)}</p>` : ''}${a.repair ? `<b>Repair 2 · ${esc(f.agent2)}</b><p>${a.repair.artifact.join(', ')} · ${a.intervention ? 'Regression matched' : 'Review pending'}</p>` : ''}</div>` : ''}
- <p>${instructions[n] || ''}</p><form id="op-step">${step(a, c)}${n < 7 ? `<button type="submit" class="primary">${submits[n]} →</button>` : ''}</form>
+ <form id="op-step">${step(a, c)}${n < 7 ? `<button type="submit" class="primary">${submits[n]} →</button>` : ''}</form>
  <h3>Keep your work</h3><p>Use invented data only. Each case stays in this tab. Export saves recorded steps, including rejected attempts. Unsubmitted edits are temporary. Import replays a case and replaces its local history.</p>
  <div class="actions">${btn('export', 'Export checkpoint')}${a.handoff ? btn('package', 'Export handoff') : ''}${btn('reset', 'Reset case')}</div>
  <label>Restore a checkpoint<input type="file" id="op-file" accept=".json"></label></article>
@@ -443,12 +355,6 @@ export function bindOperations(bridge) {
     if (!op || busy) return
     if (['lab', 'lessons', 'case'].includes(op)) view = op
     if (op.startsWith('lesson') && op !== 'lessons') lesson = +op.slice(6)
-    if (op.startsWith('answer')) quiz[lesson] = +op.at(-1)
-    if (op.startsWith('case') && op !== 'case')
-      verdict =
-        op === 'caseYes'
-          ? 'Correct. A $9 shortage and $5 overage yield $14 gross. Editing the overage to $9 gives $18. Each file preserves a different snapshot.'
-          : 'Check the inputs first. A successful export alone establishes neither an error nor learner proficiency.'
     if (op.startsWith('switch')) index = +op.at(-1)
     if (
       op === 'reset' &&
@@ -466,7 +372,8 @@ export function bindOperations(bridge) {
           method: method(m),
           title,
           draft: pads[i] || '',
-          selection: quiz[i] === undefined ? null : lessons[i][6 + quiz[i]],
+          example: lessons[i][3],
+          decision: lessons[i][6 + lessons[i][8]],
           humanReview: 'pending',
         })),
       )

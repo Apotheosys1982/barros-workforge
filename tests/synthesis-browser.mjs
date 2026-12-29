@@ -63,7 +63,7 @@ for (const engine of [chromium, webkit]) {
     }
     await check()
     if (!mobile) {
-      await p.click('header [data-act=theme]')
+      await p.click('#theme')
       await check()
       await p.evaluate(() => (document.documentElement.style.fontSize = '200%'))
       assert(

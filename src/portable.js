@@ -63,7 +63,7 @@ export function mount(root, kind, chapter, revised = true) {
   const signed = (r) => (+r[2] - r[1]) * cents(r[3])
   const assert = (
     ok,
-    message = 'Invalid backup. Check the exercise and file version.',
+    message = 'Invalid backup. Check the file type and file version.',
   ) => {
     if (!ok) throw Error(message)
   }
@@ -136,7 +136,7 @@ export function mount(root, kind, chapter, revised = true) {
     ...(queue ? { inclusive: $('[data-equality]').checked } : {}),
   })
   root.innerHTML =
-    '<p>Authored test fixture · ' +
+    '<p>Authored example · ' +
     (revised ? 'Revised' : 'Original') +
     ' reference. Compare with your coding agent’s file. Save a backup before reloading. No external actions.</p><div class="tool-result" role="status"></div><div class="tool-rows"></div><div class="tool-bar">' +
     (queue
@@ -147,9 +147,6 @@ export function mount(root, kind, chapter, revised = true) {
       : '') +
     (revised && chapter === 'B03-01'
       ? '<button data-tool="undo" disabled>Undo last count</button>'
-      : '') +
-    (revised && chapter === 'B03-02'
-      ? '<button data-tool="bad">Download wrong version</button>'
       : '') +
     (counter ? '<button data-tool="add">Add one</button>' : '') +
     '<button data-tool="change">' +
@@ -166,7 +163,7 @@ export function mount(root, kind, chapter, revised = true) {
             : revised
               ? 'Mark B pending'
               : 'Set expense to 125') +
-    '</button><button data-tool="reset">Reset test data</button><button data-tool="export">Save JSON backup</button><label>Restore JSON <input type="file" accept=".json"></label></div><p class="file-note" role="status"></p><div class="tool-history"></div>'
+    '</button><button data-tool="reset">Restore original data</button><button data-tool="export">Save JSON backup</button><label>Restore JSON <input type="file" accept=".json"></label></div><p class="file-note" role="status"></p><div class="tool-history"></div>'
   if (queue && !revised) $('[data-equality]').parentElement.hidden = true
   const note = $('.file-note')
   const btn = (k) => $('[data-tool="' + k + '"]')

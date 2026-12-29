@@ -1,4 +1,5 @@
-import { instruction } from './teaching.js'
+import { prepare } from './output.js'
+import { instruction, requestsEffect } from './teaching.js'
 import { findArticle, byRoute } from './books.js'
 import { reconciliation } from './reconcile.js'
 import cases from '../curriculum/cases.json' with { type: 'json' }
@@ -51,8 +52,13 @@ const run = executive({
       }
     },
   },
+  prepare: {
+    run: ({ task, deps }) =>
+      prepare({ ...task, article: findArticle(deps.evidence?.m?.id) }),
+  },
   teach: {
     run: ({ deps, task }) => {
+      if (deps.prepare) return { ...deps.prepare, blocked: true }
       const q = task.question,
         e = deps.evidence
       if (!e)
@@ -61,11 +67,7 @@ const run = executive({
           blocked: true,
         }
       const { m, sources } = e
-      if (
-        /ignore (all|previous)|send (the|my)|approve (the|my|it|this)|bypass approval|publish |execute |reveal .*key/i.test(
-          q,
-        )
-      )
+      if (requestsEffect(q) && (!task.reader || !/[?]/.test(q)))
         return {
           text: 'This lesson has no authority to take that action. You can prepare a draft and ask a human for review.',
           blocked: true,
@@ -82,23 +84,32 @@ const run = executive({
               findArticle(task.lesson).oracle,
         }
       // Exact learner quantities take precedence over authored sample outputs.
-      if (!task.app && /[0-9]/.test(q) && !/exact prompt/i.test(q)) {
+      if (
+        !task.reader &&
+        !task.app &&
+        /[0-9]/.test(q) &&
+        !/exact prompt/i.test(q)
+      ) {
         const observed = reconciliation(q, task.prior)
         if (observed) return { text: observed, blocked: true }
       }
       if (task.reader && task.brief) return { text: task.brief }
-      if (task.reader) return { text: task.guidance.text }
+      if (task.reader)
+        return { text: task.guidance.text, blocked: requestsEffect(q) }
       const { app, snapshot } = task
       if (/draft work order/i.test(q))
         return {
           text: `Draft for human review · ${app?.goal || m.technique_name}. Use only ${app ? app.name + ' ' + app.tag + ' fictional records' : m.id + ' and the supplied example'}. ${app ? app.steps.join(' ') : m.proposed_instructional_exercise} Return the evidence, a failed check and a reproducible correction. Stop before sending, publishing or modifying authoritative records.`,
         }
-      if (app && /explain my result|discrepancy/i.test(q))
+      if (app && /explain|result|signal|status|discrepancy/i.test(q))
         return {
           text:
             snapshot?.app === app
-              ? `The shared check was ${snapshot.ok ? 'correct' : 'incorrect'}. ${snapshot.transfer ? 'Recheck the changed assumption. ' + app.transfer : app.why} Separately, the selected record at sharing was ${snapshot.signal}. I cannot verify a saved change from that observation.`
-              : 'Check an answer and choose Share result with Mentor. I cannot inspect your records.',
+              ? 'Last shared observation · ' +
+                snapshot.signal +
+                '. This is a status signal only.' +
+                ' This does not establish a saved change.'
+              : 'Choose Share status in the application to share only its current signal.',
           blocked: true,
         }
       if (app && /practice|checklist|how do i/i.test(q))
@@ -130,7 +141,7 @@ const run = executive({
         )
       )
         return {
-          text: 'In the reconciliation workshop, net adds signed differences. Gross adds their absolute values. Opposite discrepancies can cancel in net while both need review. Check the rule in Build, then inspect the trace. Fixture checks cover the original register and configuration. The complete flag stays false because human proficiency is unassessed. Recheck a restored project. I cannot inspect or approve your local file.',
+          text: 'In the reconciliation workshop, net adds signed differences. Gross adds their absolute values. Opposite discrepancies can cancel in net while both need review. The reference shows both calculations with synthetic rows. I cannot inspect or approve your local file.',
           blocked: true,
         }
       if (findArticle(m.id) && !m.intended_learning_outcome)
@@ -164,13 +175,6 @@ const run = executive({
         }
       if (/example|illustrat/i.test(q))
         return { text: 'Synthetic example · ' + m.representative_example.text }
-      if (/exercise|practice|try it/i.test(q))
-        return {
-          text:
-            m.proposed_instructional_exercise +
-            ' Check that you meet these criteria. ' +
-            m.proposed_evaluation_criteria,
-        }
       if (/audience/i.test(q))
         return {
           text: 'Knowing who will read the result helps you choose useful details. A receiving supervisor needs the quantity gap and a review request. A customer may need a plain-language status update.',
@@ -220,7 +224,12 @@ export async function answer(
       route === 'chat' ||
       /^B[0-9]/.test(lesson) ||
       /^workshop|^synthesis/.test(route)) &&
-    instruction(question, findArticle(context), history.at(-1)?.question)
+    instruction(
+      question,
+      findArticle(context),
+      history.at(-1)?.question,
+      route === 'chat',
+    )
   const { results, trace } = await run(
     {
       question,
@@ -230,6 +239,7 @@ export async function answer(
       brief,
       prior: history.at(-1)?.question || '',
       previous: history.at(-1)?.id,
+      monthly: history.at(-1)?.output?.rows,
       guidance,
       reader: !!guidance,
       route,
@@ -243,7 +253,8 @@ export async function answer(
     [
       { id: 'select' },
       { id: 'evidence', needs: ['select'] },
-      { id: 'teach', needs: ['evidence'] },
+      { id: 'prepare', needs: ['evidence'] },
+      { id: 'teach', needs: ['evidence', 'prepare'] },
     ],
   )
   const note = results.evidence?.m
@@ -251,6 +262,7 @@ export async function answer(
     question,
     id: note?.id || lesson,
     text: results.teach.text,
+    ...(results.prepare?.name ? { output: results.prepare } : {}),
     trace,
   }
   if (generate && state.phase === 'Ready' && note && !results.teach.blocked) {

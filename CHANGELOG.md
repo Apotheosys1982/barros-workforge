@@ -1,3 +1,14 @@
+## What’s new in WorkForge 0.1.0-instruction.9.6
+
+[Open the review workspace](https://review009e--barros-workforge.netlify.app/) · [Monthly dashboard](https://review009e--barros-workforge.netlify.app/#B04-01) · [Stable Preview 4.1](https://barros-workforge.netlify.app/)
+
+- Read the request, worked answer, correction and revised result together. No answer forms or grades. Search the 12 books from the sidebar or open the menu on a phone.
+- Ask WorkForge stays below the article. Ask for an explanation, a calculation, a dependency review or a draft work order. The built-in guide uses published material and bounded calculations. Local generation remains optional.
+- Open the dashboard example to see how $120, $180 and $200 become $500. Download the complete HTML, or ask “Make a dashboard for May $240 and June $175” to receive a new sortable file. Add another month in the next message.
+- Tools contains the dashboard builder, four isolated applications and the studios. Executive Operations shows its decisions and their reasons. Playground can share a restricted status signal when you choose.
+
+Review only. Use fictional information. A generated file is a draft, and its receipt grants no authority. Independent content review, physical iPhone and VoiceOver checks and live local inference qualification remain open. See docs/REVIEW-R4.md in the source archive for recovery and limits.
+
 ## What’s new in WorkForge 0.1.0-instruction.9.5
 
 [Open the evaluation](https://review009d--barros-workforge.netlify.app/) · [Try Chat](https://review009d--barros-workforge.netlify.app/#chat) · [Stable Preview 4.1](https://barros-workforge.netlify.app/)

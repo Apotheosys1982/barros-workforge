@@ -21,7 +21,7 @@ for (const [id, value] of [
       }
     const run = async (msg) =>
       assess({ app, value, revision, request, data: msg })
-    assert.equal((await run(data)).results.review.ok, true)
+    assert.equal((await run(data)).results.review.signal, 'unknown')
     for (const patch of [
       { request: crypto.randomUUID() },
       { revision: 'expired' },

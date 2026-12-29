@@ -1,3 +1,9 @@
+## WorkForge 9.6 review architecture
+
+The current workspace supersedes earlier workbook and dialog designs. Surface tokens support one rail, article and composer. The library supplies chapter topics, definitions, worked pairs and corrections. The same article index feeds the Guide. Model-free retrieval selects source facts or computes typed values. CognitionForge resolves select → evidence → prepare → teach. Preparation can return a local monthly dashboard, dependency report or draft brief. Only the user saves files. No operation has external write authority. Optional Fieldnote workers use existing acquisition controls. Playground messages remain source, revision and origin bound. The synthesis evidence hold is independent from conversational guidance.
+
+See [the workspace guide](docs/REVIEW-R4.md). Earlier architectural notes follow.
+
 ## Instructional candidate 9.1
 
 The chapter adapter joins curriculum/library.json to the existing registry and cases by stable ID. The reader, search, Mentor procedures and offline examples use the same records. The portable renderer runs both inside the lesson and in the downloaded file. Only JSON data passes back through validated restore. No learner code is executed. See [reading guide](docs/READING.md).
