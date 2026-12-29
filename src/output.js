@@ -1,3 +1,5 @@
+import { capacity } from './capacity.js'
+import { inspectValues } from './inspect.js'
 import { evaluate } from './practicum.js'
 import { requestsEffect } from './teaching.js'
 export const baseSales = [
@@ -58,6 +60,17 @@ export function prepare(task) {
   if (requestsEffect(q) || task.app) return null
   const a = task.article
   if (!a) return null
+  if (
+    /capacity|shortfall|confirmed|planned/i.test(q) &&
+    /dashboard|file|capacity/i.test(q)
+  ) {
+    const checked = inspectValues(q)
+    if (checked?.kind === 'counts' && checked.values)
+      return capacity(checked.values)
+    return {
+      text: 'For a capacity page provide both whole counts in the same unit. For example, “Create a capacity dashboard with 36 seats planned and 29 confirmed.”',
+    }
+  }
   const addition =
     /^(please )?add\s+/i.test(q) &&
     (task.monthly || a.id === 'B04-01') &&

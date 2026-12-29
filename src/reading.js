@@ -1,3 +1,4 @@
+import { capacity, controls, mountCapacity } from './capacity.js'
 import { lab as practiceLab, bindLab } from './practicum.js'
 import { explainSteps, comparison, gitLab } from './walkthrough.js'
 import { baseSales, sales, salesPrompt, follow } from './output.js'
@@ -55,6 +56,7 @@ function dashboard() {
  ${control('sales', 'Download dashboard.html')}<details><summary>HTML source</summary><pre id="sales-code">${e(base.html)}</pre>${copy('sales-code', 'Copy source')}</details>
  <h3>Keeping the first three months</h3><pre id="follow">${follow}</pre>${copy('follow', 'Copy April revision')}<p>The total becomes $600 because the original $500 stays and April adds $100. Replacing March would lose $200.</p>${control('april', 'Download April version')}</section>`
 }
+const eventPage = capacity({ planned: 27, observed: 21, unit: 'chairs' })
 export function article(a) {
   const w = a.workedExample,
     g = a.tryWithGuidance,
@@ -80,6 +82,15 @@ export function article(a) {
  ${a.book === 'B06' ? comparison(a, assets, control) : ''}
  ${a.id === 'B10-01' ? gitLab : ''}
  ${a.practice.builder ? '<h3>Complete build instruction</h3><pre id="builder">' + e(a.practice.builder) + '</pre>' + copy('builder', 'Copy build instruction') : ''}
+ ${
+   a.id === 'WF-M01'
+     ? `<h2>From a note to a working dashboard</h2><p>A fictional library event needs 27 chairs. The venue confirmed 21. The gap is six. Nothing in that count tells us why or gives permission to contact anyone.</p>
+ <pre id="capacity-request">${eventPage.prompt}</pre>${copy('capacity-request', 'Copy dashboard prompt')}${controls}
+ ${control('capacity', 'Download capacity.html')}
+ <h3>One more chair confirmed</h3><pre id="capacity-change">${eventPage.change}</pre>${copy('capacity-change', 'Copy revised request')}
+ <p>27 − 22 = 5. Only the confirmed count changes. Open capacity.html in your browser, choose Export JSON and keep capacity.json. Reopen the HTML, choose Reopen JSON and select the saved file. The two counts return and the page recalculates their difference.</p>`
+     : ''
+ }
  ${practiceLab(a.id)}
  <h3>Terms used here</h3>${a.vocabulary.map((k) => '<p><b>' + e(k) + '</b> · ' + e(glossary[k]) + '</p>').join('')}
  <h3>Related reading</h3>${a.related.map((id) => (findArticle(id) ? '<a class="related" href="#' + id + '">' + e(findArticle(id).title) + ' ↗</a>' : '')).join('')}
@@ -90,11 +101,13 @@ export function setupReader(a) {
   const w = a.workedExample
   if (root.querySelector('.portable'))
     mount(root.querySelector('.portable'), w.artifact, a.id)
+  if (a.id === 'WF-M01') mountCapacity(root, 27, 21, 'chairs')
   bindLab(root, a.id)
   if (root.querySelector('#lab-go')) root.querySelector('#lab-go').click()
   root.addEventListener('click', (ev) => {
     const k = ev.target.dataset.read
     if (!k) return
+    if (k === 'capacity') return saveFile(eventPage.name, eventPage.body)
     if (k.startsWith('asset-')) {
       const link = document.createElement('a'),
         old = k.startsWith('asset-old-')

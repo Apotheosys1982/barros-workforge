@@ -19,3 +19,7 @@ Local AI opens the inherited model controls. Review the size and storage estimat
 ## Recovery
 
 Verify SHA256SUMS from the matching review download with shasum -a 256 -c SHA256SUMS. Unzip the source, then verify verification/SHA256SUMS the same way. Restore the sibling owner sources at the exact revisions in owners.json. Run npm ci, npm test and npm run build. Compare dist with BUILD-SHA256SUMS. With approved playground sources available, follow docs/PLAYGROUND.md and run node tests/workspace.mjs against the local server. Hosting requires separate isolated distributions and per-origin headers. Never overwrite the stable site with a review build.
+
+## Capacity in a standalone file
+
+In the first prompt article, the library event has 27 planned chairs and 21 confirmed. The six-chair gap is a draft observation only. Download capacity.html, open it, change confirmed to 22 and choose Export JSON. Reopening the original page shows six again. Reopen JSON restores the saved counts and recalculates five. A malformed backup leaves the current pair in place. For a new file, ask for a capacity dashboard with both counts in the same unit. The built-in calculation runs without a model.
