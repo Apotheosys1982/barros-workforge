@@ -31,7 +31,7 @@ try {
     ).put(gpu.base + 'mlc-chat-config.json', new Response('damaged'))
   }, profiles)
   const panel = async () => {
-    await p.click('#setup')
+    await p.click('#ai')
     await p.waitForSelector('#available h3')
   }
   await panel()

@@ -24,7 +24,7 @@ try {
   })
   page.setDefaultTimeout(12000)
   await page.goto(origin + '/#chat')
-  await page.click('#setup')
+  await page.click('#ai')
   const download = page.locator('[data-model=download][data-profile=cpu]')
   await download.waitFor()
   assert.deepEqual(attempts, [])
@@ -39,7 +39,7 @@ try {
   )
   grant = false
   await page.reload()
-  await page.click('#setup')
+  await page.click('#ai')
   await download.waitFor()
   assert.equal(attempts.length, 1)
   grant = true
@@ -53,7 +53,7 @@ try {
   console.log('Denied transport', await page.innerText('#model-status'))
   grant = false
   await page.keyboard.press('Escape')
-  await page.fill('#mentor textarea', 'Show an example')
+  await page.fill('#question', 'Show an example')
   await page.click('#send')
   await page
     .getByText(/Synthetic example/)

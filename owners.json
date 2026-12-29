@@ -3,7 +3,15 @@
     "commit": "5068c89ebdee0644fccf5943f37ee799e2a0405c",
     "files": {
       "src/executive.js": "0b25cfefc7a6a17f645c114b8537eeaf11c0fbe39643b10200fdf6b27477285f",
-      "src/response-policy.js": "9da6ea796901b6e64bc581b517188ed5a624b4ab1dc60b9722aee731adf024ae"
+      "src/response-policy.js": "9da6ea796901b6e64bc581b517188ed5a624b4ab1dc60b9722aee731adf024ae",
+      "src/registry.js": "a6a6c1bd46de15ee570c86a366a849b3b0e3a7643ad622b549d9311ca8339039",
+      "src/conversation.js": "f30f114146a7a48ab4d223023f43a171159715c2426321fd6c29fef2bb4e070f",
+      "src/boundaries.js": "f2ef08d31c6e88dac074b7ff40b7418c56f2c2936e3a83d86b0136aac64efefd",
+      "src/provider.js": "53f13f51cb9f3fcdc782768fefe37550120d54f1445418a5e20fff3d48433540",
+      "src/index.js": "713bfdf2555ba731995a6627fa46f968ba604fd155212ba22f180b02557fb611",
+      "src/models.js": "cda1890aacbe4902014b4cb5e934042560d743b6919492248303618511b7c829",
+      "src/dialogue-plan.js": "02af233677a60366d5f626f384613322d505f46dd3ca38120da99499e7186118",
+      "src/discourse.js": "40005165adc831cc5685c49e16183f781552b8d1c846feaeeb59bce237945a0f"
     }
   },
   "fieldnote": {

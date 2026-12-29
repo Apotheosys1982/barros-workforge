@@ -1,3 +1,9 @@
+# Review 009.7 · Context and drafting
+
+The single chapter store supplies lesson identities and worked examples. The same identity selects the applied example in src/method.js. src/mentor.js binds a chapter hash, recent in-scope turns, source and operation to the pinned CognitionForge registry. Its executor expands dependencies and calls the selected operation before validation and response assembly. A request to explain a term does not commission a work order. Domain procedures interpret supported quantities, build browser tools, draft documents, compare supplied responses and compile handoffs. No application effect is authorized.
+
+WorkForge keeps a separate local conversation bank per chapter. The current revision and exact tool output are rechecked on import. The optional Fieldnote worker gets a bounded dialogue projection and never selects a tool. Unsupported storage leaves the guide active. The local interpretation is unverified prose. The chat presenter uses the inherited Fieldnote reveal and waiting indicator. See [operating and recovery notes](docs/REVIEW-R4.md).
+
 ## WorkForge 9.6 review architecture
 
 The current workspace supersedes earlier workbook and dialog designs. Surface tokens support one rail, article and composer. The library supplies chapter topics, definitions, worked pairs and corrections. The same article index feeds the Guide. Model-free retrieval selects source facts or computes typed values. CognitionForge resolves select → evidence → prepare → teach. Preparation can return a local monthly dashboard, dependency report or draft brief. Only the user saves files. No operation has external write authority. Optional Fieldnote workers use existing acquisition controls. Playground messages remain source, revision and origin bound. The synthesis evidence hold is independent from conversational guidance.

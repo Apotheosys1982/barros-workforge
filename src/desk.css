@@ -453,3 +453,84 @@ main#content {
     padding: 0 3px;
   }
 }
+#persistence {
+  display: block;
+  margin: -4px 0 2px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+#conversation .thinking {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+}
+#conversation .thinking i {
+  animation: none;
+  opacity: 0.2;
+  margin: 0;
+  height: 6px;
+  width: 6px;
+}
+#conversation .thinking i:first-child {
+  margin-left: 5px;
+}
+#conversation .thinking[data-lit='0'] i:first-child,
+#conversation .thinking[data-lit='1'] i:nth-child(2),
+#conversation .thinking[data-lit='2'] i:last-child {
+  opacity: 1;
+}
+#conversation .bodytext {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#drafting-desk,
+.fieldnotes {
+  margin-block: 2.4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+#drafting-desk .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+#drafting-desk > section {
+  padding-top: 1.4rem;
+}
+#drafting-desk .reply,
+.fieldnotes .reply {
+  margin: 1rem 0;
+}
+#ask [aria-label='Show full answer']:disabled {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  #conversation .thinking i {
+    opacity: 1;
+  }
+}
+#machine-lesson {
+  scroll-margin-top: 1rem;
+}
+#machine-lesson pre,
+.bodytext,
+#conversation .me,
+.chapter .reply,
+#chat-note,
+#packet-status {
+  overflow-wrap: anywhere;
+}
+#machine-lesson a,
+.chapter a[href='#structured'] {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+#machine-lesson + label,
+#machine-lesson + label input,
+dialog label input[type='file'] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0.8rem 0;
+}

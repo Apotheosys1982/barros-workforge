@@ -1,6 +1,26 @@
+import { fieldConversation } from './fieldnote.local.js'
+import { methodFor } from './method.js'
+import {
+  active as bank,
+  eligible,
+  roll,
+  clearDisk,
+  forget,
+  archive,
+  persistBank,
+  stored,
+  decode,
+  install,
+} from './threads.js'
+import { examples } from './documents.js'
 import { article, setupReader, saveFile } from './reading.js'
 import { articles, books, findArticle, book } from './books.js'
-import { answer } from './mentor.js'
+import { answer, packHash } from './mentor.js'
+import {
+  packetCorrection,
+  packetQuestion,
+  packetLesson,
+} from './packet-lesson.js'
 import { sales } from './output.js'
 import { workshop, isWorkshop, afterCourse } from './workshop.js'
 import { spaces, studio, mounted, topics } from './studios.js'
@@ -138,7 +158,20 @@ async function intelligence() {
         .join('')
   } catch {
     if ($('#available'))
-      $('#available').textContent = 'Storage unavailable. Use the guide.'
+      $('#available').innerHTML =
+        '<p>Storage unavailable. This browser could not verify its private file store and model cache. No download is available. Use the built-in guide or retry in a supported browser profile.</p>' +
+        Object.entries(profiles)
+          .map(
+            ([id, m]) =>
+              '<h3>' +
+              esc(m.id) +
+              '</h3><p>' +
+              esc(mb(m.size)) +
+              ' · ' +
+              id.toUpperCase() +
+              ' · off</p>',
+          )
+          .join('')
   }
 }
 document.addEventListener('click', (e) => {
@@ -179,6 +212,8 @@ const store = (k, v) => {
 }
 const marks = new Set(readStore('marks', []))
 const streams = new Map()
+let pendingRun = null,
+  pendingQuestion = ''
 let persist = readStore('remember', false) === true,
   dispose = null,
   snapshot = null,
@@ -188,27 +223,32 @@ let persist = readStore('remember', false) === true,
   scope,
   app,
   page
-if (persist)
-  for (const a of articles) {
-    const r = readStore(a.id, [])
-    if (Array.isArray(r))
-      streams.set(
-        a.id,
-        r
-          .filter(
-            (x) =>
-              typeof x?.text === 'string' &&
-              typeof x?.question === 'string' &&
-              findArticle(x.id),
-          )
-          .map(({ question, id, text, generated }) => ({
-            question,
-            id,
-            text,
-            generated,
-          })),
-      )
+const warning = () => {
+  if ($('#persistence'))
+    $('#persistence').textContent =
+      'Previous storage unavailable or changed. Save this conversation before leaving.'
+}
+const saveBank = () => persistBank(scope, persist).catch(warning)
+const loading = new Set()
+async function restoreKey(key) {
+  if (!eligible(key) || loading.has(key)) return
+  loading.add(key)
+  if (!persist) return
+  try {
+    const data = stored(key)
+    if (!data) return
+    const before = bank(key).current
+    const recovered = await decode(key, data)
+    if (!persist || before !== bank(key).current || before.turns.length) return
+    install(key, recovered)
+    if (scope === key) {
+      messages()
+      if (thread().length) scrollBox.scrollTop = scrollBox.scrollHeight
+    }
+  } catch {
+    if (scope === key) warning()
   }
+}
 document.documentElement.dataset.mode =
   readStore('theme', 'light') === 'dark' ? 'dark' : 'light'
 const link = (id, title) =>
@@ -218,6 +258,7 @@ function tree(filter = '') {
   const rows = articles.filter((a) =>
     [
       a.title,
+      methodFor(a)?.title,
       ...a.topics,
       a.id,
       a.plainLanguageSummary,
@@ -289,7 +330,7 @@ function drawer(on) {
   if (on) $('#shut').focus()
 }
 function thread() {
-  return streams.get(scope) || []
+  return eligible(scope) ? bank(scope).current.turns : streams.get(scope) || []
 }
 function messages() {
   $('#conversation').innerHTML =
@@ -300,15 +341,21 @@ function messages() {
           i,
         ) => `<div class="me">${esc(t.question)}</div><section class="from"><small>WorkForge · ${t.output ? 'Local tool' : 'Source guide'} · ${link(t.id, t.id)}</small><div class="bodytext" id="reply-${i}">${esc(t.text)}</div>
  ${t.output?.rows ? sales(t.output.rows).table : ''}
- ${t.generated ? '<h3>Local model interpretation</h3><div class="bodytext">' + esc(t.generated) + '</div>' : ''}
+ ${t.generated ? '<h3>Optional local interpretation · unverified</h3><div class="bodytext">' + esc(t.generated) + '</div>' : ''}
+ ${t.modelNotice ? '<small>' + esc(t.modelNotice) + '</small>' : ''}
  <button data-copy="reply-${i}">Copy answer</button>
+ ${t.output?.doc ? `<button data-text="${i}">Text</button><button data-print="${i}">HTML</button><button data-document="${i}">Document JSON</button><details><summary>Complete brief and revisions</summary><pre id="brief-${i}">${esc(t.output.prompt)}</pre><button data-copy="brief-${i}">Copy brief</button></details>` : ''}
+ ${t.restored ? '<small>Restored text · locally reconstructed tools</small>' : ''}
  ${t.output ? `<button data-file="${i}">Download ${esc(t.output.name)}</button><button data-trace="${i}">Save receipt</button>` : ''}</section>`,
       )
       .join('') +
     (working
-      ? '<p role="status" class="busy">Preparing reply <i></i><i></i><i></i></p>'
+      ? '<div class="me">' +
+        esc(pendingQuestion) +
+        '</div><section class="from"><p role="status" class="busy"></p></section>'
       : '')
   $('#send').disabled = working
+  if (!working) $('#send').ariaLabel = 'Send'
   $('#cancel').hidden = !working
 }
 function model() {
@@ -318,6 +365,11 @@ function model() {
 }
 window.addEventListener('intelligence', model)
 function halt() {
+  pendingRun?.controller.abort()
+  pendingRun?.cease?.()
+  pendingRun = null
+  pendingQuestion = ''
+
   serial++
   working = false
   if (state.phase === 'Generating') stop()
@@ -340,6 +392,8 @@ function render() {
       studios: 'macro',
     }[r] || r
   if (book(page)) page = articles.find((a) => a.book === page).id
+  if (page === 'drafting') page = 'WF-M02'
+  if (page === 'structured') page = 'WF-M12'
   app = activeApp(page)
   const active = findArticle(page)
   context =
@@ -352,11 +406,12 @@ function render() {
     articles[0]
   scope = active ? page : 'tool:' + page
   if (app) streams.delete(scope)
-  rail.innerHTML = `<div class="brand">${link('home', 'WorkForge')}<button id="shut" aria-label="Close menu">${icon('x')}</button></div><a class="newchat" href="#chat">Open chat</a><input id="search" aria-label="Search the library and tools" placeholder="Search WorkForge"><div id="tree"></div>`
+  rail.innerHTML = `<div class="brand">${link('home', 'WorkForge')}<button id="shut" aria-label="Close menu">${icon('x')}</button></div><a class="newchat" href="#chat">Open chat</a><a href="#drafting">Drafting desk</a><a href="#structured">AI-to-AI prompts</a><input id="search" aria-label="Search the library and tools" placeholder="Search WorkForge"><div id="tree"></div>`
   $('#bar').innerHTML =
     `<button id="menu" aria-label="Toggle navigation">${icon('menu')}</button><span>BARROS &nbsp; / &nbsp; WorkForge</span>${active ? '<button id="mark" aria-label="Bookmark chapter" aria-pressed="' + marks.has(page) + '">' + icon('bookmark') + '</button>' : ''}<button aria-label="Switch theme" id="theme">${icon(mode() ? 'sun' : 'moon')}</button><button id="prefs" aria-label="Conversation storage">${icon('settings-2')}</button>`
   $('#dock').innerHTML =
-    `<form id="ask"><div class="session"><span>${esc(app?.name || (page === 'chat' ? 'Free chat' : active?.title || spaces[page] || 'Dashboard'))} · ${context.id}</span><button type="button" id="ai" data-act="ai"></button><button type="button" id="fresh">New chat</button></div><div class="compose"><textarea rows="1" maxlength="3800" id="question" aria-label="Ask WorkForge" placeholder="Ask WorkForge"></textarea><button id="send" aria-label="Send">${icon('arrow-right')}</button><button type="button" id="cancel">Stop</button></div><label id="generation"><input type="checkbox" id="use-model"> Add a local model explanation</label></form>`
+    `<form id="ask"><div class="session"><span>${esc(app?.name || (page === 'chat' ? 'Free chat' : active?.title || spaces[page] || 'Dashboard'))} · ${context.id}</span><button type="button" id="ai" data-act="ai"></button><button type="button" id="fresh">New chat</button></div><small id="persistence">${eligible(scope) ? (persist ? 'Local history on' : 'This tab only') : 'Tool session'}</small><div class="compose"><textarea rows="1" maxlength="2000" id="question" aria-label="Ask WorkForge" placeholder="Ask WorkForge" autocapitalize="sentences" spellcheck="true"></textarea><button id="send" aria-label="Send">${icon('arrow-right')}</button><button type="button" id="cancel">Stop</button></div><label id="generation"><input type="checkbox" id="use-model"> Add a local model explanation</label></form>`
+  restoreKey(scope)
   tree()
   drawer(false)
   $('#search').oninput = (e) => tree(e.target.value)
@@ -373,8 +428,16 @@ function render() {
             ? academy(page)
             : Object.hasOwn(spaces, page)
               ? studio()
-              : `<section class="chapter"><div class="kicker">WorkForge Assistant</div><h1>How can I help?</h1><p>Ask about the library or request a local file. The guide uses published examples and calculations. No model is running unless you enable one.</p><button data-suggest>Make a dashboard for May $210, June $350 and July $160</button><button data-suggest>Validate this dependency graph {"Start":[],"Finish":["Start"]}</button><button data-suggest>Draft a work order for a fictional inventory review</button></section>`
+              : `<section class="chapter"><div class="kicker">WorkForge Assistant</div><h1>How can I help?</h1><p>Ask about the library or request a local file. The guide uses published examples and calculations. Type or use your keyboard’s dictation button. Try a question, talk through an idea, or ask for a draft. Use fictional data. Your device controls dictation and its network settings.</p><button data-suggest>Brainstorm ways to reduce missed appointments</button><button data-suggest>Make a dashboard for May $210, June $350 and July $160</button><button data-suggest>Validate this dependency graph {"Start":[],"Finish":["Start"]}</button><button data-suggest>Draft a work order for a fictional inventory review</button><button data-suggest>Draft an email to volunteers. The Monday pickup moved to Wednesday. No reply needed.</button><button data-example="Compare these reviews&#10;A: Run the pilot on 26 local records.&#10;B: Wait for evidence. Only 23 records have consistent IDs.">Compare two recommendations</button><p>Open a chapter to discuss its example. <a href="#drafting">See the five types of draft</a>.</p></section>`
   if (active) setupReader(active)
+  if (active?.id === 'WF-M12') {
+    const container = $('#machine-lesson')
+    packHash(active).then((hash) => {
+      if (!container?.isConnected) return
+      container.innerHTML = packetLesson(esc, hash)
+      if (r === 'structured' && !thread().length) container.scrollIntoView()
+    })
+  }
   if (app)
     dispose = launch(app, (r) => {
       snapshot = r
@@ -393,6 +456,7 @@ function render() {
   document.title =
     (main.querySelector('h1')?.innerText || 'Assistant') + ' · WorkForge'
   scrollBox.scrollTop = 0
+  if (r === 'drafting') $('#drafting-desk')?.scrollIntoView()
   if (page === 'chat' && thread().length)
     scrollBox.scrollTop = scrollBox.scrollHeight
   if (page === 'chat') $('#question').focus()
@@ -426,12 +490,81 @@ document.addEventListener('click', async (ev) => {
   if (b.id === 'prefs')
     panel(
       'Conversation storage',
-      `<p>Conversations stay separate by chapter or tool in this tab. Tool conversations end on reload. Files are never saved automatically. Use fictional examples.</p><label><input id="remember" type="checkbox" ${persist ? 'checked' : ''}> Keep chapter text on this browser after reload. Storage is unencrypted. Turning this off removes saved copies.</label><button id="erase">Clear all conversations</button>`,
+      `<p>Chapter and free chat histories are separate. Tool sessions are temporary. Unencrypted browser storage is local to this device and address. Clearing site data removes saved history and may also remove models. Use fictional inputs. Choose New chat to keep this conversation and start another in the same place. Export before changing sites.</p>
+      <label><input id="remember" type="checkbox" ${persist ? 'checked' : ''}> Save conversations and artifacts locally. Turning off clears saved copies.</label>
+      ${
+        eligible(scope)
+          ? `<button id="archive">Export conversations</button><label>Open a prompt packet from this chapter<input id="load-packet" type="file" accept=".yaml,.yml"></label><label>Restore to this context<input type="file" id="load-chat" accept=".json"></label><p id="chat-note" role="status"></p>${bank(
+              scope,
+            )
+              .saved.map(
+                (x, i) =>
+                  '<button data-history="' +
+                  i +
+                  '">' +
+                  esc(x.turns[0]?.question.slice(0, 70)) +
+                  '</button>',
+              )
+              .join('')}`
+          : ''
+      }
+      <button id="erase">Clear all conversations</button>`,
     )
+  if (d.packetExample !== undefined || d.packetRevision !== undefined) {
+    $('#question').value =
+      d.packetExample !== undefined ? packetQuestion : packetCorrection
+    $('#question').dispatchEvent(new Event('input', { bubbles: true }))
+    $('#question').focus()
+  }
+  if (d.savePacket !== undefined)
+    saveFile(
+      'room-' + d.savePacket + '.yaml',
+      document.getElementById(d.savePacket).textContent,
+    )
+  if (d.history !== undefined) {
+    halt()
+    roll(scope, +d.history)
+    saveBank()
+    messages()
+    modal.close()
+    scrollBox.scrollTop = scrollBox.scrollHeight
+  }
+  if (b.id === 'archive') {
+    try {
+      saveFile('workforge-conversations.json', await archive(scope))
+    } catch {
+      $('#chat-note').textContent =
+        'Unable to export. Save the individual files.'
+    }
+  }
+  if (d.compose !== undefined) {
+    const item = examples[+d.compose]
+    $('#question').value = item[1]
+    $('#question').focus()
+  }
+  for (const k of ['text', 'print', 'document'])
+    if (d[k] !== undefined) {
+      const o = thread()[+d[k]].output
+      const name = o.name.slice(0, -3)
+      if (k === 'document')
+        saveFile(
+          name + '.json',
+          JSON.stringify({ schema: 'draft/1', ...o }, null, 2),
+        )
+      if (k === 'text') saveFile(name + '.txt', o.body)
+      if (k === 'print')
+        saveFile(
+          name + '.html',
+          '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Draft</title><main style="max-width:42rem;margin:6vw auto;padding:1rem;white-space:pre-wrap;font:18px/1.65 system-ui">' +
+            esc(o.body) +
+            '</main></html>',
+        )
+    }
   if (d.act === 'close') modal.close()
   if (b.id === 'erase') {
     for (const a of articles) store(a.id, null)
     streams.clear()
+    forget()
     halt()
     messages()
     modal.close()
@@ -439,16 +572,30 @@ document.addEventListener('click', async (ev) => {
   if (b.id === 'fresh') {
     halt()
     streams.delete(scope)
-    if (findArticle(scope)) store(scope, null)
+    if (eligible(scope)) {
+      roll(scope)
+      saveBank()
+    }
     messages()
     $('#question').focus()
   }
   if (b.id === 'cancel') {
+    if (pendingRun?.skip) {
+      pendingRun.skip()
+      return
+    }
+    if (!$('#question').value) $('#question').value = pendingQuestion
     halt()
     messages()
   }
+  if (d.example !== undefined) {
+    $('#question').value = b.dataset.example
+    $('#question').dispatchEvent(new Event('input', { bubbles: true }))
+    $('#question').focus()
+  }
   if (d.suggest !== undefined) {
     $('#question').value = b.textContent
+    $('#question').dispatchEvent(new Event('input', { bubbles: true }))
     $('#question').focus()
   }
   if (d.copy) {
@@ -474,6 +621,9 @@ document.addEventListener('click', async (ev) => {
         {
           source: t.id,
           trace: t.trace,
+          modelTrace: t.modelTrace,
+          runtime: t.model,
+          at: t.time,
           output: t.output.name,
           authority: 'none',
           effects: [],
@@ -490,7 +640,13 @@ document.addEventListener('change', (e) => {
   if (e.target.id === 'remember') {
     persist = e.target.checked
     store('remember', persist)
-    if (!persist) for (const a of articles) store(a.id, null)
+    if (!persist) {
+      clearDisk()
+      for (const a of articles) store(a.id, null)
+    } else saveBank()
+    $('#persistence').textContent = persist
+      ? 'Local history on'
+      : 'This tab only'
   }
 })
 document.addEventListener('keydown', (e) => {
@@ -524,9 +680,16 @@ document.addEventListener('submit', async (ev) => {
   const id = ++serial,
     old = thread(),
     a = context
+  const run = { controller: new AbortController() }
+  pendingRun = run
   working = true
+  pendingQuestion = q
+  field.value = ''
+  field.style.height = 'auto'
   messages()
-  scrollBox.scrollTop = scrollBox.scrollHeight
+  const motion = fieldConversation(scrollBox, field, $)
+  const box = $('#conversation .busy')
+  run.cease = motion.thinking(box)
   try {
     const reply = await answer(
       q,
@@ -538,23 +701,41 @@ document.addEventListener('submit', async (ev) => {
       app ? page : page === 'chat' ? 'chat' : a.id,
     )
     if (id !== serial) return
-    const history = [...old, reply].slice(-30)
-    streams.set(scope, history)
-    if (persist && findArticle(scope))
-      store(
-        scope,
-        history.map(({ question, id, text, generated }) => ({
-          question,
-          id,
-          text,
-          generated,
-        })),
+    reply.time = new Date().toISOString()
+    reply.model = reply.generated
+      ? profiles[state.profile]?.id || 'local'
+      : 'model-off'
+    if (
+      !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+      !document.hidden
+    ) {
+      const span = document.createElement('div')
+      span.className = 'bodytext'
+      run.cease()
+      box.replaceChildren(span)
+      box.removeAttribute('role')
+      $('#cancel').textContent = 'Show all'
+      await motion.reveal(
+        span,
+        {
+          text:
+            reply.text +
+            (reply.generated
+              ? '\n\nLocal model interpretation\n' + reply.generated
+              : ''),
+        },
+        run,
       )
-    field.value = ''
-    field.style.height = 'auto'
+      if (id !== serial) return
+    }
+    if (eligible(scope)) {
+      bank(scope).current.turns.push(reply)
+      saveBank()
+    } else streams.set(scope, [...old, reply].slice(-30))
   } catch {
     if (id === serial) {
       working = false
+      if (!field.value) field.value = q
       messages()
       $('#conversation').insertAdjacentHTML(
         'beforeend',
@@ -563,12 +744,20 @@ document.addEventListener('submit', async (ev) => {
       return
     }
   } finally {
+    run.cease?.()
+    if (id === serial) {
+      pendingRun = null
+      pendingQuestion = ''
+      $('#cancel').textContent = 'Stop'
+      icons()
+    }
     if (id === serial && working) {
       working = false
       messages()
       $('#conversation .me:last-of-type')?.scrollIntoView({ block: 'start' })
       $('#reply-' + (thread().length - 1))?.setAttribute('tabindex', '-1')
-      $('#reply-' + (thread().length - 1))?.focus({ preventScroll: true })
+      if (!field.value && document.activeElement !== field)
+        $('#reply-' + (thread().length - 1))?.focus({ preventScroll: true })
     }
   }
 })
@@ -581,3 +770,78 @@ function height() {
 window.visualViewport?.addEventListener('resize', height)
 height()
 render()
+
+document.addEventListener('change', async (ev) => {
+  if (ev.target.id === 'load-packet' || ev.target.id === 'open-packet') {
+    const input = ev.target,
+      f = input.files[0],
+      key = scope,
+      a = context,
+      session = bank(key).current
+    if (!f || !eligible(key) || working) return
+    const warn =
+      input.id === 'open-packet' ? $('#packet-status') : $('#chat-note')
+    try {
+      if (f.size > 180000) throw Error()
+      const bytes = await f.text()
+      if (!bytes) throw Error()
+      const t = await answer(
+        'Reopen a saved AI-to-AI prompt packet',
+        a.id,
+        session.turns,
+        false,
+        null,
+        null,
+        page === 'chat' ? 'chat' : a.id,
+        '',
+        bytes,
+      )
+      if (
+        scope !== key ||
+        session !== bank(key).current ||
+        !input.isConnected ||
+        working ||
+        !t.output?.reopened
+      )
+        return
+      t.time = new Date().toISOString()
+      t.model = 'model-off'
+      session.turns.push(t)
+      saveBank()
+      messages()
+      modal.close()
+      if (warn) warn.textContent = 'Opened a local copy in this conversation.'
+      $('#conversation .me:last-of-type')?.scrollIntoView({ block: 'start' })
+    } catch {
+      if (warn)
+        warn.textContent =
+          'Could not reopen this packet. Select the original YAML from the same chapter and source revision. Nothing was imported.'
+    }
+    input.value = ''
+    return
+  }
+  if (ev.target.id !== 'load-chat') return
+  const f = ev.target.files[0],
+    key = scope
+  if (!f) return
+  try {
+    if (f.size > 5000000) throw Error()
+    const backup = await decode(key, await f.text())
+    if (key !== scope || !modal.open) return
+    if (
+      (thread().length || bank(key).saved.length) &&
+      !confirm('Replace the conversations in this context?')
+    )
+      return
+    halt()
+    install(key, backup)
+    saveBank()
+    messages()
+    modal.close()
+    scrollBox.scrollTop = scrollBox.scrollHeight
+  } catch {
+    if ($('#chat-note'))
+      $('#chat-note').textContent =
+        'Different chapter, changed source or invalid file. Nothing replaced.'
+  }
+})

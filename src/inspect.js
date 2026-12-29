@@ -28,7 +28,15 @@ export function calculate(kind, v) {
     })
   if (kind === 'rate') {
     const [w] = required('won')
-    const d = v.resolved ?? (v.lost === undefined ? undefined : w + v.lost)
+    for (const key of ['lost', 'waiting', 'resolved', 'total'])
+      if (v[key] !== undefined) required(key)
+    const d =
+      v.resolved ??
+      (v.lost !== undefined
+        ? w + v.lost
+        : v.total !== undefined && v.waiting !== undefined
+          ? v.total - v.waiting
+          : undefined)
     if (
       d != null &&
       (!Number.isSafeInteger(d) ||
@@ -55,7 +63,7 @@ export function calculate(kind, v) {
           ' resolved. Count wins and losses independently and exclude waiting cases.') +
       (all != null
         ? ' All cases · ' + w + ' ÷ ' + all + ' = ' + percent(w, all) + '.'
-        : '')
+        : ' Overall rate unknown. Supply the total or the waiting count.')
     )
   }
   if (kind === 'attendance') {
@@ -118,7 +126,9 @@ export function calculate(kind, v) {
           : 'Hold ' +
             Math.abs(b - a) +
             ' ' +
-            (v.unit || 'units') +
+            (Math.abs(b - a) === 1
+              ? unitKey(v.unit || 'units')
+              : v.unit || 'units') +
             ' for review (' +
             (b > a ? 'short' : 'over') +
             ').') +
@@ -172,11 +182,11 @@ export function calculate(kind, v) {
 }
 const groups = {
   rate: {
-    won: 'won|wins?|victories|on time',
-    lost: 'lost|losses|loss|late',
-    waiting: 'open|pending|waiting|unresolved',
-    resolved: 'resolved|closed',
-    total: 'all|total',
+    won: 'won|wins?|victor(?:y|ies)|on time|successful|successes',
+    lost: 'lost|losses|loss|late|unsuccessful',
+    waiting: 'open|pending|waiting|unresolved|undecided|in progress',
+    resolved: 'resolved|closed|decided',
+    total: 'total|overall|all',
   },
   attendance: {
     reservations: 'reservations?|bookings?',
@@ -185,52 +195,181 @@ const groups = {
   },
   counts: {
     planned:
-      'planned|reserved|ordered|requested|expected|scheduled|required|needed|baseline|source|original',
+      'planned|reserved|booked|ordered|requested|expected|scheduled|required|needed|baseline|target|source|original|budgeted|promised',
     observed:
-      'have|actual|confirmed|received|counted|arrived|delivered|shipped|proposed|billed|invoiced',
+      'actual|confirmed|received|counted|arrived|delivered|shipped|proposed|billed|invoiced|got|observed|on hand|available|found|supplied|have',
   },
 }
+const unitStop =
+  /^(?:and|or|vs|versus|at|with|but|were|was|is|are|out|in|of|per|instead|today|now|against|on|for|from|to|so|while|yet|then|only|which|the|by|as|we|i|they|it|you|he|she|had|has|just|actually|already|still|also|more|than|less|each|remaining|not|this|same|earlier|that|here|there|please|what|how|why|draft|write|send)$/i
+const unitKey = (word) =>
+  word
+    .replace(/(box|batch|class|bus|dress|brush)es$/, '$1')
+    .replace(/(?<!s)s$/, '')
+// Attach each number to its neighboring status, independent of field order.
+// An isolated field or quantity cannot be silently paired with the next record.
 function slots(q, group) {
-  const values = {},
-    units = new Set(),
-    used = new Set()
-  for (const [key, labels] of Object.entries(groups[group])) {
-    const re = new RegExp('\\b(?:' + labels + ')\\b', 'gi')
-    for (const match of q.matchAll(re)) {
-      const left = q.slice(0, match.index),
-        right = q.slice(match.index + match[0].length)
-      const prev = left.match(/(\d+)(?:\s+([a-z]+))?\s*$/i)
-      const next = right.match(
-        /^(?:\s+(?:record|count|says|is|was|of|are|quantity|equals|to))*(?:\s*[:=,]\s*|\s+)(\d+)\b(?:\s+([a-z]+))?/i,
+  const values = {}
+  const labels = Object.entries(groups[group])
+  const anyLabel = new RegExp(
+    '^(?:' + Object.values(groups[group]).join('|') + ')$',
+    'i',
+  )
+  const positions = []
+  const records = [
+    ...q.matchAll(
+      /\b(?:record|order|row|item|case)\s*(?:id\s*)?[#:]?\s*([a-z]\d+|[a-z](?=:))\b/gi,
+    ),
+  ]
+  if (
+    records.length > 1 ||
+    [
+      ...q.matchAll(
+        /(?:^|[\n;,.]\s*)[a-z]\d*:\s*(?=\d|(?:ordered|billed|expected|received|planned|actual|won|lost)\b)/gi,
+      ),
+    ].length > 1
+  )
+    need('Use one record at a time and retain its identifier.')
+  for (const number of q.matchAll(/\b\d+\b/g)) {
+    const left = q.slice(0, number.index)
+    const right = q.slice(number.index + number[0].length)
+    if (
+      /\bnot\s*$/.test(left) &&
+      /\b(?:actually|correction|instead|update)\b/.test(q)
+    )
+      continue
+    if (
+      /\b(?:record|row|version|page|revision|id|order id|item id)\s*#?\s*$/.test(
+        left,
       )
+    )
+      continue
+    const possible = []
+    for (const [key, pattern] of labels) {
       const before =
-        prev &&
-        !used.has(prev.index) &&
-        !/^(?:and|but|over|or|the|at|of|with|to)$/i.test(prev[2] || '')
-      const num = before ? prev : next
-      if (!num) continue
-      const pos = before
-        ? prev.index
-        : match.index + match[0].length + next[0].indexOf(next[1])
-      if (used.has(pos)) continue
-      used.add(pos)
-      if (values[key] != null || +num[1] > 100000000)
-        need('Supply one consistent value per field.')
-      values[key] = Number(num[1])
-      if (
-        group === 'counts' &&
-        num[2] &&
-        !/^(?:and|or|at|with|but|were|was|is|are|out|in|of|per|instead|today|now|against|on|for|from|to|so|while|yet|then|only|which|the)$/i.test(
-          num[2],
-        )
+        left.match(
+          new RegExp(
+            '\\b(' +
+              pattern +
+              ')(?:\\s+(?:record|count|says|is|was|of|are|quantity|equals|to|for|only|just|a total of|actually|now|exactly|at|as|amount|deals?|cases?|opportunities|sales|tickets?|total))*\\s*[:=]?\\s+$',
+            'i',
+          ),
+        ) || left.match(new RegExp('\\b(' + pattern + ')\\s*[:=]\\s*$', 'i'))
+      const after = right.match(
+        new RegExp(
+          '^\\s+(?:([a-z]+)\\s+)?(?:(?:were|was|are|is|have|has|been|actually|still|currently|remain|remained|are still|have been|in)\\s+)*(' +
+            pattern +
+            ')\\b',
+          'i',
+        ),
       )
-        units.add(num[2].toLowerCase())
+      if (before)
+        possible.push({ key, weak: /^(?:have|all)$/i.test(before[1]) })
+      if (
+        after &&
+        (!after[1] ||
+          !unitStop.test(after[1]) ||
+          /^(?:were|was|are|is|have|has|still|actually|in)$/i.test(after[1]))
+      )
+        possible.push({ key })
+    }
+    if (!possible.length) {
+      if (
+        (/\b(?:from|to|or|and|versus|vs)\s*$/.test(left) && positions.length) ||
+        /^\s*(?:or|to)\s+\d/.test(right)
+      )
+        need('Separate alternatives from the final count.')
+      continue
+    }
+    if (+number[0] > 100000000)
+      need('The quantity is beyond the supported range.')
+    const cleaned = right.replace(
+      /^\s+(?:delivered|counted|received|ordered|planned|actual|confirmed|billed|expected)\b/i,
+      '',
+    )
+    const word = cleaned.match(/^\s+([a-z]+)\b/i)?.[1]
+    const unit =
+      word && !anyLabel.test(word) && !unitStop.test(word) ? word : ''
+    positions.push({ n: +number[0], possible, unit })
+  }
+  if (positions.length > labels.length)
+    need('Supply one consistent value per field.')
+  // At most five distinct fields. Reject competing readings rather than
+  // resolving ties by the order in which a regex happened to run.
+  const solutions = new Map()
+  function visit(i) {
+    if (i === positions.length) {
+      solutions.set(JSON.stringify(values, Object.keys(groups[group])), {
+        ...values,
+      })
+      return
+    }
+    const { n, possible } = positions[i]
+    const strong = possible.filter((m) => !m.weak)
+    for (const { key } of strong.length ? strong : possible) {
+      if (values[key] !== undefined) continue
+      values[key] = n
+      visit(i + 1)
+      delete values[key]
     }
   }
-  if (units.size > 1) need('Use the same unit for both counts.')
-  if (units.size) values.unit = [...units][0]
-  return values
+  visit(0)
+  if (solutions.size !== 1) need('Supply one consistent value per field.')
+  const parsed = solutions.values().next().value
+  if (group === 'counts') {
+    const units = positions.map((p) => p.unit).filter(Boolean)
+    if (new Set(units.map(unitKey)).size > 1)
+      need('Use the same unit for both counts.')
+    if (units.some((unit) => unit.length > 36)) need('Use a short unit label.')
+    if (units.length) parsed.unit = units.sort((a, b) => b.length - a.length)[0]
+  }
+  return parsed
 }
+
+export function countDraft(q, values = {}) {
+  const role = q.match(
+    /\b(?:for|to)\s+(?:(?:our|the|my|a)\s+)?((?:[a-z-]+\s+){0,3}?(?:manager|lead|director|supervisor|coordinator|team|crew|staff|organizer|contact|colleague|supplier|vendor|customer|client|reviewer|planner|desk|office|buyer|volunteers?))\b/i,
+  )?.[1]
+  const recipient = role ? ' · ' + role : ''
+  const title = 'Draft only' + recipient + '\n'
+  const { planned, observed, unit } = values || {}
+  if (
+    ![planned, observed].every(
+      (n) => Number.isSafeInteger(n) && n >= 0 && n <= 100000000,
+    )
+  )
+    return (
+      title +
+      'The counts are not confirmed. Please check the expected and actual quantities for the same item and unit before any change.'
+    )
+  const d = planned - observed
+  const noun =
+    typeof unit === 'string' && /^[a-z-]{1,45}$/i.test(unit) ? unit : 'units'
+  const finding =
+    d === 0
+      ? 'the counts match'
+      : d > 0
+        ? 'a shortfall of ' + d
+        : 'a surplus of ' + -d
+  const action = /client|customer/i.test(role || '')
+    ? 'Please confirm the figures so we can review the next step.'
+    : 'Please check the source records before any change.'
+  return (
+    title +
+    'We expected ' +
+    planned +
+    ' ' +
+    (planned === 1 ? unitKey(noun) : noun) +
+    ' and recorded ' +
+    observed +
+    ' — ' +
+    finding +
+    (d ? ' (cause unknown)' : '') +
+    '. ' +
+    action
+  )
+}
+
 function cash(q) {
   const v = { received: 0, spent: 0, refund: 0, pending: 0, future: 0 }
   const fields = {
@@ -240,6 +379,7 @@ function cash(q) {
     spent: /spent|paid|expense|cost|outflow/,
     received: /received|income|collected|deposit|inflow/,
   }
+  const seen = new Set()
   for (const part of q.toLowerCase().split(/[,;]|\band\b|\bplus\b/)) {
     const amounts = part.match(/\d+(?:\.\d+)?/g)
     if (!amounts) continue
@@ -249,7 +389,14 @@ function cash(q) {
         'Separate amounts with commas and give one settlement status and currency per amount.',
       )
     const [whole, fraction = ''] = amounts[0].split('.')
-    v[key] += Number(whole) * 100 + Number(fraction.padEnd(2, '0'))
+    const cents = Number(whole) * 100 + Number(fraction.padEnd(2, '0'))
+    const label = key + '-' + cents
+    if (seen.has(label))
+      need(
+        'A repeated amount has the same status. Confirm distinct records before adding it twice.',
+      )
+    seen.add(label)
+    v[key] += cents
   }
   return v
 }
@@ -272,33 +419,60 @@ export function inspectValues(input, prior = '', id = '') {
         id === 'B04-03')
     )
       kind = 'threshold'
-    else if (/\b(?:won|lost|losses|wins?|victories|on time)\b/.test(q))
-      kind = 'rate'
-    else if (/reservations?|bookings?/.test(q)) kind = 'attendance'
     else if (
-      (id === 'B04-04' || /cash|refunded|settled|forecast/.test(q)) &&
+      /\b(?:won|lost|losses|wins?|victories|on time|successful|unsuccessful)\b/.test(
+        q,
+      ) ||
+      (correction &&
+        /\b(?:closed|pending|waiting|open|unresolved|total)\b/.test(q) &&
+        /\b(?:won|wins?)\b/i.test(prior))
+    )
+      kind = 'rate'
+    else if (
+      /\b(?:reservations?|bookings?)\b/.test(q) &&
+      !/\b(?:received|confirmed|got)\b/.test(q)
+    )
+      kind = 'attendance'
+    else if (
+      /\b(?:billed|invoiced|proposed quantity|unit price|per unit|each|apiece)\b/.test(
+        q,
+      ) &&
+      /[$€£]|\b(?:usd|dollars?|price|per unit)\b/.test(q)
+    )
+      kind = 'variance'
+    else if (
+      (id === 'B04-04' ||
+        /cash|refunded|settled|forecast|spent|expenses?|pending income/.test(
+          q,
+        )) &&
       /\$|dollars?|income|spent/.test(q)
     )
       kind = 'cash'
     else if (
-      /\b(?:billed|invoiced|proposed quantity|unit price|per unit)\b/.test(q) &&
-      /\$|price|per unit/.test(q)
-    )
-      kind = 'variance'
-    else if (
-      /\b(?:planned|confirmed|reserved|ordered|expected|requested|delivered|arrived|received|counted|shipped|scheduled|shortage)\b/.test(
+      /\b(?:planned|confirmed|reserved|booked|ordered|expected|requested|delivered|arrived|received|counted|shipped|scheduled|shortage|got|observed|shortfall|on hand|billed|invoiced|actual|target|needed|budgeted)\b/.test(
         q,
       ) &&
-      !/(?:\$|percent|%|date|version|assertion|time zone|days?|minutes?|build|tests?)/.test(
+      !/(?:\$|%|\b(?:percent|date|version|assertion|time zone|days?|minutes?|build|tests?)\b)/.test(
         q,
       )
     )
       kind = 'counts'
     if (!kind) return
-    if (/[$€£]/.test(q) && kind === 'cash' && /[€£]/.test(q))
+    if (
+      (kind === 'counts' || kind === 'variance') &&
+      /\b(?:not|never|no)\s+\d|\b(?:between|roughly|about|approximately|around|nearly|under|more than|up to|at most)\s+\d|\d\s*\/\s*\d/.test(
+        q,
+      ) &&
+      !correction
+    )
+      need('Use final whole quantities rather than alternatives or estimates.')
+    if (
+      (kind === 'cash' || kind === 'variance') &&
+      /[€£]|\b(?:eur|gbp|cad|aud|yen|euros?|pounds?)\b/.test(q)
+    )
       need('Use dollar amounts only.')
     if (
-      /[-−]\d|\d,\d|\b(?:not|never) (?:ordered|received|delivered|won|lost)|\d+ (?:not|never) /.test(
+      /[-−]\s*(?:\$|usd)?\s*\d|\$\s*[−-]|\d,\d|\(\$\s*\d|\b(?:not|never|no|didn’t|didn\x27t) (?:ordered|received|delivered|won|lost|planned|confirmed|booked|got|billed|counted)|\d+ (?:not|never) /.test(
         q,
       ) ||
       (kind !== 'cash' && kind !== 'variance' && /\d\.\d/.test(q))
@@ -313,13 +487,24 @@ export function inspectValues(input, prior = '', id = '') {
     else if (kind === 'cash') v = cash(q)
     else {
       const family = kind === 'variance' ? 'counts' : kind
-      v = slots(q, family)
       if (kind === 'variance') {
-        const price = q.match(/\$\s*(\d+(?:\.\d{1,2})?)\b/)
-        if (!price || /\d\.\d/.test(q.replace(price[0], '')))
+        const amounts = [
+          ...q.matchAll(
+            /(?:\$|\busd\b)\s*(\d+(?:\.\d+)?)\b|\b(\d+(?:\.\d+)?)\s+(?:dollars?|usd)\b/g,
+          ),
+        ]
+        if (
+          amounts.length !== 1 ||
+          !/^\d+(?:\.\d{1,2})?$/.test(amounts[0][1] || amounts[0][2])
+        )
           need('Give two whole quantities and one unit price in dollars.')
-        v.price = Math.round(Number(price[1]) * 100)
-      }
+        const quantities = q.replace(amounts[0][0], ' ')
+        if (/\d\.\d|\$|\b(?:usd|dollars?)\b/.test(quantities))
+          need('Use one exact price and whole quantities.')
+        const [whole, cents = ''] = (amounts[0][1] || amounts[0][2]).split('.')
+        v = slots(quantities, family)
+        v.price = Number(whole) * 100 + Number(cents.padEnd(2, '0'))
+      } else v = slots(q, family)
       if (kind === 'rate' || kind === 'counts') {
         const old =
           correction || (kind === 'rate' && v.total != null)
@@ -337,7 +522,12 @@ export function inspectValues(input, prior = '', id = '') {
           if (kind === 'counts' && old.planned != null && old.observed != null)
             v = { ...old, ...v }
           if (kind === 'rate' && old.lost != null && old.won != null)
-            v = { won: old.won, lost: old.lost, ...v }
+            v = {
+              won: old.won,
+              lost: old.lost,
+              ...(old.waiting != null && { waiting: old.waiting }),
+              ...v,
+            }
         }
       }
     }

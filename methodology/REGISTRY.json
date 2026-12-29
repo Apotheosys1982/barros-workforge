@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "version": "v0.0.2-genesis",
-  "scope": "40 proposed instructional domains. Open inventory subject to evidence review.",
+  "scope": "40 preserved methodology domains. Open inventory. Worked articles are indexed by technique ID in curriculum/library.json. Independent acceptance pending.",
   "entries": [
     {
       "id": "WF-M01",

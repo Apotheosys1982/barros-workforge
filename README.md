@@ -1,3 +1,19 @@
+## What’s new in WorkForge 0.1.0-instruction.9.7
+
+[Open WorkForge for review](https://review009f--barros-workforge.netlify.app/) · [Chat](https://review009f--barros-workforge.netlify.app/#chat) · [Browse the 12 books](https://review009f--barros-workforge.netlify.app/#B01-01) · [Stable Preview 4.1](https://barros-workforge.netlify.app/)
+
+- Ask a question in your own words. You can use keyboard dictation. The Assistant can explain the article, explore an idea, write a draft or make supported browser tools. All 60 chapters include a second worked situation with an instruction, result and correction. You can read both answers immediately.
+- In the [drafting desk](https://review009f--barros-workforge.netlify.app/#drafting), follow an email, proposal, procedure, technical guide or sourced report through a revision. Try “S2 corrected to 4” on the ticket report. One ticket becomes unexplained and stays open.
+- Open [the operational dashboard](https://review009f--barros-workforge.netlify.app/#B04-01), save the working HTML and change the billed count on row A from 100 to 12. The difference falls from $2,250 to $50. Seven additional prompts show how the same method applies elsewhere.
+- For a handoff, use [structured AI-to-AI prompting](https://review009f--barros-workforge.netlify.app/#structured). Save a nested prompt, reopen it in the same chapter and revise the facts. No external action or delivery is implied.
+- Use conversation settings to opt into local history or export and restore a thread. Changed chapters and invalid files are rejected. Use the same site address for browser storage. Keep downloads private.
+
+This is a review build. The source guide uses bounded procedures and can misread unfamiliar wording. Optional local generation needs a supported browser, available storage and explicit consent. Model weights are excluded. Physical iPhone, live inference and independent instructional acceptance remain open. See docs/REVIEW-R4.md for recovery and checks. Stable production is unchanged.
+
+[![Review build](https://img.shields.io/badge/review-009.7-14563e)](https://review009f--barros-workforge.netlify.app/) [![Production](https://img.shields.io/badge/stable-preview_4.1-31473b)](https://barros-workforge.netlify.app/)
+
+[Phone view](docs/screens/009-7/webkit-editing.png) · [Running dashboard](docs/screens/009-7/chromium-orders.png) · [Recovery and limits](docs/REVIEW-R4.md)
+
 ## What’s new in WorkForge 0.1.0-instruction.9.6
 
 [Open the review workspace](https://review009e--barros-workforge.netlify.app/) · [Monthly dashboard](https://review009e--barros-workforge.netlify.app/#B04-01) · [Stable Preview 4.1](https://barros-workforge.netlify.app/)

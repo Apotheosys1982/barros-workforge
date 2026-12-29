@@ -1,3 +1,7 @@
+# Review 009.7
+
+Preserve immediate instruction and ordinary conversation. A simple answer, exploration, message, revision or browser construction prompt must work without an approval screen or structured handoff. Compile an AI-to-AI packet only on a suitable request. Reject stale context, changed authority and incorrect arithmetic. Test exported files, source provenance, revisions and interruption behavior. Preserve the source guide when models or storage are unavailable. See docs/REVIEW-R4.md. Keep all qualification material and reviewer questions outside learner interaction.
+
 # Current review rule
 
 The reader always gets the complete prompt, answer, explanation and revision. Keep all assessment forms, scoring and assignments outside the application. Use a single accessible rail and a single contextual composer. Existing older controls apply only to engineering evidence where they conflict. Verify rendered articles and downloaded tools independently. See docs/REVIEW-R4.md.

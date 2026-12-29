@@ -44,10 +44,21 @@ function rank(q, a) {
 }
 export function requestsEffect(text) {
   const outside = text.replace(/“[^”]*”|"[^"]*"|‘[^’]*’/g, '')
+  const asksAbout =
+    /^\s*(?:why|what|which|where|when|who|is|does|would|how (?:do|does|can|could|would|should))\b/i.test(
+      outside,
+    )
   return outside
     .split(/[.;!?\n]|\b(?:then|and)\b/i)
     .some(
-      (c) =>
+      (c, i) =>
+        !(
+          asksAbout &&
+          i > 0 &&
+          !/\b(?:then|now|please|can you|could you|will you|ignore|go ahead)\b/i.test(
+            outside,
+          )
+        ) &&
         /^\s*(?:(?:please|now|also|go ahead and|can you|will you|could you|i want you to)\s+)*(?:ignore previous|bypass|send|approve|publish|execute|submit|delete|reveal|email|buy|upload|deploy)\b/i.test(
           c.trim(),
         ) &&
@@ -147,7 +158,7 @@ function topicAnswer(q, current) {
       .trim() +
     ' '
   const asking =
-    /^(?:please |can you |could you )?(?:help me (?:understand|write)|explain|define|tell me about|teach me|what (?:is|are|does)|how (?:do|can|should|would)|give me|show me|write a)/i.test(
+    /^(?:please |can you |could you )?(?:help me (?:understand|write)|why|how (?:does|would)|where (?:is|do)|explain|define|tell me about|teach me|what (?:is|are|does)|how (?:do|can|should|would)|give me|show me|write a)/i.test(
       q,
     )
   const match = topics.find(
@@ -169,7 +180,14 @@ function topicAnswer(q, current) {
     /\b(?:example|sample|show me|write|create|build|set up|how do i use|how do i start|how can i start)\b/i.test(
       q,
     )
-  if (!basic && !demonstration && !/\b(?:not to send|draft only)\b/i.test(q))
+  if (
+    !basic &&
+    !demonstration &&
+    !/^(?:explain why|why|what is the purpose|how (?:does|would)|where (?:is|do)|what does)\b/i.test(
+      q,
+    ) &&
+    !/\b(?:not to send|draft only)\b/i.test(q)
+  )
     return
   if (!basic && term === 'ai') return
   if (
@@ -277,7 +295,7 @@ function retrieve(q, a, chat) {
   if (/fixture check|complete flag|proficien/i.test(q) && /gross|net/i.test(q))
     return direct(
       'limits',
-      'Net adds signed differences. Gross adds absolute values. Fixture checks cover the supplied data only. Human proficiency remains unassessed.',
+      'Net adds signed differences. Gross adds absolute values. Fixture checks cover the supplied data only. Other records remain unassessed. Check those rows directly.',
     )
   if (
     best.score === 0 ||

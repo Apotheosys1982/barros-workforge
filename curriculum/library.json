@@ -11,7 +11,7 @@
     },
     {
       "id": "B02",
-      "title": "Prompt Engineering",
+      "title": "Prompt and Context Engineering",
       "tier": "Foundation",
       "prerequisites": [
         "B01"
@@ -20,7 +20,7 @@
     },
     {
       "id": "B03",
-      "title": "Browser-Based Development",
+      "title": "Browser-Based Application Development",
       "tier": "Foundation",
       "prerequisites": [
         "B01",
@@ -30,7 +30,7 @@
     },
     {
       "id": "B04",
-      "title": "Operational Dashboards",
+      "title": "Operational Dashboards and Reporting",
       "tier": "Foundation and applied",
       "prerequisites": [
         "B03"
@@ -59,7 +59,7 @@
     },
     {
       "id": "B07",
-      "title": "Workflow Automation",
+      "title": "Workflow Automation and Integration",
       "tier": "Applied and advanced",
       "prerequisites": [
         "B02",
@@ -79,7 +79,7 @@
     },
     {
       "id": "B09",
-      "title": "Strategic Deliberation",
+      "title": "Strategic Deliberation and Synthesis",
       "tier": "Advanced",
       "prerequisites": [
         "B02",
@@ -737,20 +737,20 @@
       "chapterId": "B04-01",
       "book": "B04",
       "order": 1,
-      "title": "Build a discrepancy dashboard with AI",
-      "plainLanguageSummary": "Ask a coding agent to make a decision visible. A signed total answers how much the bill changed. It can hide two opposite mistakes. A second measure, gross exposure, adds their magnitudes. You will request two versions of a local page and use one test that distinguishes them.",
+      "title": "Build an operational dashboard with AI",
+      "plainLanguageSummary": "An operational dashboard brings the records needing attention to the top of a busy person’s day. Imagine that a supplier billed for a hundred units when you ordered ten. You want that difference to stand out every time the bill changes. Describe the decision, the sample records and the rules to a coding assistant. It can turn that conversation into a small application that runs on your own computer.",
       "workedExample": {
-        "fullCopyReadyPrompt": "Create dashboard.html. Use HTML for the structure, CSS for the layout and JavaScript for live calculations. Editable rows are item, ordered, billed and unit USD. A 10 100 25, B 5 5 10, C 4 4 15. Difference = billed minus ordered. Multiply by unit price in integer cents. Flag each nonzero difference. Show all rows, flagged count and signed total to two USD decimals. Withhold totals for missing or duplicate IDs ignoring case, negative or nonnumeric inputs, fractional quantities or prices beyond two decimals. Cap quantities and prices at 100000. Record synthetic holds with timestamps, retiring current holds on edit. No payments or approvals. Deliver a full responsive HTML file with inline CSS and JavaScript. No network, external libraries or real actions. Label all controls. Include reset, JSON backup and validated restore. Reject invalid inputs and preserve good data on failed restore. Explain how to save and open the file locally.",
-        "expectedOutput": "Three rows. A is 90 × $25. B and C match. One flag and +$2,250.00.",
+        "fullCopyReadyPrompt": "Build a professional browser-based operational dashboard for someone reviewing order discrepancies. Return one complete self-contained dashboard.html with HTML for the structure, CSS for a responsive layout and JavaScript for live calculations. Use no network calls, external libraries or server.\n\nUse these fictional orders in USD.\nA — ordered 10, billed 100, unit price $25.\nB — ordered 5, billed 5, unit price $10.\nC — ordered 4, billed 4, unit price $15.\n\nFor each row subtract ordered from billed. Multiply the difference by the unit price in integer cents. Flag each nonzero quantity difference as an exception, even at zero price. Show the total orders, matched orders, exception orders and signed sum of financial differences to two decimals. The initial result is 3 orders, 2 matched, 1 exception and +$2,250.00.\n\nMake all sample fields editable in a responsive table. Recalculate on every edit. Use readable type, accessible colors, labels and clear status text. Withhold totals for missing or duplicate IDs ignoring case, fractional quantities, prices beyond two decimals or negative, blank or nonnumeric values. Cap quantities and prices at 100000. Allow a simulated, timestamped hold on exceptions. Retire current holds when data changes. No payments, approvals or messages.\n\nInclude reset, JSON backup and validated restore. Reject invalid backups without changing good data. Explain how to save and open the file locally, change a billed amount, verify the totals and recover the original records.",
+        "expectedOutput": "3 orders · 2 matched · 1 exception · +$2,250.00 total discrepancy\n\nA · 100 − 10 = 90 units. 90 × $25 = +$2,250.00. Review.\nB · 5 − 5 = 0 units. 0 × $10 = $0.00. Matched.\nC · 4 − 4 = 0 units. 0 × $15 = $0.00. Matched.",
         "artifact": "orders"
       },
       "tryWithGuidance": {
         "original": "First specification",
-        "change": "Add a separate gross exposure total equal to the sum of absolute row variances, calculated in cents. Keep the signed total. Suppress both on invalid input. Add a cancellation test button that loads A 10 12 25, B 5 0 10, C 4 4 15. Reset restores the initial rows. Retain the original constraints. Return the complete revised file and a change summary.",
-        "revision": "Add a separate gross exposure total equal to the sum of absolute row variances, calculated in cents. Keep the signed total. Suppress both on invalid input. Add a cancellation test button that loads A 10 12 25, B 5 0 10, C 4 4 15. Reset restores the initial rows. Retain the original constraints. Return the complete revised file and a change summary.",
-        "expectedResult": "Original gross $2,250.00. Cancellation test gives +$50 and −$50, two flags, net $0.00 and gross $100.00. Blank a price. Both totals must disappear. Restore the saved test and then reset."
+        "change": "Add gross exposure, the sum of the absolute row amounts in cents, beside the signed total. Keep all existing rules. Hide both amounts on invalid input. Add a button called Load offsetting amounts to load A ordered 10, billed 12 at $25, B ordered 5, billed 0 at $10 and C ordered 4, billed 4 at $15. Restore original data must still reload the original three orders. Return the whole revised HTML file and explain the change.",
+        "revision": "Add gross exposure, the sum of the absolute row amounts in cents, beside the signed total. Keep all existing rules. Hide both amounts on invalid input. Add a button called Load offsetting amounts to load A ordered 10, billed 12 at $25, B ordered 5, billed 0 at $10 and C ordered 4, billed 4 at $15. Restore original data must still reload the original three orders. Return the whole revised HTML file and explain the change.",
+        "expectedResult": "The initial net and gross are both $2,250.00. Load offsetting amounts gives +$50 and −$50, two flags, one match, $0.00 net and $100.00 gross. If a price is blank both totals disappear. Restore original data brings back the first three orders."
       },
-      "independentTransfer": "Write your own AI instruction for this new setting. Build a service queue with A open 20, B open 40, C closed 90 and D open unknown minutes. Average known open waits only. Count unknown separately. Flag waits over 30. Change A to 30 and commission an inclusive threshold. Test recovery. Predict the outcome before running it. Request a revision, test the output and explain what changed.",
+      "independentTransfer": "Copy this AI instruction into the same conversation. Adapt the dashboard into a queue of service requests. Use A open 20, B open 40, C closed 90 and D open with unknown wait time in minutes. Average only known open waits. Count unknown open waits separately. Flag waits above 30 minutes. Return one offline HTML file with editable rows, backup and reset. The mean is 30 minutes, one open wait is unknown and only B is flagged.",
       "competency": "Direct a coding agent to expose offsetting errors",
       "oracle": "Compute each variance separately. Opposite signs can cancel in the net while both rows still require review.",
       "coach": {
@@ -759,11 +759,11 @@
         "counterexample": "A green zero hides two problems. With a second difference of −$20 the net is +$30 and the gross is $70."
       },
       "practice": {
-        "version": 1,
+        "version": 2,
         "product": "discrepancy dashboard",
         "wrong": "Net zero means every row matched. Approve all orders.",
         "reason": "Subtract the authoritative quantity from the billed quantity, then multiply by the unit price. Sum signed values for net, absolute values for gross. Flag both signs separately. Keep the original records unchanged and require human review. Never approve from a match.",
-        "repair": "Show each row’s baseline, proposed quantity, difference and price effect. Keep original values read-only and hold disputed rows. Test opposite errors together.",
+        "repair": "Keep the sample editable. Show ordered and billed quantities side by side. Restore the original data from a separate untouched copy. Flag both signs. A +$50 row and a −$50 row must show two exceptions and zero signed total.",
         "transfer": "Commission an exhibit rental comparison using expected 6 and billed 9 at $12 and expected 8 and billed 5 at $12. Verify both flags, then vary one fee.",
         "facts": [
           {

@@ -11,10 +11,10 @@ export const relatedLab = (id) =>
     )
     .join('')
 const preview = () =>
-  location.origin === 'https://review009e--barros-workforge.netlify.app'
+  location.origin === 'https://review009f--barros-workforge.netlify.app'
 const origin = (a) =>
   preview()
-    ? 'https://wf009e-' + a.id + '--barros-workforge.netlify.app'
+    ? 'https://wf009f-' + a.id + '--barros-workforge.netlify.app'
     : 'http://127.0.0.1:' + a.port
 const statuses = [
   'pending',

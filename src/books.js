@@ -67,7 +67,7 @@ for (const a of articles) {
     explain: a.coach.explanation,
     runInstructions: [
       a.coach.explanation,
-      'In Observe, copy the request. Ask your approved assistant to preserve “' +
+      'Copy the request. Ask your approved assistant to preserve “' +
         g.original +
         '”. Save the reply and compare it with “' +
         w.expectedOutput +
@@ -93,7 +93,7 @@ for (const a of articles) {
     reset: 'Restore example',
     exportRecoveryOrJustification:
       w.artifact === 'text'
-        ? 'Save the worksheet. Reopen it in a text editor.'
+        ? 'Save the example. Reopen it in a text editor.'
         : 'Save JSON backup. Restore JSON after reset.',
   })
   Object.assign(g, {

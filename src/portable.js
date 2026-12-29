@@ -1,6 +1,13 @@
 // This self-contained entry point also runs in the exported offline file.
 // The file contains fixed project code only. Imported records never become HTML.
-export function mount(root, kind, chapter, revised = true) {
+export function mount(
+  root,
+  kind,
+  chapter,
+  revised = true,
+  startCount = 2,
+  increment = 1,
+) {
   const counter = kind === 'counter',
     order = kind === 'orders',
     sales = kind === 'sales',
@@ -13,7 +20,7 @@ export function mount(root, kind, chapter, revised = true) {
     cash: ['Entry', 'Direction', 'USD'],
   }[kind]
   const initial = {
-    counter: [['2']],
+    counter: [[String(startCount)]],
     orders: [
       ['A', '10', '100', '25'],
       ['B', '5', '5', '10'],
@@ -135,20 +142,27 @@ export function mount(root, kind, chapter, revised = true) {
     history,
     ...(queue ? { inclusive: $('[data-equality]').checked } : {}),
   })
+  if (order) root.dataset.artifact = 'orders'
   root.innerHTML =
     '<p>Authored example · ' +
     (revised ? 'Revised' : 'Original') +
-    ' reference. Compare with your coding agent’s file. Save a backup before reloading. No external actions.</p><div class="tool-result" role="status"></div><div class="tool-rows"></div><div class="tool-bar">' +
+    ' reference. Compare with your coding agent’s file. Save a backup before reloading. No external actions.</p>' +
+    (order ? '<b>Order totals and signed impact · USD</b>' : '') +
+    '<div class="tool-result" role="status"></div><div class="tool-rows"></div><div class="tool-bar">' +
     (queue
       ? '<label><input type="checkbox" data-equality> Include 30</label>'
       : '') +
     (revised && order
-      ? '<button data-tool="offset">Cancellation test</button>'
+      ? '<button data-tool="offset">Load offsetting amounts</button>'
       : '') +
     (revised && chapter === 'B03-01'
       ? '<button data-tool="undo" disabled>Undo last count</button>'
       : '') +
-    (counter ? '<button data-tool="add">Add one</button>' : '') +
+    (counter
+      ? '<button data-tool="add">Add ' +
+        (increment === 1 ? 'one' : increment) +
+        '</button>'
+      : '') +
     '<button data-tool="change">' +
     (counter
       ? chapter === 'B03-01'
@@ -167,37 +181,88 @@ export function mount(root, kind, chapter, revised = true) {
   if (queue && !revised) $('[data-equality]').parentElement.hidden = true
   const note = $('.file-note')
   const btn = (k) => $('[data-tool="' + k + '"]')
-  function draw() {
-    $('.tool-rows').innerHTML = rows
-      .map(
-        (row, i) =>
-          '<fieldset><legend>Row ' +
-          (i + 1) +
-          '</legend>' +
-          columns
-            .map(
-              (label, j) =>
-                '<label>' +
-                label +
-                (j === 1 && choices
-                  ? '<select data-cell="' +
-                    i +
-                    ',' +
-                    j +
-                    '">' +
-                    choices.map((x) => '<option>' + x + '</option>').join('') +
-                    '</select>'
-                  : '<input maxlength="16" data-cell="' + i + ',' + j + '">') +
-                '</label>',
-            )
-            .join('') +
-          '<output></output>' +
-          (order
-            ? '<button data-hold="' + i + '">Hold for review</button>'
-            : '') +
-          '</fieldset>',
-      )
+  function orderTable() {
+    // Only fixed labels and indices enter markup. The inputs receive their data via .value.
+    const header = [...columns, 'Difference and impact', 'Review']
+      .map((label) => '<th scope="col">' + label + '</th>')
       .join('')
+    const body = rows
+      .map((_, i) => {
+        const cells = columns
+          .map((label, j) => {
+            const mode = j === 0 ? 'text' : j === 3 ? 'decimal' : 'numeric'
+            return (
+              '<td><label><span>' +
+              label +
+              '</span><input data-cell="' +
+              i +
+              ',' +
+              j +
+              '" aria-label="' +
+              label +
+              ', row ' +
+              (i + 1) +
+              '" maxlength="16" inputmode="' +
+              mode +
+              '"></label></td>'
+            )
+          })
+          .join('')
+        return (
+          '<tr>' +
+          cells +
+          '<td><output aria-live="off"></output></td>' +
+          '<td><button data-hold="' +
+          i +
+          '" aria-label="Hold for review, row ' +
+          (i + 1) +
+          '">Hold for review</button></td></tr>'
+        )
+      })
+      .join('')
+    return (
+      '<table><caption>Order details · USD</caption><thead><tr>' +
+      header +
+      '</tr></thead><tbody>' +
+      body +
+      '</tbody></table>'
+    )
+  }
+  function draw() {
+    $('.tool-rows').innerHTML = order
+      ? orderTable()
+      : rows
+          .map(
+            (row, i) =>
+              '<fieldset><legend>Row ' +
+              (i + 1) +
+              '</legend>' +
+              columns
+                .map(
+                  (label, j) =>
+                    '<label>' +
+                    label +
+                    (j === 1 && choices
+                      ? '<select data-cell="' +
+                        i +
+                        ',' +
+                        j +
+                        '">' +
+                        choices
+                          .map((x) => '<option>' + x + '</option>')
+                          .join('') +
+                        '</select>'
+                      : '<input maxlength="16" data-cell="' +
+                        i +
+                        ',' +
+                        j +
+                        '">') +
+                    '</label>',
+                )
+                .join('') +
+              '<output></output></fieldset>',
+          )
+          .join('')
     root.querySelectorAll('[data-cell]').forEach((el) => {
       const [i, j] = el.dataset.cell.split(',')
       el.value = rows[i][j]
@@ -211,6 +276,10 @@ export function mount(root, kind, chapter, revised = true) {
     if (counter) btn('add').disabled = true
     root.querySelectorAll('output').forEach((x) => (x.textContent = ''))
     root.querySelectorAll('[data-hold]').forEach((x) => (x.disabled = true))
+    if (order)
+      root
+        .querySelectorAll('tbody tr')
+        .forEach((row) => row.classList.remove('flag'))
     $('.tool-history').textContent = order
       ? 'Review history · simulation only\n' +
         history
@@ -232,30 +301,40 @@ export function mount(root, kind, chapter, revised = true) {
     btn('export').disabled = false
     if (counter) {
       status.textContent = 'Packed · ' + Number(rows[0][0])
-      btn('add').disabled = +rows[0][0] >= 100000
+      btn('add').disabled = +rows[0][0] + increment > 100000
     }
     if (order) {
       const values = rows.map(signed)
-      status.textContent =
+      const exceptions = rows.filter((r) => r[2] - r[1] !== 0).length
+      const net = money(values.reduce((x, y) => x + y, 0))
+      const gross = money(values.reduce((x, y) => x + Math.abs(y), 0)).replace(
+        '+',
+        '',
+      )
+      // Counts come from quantities. An exception with a zero price is still an exception.
+      status.innerHTML =
+        '<span>' +
         rows.length +
-        ' rows · ' +
-        rows.filter((r) => r[2] - r[1] !== 0).length +
-        ' flagged · ' +
-        money(values.reduce((x, y) => x + y, 0)) +
-        (revised
-          ? ' · Gross ' +
-            money(values.reduce((x, y) => x + Math.abs(y), 0)).replace('+', '')
-          : '')
+        ' rows</span> · <span>' +
+        exceptions +
+        ' flagged</span> · <strong>' +
+        net +
+        '</strong>' +
+        (revised ? ' · <span>Gross ' + gross + '</span>' : '') +
+        ' · <span>' +
+        (rows.length - exceptions) +
+        ' matched</span>'
+
       rows.forEach((r, i) => {
         const diff = r[2] - r[1],
           held = history.some((h) => h[2] && h[0] === r[0])
-        const box = root.querySelectorAll('fieldset')[i]
+        const box = root.querySelectorAll('tbody tr')[i]
         box.querySelector('output').textContent =
-          'Difference ' +
+          (diff > 0 ? '+' : '') +
           diff +
-          ' · ' +
+          (Math.abs(diff) === 1 ? ' unit · ' : ' units · ') +
           money(values[i]) +
-          ' · ' +
+          '\n' +
           (held ? 'Held for review' : diff ? 'Needs review' : 'Matched')
         box.classList.toggle('flag', !!diff)
         box.querySelector('button').disabled =
@@ -385,7 +464,7 @@ export function mount(root, kind, chapter, revised = true) {
 
       history = []
     }
-    if (tool === 'add') rows[0][0] = String(Number(rows[0][0]) + 1)
+    if (tool === 'add') rows[0][0] = String(Number(rows[0][0]) + increment)
     if (tool === 'change') {
       rows = structuredClone(initial)
       if (order) rows[0][2] = '12'
