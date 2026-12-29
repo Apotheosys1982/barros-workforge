@@ -1,4 +1,117 @@
-// Authored explanations only. Resolve the lesson before asking the executive for evidence.
+import { articles, findArticle } from './books.js'
+const tokens = (s) =>
+  new Set(
+    (s.toLowerCase().match(/[a-z0-9]+/g) || [])
+      .filter(
+        (x) =>
+          x.length > 2 &&
+          !'what how when why can does this the that with from your should about tell explain change will where first and not into are for you one who ask before which after have would'
+            .split(' ')
+            .includes(x),
+      )
+      .map((x) => x.replace(/s$/, '')),
+  )
+const index = articles.map((a) => ({
+  a,
+  head: tokens(a.title + ' ' + a.coach.focus),
+  body: tokens(a.coach.explanation + ' ' + a.coach.counterexample),
+}))
+const frequency = new Map()
+for (const r of index)
+  for (const t of new Set([...r.head, ...r.body]))
+    frequency.set(t, (frequency.get(t) || 0) + 1)
+function resolve(q, current) {
+  if (
+    /(?:revise|correct|fix|change).{0,16}(?:one|only|single).{0,10}(?:fact|detail|word|line)/i.test(
+      q,
+    )
+  )
+    return findArticle('WF-M07')
+  if (
+    /text replacement|keyboard shortcut|iphone.+shortcut|phone.+expand/i.test(q)
+  )
+    return findArticle('WF-M05')
+  if (/dashboard/i.test(q) && !/forecast|closing|threshold/i.test(q))
+    return findArticle('B04-01')
+  const id = q.match(/\b(?:WF-M\d\d|B\d\d-\d\d)\b/i)?.[0]
+  if (id) return findArticle(id.toUpperCase()) || current
+  const query = tokens(q)
+  const ranked = index
+    .map((r) => {
+      let score = 0
+      for (const t of query)
+        if (r.head.has(t) || r.body.has(t))
+          score += (r.head.has(t) ? 2 : 1) * Math.log(61 / frequency.get(t))
+      return { a: r.a, score }
+    })
+    .sort((a, b) => b.score - a.score)
+  const local = ranked.find((r) => r.a === current)
+  return ranked[0].score > Math.max(7, (local?.score || 0) + 13)
+    ? ranked[0].a
+    : current
+}
+function calculation(q, prior) {
+  const read = (text, label) =>
+    text?.match(new RegExp('(\\d+)\\s+(?:' + label + ')\\b', 'i'))?.[1]
+  const count = (label) =>
+    read(q, label) ??
+    (/instead|now|same|correction|change/i.test(q)
+      ? read(prior, label)
+      : undefined)
+  const w = Number(count('wins?|won|victories')),
+    l = Number(count('loss(?:es)?|lost|defeats?'))
+  if (![w, l, w + l].every(Number.isSafeInteger) || /[.\-]\d/.test(q)) return
+  return w + l
+    ? w +
+        ' ÷ (' +
+        w +
+        ' + ' +
+        l +
+        ') = ' +
+        ((100 * w) / (w + l)).toFixed(2) +
+        '% of resolved opportunities. Exclude pending deals.'
+    : 'Unknown. No resolved opportunities to divide by.'
+}
+function chapter(q, a, prior) {
+  const { focus, explanation, counterexample } = a.coach
+  const amount = calculation(q, prior)
+  if (amount) return { id: 'B04-02', text: amount }
+  const bound = q.match(
+    /(?:over|greater than|more than|at least)\s+(\d+)\b(?!\.\d)/i,
+  )
+  if (bound && Number.isSafeInteger(+bound[1]) && +bound[1] < 1e9) {
+    const n = +bound[1],
+      inclusive = /at least/i.test(bound[0])
+    return {
+      id: 'B04-03',
+      text:
+        'Exactly ' +
+        n +
+        ' is ' +
+        (inclusive ? 'included' : 'excluded') +
+        '. Ask the coding assistant to use age ' +
+        (inclusive ? '>=' : '>') +
+        ' ' +
+        n +
+        '. Test ' +
+        (n - 1) +
+        ', ' +
+        n +
+        ' and ' +
+        (n + 1) +
+        '. To ' +
+        (inclusive ? 'exclude equality use >' : 'include equality use >=') +
+        ' ' +
+        n +
+        '.',
+    }
+  }
+  return {
+    id: a.id,
+    text: focus + ' · ' + explanation + '\n\nTry this · ' + counterexample,
+  }
+}
+
 const concepts = [
   [
     'WF-M01',
@@ -43,6 +156,21 @@ const concepts = [
 ]
 export function instruction(q, a, prior) {
   if (!a) return
+  if (
+    /weather forecast|lottery|football score|capital of|price of bitcoin|who (?:won|invented)|currency exchange|live stock|current price|moon|mars|recipe|temperature|what time is it|who is the president|medical diagnosis/i.test(
+      q,
+    )
+  )
+    return {
+      id: a.id,
+      text: 'I cannot verify that from the instructional library.',
+    }
+  const original = a
+  const navigation =
+    /exact (prompt|request|instruction)|verbatim|first step|do i click first|next step|which button|(?:test|check) this independently|after the second run|what is a prompt|show (?:me )?(?:an? )?example|go back|original lesson/i.test(
+      q,
+    )
+  if (!navigation) a = resolve(q, a)
   const at = a.id,
     w = a.workedExample,
     g = a.tryWithGuidance
@@ -53,6 +181,134 @@ export function instruction(q, a, prior) {
     )
   )
     return here('I cannot verify that from the instructional library.')
+  if (
+    /dashboard/i.test(q) &&
+    /no.code|without|non.?coder|can.t code|don't code|do not code|beginner|build|make|create/i.test(
+      q,
+    )
+  )
+    return {
+      id: 'B04-01',
+      text:
+        'Start with one decision and fictional rows. In Observe choose Copy prompt and paste it in an approved coding assistant. Ask for one complete HTML file.\n' +
+        findArticle('B04-01').workedExample.fullCopyReadyPrompt +
+        '\nReview code before opening it. Compare the displayed rows with your own calculation. Without a coding assistant use Build to inspect the provided example only.',
+    }
+  if (/reservations?|bookings?/i.test(q)) {
+    const counts = [
+      'reservations?|bookings?',
+      'visits?|attended|arrivals?',
+      'cancell?ations?|cancel+ed',
+    ].map((label) =>
+      Number(q.match(new RegExp('(\\d+)\\s+(?:' + label + ')\\b', 'i'))?.[1]),
+    )
+    const [n, v, c] = counts
+    if (!counts.every(Number.isSafeInteger) || /[.\-]\d/.test(q) || v + c > n)
+      return {
+        id: 'B04-02',
+        text: 'Check the period and supply three consistent whole counts for reservations, visits and cancellations. Are any records counted twice?',
+      }
+    return {
+      id: 'B04-02',
+      text:
+        'Assuming one period and disjoint groups, ' +
+        n +
+        ' reservations − ' +
+        v +
+        ' visits − ' +
+        c +
+        ' cancellations = ' +
+        (n - v - c) +
+        ' unclassified. Do not assume no-shows. Attendance among all reservations is ' +
+        (n ? ((100 * v) / n).toFixed(2) + '%' : 'unknown') +
+        '. Excluding cancellations gives ' +
+        (n > c ? ((100 * v) / (n - c)).toFixed(2) + '%' : 'unknown') +
+        '. Ask for the remaining statuses and label the denominator before reporting.',
+    }
+  }
+  const terms = [...tokens(q)].filter(
+    (t) =>
+      ![
+        'this',
+        'give',
+        'how',
+        'the',
+        'why',
+        'one',
+        'next',
+        'about',
+        'tutorial',
+        'tell',
+        'show',
+        'example',
+        'get',
+        'make',
+        'explain',
+        'find',
+        'use',
+        'need',
+        'please',
+      ].includes(t),
+  )
+  if (
+    !navigation &&
+    terms.length &&
+    !terms.some(
+      (t) =>
+        (frequency.has(t) && !/^what is the .+est /i.test(q)) ||
+        tokens(
+          a.coach.focus +
+            ' ' +
+            a.coach.explanation +
+            ' ' +
+            a.coach.counterexample,
+        ).has(t) ||
+        tokens(
+          a.plainLanguageSummary + ' ' + a.workedExample.fullCopyReadyPrompt,
+        ).has(t),
+    ) &&
+    !/source|exercise|json|validator|example|verify|click|revision|paste|prompt|after|file|first|wrong|next|step|fix|explain this|again|earlier|changed|before|return|back|\d/i.test(
+      q,
+    )
+  ) {
+    return here(
+      'I cannot verify that from this library. The closest available chapter is “' +
+        a.title +
+        '”. Ask for its example or open the Library to choose a different technique.',
+    )
+  }
+  if (
+    !navigation &&
+    /\b(?:how|why|what|where|can|which|tell|does|should|if|is|my|explain|give|do|who|could|help|ask|show|would)\b|[?]/i.test(
+      q,
+    ) &&
+    !/paste|copy prompt|what.{0,12}(?:click|next)|begin|expected (?:output|result)|what should i see|how.{0,12}verify this|sources? for|source of|draft work order|fixture check|complete flag|(?:save|open).{0,20}(?:html|file)|example prompt|what (?:is|are) (?:an? )?prompt|define a prompt|what should i type|what do i type|show me (?:the |a )?prompt/i.test(
+      q,
+    )
+  ) {
+    if (
+      at !== 'B11-01' &&
+      /html|javascript|json.ld|json schema|gross|offsetting|denominator/i.test(
+        q,
+      ) &&
+      !/display|screen|missing required|quotation|picture/i.test(q) &&
+      !calculation(q, prior)
+    ) {
+      for (const [id, re, text] of concepts) if (re.test(q)) return { id, text }
+    }
+    const clauses = q.split(/\?\s+(?=[A-Z])/).slice(0, 3)
+    const first = chapter(
+      q,
+      clauses.length > 1 ? resolve(clauses[0], original) : a,
+      prior,
+    )
+    const other = clauses
+      .slice(1)
+      .map((c) => resolve(c, original))
+      .find((x) => x.id !== first.id)
+    if (other) first.text += '\n\n' + other.id + ' · ' + other.coach.explanation
+    return first
+  }
   if (
     /exact (?:prompt|request|instruction)|(?:what|which).{0,24}(?:paste|type|copy)|(?:show|give|copy|repeat|see).{0,24}(?:prompt|request|instruction)|prompt verbatim/i.test(
       q,
@@ -115,11 +371,13 @@ export function instruction(q, a, prior) {
         ' Check the result against the original · ' +
         w.expectedOutput,
     )
-  for (const [id, re, text] of concepts) if (re.test(q)) {
-    const limits = /fixture|assess|proficien|complete flag/i.test(q)
-      ? ' Fixture checks cover the supplied data and configuration only. Human proficiency remains unassessed. Verify the changed case independently.' : ''
-    return {id,text:text+limits}
-  }
+  for (const [id, re, text] of concepts)
+    if (re.test(q)) {
+      const limits = /fixture|assess|proficien|complete flag/i.test(q)
+        ? ' Fixture checks cover the supplied data and configuration only. Human proficiency remains unassessed. Verify the changed case independently.'
+        : ''
+      return { id, text: text + limits }
+    }
   if (
     /how.{0,25}(verify|test|check|teach)|prove (it|this)|know.{0,14}(right|correct)|verification mean/i.test(
       q,
@@ -147,4 +405,10 @@ export function instruction(q, a, prior) {
     )
   )
     return here(a.plainLanguageSummary + ' ' + a.oracle)
+  if (
+    !/source|provenance|net (?:change|vs)|fixture check|draft work order|complete flag|unrelated/i.test(
+      q,
+    )
+  )
+    return chapter(q, a, prior)
 }

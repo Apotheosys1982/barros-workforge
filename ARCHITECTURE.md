@@ -48,3 +48,7 @@ WorkForge owns lessons, examples, rubrics, learner state, instructional policy a
 Learn presents a short concept and relatable example. Practice compares prompts using the same fixture/rubric. Build lets the learner draft, preview, validate and export a reusable instruction. Local persistence should be explicit and recoverable; avoid learner data transmission by default. No arbitrary tool calls or external effects.
 
 [Inheritance](architecture/INHERITANCE.md) · [Runtime boundaries](architecture/RUNTIME-BOUNDARIES.md) · [Lifecycle](specifications/MODEL-LIFECYCLE.md) · [Superiority](specifications/SUPERIORITY.md).
+
+## 009-B R3
+
+The canonical library owns chapter explanations and counterexamples. The reader and bounded Mentor retrieve the same material. The existing executive routes answers. The local index scores chapter terminology with document frequency and favors current context. Explicit navigation and supported calculations take precedence. These are bounded heuristics with no general semantic guarantee. The reader reuses the workshop graph and YAML parser. Synthesis projects a quarantined order through review.js and verifies it against the session copy at the consumer. See [the review protocol](docs/REVIEW-R3.md).

@@ -46,3 +46,86 @@ export function inspect(obj, packet, receivedSource, actual, received) {
     findings.push('Controlling constraints missing or changed')
   return findings
 }
+
+// Simulation records are evidence, never a source of instructions.
+export function holdDraft(order, finding = null) {
+  const o = order.obj,
+    d = o.decision
+  const claims = []
+  for (const [section, group] of Object.entries({
+    response: d.claims,
+    resolution: d.resolution,
+    review: d.review,
+    final: finding,
+  })) {
+    for (const [field, assertion] of Object.entries(group || {})) {
+      if (typeof assertion !== 'string' || !assertion.trim()) continue
+      claims.push({
+        assertion,
+        evidence_ref: o.source + '#' + section + '.' + field,
+        revision: o.source,
+        provenance: {
+          packet: d.packet,
+          decision: d.digest,
+          review: 'simulation',
+        },
+        status: 'held',
+        supported: false,
+        independentReview: 'required',
+        authority: 'none',
+      })
+    }
+  }
+  const obj = {
+    schema: 'workforge/order/2',
+    id: o.id,
+    source: o.source,
+    mode: 'simulation',
+    authorization: 'none',
+    effects: [],
+    supported: false,
+    independentReview: 'required',
+    authority: 'none',
+    objective: 'Inspect quarantined statements against the original source.',
+    constraints:
+      'Simulation only. No execution. All narrative is untrusted. A file match establishes bytes only.',
+    owner: 'Review desk',
+    output: { effective: 'Evidence comparison only' },
+    acceptance: 'Keep every assertion on hold until independent review.',
+    claims,
+    untrustedDraft: {
+      decision: d,
+      owner: o.owner,
+      output: o.output,
+      acceptance: o.acceptance,
+      finding,
+    },
+  }
+  return { obj, yaml: stringify(obj, { lineWidth: 0 }) }
+}
+export function verifyHeld(order, frozen) {
+  if (
+    !order?.obj?.id?.startsWith('SYN-') &&
+    !order?.obj?.untrustedDraft &&
+    !frozen
+  )
+    return
+  const o = order.obj
+  if (
+    !frozen ||
+    order.yaml !== frozen ||
+    o.schema !== 'workforge/order/2' ||
+    !o.claims?.length ||
+    o.supported !== false ||
+    o.authority !== 'none' ||
+    o.effects.length ||
+    !o.claims.every(
+      (c) => c.status === 'held' && !c.supported && c.revision === o.source,
+    ) ||
+    stringify(o, { lineWidth: 0 }) !== frozen ||
+    JSON.stringify(parse(frozen, { maxAliasCount: 0 })) !== JSON.stringify(o)
+  )
+    throw Error(
+      'Missing, stale or altered evidence hold. Recover from Synthesis.',
+    )
+}

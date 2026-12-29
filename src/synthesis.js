@@ -1,6 +1,14 @@
 import { executive } from '../../workforge-owners/cognitionforge/src/executive.js'
 import course from '../curriculum/synthesis.json' with { type: 'json' }
-import { roles, compile, digest, inspect, checkAssignment } from './review.js'
+import {
+  roles,
+  compile,
+  holdDraft,
+  verifyHeld,
+  digest,
+  inspect,
+  checkAssignment,
+} from './review.js'
 export const { cases, lessons } = course
 export const stages = [
   'Brief',
@@ -272,7 +280,8 @@ const graph = executive({
   },
   fingerprint: { run: ({ deps }) => digest(deps.packet) },
 })
-export async function advance(prev, event) {
+export const advance = (prev, event) => step(prev, event, false)
+async function step(prev, event, legacy) {
   check(prev.events.length < 100)
   const s = structuredClone(prev),
     i = s.stage,
@@ -558,6 +567,7 @@ export async function advance(prev, event) {
       [s.data[5].test, f.positive, f.negative].join('\n'),
       'SYN-' + s.id + '-' + s.revision,
     )
+    if (!legacy) s.order = holdDraft(s.order)
     s.manifest = {
       source: s.order.obj.source,
       sha256: await digest(s.order.yaml),
@@ -579,6 +589,13 @@ export async function advance(prev, event) {
     check(!findings.length, findings.join(', '))
     s.assessment.fileIntegrity = 'matched'
     s.assessment.finding = 'unresolved'
+    if (!legacy) {
+      verifyHeld(s.order, s.order.yaml)
+      s.assessment.reviewedDraftSha256 = s.manifest.sha256
+      s.order = holdDraft({ obj: { ...obj, ...obj.untrustedDraft } }, f)
+      s.manifest.sha256 = await digest(s.order.yaml)
+      s.manifest.finalExport = 'unverified'
+    }
   }
   s.data.push(structuredClone(f))
   s.stage++
@@ -605,11 +622,28 @@ export async function restore(raw) {
   )
   const x = JSON.parse(data)
   check(Array.isArray(x.events) && x.events.length <= 100)
+  const legacy = x.order?.obj?.schema === 'workforge/order/1'
   let s = begin(x.index, x.mode, x.id)
   for (let i = 0; i < x.events.length;) {
     const before = s.events.length
-    s = await advance(s, x.events[i])
+    s = await step(s, x.events[i], legacy)
     i += s.events.length - before
+  }
+  if (legacy) {
+    const { assessment, ...old } = s
+    check(
+      json(Object.hasOwn(x, 'assessment') ? s : old) === data,
+      'Legacy order does not match its journal.',
+    )
+    // An old file cannot attest the new envelope. Repeat file review.
+    let current = begin(x.index, x.mode, x.id)
+    for (let i = 0; i < x.events.length;) {
+      const before = current.events.length
+      if (current.stage === 8 && x.events[i].fileHash) break
+      current = await advance(current, x.events[i])
+      i += current.events.length - before
+    }
+    return current
   }
   // Recompute holds on old event journals, never trust imported conclusions.
   if (!Object.hasOwn(x, 'assessment') && s.assessment) {

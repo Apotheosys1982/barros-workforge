@@ -4,7 +4,7 @@ const hash=data=>createHash('sha256').update(data).digest('hex')
 const checks=[]
 for(const name of ['host','fieldnote','claims','realty','lex']){
  const dir='evidence/preview/'+name
- const url='https://'+(name==='host'?'review009c':'wf009c-'+name)+'--barros-workforge.netlify.app/'
+ const url='https://'+(name==='host'?'review009d':'wf009d-'+name)+'--barros-workforge.netlify.app/'
  const work=readdirSync(dir,{recursive:true}).filter(f=>f!=='_headers'&&statSync(dir+'/'+f).isFile())
  async function check(){
  while(work.length){

@@ -31,6 +31,8 @@ export function bindEvidence(root, previous = {}) {
   const read = () =>
     Object.fromEntries(inputs.map((el) => [el.dataset.proof, el.value]))
   function update() {
+    for (const el of inputs.slice(1))
+      el.closest('label').hidden = inputs[0].value !== 'reported'
     root.querySelector('#proof-status').textContent = evidence(read())
   }
   for (const el of inputs) {

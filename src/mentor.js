@@ -83,8 +83,8 @@ const run = executive({
         }
       // Exact learner quantities take precedence over authored sample outputs.
       if (!task.app && /[0-9]/.test(q) && !/exact prompt/i.test(q)) {
-        const observed = reconciliation(q,task.prior)
-        if (observed) return {text:observed,blocked:true}
+        const observed = reconciliation(q, task.prior)
+        if (observed) return { text: observed, blocked: true }
       }
       if (task.reader && task.brief) return { text: task.brief }
       if (task.reader) return { text: task.guidance.text }
@@ -220,7 +220,7 @@ export async function answer(
       route === 'chat' ||
       /^B[0-9]/.test(lesson) ||
       /^workshop|^synthesis/.test(route)) &&
-    instruction(question, findArticle(context))
+    instruction(question, findArticle(context), history.at(-1)?.question)
   const { results, trace } = await run(
     {
       question,

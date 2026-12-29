@@ -173,11 +173,15 @@ export function prompt(j, t, s) {
     .filter(Boolean)
     .join('\n')
 }
-export function graph(edges) {
+export function graph(
+  edges,
+  labels = nodes,
+  dependencies = [[], [0], [1], [1], [2, 3], [4]],
+) {
   const order = [],
     layers = []
-  while (order.length < nodes.length) {
-    const wave = nodes
+  while (order.length < labels.length) {
+    const wave = labels
       .map((_, i) => i)
       .filter(
         (i) => !order.includes(i) && edges[i].every((n) => order.includes(n)),
@@ -187,18 +191,18 @@ export function graph(edges) {
         layers,
         error:
           'Cycle detected. These steps are waiting on each other or a blocked step · ' +
-          nodes.filter((_, i) => !order.includes(i)).join(', '),
+          labels.filter((_, i) => !order.includes(i)).join(', '),
       }
     layers.push(wave)
     order.push(...wave)
   }
   const issues = []
-  for (const [i, required] of [[], [0], [1], [1], [2, 3], [4]].entries()) {
+  for (const [i, required] of dependencies.entries()) {
     for (const n of required)
       if (!edges[i].includes(n))
-        issues.push(nodes[i] + ' needs ' + nodes[n] + ' as a direct input.')
+        issues.push(labels[i] + ' needs ' + labels[n] + ' as a direct input.')
   }
-  if (layers.length > 5)
+  if (layers.length > labels.length - 1)
     issues.push(
       'The two checks must be able to run in parallel. Remove the unnecessary dependency.',
     )

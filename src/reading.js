@@ -1,3 +1,4 @@
+import { lab as practiceLab, bindLab } from './practicum.js'
 import { explainSteps, comparison, gitLab } from './walkthrough.js'
 import { bindEvidence, worksheet, evidence } from './direction.js'
 import { assets, design } from './design-example.js'
@@ -127,11 +128,14 @@ export function article(a, extra = '') {
  <p><b>AI skill · ${e(a.competency)}</b></p><p><b>What you’ll make</b> · ${tool ? 'A small working browser tool.' : 'A reusable instruction and a checked draft.'} Use this page without an account or model.</p>
  <button class="textlink" data-read="terms">Explain the terms ↓</button>
  <figure aria-label="Worked transformation"><div>${e(g.revision ? w.expectedOutput : g.original)}</div><span aria-hidden="true">→</span><div>${e(g.revision ? g.expectedResult : g.change)}</div><figcaption>Direct the change in words. Compare the results against the source.</figcaption></figure>
+ <h2>${e(a.coach.focus)}</h2><p>${e(a.coach.explanation)}</p>
+ <div><b>Try to break the result</b><p>${e(a.coach.counterexample)}</p></div>
  ${explainSteps(a)}
  ${email ? '<p><b>Why “Write an email about my order” falls short</b> · It leaves the AI guessing who will read it, what arrived and whether to act. The next message supplies the quantities, limits the length and asks a person to decide.</p>' : ''}
  ${heading(1, 'See the complete example')}
  <p>1. Choose <b>Copy prompt</b>. You can follow the whole example here. If you have an approved ${tool || a.book === 'B06' ? 'coding assistant' : 'AI chat'}, paste the fictional request there and submit it yourself. Keep the first response as version 1. Never include private data.</p>
  <pre id="exact">${e(w.fullCopyReadyPrompt)}</pre><div class="actions">${control('copy', 'Copy prompt')}${control('download', 'Download example')}</div><p id="copy-note" role="status"></p>
+ <p><b>Why these constraints matter</b> · ${e(a.coach.focus)}. Compare the first result with the changed case below. Keep the source fixed unless the revised instruction explicitly replaces it.</p>
  <p>2. Compare your answer with this <b>authored reference</b>. Wording can differ. Check the facts and limits.</p><pre class="expected">${e(w.expectedOutput)}</pre>
  <p><b>Check it yourself</b> · ${e(a.oracle)}</p>
  ${heading(2, 'Direct a revision')}
@@ -153,6 +157,9 @@ export function article(a, extra = '') {
  ${a.book === 'B06' ? comparison(a, assets, control) : ''}
  ${a.id === 'B10-01' ? gitLab : ''}
  <p>Without an AI tool, compare the authored examples and describe the change. Leave the real run unobserved.</p>
+ ${practiceLab(a.id)}
+ <p><b>Keep both versions.</b> Save the first reply and the revised one as separate files. Mark the changed line, the constraint that stayed fixed and any new assumption. If a fact changed without authority, quote the original line and ask the assistant to change only the requested part.</p>
+ <p>Optional evidence worksheet · use this after comparing the outputs. An authored example is not evidence that you directed a real assistant.</p>
  ${worksheet()}
  ${heading(4, 'Transfer the skill')}
  <p>${e(a.independentTransfer)}</p><label>Your new instruction, test and evidence<textarea id="transfer-answer" rows="3"></textarea></label><p>Save a text copy for a reviewer. Only a separately observed attempt can establish independent use.</p>
@@ -173,6 +180,7 @@ export function setupReader() {
     editor = $('#edit-prompt'),
     message = $('#difference')
   if ($('.portable')) mount($('.portable'), w.artifact, a.id)
+  bindLab(root, a.id)
   const read = bindEvidence(root, worksheets.get(a.id)?.proof)
   root.addEventListener('input', () => {
     worksheets.get(a.id).proof = read()

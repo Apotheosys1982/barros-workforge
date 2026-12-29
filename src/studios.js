@@ -1,5 +1,12 @@
 import { brief, pathsByStudio } from './brief.js'
-import { compile, roles, digest, inspect, checkAssignment } from './review.js'
+import {
+  verifyHeld,
+  compile,
+  roles,
+  digest,
+  inspect,
+  checkAssignment,
+} from './review.js'
 import { synthesis, synthesisTopic } from './synthesis-ui.js'
 import { bindOperations, operations, opsTopic } from './operations.js'
 import { cases as sectors } from './executive.js'
@@ -547,6 +554,8 @@ function invalidate(k) {
   if (['council', 'configuration'].includes(route())) order = null
 }
 function compileOrder() {
+  if (verdict?.held)
+    throw Error('Return to Synthesis to revise this held draft.')
   if (!verdict) throw Error('Review a council verdict first.')
   const { owner, deliverable, override, check } = fields
   for (const x of [owner, deliverable, check])
@@ -560,9 +569,11 @@ function compileOrder() {
     override,
   )
 }
+let frozenHold
 function requireOrder() {
   if (!order || !verdict)
     throw Error('Compile a current order before continuing.')
+  verifyHeld(order, order.obj.id.startsWith('SYN-') ? frozenHold : null)
   return order
 }
 function configuration() {
@@ -706,7 +717,7 @@ const history = () =>
     )
     .join('')}</details>`
 const ref = () =>
-  `<aside><b>${esc(order.obj.source)} · Simulation only</b><p>${esc(order.obj.objective)}</p><p>${esc(order.obj.constraints)}</p>${esc(order.obj.acceptance)}</aside>`
+  `<aside><b>${esc(order.obj.source)} · Simulation only</b>${order.obj.claims ? '<p>Untrusted evidence · all claims held. No execution authority.</p>' : ''}<p>${esc(order.obj.objective)}</p><p>${esc(order.obj.constraints)}</p>${esc(order.obj.acceptance)}</aside>`
 function orchestration() {
   return `<p>Plan a handoff without calling another agent. The mock inbox holds one work item and its events for this session.</p>
  <details><summary>Map the roles to your tools</summary><p>The executive directs and accepts. The strategy lead researches options. The review operator, a specialized managed assistant, handles authorized commercial drafts. Other managed agents keep bounded charters. The engineer handles authorized engineering. GitHub and the review queue hold review packages. The Intervention Ledger connects failures with reusable controls.</p><p>A different assistant, GitLab issue and reviewed procedure library can fill similar roles only if access, revision recovery, visibility and approval boundaries survive. A role title never grants access.</p></details>
@@ -805,6 +816,7 @@ Object.assign(workflowActions, {
     packet = {
       id: obj.id,
       artifact,
+      ...(obj.untrustedDraft ? { heldOrder: structuredClone(obj) } : {}),
       manifest: {
         id: obj.id,
         source: obj.source,
@@ -836,9 +848,12 @@ Object.assign(workflowActions, {
     )
       throw Error('Evidence changed. Retry.')
     const findings = inspect(obj, packet, receivedSource, actual, received)
-    const status = findings.length
-      ? 'Hold for correction'
-      : 'Mechanical checks passed. Human review pending.'
+    const status =
+      obj.untrustedDraft && !findings.length
+        ? 'File comparison complete. All claims held for independent review.'
+        : findings.length
+          ? 'Hold for correction'
+          : 'Mechanical checks passed. Human review pending.'
     review = {
       status,
       findings,
@@ -856,6 +871,7 @@ Object.assign(workflowActions, {
       need(x, 'Provide assessment, correction, prevention and regression.')
     const record = {
       order: order.obj.id,
+      ...(order.obj.untrustedDraft ? { heldOrder: order.obj } : {}),
       source: order.obj.source,
       review,
       finding,
@@ -996,9 +1012,20 @@ function shareSynthesis(dest, session) {
     })
   } else {
     clearStaged()
+    verifyHeld(session.order, session.order.yaml)
+    frozenHold = session.order.yaml
     order = structuredClone(session.order)
     const obj = order.obj
-    verdict = obj.decision
+    verdict = {
+      held: true,
+      objective: obj.objective,
+      constraints: obj.constraints,
+      revision: obj.source,
+      resolution: 'Held for independent review',
+      review: { reviewer: 'Independent reviewer' },
+      brief: { owner: 'Human coordinator' },
+      claims: obj.claims,
+    }
     Object.assign(fields, {
       queue: 'Simulation inbox',
       objective: obj.objective,

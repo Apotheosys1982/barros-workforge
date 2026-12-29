@@ -1,3 +1,21 @@
+## What’s new in WorkForge 0.1.0-instruction.9.4
+
+[Open the evaluation](https://review009d--barros-workforge.netlify.app/) · [Try Chat](https://review009d--barros-workforge.netlify.app/#chat) · [Stable Preview 4.1](https://barros-workforge.netlify.app/)
+
+- Each of the 60 chapters now explains a concrete decision and gives you a way to challenge the result. See the [phone shortcut example](https://review009d--barros-workforge.netlify.app/#WF-M05) or ask Mentor about a changed input. Try “What percentage is resolved if I have 7 wins, 3 losses and 8 pending?”
+- Try five editable reference checks. [Parse YAML](https://review009d--barros-workforge.netlify.app/#WF-M12), [retry a simulated lookup](https://review009d--barros-workforge.netlify.app/#WF-M30), [break a dependency graph](https://review009d--barros-workforge.netlify.app/#WF-M23), [test a permission guard](https://review009d--barros-workforge.netlify.app/#WF-M29) or [reject a stale record](https://review009d--barros-workforge.netlify.app/#B11-02). These checks run locally with fictional inputs. Evidence fields appear when you choose to record your own AI run.
+- [Synthesis](https://review009d--barros-workforge.netlify.app/#synthesis) keeps unverified statements in a separate draft section. The YAML now carries evidence references, revision, held status and no execution authority. Save a new copy after recording your final finding. Older orders require a fresh file check.
+
+### Scope and recovery
+
+This evaluation retains the earlier counter correction, paired keyboard and sharing downloads, Git example, dashboard exercises, Chat and four isolated application demonstrations. Use the named evaluation site for the demonstrations. No model download is needed. The built-in guide retrieves authored material and calculates supported examples. It can miss unfamiliar wording. No model judges learner proficiency.
+
+[Reproduction guide](https://github.com/Apotheosys1982/barros-workforge/blob/engineering/009b-r3/docs/REVIEW-R3.md) · [Previous evaluation](https://review009c--barros-workforge.netlify.app/)
+
+Verify the release files with SHA256SUMS before extracting the source. Independent instructional review, real novice transfer, physical iPhone, VoiceOver and model lifecycle remain open.
+
+---
+
 ## What’s new in WorkForge 0.1.0-instruction.9.3
 
 [Open the phone review](https://review009c--barros-workforge.netlify.app/) · [Try the counter](https://review009c--barros-workforge.netlify.app/#B03-01) · [Ask Mentor](https://review009c--barros-workforge.netlify.app/#chat) · [Practice with four apps](https://review009c--barros-workforge.netlify.app/#playground)

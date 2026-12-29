@@ -49,3 +49,7 @@ Under the original documentary Genesis only: no application code, dependency ins
 ## AI instruction and transfer
 
 For each route identify the AI skill, why it matters, exact instruction, revision, observable result, independent check with a failing case and transfer to a different setting. Test whether editing a sample alone can earn credit. Reject that path. Compare actual files across versions and reopen saved work. Keep role-only source, download and build checks in force. Run tests/direction.mjs against the local preview after the reading regressions. Report model-free reference use, learner-directed output and unassisted human transfer separately. No automated run confers instructional acceptance.
+
+## Instructional acceptance
+
+For every teaching change capture the intended skill, independently predicted outcome, actual input and result, changed premise, falsifying counterexample, source, limitations and separate assessor. Test new questions in context and through topic changes. An answer containing expected words can still be wrong. Distinguish a supplied example from an actual AI run and an independently observed novice transfer. Exercise the consumer of every exported decision and verify held claims remain held after restore. Never use a digest to infer factual support.

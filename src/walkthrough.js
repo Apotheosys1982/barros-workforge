@@ -104,9 +104,11 @@ export function explainSteps(a) {
       '</p><p><b>Test the limit.</b> ' +
       lesson[3] +
       '</p>'
-    : '<p>' +
-      esc(a.explain !== a.plainLanguageSummary ? a.explain : a.oracle) +
-      '</p>'
+    : '<p><b>Before you ask</b> · Predict the effect of replacing “' +
+      esc(a.tryWithGuidance.original) +
+      '” with “' +
+      esc(a.tryWithGuidance.change) +
+      '”. Keep your prediction separate from the response.</p>'
   if (a.id === 'B03-01')
     html +=
       '<h3>Read a smaller version first</h3>' +

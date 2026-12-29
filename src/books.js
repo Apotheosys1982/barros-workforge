@@ -59,13 +59,25 @@ for (const a of articles) {
     track: b.tier,
     qualification: 'Independent learner evidence pending',
     vocabulary: terms.length ? terms : ['Prompt', 'Verification'],
-    useCase: cases[a.id]?.scene || a.plainLanguageSummary,
-    learningOutcome: m?.intended_learning_outcome || a.title,
-    explain: cases[a.id]?.reason || a.plainLanguageSummary,
+    useCase: a.coach.focus,
+    learningOutcome:
+      a.id === 'WF-M23'
+        ? 'Identify prerequisites, blocked work and affected results.'
+        : m?.intended_learning_outcome || a.title,
+    explain: a.coach.explanation,
     runInstructions: [
-      'Read the supplied facts and limits.',
-      'Copy the whole example or use the reference below.',
-      'Compare the result and change one premise.',
+      a.coach.explanation,
+      'In Observe, copy the request. Ask your approved assistant to preserve “' +
+        g.original +
+        '”. Save the reply and compare it with “' +
+        w.expectedOutput +
+        '”.',
+      'Change only “' +
+        g.original +
+        '” to “' +
+        g.change +
+        '”. ' +
+        a.coach.counterexample,
     ],
   })
   Object.assign(w, {

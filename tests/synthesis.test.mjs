@@ -39,7 +39,7 @@ for (let i = 0; i < 9; i++)
         ['fingerprint'],
       ])
       assert.equal(s.slots.length, 3)
-      assert.equal(s.order.obj.decision.resolution.dissent, s.data[5].dissent)
+      assert.equal(s.order.obj.untrustedDraft.decision.resolution.dissent, s.data[5].dissent)
       assert.deepEqual(s.order.obj.effects, [])
       assert.deepEqual(await restore(await checkpoint(s)), s)
       for (const mutate of [
