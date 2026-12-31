@@ -77,6 +77,11 @@ import { resolvePassage } from './passage.js'
 import { moduleContext, findModule } from './module-guide.js'
 import { bindChatChrome, setChrome } from './studio-motion.js'
 import './chat-chrome.css'
+import {mount as learningWorkspace} from './uplift/index.js'
+import './uplift/studio.css'
+import './uplift/learn.css'
+import './uplift/project.css'
+import './uplift/team.css'
 import { gallery, lab, launch, relatedLab, activeApp } from './playground.js'
 import { academy, isAcademy, academyTopic, academyHint } from './academy.js'
 import {
@@ -981,9 +986,12 @@ function render({ replaced = false } = {}) {
   tree()
   drawer(false)
   $('#search').oninput = (e) => tree(e.target.value)
-  const publication = page === 'modules' || Object.hasOwn(pages, page)
+  const learning = r === 'studio' || r.startsWith('studio/')
+  const publication = learning || page === 'modules' || Object.hasOwn(pages, page)
   canvas.classList.toggle('publication', publication)
-  main.innerHTML = publication
+  main.innerHTML = learning
+    ? '<section class="uplift" aria-label="Project Studio"></section>'
+    : publication
     ? page === 'modules'
       ? directory()
       : pages[page](resume)
@@ -1002,6 +1010,12 @@ function render({ replaced = false } = {}) {
                 : r === 'method'
                   ? methodPage()
                   : welcome(icon, r === 'coordinator')
+  if (learning) learningWorkspace(main.querySelector('.uplift'), r, (text, lessonId, ref) => {
+    if(!text || text.length > 2000) return alert('Shorten the draft to at most 2,000 characters first.')
+    switchChat(lessonId && findModule(lessonId) ? lessonId : 'tool:chat', undefined, true)
+    if (ref) room?.select(ref, 'Selected')
+    fillDraft(text)
+  })
   if (r.startsWith('module/') && !moduleLaunch)
     $('#module-directory h1').insertAdjacentHTML(
       'afterend',
@@ -1019,6 +1033,8 @@ function render({ replaced = false } = {}) {
   if ($('#horizon')) landscape($('#horizon'))
   if (active) {
     setupReader(active)
+    if (findModule(active.id)) main.querySelector('h1')?.insertAdjacentHTML('afterend',
+      `<nav class="ul-lesson" aria-label="Apply this lesson"><a href="#studio/tutor/${active.id}">Lesson tutor</a><a href="#studio/notes/${active.id}">Notebook</a><a href="#studio/project/${active.id}">Project Studio ↗</a></nav>`)
     room = readingRoom({
       article: main.querySelector('article[data-reader]'),
       subject: findModule(active.id) || active,
@@ -1072,7 +1088,7 @@ function render({ replaced = false } = {}) {
 const mode = () => document.documentElement.dataset.mode === 'dark'
 document.addEventListener('click', async (ev) => {
   const b = ev.target.closest('button,a')
-  if (!b) return
+  if (!b || b.closest('.uplift')) return
   const d = b.dataset
   if (b.id === 'storage-link') drawer(false)
   if (b.id === 'new-thread') return switchChat('tool:chat', undefined, true)

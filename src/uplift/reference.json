@@ -1,0 +1,37 @@
+{
+  "phrase": "@@DailySupportReview;RecoverApprovedScopeAndLatestPolicyAndSourceRegister;ReadAuthorizedExportsOnly;CheckFreshnessMissingConflictsAndDuplicates;ClassifyExceptionsByEvidenceAndOwner;PrepareDraftDigestWithSourceIDsUnknownsAndEscalation;VerifyActualOutputIndependently;PreserveVersionAndReceipt;NeverSendOrModifyOrdersWithoutExplicitApproval;StopOnMissingAuthorityOrSource.",
+  "commands": [
+    [
+      "Local preview: Caddy",
+      "caddy file-server --root ./dist --listen 127.0.0.1:8080"
+    ],
+    [
+      "Local preview: Python",
+      "python3 -m http.server 8080 --bind 127.0.0.1 --directory dist"
+    ],
+    [
+      "Local Git backup",
+      "git bundle create ../project-backup.bundle --all"
+    ],
+    [
+      "Validate Git backup",
+      "git bundle verify ../project-backup.bundle"
+    ],
+    [
+      "Netlify authorized draft",
+      "netlify deploy --dir=dist"
+    ],
+    [
+      "Netlify separately authorized production",
+      "netlify deploy --prod --dir=dist"
+    ],
+    [
+      "Vercel established-project authorized preview",
+      "vercel deploy --target=preview"
+    ],
+    [
+      "llama.cpp approved local model",
+      "llama-server -m ./approved-model.gguf --host 127.0.0.1 --port 8080"
+    ]
+  ]
+}

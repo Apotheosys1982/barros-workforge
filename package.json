@@ -1,7 +1,7 @@
 {
   "name": "workforge-product",
   "version": "0.2.0-studio.11.1",
-  "reviewSource": "engineering/011a-studio11",
+  "reviewSource": "candidate/wf-competitive-001",
   "description": "Browser-native WorkForge instructional preview",
   "scripts": {
     "screen": "python3 verification/role_only.py",

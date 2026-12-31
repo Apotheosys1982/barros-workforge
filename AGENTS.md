@@ -1,3 +1,7 @@
+# Project Studio · isolated review
+
+The optional practice and feedback tools in Project Studio never gate the reader. Open every lesson without a role. Keep conversation drafts separate from saved work and preserve guide corrections, the single composer and the existing release controls. Consult [the workflow checks](docs/PROJECT-STUDIO.md). Test with synthetic data in clean browser profiles. The reviewer holds the independent cases. Never interpret a valid file, a replay, a recorded identity label or a count of clicks as learner qualification.
+
 # Review 011-A
 
 Keep the user’s goal open. Read the [review guide](docs/REVIEW-011.md). Keep delivery, functional checks, semantic review and independent learner observation distinct. An example can change without changing the governing capability. Never treat a particular example, chapter count, byte match or replay as instructional acceptance. Preserve the independently issued requirements outside this checkout. Retain the reviewer’s private cases separately. Do not extend the new pattern to the remaining books before independent review.

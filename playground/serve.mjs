@@ -39,7 +39,12 @@ function mount(app) {
       ? path.resolve(process.env.WF_OWNERS, app.repo)
       : process.cwd(),
     port = (app?.port || 4840) + offset
-  const dir = path.join(base, app?.path || 'dist')
+  // Allow a recovered build only on the loopback review server. The same
+  // source commit, clean checkout and complete content digest remain required.
+  const dir =
+    !stage && !pin && app?.id === 'fieldnote' && process.env.WF_FIELD_DIST
+      ? path.resolve(process.env.WF_FIELD_DIST)
+      : path.join(base, app?.path || 'dist')
   const files = new Map()
   if (app) {
     const git = (...a) =>

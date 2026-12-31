@@ -99,7 +99,7 @@ for (const file of fs.readdirSync('brand')) {
 }
 const { version, reviewSource } = JSON.parse(fs.readFileSync('package.json'))
 assert(
-  reviewSource && reviewSource.startsWith('engineering/'),
+  reviewSource && (reviewSource.startsWith('engineering/') || reviewSource === 'candidate/wf-competitive-001'),
   'Declare the review branch in package.json',
 )
 fs.writeFileSync(
@@ -110,6 +110,7 @@ fs.writeFileSync(
       version,
       status: 'evaluation candidate',
       source: reviewSource,
+      candidate: JSON.parse(fs.readFileSync('brand/releases.json')).candidate,
     },
     null,
     2,

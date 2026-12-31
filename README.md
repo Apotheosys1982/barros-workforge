@@ -1,3 +1,14 @@
+# What’s new in WorkForge Project Studio · Review 01
+
+Bring a problem from your own work. Open **Project Studio** in the menu and choose **Start a project**. Make a reusable instruction, a line-item calculation or a keyboard macro. Try an example when you need one, then hide it and change the requirements. Check the new result and compare it with the previous attempt.
+
+- Pick a path for your role or browse every lesson. Open Tutor to inspect a passage and send a draft to the existing guide only when you choose. Save the exact wording to your searchable Notebook.
+- Try four practice cases with different perspectives. Compare a decision with the available evidence and try a different course. Use **90-day plan** to rank a proposed use and decide what to measure before expanding it.
+- Select the work you want in **Portfolio**. Download Markdown for reading and JSON for recovery. Restore the JSON in a clean browser before clearing the original profile. Keep sensitive details out of files you share.
+- In **Facilitator**, adapt a handout or review summaries shared with permission. The report keeps examples separate from imported work and distinguishes machine checks, self-review and feedback from a person.
+
+This is an isolated candidate based on Studio 11.1 Guide 04. Records live in this browser on this origin. The core workflow needs no account or model. There is no automatic synchronization, identity verification or certification. Existing chat, local model settings and saved prompts remain separate. See [review and recovery](docs/PROJECT-STUDIO.md).
+
 # What’s new in WorkForge Studio 11.1 · Studio guide 04
 
 Ask [Chat](https://barros-workforge.netlify.app/#chat) “How could I use AI in my work?” Follow up with “Show me an example.” Describe a task you do often and the result you want.

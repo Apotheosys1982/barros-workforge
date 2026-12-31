@@ -1,0 +1,365 @@
+#site .ul-enter,
+.ul-lesson a,
+.uplift a:not([class]) {
+  color: var(--solid);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 600;
+}
+.ul-lesson,
+.uplift .ul-end {
+  display: flex;
+  gap: 6px 18px;
+  align-items: center;
+  flex-wrap: wrap;
+  font: 600 0.91rem/1.4 var(--body);
+  margin-bottom: 1.4rem;
+}
+.ul-lesson a,
+.uplift .ul-end a {
+  display: inline-grid;
+  align-items: center;
+  min-height: 44px;
+}
+.uplift {
+  max-width: 1030px;
+  margin: auto;
+  padding: 4px clamp(18px, 4vw, 60px) max(48px, env(safe-area-inset-bottom));
+  font-size: 1rem;
+  line-height: 1.58;
+}
+.uplift * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.uplift [hidden] {
+  display: none !important;
+}
+.uplift .ul-tabs {
+  display: flex;
+  gap: 1.22rem;
+  position: relative;
+  overflow: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: clamp(23px, 4vw, 45px);
+}
+.uplift .ul-tabs a {
+  flex: none;
+  min-height: 46px;
+  display: grid;
+  align-items: center;
+  font-size: 0.92rem;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+.uplift .ul-tabs a[aria-current],
+.uplift .ul-tabs a:hover {
+  color: var(--solid);
+  border-bottom-color: currentColor;
+}
+.uplift h1,
+.uplift h2,
+.uplift h3 {
+  font: 500 clamp(2.7rem, 5.4vw, 4.25rem)/1.03 var(--serif);
+  letter-spacing: -0.04em;
+  margin: 0.32em 0;
+  text-wrap: balance;
+}
+.uplift h2 {
+  font-size: clamp(1.8rem, 3vw, 2.25rem);
+  margin-top: 1.04em;
+  line-height: 1.14;
+}
+.uplift h3 {
+  font-size: 1.42rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-top: 0.8em;
+}
+.uplift p {
+  max-width: 70ch;
+  margin: 0.55em 0 1em;
+}
+.uplift :is(.ul-muted, small) {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.uplift .ul-lead {
+  font-size: clamp(1.08rem, 1.6vw, 1.26rem);
+  max-width: 57ch;
+  line-height: 1.52;
+}
+.uplift .ul-kicker {
+  font-size: 0.76rem;
+  font-weight: 750;
+  letter-spacing: 0.095em;
+  text-transform: uppercase;
+  color: var(--solid);
+  margin: 0 0 0.92rem;
+}
+.uplift :is(button, .ul-button, .ul-primary) {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 9px;
+  min-height: 44px;
+  padding: 0.6em 1em;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font: 600 0.94rem/1.36 var(--body);
+  text-decoration: none;
+  white-space: normal;
+}
+.uplift :is(button, .ul-button):hover {
+  background: var(--soft);
+  color: var(--ink);
+}
+.uplift :is(.ul-primary, button[aria-pressed='true']),
+.uplift .ul-primary:hover {
+  background: var(--solid);
+  color: var(--on-solid);
+  border-color: var(--solid);
+}
+.uplift button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.uplift :focus-visible {
+  outline: 3px solid var(--solid);
+  outline-offset: 2px;
+}
+.uplift :is(label, legend) {
+  display: block;
+  margin: 0.95em 0 0.4em;
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+.uplift :is(textarea, input:not([type='checkbox'], [type='radio']), select) {
+  width: 100%;
+  min-height: 46px;
+  font: 400 1rem/1.5 var(--body);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0.65em 0.8em;
+  border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent);
+  border-radius: 8px;
+  display: block;
+  margin-top: 0.3rem;
+}
+.uplift textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+.uplift input:is([type='checkbox'], [type='radio']) {
+  accent-color: var(--solid);
+  width: 19px;
+  height: 19px;
+  flex: none;
+  vertical-align: middle;
+}
+.uplift fieldset {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 1em 0;
+  padding: 0 1em 0.9em;
+  min-inline-size: 0;
+}
+.uplift summary {
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--solid);
+  font-weight: 650;
+  padding: 0.65em 0;
+}
+.uplift pre {
+  white-space: pre-wrap;
+  font:
+    400 0.92rem/1.65 ui-monospace,
+    monospace;
+  background: var(--soft);
+  color: var(--ink);
+  padding: 1rem;
+  border-radius: 0.5rem;
+}
+.uplift :is(.ul-actions, .ul-row, .ul-end) {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 1rem 0;
+}
+.uplift :is(.ul-grid, .ul-directory) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+  margin-block: 1em;
+}
+.uplift .ul-section,
+.uplift .ul-end {
+  margin-top: 2em;
+  padding-top: 1em;
+  border-top: 1px solid var(--line);
+}
+.uplift .ul-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(16px, 2vw, 26px);
+  background: var(--paper);
+  margin: 0.5em 0;
+}
+.uplift .ul-card h2 {
+  margin-top: 0.25em;
+}
+.uplift .ul-success {
+  color: var(--solid);
+  font-weight: 600;
+}
+.uplift .ul-warn {
+  border-left: 3px solid #cb842d;
+  padding-left: 12px;
+}
+.uplift #ul-flash:not(:empty) {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--solid);
+  color: var(--paper);
+  border-radius: 9px;
+  padding: 0.55rem 1rem;
+  margin-bottom: 1.25rem;
+}
+.uplift .ul-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(205px, 1fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+}
+.uplift .ul-hero aside {
+  background: #0b3b34;
+  color: #fffcf2;
+  padding: 1.4rem 1.55rem;
+  border-radius: 18px;
+}
+.uplift .ul-hero aside .ul-kicker {
+  color: #f4d79e;
+}
+.uplift .ul-hero aside a {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  text-decoration: none;
+  font-weight: 500;
+  color: #fffcf2;
+  border-top: 1px solid #ffffff36;
+}
+.uplift .ul-directory {
+  gap: 0 2.2rem;
+}
+.uplift .ul-directory a,
+.uplift .ul-work {
+  display: block;
+  text-align: left;
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding: 1.3rem 0;
+  background: transparent;
+  color: var(--ink);
+  text-decoration: none;
+}
+.uplift .ul-directory span,
+.uplift .ul-work small {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: 0.35rem;
+}
+.uplift .ul-directory strong {
+  font: 500 1.52rem/1.24 var(--serif);
+  letter-spacing: -0.02em;
+  color: var(--solid);
+}
+.uplift .ul-directory a:hover strong {
+  text-decoration: underline;
+}
+.uplift .ul-end {
+  justify-content: space-between;
+}
+@media (max-width: 1020px) {
+  .uplift .ul-hero {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .uplift .ul-hero aside {
+    padding: 1rem 1.15rem;
+  }
+}
+@media print {
+  body:has(#ul-paper),
+  html:has(#ul-paper) {
+    position: static !important;
+    display: block !important;
+    overflow: visible !important;
+    height: auto !important;
+    background: white !important;
+    color: black !important;
+  }
+  body:has(#ul-paper) > :not(#ul-paper) {
+    display: none !important;
+  }
+  #ul-paper {
+    display: block;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
+.uplift select {
+  appearance: none;
+  min-height: 48px !important;
+  padding-right: 38px !important;
+  background-image:
+    linear-gradient(45deg, transparent 49%, currentColor 50%),
+    linear-gradient(135deg, currentColor 49%, transparent 50%) !important;
+  background-size: 6px 6px !important;
+  background-repeat: no-repeat !important;
+  background-position:
+    calc(100% - 19px) 50%,
+    calc(100% - 13px) 50% !important;
+}
+.uplift .ul-tabs {
+  scroll-padding-inline-start: 1px;
+}
+.uplift .ul-tabs a:focus-visible {
+  outline-offset: -3px;
+}
+.uplift .ul-tabs a {
+  flex-shrink: 0;
+}
+.uplift #ul-flash:empty {
+  display: none;
+}
+.uplift #ul-flash:not(:empty) {
+  color: var(--on-solid);
+  font-size: 0.94rem;
+}
+.uplift :is(input, select, textarea, button, summary) {
+  scroll-margin: 5rem 0 1.5rem;
+}
+.uplift .ul-guide {
+  margin-top: 1.6rem;
+  padding: 5px 1.1rem;
+  background: var(--soft);
+  border-radius: 12px;
+}
+.uplift .ul-guide details {
+  border-top: 1px solid var(--line);
+  padding: 0.28rem 0 0.52rem;
+}

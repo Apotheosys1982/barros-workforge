@@ -1,0 +1,59 @@
+.uplift #team-room .team-totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(8.4rem, 100%), 1fr));
+  margin-block: 1.45em;
+  gap: 1.25rem;
+}
+.uplift #team-room .team-totals div {
+  border-top: 1px solid var(--line);
+  padding-top: 0.75rem;
+}
+.uplift #team-room .team-totals dt {
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 0.88rem;
+}
+.uplift #team-room .team-totals dd {
+  font: 1.8rem/1.25 var(--serif);
+  font-variant-numeric: tabular-nums;
+  color: var(--solid);
+  margin: 0.4rem 0 0;
+}
+.uplift #team-room details > summary {
+  align-content: center;
+  min-height: 44px;
+}
+.uplift #team-room details > summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.uplift #team-room #team-file {
+  line-height: 2;
+  max-width: 100%;
+}
+.uplift #team-room [hidden] {
+  display: none;
+}
+.uplift #team-room pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 40vh;
+  overflow-y: auto;
+}
+.uplift #team-room .team-consent input {
+  accent-color: var(--solid);
+  width: 1.3em;
+  height: 1.3em;
+  margin: 0 0.5em 0 0;
+  vertical-align: middle;
+}
+.uplift #team-room .team-consent {
+  display: block;
+  min-height: 44px;
+  align-content: center;
+  padding-block: 0.65rem;
+  cursor: pointer;
+}
+.uplift #team-room .ul-card + .ul-card {
+  margin-top: 0.9rem;
+}

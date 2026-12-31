@@ -1,3 +1,9 @@
+## Project Studio · Review 01
+
+The existing router mounts src/uplift/index.js under #studio/. The library and passage resolver own the lessons. The guide accepts a selected passage reference and an unsent draft on request. CognitionForge supplies the procedure for the practice cases. The application keeps its existing inference adapters. No model can authorize a change to a learner record.
+
+The studio owns wf.uplift.v1. Its store uses one IndexedDB transaction for the active revision and its optional pre-import recovery point. Stale page tokens fail closed. Read-only questions in guidance.js inspect the selected lesson, work, evidence, practice, plan or group and link to the responsible surface. Explicit editor actions save changes. Personal recovery and team summaries use separate contracts. See [the review guide](docs/PROJECT-STUDIO.md).
+
 ## Review 011-A · ownership of a conversation
 
 The canonical articles in curriculum/library.json supply readable instruction, alternate worked exchanges and sources. The reader and the guide use those same records. A displayed example has no execution authority. src/main.js holds the selected scope and the single composer. Fieldnote supplies the pinned visual and response pacing primitives. The compact reader can focus on its existing thread or switch to separate free chat.

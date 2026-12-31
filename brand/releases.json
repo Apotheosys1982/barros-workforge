@@ -1,7 +1,25 @@
 {
   "product": "WorkForge",
-  "channel": "Studio guide 04",
+  "channel": "Project Studio · Review 01",
   "releases": [
+    {
+      "version": "0.2.0-studio.11.1",
+      "date": "2026-12-30",
+      "headline": "From a lesson to a tested project",
+      "title": "What’s new in WorkForge Project Studio · 0.2.0-studio.11.1 · Review 01",
+      "summary": "Try a workflow of your own and take the result with you.",
+      "highlights": [
+        "Choose a role or explore any lesson.",
+        "Save notes, build an artifact and test a revision.",
+        "Reopen your portfolio in a fresh browser."
+      ],
+      "notes": [
+        "Practice a decision with synthetic records. Create a 90-day plan or bring consented summaries to a facilitator workshop."
+      ],
+      "limits": [
+        "Isolated candidate. Records stay in this browser. Checks do not establish mastery."
+      ]
+    },
     {
       "version": "0.2.0-studio.11.1",
       "date": "2026-12-30",
@@ -234,5 +252,5 @@
       ]
     }
   ],
-  "candidate": "studio11.1-semantic-04"
+  "candidate": "studio11.1-project-review-01"
 }

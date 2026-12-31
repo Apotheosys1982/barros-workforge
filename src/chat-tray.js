@@ -12,6 +12,7 @@ export function tray(route, icon) {
   <label class="tray-search">${icon('search')}<input id="search" type="search" aria-label="Search chats and modules" placeholder="Search chats and modules" autocomplete="off"></label>
   <div id="tray-scroll">
     <a href="#coordinator" class="coord" ${route === 'coordinator' ? 'aria-current="page"' : ''}>${icon('workflow')} Executive Coordinator</a>
+    <a href="#studio/home" class="coord" ${route.startsWith('studio/') ? 'aria-current="page"' : ''}>${icon('book-open')} Project Studio</a>
     <div id="chat-list"></div>
     <div id="tree"></div>
     <div class="work-links">${navigation(route, icon)}</div>
