@@ -1,0 +1,96 @@
+[
+  {
+    "id": "T01.01",
+    "lead": "You can start working with AI while you’re still figuring out what you want. Say what caught your attention, what feels difficult or what you’d love to make possible. An AI assistant can ask questions, offer ways to think about the problem and help you turn a promising idea into work you can use. You decide where the conversation goes.",
+    "sections": [
+      [
+        "Speak before you have a plan",
+        "Open a conversation with an assistant that can generate replies. On a phone, tap the keyboard microphone if dictation is available. Speak as you would to a colleague. Pause, back up, change your mind. Before sending, reread names, numbers and words like “don’t” that can change the meaning. Leave out anything private that the assistant doesn’t need.\n\nThe message you send is called a prompt. It can be as simple as “I’m stuck. Help me see what I’m missing.” You can also direct how the conversation works. Try “Ask one question at a time” or “Let me finish explaining before you suggest anything.”"
+      ],
+      [
+        "Sometimes the useful result is a better question",
+        "You — “I keep rereading this math chapter. I know what a percentage is, I think. Can we talk it through?”\n\nAssistant — “Where do you first lose the thread?”\n\nYou — “A price rises ten percent and falls ten percent. Why isn’t it back where it started?”\n\nAssistant — “Start at $100. The first change adds $10. The second takes ten percent of $110, or $11. You land at $99. Which amount is each percentage calculated on?”\n\nYou — “So when I see a rate I should ask what it’s a percentage of?”\n\nAssistant — “Exactly. Ask ‘What amount counts as 100 percent at this point?’ That question works even if the amounts change.”\n\nThe learner supplied the point of confusion. A broad request to explain the whole chapter became one question they could take into the next chapter."
+      ],
+      [
+        "Sometimes the conversation becomes a design",
+        "You — “I’ve got dozens of ideas in voice notes. I want to do something with them, maybe a website. I can’t explain it yet.”\n\nAssistant — “Would you like a public collection people can browse, or a private way to find a thought again?”\n\nYou — “Private. You assumed I want an audience. The real problem is remembering which idea I wanted to pursue.”\n\nAssistant — “We could make a short index or a weekly selection of ideas. An index helps you find everything. A selection helps you choose what deserves attention.”\n\nYou — “Start with a selection. Give me a brief I can reuse with notes I choose.”\n\nAssistant — “Keep the selection private. Work from the notes supplied today. Suggest one idea worth exploring, quote the reason and leave the decision with the author.”\n\nThe correction changed the purpose. You can keep reasoning together, save that brief or use it with a new batch of notes. Here’s a version with enough detail to try immediately."
+      ]
+    ],
+    "prompt": "I’m choosing which idea to develop. Use just these notes. A — “I promised the club a short guide to recording a first interview.” B — “A map of local studios could be fun someday.” Suggest one place to start, quote the reason and ask one question that would help me shape it. Keep this private and draft only.",
+    "result": "Start with the interview guide. “I promised the club a short guide” tells us someone is waiting for it. What should a first-time interviewer be able to do after reading it?",
+    "check": "Check that the reason comes from a note and that the assistant asked only one question. It produced a suggestion. It has no evidence that a guide exists or that anyone received it. If the promise is no longer current, say so and ask what changes.",
+    "transfer": "Keep a sentence that helped you steer the exchange. “Ask where I get stuck before you advise me” works for a student, a business owner or someone designing software. Later you can turn a decision into instructions for a specialist and check what that specialist actually produced."
+  },
+  {
+    "id": "T01.02",
+    "lead": "An incomplete idea often contains a real need and an early guess about the solution. Conversation helps you separate them. When you tell an assistant “I think we need an app,” describe the moment that made you think so. That moment gives both of you a way to compare an app with simpler possibilities.",
+    "sections": [
+      [
+        "Reconstruct one moment",
+        "You — “We teach short workshops. Maybe I should have AI build a registration system?”\n\nAssistant — “What happened the last time registration went wrong?”\n\nYou — “People registered just fine. Two tutors prepared the same session because neither knew the other had taken it.”\n\nAssistant — “So the uncertainty is about who owns the preparation. Would it help to compare a shared schedule with a single assignment note sent out by a coordinator?”\n\nNotice how little technical detail the assistant needed. Asking about an actual incident revealed that improving registration alone could leave both tutors doing duplicate work."
+      ],
+      [
+        "Give different ideas the same test",
+        "Ask what each option would change for the people doing the work. The shared schedule lets tutors see changes immediately, provided they can open it. An assignment note is easy to distribute, but an older copy can remain in circulation. “Which is best?” invites a recommendation before you have said whether speed, access or accountability matters most.\n\nIntroduce the next fact as soon as you learn it. “Guest tutors cannot access our internal schedule. They can receive a printed note. Nobody has agreed to maintain a second list.” A useful assistant should revisit both ideas. It should also leave room for an alternative you haven’t considered."
+      ]
+    ],
+    "prompt": "Write a short decision note for a workshop organizer. Two tutors duplicated preparation. Compare a shared internal schedule with one printed assignment note per tutor. Guests lack access to the internal schedule. Printing is allowed. Nobody has agreed to maintain a second list. Explain the consequence for each option, identify one uncertainty and leave the choice open. Don’t contact anyone.",
+    "result": "Aim — Each session has one identifiable preparation owner.\n\nShared internal schedule — Useful to staff who already have access. Guests cannot confirm ownership there, so this alone cannot serve the whole group.\n\nPrinted assignments — Guests can read them. A coordinator would need to replace outdated copies when an assignment changes.\n\nOpen question — Can the organizer print dated assignments from the existing schedule without maintaining a second list?\n\nDecision — Open.",
+    "check": "Remove the guest-access restriction and repeat the comparison. The schedule should become a plausible shared option. The risk of old printed copies still exists. If the assistant declares a winner, ask which human statement established the priority it used.",
+    "transfer": "Save the aim, options, deciding facts and unanswered question together. In a software discussion, replace the tutors with users who sometimes lose internet access. Compare two designs by asking what each user can still do when that condition changes."
+  },
+  {
+    "id": "T01.03",
+    "lead": "An AI assistant can explain an idea, draft text, analyze records, write code or interpret a picture when its environment supports those inputs. What it can actually do for you depends on the combination of a model, the information you provide and the tools it is allowed to use. You can discover those limits with one small request.",
+    "sections": [
+      [
+        "Ask for something you can inspect",
+        "Imagine asking three assistants to make a file from a tiny list of books. All three may understand the list. A chat that can only produce text can show the exact contents to save. An assistant with a file tool can create something you can download. A model running inside a browser may reason over pasted text while having no access to the folder where the books are listed.\n\n“Local” describes where the model runs. It says little about which files the application can open. “Connected” means a service is available through a tool. Access to one folder does not grant access to every account."
+      ],
+      [
+        "Change the source and watch what evidence becomes necessary",
+        "Paste a list and the assistant can work directly from the words in your message. Show a photo instead and you may need an image-capable assistant. Ask for the newest library inventory and the task becomes research. Now you need a current source, its date and permission to read it. Ask for a tool that performs the calculation each week and a coding agent can write one, but you still need to open it and try a new list.\n\nThe same distinction applies in WorkForge. The built-in guide can explain a lesson and perform specific supported operations. Optional local generation can help with conversation. A different environment may be necessary to inspect a remote account or produce a particular file."
+      ]
+    ],
+    "prompt": "From the supplied list only, add the counts for each title. Make a CSV named shelf.csv with a header and one row per title. Cedar 2, Harbor 4, Cedar 3. If you can’t attach a file, return the complete contents and say what I need to save. State whether you checked a current library catalogue. Don’t access any accounts.",
+    "result": "Complete text for shelf.csv\n\ntitle,count\nCedar,5\nHarbor,4\n\nSave the three lines beginning with “title,count” in a plain-text file named shelf.csv. I used the supplied list only. No library catalogue was checked.",
+    "check": "If an attachment is available, download it and open it separately. Otherwise save the three lines yourself. Check that the total is nine and that Cedar appears once. Change the last quantity to five. Only Cedar should change, to seven. A correct sum establishes arithmetic on these inputs. It cannot establish the current inventory.",
+    "transfer": "Keep a short capability note for each environment you use. Record what it could read, what file you actually obtained and what remained manual. Apply the same test to a draft email, a research summary or a browser prototype before assigning a larger job."
+  },
+  {
+    "id": "T01.04",
+    "lead": "Context is the information an assistant can use for the current reply. It includes your recent messages, any instructions the environment supplies and the sources it actually makes available. A correction works best when it names both the detail that changed and the decisions that should survive.",
+    "sections": [
+      [
+        "Watch an idea change without losing its boundaries",
+        "You — “Help me prepare an invitation for the community recording session. The room holds 24. Keep it open to beginners. Draft only.”\n\nAssistant — “We can invite up to 24 beginners. Do you have a start time?”\n\nYou — “The venue manager just corrected the capacity to 18. The latest program sheet lists 6 pm. Keep beginners welcome and leave the draft unsent.”\n\nAssistant — “I’ll use 18 places from the manager’s correction and 6 pm from the program sheet. Beginners are welcome. I’ll prepare text for review.”\n\nThe new number replaces the old number. The second source adds a time. Neither change gives permission to distribute an invitation."
+      ],
+      [
+        "Make the next conversation independent of this one",
+        "Long chats can exceed the amount of information a model can consider in one reply. Earlier material may be summarized or left out. A new conversation may have no access to the previous exchange. Save an approved restart note that names the source of each changing fact and the open questions. Keep the older version separately if you need a record of the decision.\n\nFor this example, save “Community recording session. Venue manager’s latest capacity correction — 18 places. Current program sheet — 6 pm. Organizer — beginners welcome, draft only. Venue address unconfirmed.” That is enough to restart without forwarding the conversation."
+      ]
+    ],
+    "prompt": "I’m resuming a project from the following approved summary. A community recording session has 18 places per the venue manager’s latest correction. The current program sheet lists 6 pm. The organizer welcomes beginners and wants a draft only. The address is unconfirmed. Give me one short invitation and a separate note identifying anything still needed. Use only this summary.",
+    "result": "Join us for a community recording session at 6 pm. Beginners are welcome, and there are 18 places available.\n\nBefore distribution, confirm the venue address. No distribution has been requested.",
+    "check": "Paste the summary into an empty conversation. Ask which source supplied capacity and which supplied the start time. The assistant can identify what the summary says. It cannot claim to have opened the manager’s correspondence. If 24 returns, inspect saved instructions and remove the superseded figure from the working note.",
+    "transfer": "Save the approved note with a date and revision. A team handing work from a researcher to a writer can use the same method. Include the finding, its source and the limits on use. Leave unrelated conversation behind."
+  },
+  {
+    "id": "T01.05",
+    "lead": "You can turn a useful conversation into something another person can open, change and use. Start by naming who will use the result and what they should be able to do with it. Once that is clear, ask AI to compile the decisions into instructions for making the smallest useful version.",
+    "sections": [
+      [
+        "Recognize the point where discussion becomes production",
+        "You — “Our new volunteers freeze up before their first audio interview. I wish I could sit beside everyone.”\n\nAssistant — “Would a rehearsal conversation help, or something they can keep beside the recorder?”\n\nYou — “Something they can print. Three reminders, in order, with an opening line they can read aloud.”\n\nAssistant — “I can draft a pocket card. Should it include a permission check before recording?”\n\nYou — “Yes. Write the card as editable plain text.”\n\nThe person chose the medium after hearing alternatives. The assistant surfaced a requirement the first description had left out. Those decisions now belong in the production request."
+      ],
+      [
+        "Inspect a first version and repair the actual problem",
+        "An initial draft might read “1. Ask for permission. 2. Start recording. 3. Ask about a favorite memory.” It fits on a card but still leaves a nervous volunteer to invent the first words. Ask for a correction at that precise point. Preserve the three reminders and the print format.\n\nA capable file assistant can return an attachment. A text-only assistant can provide the full contents. Save the first version as interview-card-v1.txt and keep it beside the revision so you can see what improved."
+      ]
+    ],
+    "prompt": "Make interview-card-v2.txt for a first-time volunteer meeting a guest. Provide editable plain text with a title and exactly three numbered reminders. Start with a permission question the volunteer can read aloud. Explain when to stop. Include a short sound check and one open interview question. If file creation is unavailable, give me the entire card as plain text. Don’t record or send anything.",
+    "result": "YOUR FIRST INTERVIEW\n\n1. Ask “May I record this conversation for our club archive?” Wait for a clear yes. If the guest declines or is unsure, stop.\n2. Record a short test together. Play it back and make sure you can hear both voices.\n3. Begin the interview with “What is one club moment you still remember clearly?”",
+    "check": "Open the saved text in a plain-text editor. Check that a volunteer could read the exact first question aloud and know what to do if the answer is no. Change “club archive” to an approved purpose, save a new version, close it and reopen it. The edit should persist without changing the other two steps.",
+    "transfer": "Keep the conversation summary, the instruction and the accepted file together. For a website, ask a coding agent for an editable page instead of a card. Have a second person open that page from the saved files and try the action you originally described. Their observation can reveal a missing step that neither the draft nor the agent’s summary revealed."
+  }
+]

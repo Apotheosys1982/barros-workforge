@@ -1,4 +1,6 @@
 import { build } from 'esbuild'
+import { writeKnowledge } from './knowledge.mjs'
+import { cpuAdapter } from './src/cpu-worker-build.mjs'
 import fs from 'node:fs'
 import { createHash } from 'node:crypto'
 import { resolve } from 'node:path'
@@ -22,15 +24,34 @@ for (const [repo, { commit, files }] of Object.entries(pins)) {
     )
 }
 fs.mkdirSync('public', { recursive: true })
+fs.cpSync('curriculum/kits', 'public', { recursive: true })
+const workforgeDialogue = {
+  name: 'workforge-response-authority',
+  setup(builder) {
+    builder.onResolve({ filter: /^\.\/dialogue\.js$/ }, ({ importer }) =>
+      /fieldnote\/src\/(?:phone-)?worker\.js$/.test(importer)
+        ? { path: resolve('src/workforge-dialogue.js') }
+        : undefined,
+    )
+  },
+}
 for (const id of ['worker', 'phone-worker']) {
   const result = await build({
     entryPoints: [owners + 'fieldnote/src/' + id + '.js'],
+    plugins: [
+      workforgeDialogue,
+      cpuAdapter,
+    ],
     nodePaths: [resolve('node_modules')],
     bundle: true,
     outfile: 'public/' + id + '.js',
     minify: true,
     metafile: true,
   })
+  assert(
+    result.metafile.inputs['src/workforge-dialogue.js'],
+    'Missing WorkForge worker adapter',
+  )
   for (const path of Object.keys(result.metafile.inputs))
     if (path.includes('/fieldnote/'))
       assert(
@@ -73,12 +94,93 @@ fs.writeFileSync(
     .join('\n\n'),
 )
 for (const file of fs.readdirSync('brand')) {
-  if (/\.png$|^manifest\.webmanifest$|^_headers$/.test(file)) fs.copyFileSync('brand/'+file, 'public/'+file)
+  if (/\.png$|^manifest\.webmanifest$|^_headers$/.test(file))
+    fs.copyFileSync('brand/' + file, 'public/' + file)
 }
-const version = JSON.parse(fs.readFileSync('package.json')).version
-fs.writeFileSync('public/version.json',JSON.stringify({
-  product:'BARROS WorkForge', version, status:'public preview',
-  source:'https://github.com/Apotheosys1982/barros-workforge/releases/tag/v'+version
-},null,2))
+const { version, reviewSource } = JSON.parse(fs.readFileSync('package.json'))
+assert(
+  reviewSource && reviewSource.startsWith('engineering/'),
+  'Declare the review branch in package.json',
+)
+fs.writeFileSync(
+  'public/version.json',
+  JSON.stringify(
+    {
+      product: 'BARROS WorkForge',
+      version,
+      status: 'evaluation candidate',
+      source: reviewSource,
+    },
+    null,
+    2,
+  ),
+)
+writeKnowledge('public', version)
 // Embed the same reviewed board renderer in self-contained learner files.
-await build({entryPoints:['src/standalone.js'], bundle:true, format:'iife', outfile:'src/board.local', minify:true})
+await build({
+  entryPoints: ['src/standalone.js'],
+  bundle: true,
+  format: 'iife',
+  outfile: 'src/board.local',
+  minify: true,
+})
+
+// Scope the pinned Fieldnote drawing and conversation rules to this workspace.
+const source = (file) => fs.readFileSync(owners + 'fieldnote/' + file, 'utf8')
+const art = source('src/landscape.js')
+assert(art.includes("document.querySelector('canvas')"))
+fs.writeFileSync(
+  'src/fieldnote.local.js',
+  'export function landscape(canvas){\n' +
+    art.replace("document.querySelector('canvas')", 'canvas') +
+    '\n}',
+)
+const rules = source('static/style.css').split('\n')
+function scope(lines) {
+  return lines
+    .map((i) =>
+      rules[i - 1].replace(
+        /([^{}]+){/g,
+        (_, selectors) =>
+          selectors
+            .split(',')
+            .map((s) => '.conversation ' + s.trim())
+            .join(',') + '{',
+      ),
+    )
+    .join('\n')
+}
+fs.writeFileSync(
+  'src/fieldnote.local.css',
+  scope([
+    24, 25, 29, 30, 31, 32, 33, 34, 35, 37, 38, 39, 41, 42, 58, 59, 60, 76, 77,
+    78, 79,
+  ]) +
+    '\n@media(max-width:760px){' +
+    scope([66, 68, 69, 70, 71, 72]) +
+    '}',
+)
+
+// Fieldnote rc.20 owns the timing, grapheme segmentation, motion preference,
+// scroll following, skip/abort and thinking lights. No owner code in Git.
+const field = source('src/app.js')
+function section(first, after) {
+  const i = field.indexOf(first),
+    j = field.indexOf(after, i + 1)
+  assert(i >= 0 && j > i, 'Fieldnote renderer contract changed')
+  return field.slice(i, j)
+}
+fs.appendFileSync(
+  'src/fieldnote.local.js',
+  `
+export function fieldConversation(log,input,$){
+ ${section('function scrollLog()', 'function entry(')}
+ ${section('function visibleText(', 'function display(')}
+ function thinking(current){
+ ${section("const wait=document.createElement('bdi')", 'const run=job=')}
+ return ()=>clearInterval(blink)
+ }
+ return {thinking,reveal}
+}
+`,
+)

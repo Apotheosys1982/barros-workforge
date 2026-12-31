@@ -1,0 +1,836 @@
+[
+  {
+    "name": "claims",
+    "f": "app.webmanifest",
+    "digest": "e5f5b747ff725769041ea59510e742dade7d32e99686ac6f125d77c8dcf0fa6b",
+    "match": true
+  },
+  {
+    "name": "claims",
+    "f": "assets/chunk-W6DARM7I.js",
+    "digest": "fce38a03dea32d1a4a810a8e08246ec306c6e18736d174894b493b088c501820",
+    "match": true
+  },
+  {
+    "name": "claims",
+    "f": "assets/english.js",
+    "digest": "841915e930bb1927067cadee3ebc500611c4e93ff0ce48240a9b1f2cd8fd1ad1",
+    "match": true
+  },
+  {
+    "name": "claims",
+    "f": "assets/example.pdf",
+    "digest": "1a501a9e5d447aa601a71344c96b9f0a4b86bdce55737a24dbf90d6c41a5a8d7",
+    "match": true
+  },
+  {
+    "name": "claims",
+    "f": "assets/inter-latin-wght-normal-6JQDYOT4.woff2",
+    "digest": "7607354f1c7c3affaa83d5efbc70b35528d5f4a9d2976f5537c21a5ffc9caa90",
+    "match": true
+  },
+  {
+    "name": "claims",
+    "f": "assets/language-core.js",
+    "digest": "eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680",
+    "match": true
+  },
+  {
+    "name": "claims",
+    "f": "assets/pages.js",
+    "digest": "b4c8353ded0d88d2e2009574a29eb4e0c3ff7e942ecdf51ef5f71566a9667f31",
+    "match": true
+  },
+  {
+    "name": "claims",
+    "f": "assets/port-AO6MPCTI.webp",
+    "digest": "cc685d256b8f12e09256fc24c9d6ddfea61e5de9c256c610d6dcd30e27412110",
+    "match": true
+  },
+  {
+    "name": "claims",
+    "f": "assets/read-document-5G7PXOYF.js",
+    "digest": "6e52f7980b34644de9a08c3567125a71d679b7b598921cf62c2f06ce0c335f2c",
+    "match": true
+  },
+  {
+    "name": "claims",
+    "f": "assets/reader.js",
+    "digest": "87b315f443ebde87ad2636f9de265fb8f3e6c208e57bf2f69521b22e4272f23b",
+    "match": true
+  },
+  {
+    "name": "claims",
+    "f": "barros-180-2bf1a8ef3f.png",
+    "digest": "2bf1a8ef3f1d88428eeb7eba08f4d42a0e7d3a8f540c824f55193785d39702a6",
+    "match": true
+  },
+  {
+    "name": "claims",
+    "f": "barros-192-b947358a9d.png",
+    "digest": "b947358a9d8b42030a5e9b1216574c23beedc6fb8486f4543168dfc1254a92d8",
+    "match": true
+  },
+  {
+    "name": "claims",
+    "f": "barros-32-49361f7b69.png",
+    "digest": "49361f7b699896943eb3d4b01f4ffb1c5957c1c3caa1a7881022c8d7f5347d4d",
+    "match": true
+  },
+  {
+    "name": "claims",
+    "f": "barros-512-926eabc42a.png",
+    "digest": "926eabc42a94e3de77e0cff7ffbc435595d59dcf91eff22a76a7c235c3f82f37",
+    "match": true
+  },
+  {
+    "name": "claims",
+    "f": "barros-card-1de16a71c0.jpg",
+    "digest": "1de16a71c0b3356c61f3eb25e9259526e029cf00f471df0ef43d2e844c117a9b",
+    "match": true
+  },
+  {
+    "name": "claims",
+    "f": "bridge.js",
+    "digest": "bfff5343a25c9435344e04e1c4df0d9e1531ecd983f5de204b5901bfdbf85ce9",
+    "match": true
+  },
+  {
+    "name": "claims",
+    "f": "fresh/index.html",
+    "digest": "ca67c50560832e5918103c6f1a491344e5604ea2c5ddb2b6e08ec458abc0210b",
+    "match": true
+  },
+  {
+    "name": "claims",
+    "f": "index.html",
+    "digest": "4a198e2d31b2d372e1061dff45569d82f17b925a390217934a7bdf9dbe804837",
+    "match": true
+  },
+  {
+    "name": "claims",
+    "f": "main.css",
+    "digest": "4995259fe9b51e8d505c3538d81e4ca2555d8784abd62395c94c65f70537bb79",
+    "match": true
+  },
+  {
+    "name": "claims",
+    "f": "main.js",
+    "digest": "2a413d1a56385804014aa3b93cdae4b309f10aa6da70c18697736ec976631828",
+    "match": true
+  },
+  {
+    "name": "claims",
+    "f": "notices.txt",
+    "digest": "f723eae572e0ba18b40d84a0795376cc5b55d72e3aaabcbf2109b027405a7fe0",
+    "match": true
+  },
+  {
+    "name": "fieldnote",
+    "f": "Apache-2.0.txt",
+    "digest": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "match": true
+  },
+  {
+    "name": "fieldnote",
+    "f": "app-192.png",
+    "digest": "b55948fbf12517cdcc12ec7675c9534e93e5dc609b6941bcf6d6231429aefd85",
+    "match": true
+  },
+  {
+    "name": "fieldnote",
+    "f": "app-32.png",
+    "digest": "63d4c0281010f2438e729d2d2cfdeb519885d0b1334d3f863d7783a4b8c0ee12",
+    "match": true
+  },
+  {
+    "name": "fieldnote",
+    "f": "app-512.png",
+    "digest": "ce16e03db6cf8c337227e9b55963e3c31c3551d93f890fb68125e6ca9fcfedef",
+    "match": true
+  },
+  {
+    "name": "fieldnote",
+    "f": "app.webmanifest",
+    "digest": "d7d1ed2d3bb22daa72ccfe89366c24c13c43f44b948682d14738835db249d70b",
+    "match": true
+  },
+  {
+    "name": "fieldnote",
+    "f": "apple-touch-icon.png",
+    "digest": "434ec74663cb91fe4968494a52bc02fbd01c2c8ae3595826269fa701b0ad6c17",
+    "match": true
+  },
+  {
+    "name": "fieldnote",
+    "f": "barros-180-4c528c58bd.png",
+    "digest": "4c528c58bdc56e7930059064233c2360ddff2e0d3c9e733005d5e8e7c48fa67b",
+    "match": true
+  },
+  {
+    "name": "fieldnote",
+    "f": "barros-192-ad8bf8da9a.png",
+    "digest": "ad8bf8da9a34948a605cb0f8e3e812dcaabd978a7d9cd10d5390bbc01612a0c5",
+    "match": true
+  },
+  {
+    "name": "fieldnote",
+    "f": "barros-32-d15fadd211.png",
+    "digest": "d15fadd21111ab93ed1f07e4295c794c3ed9d12ffa9e6941d4ace5ba905b6fd6",
+    "match": true
+  },
+  {
+    "name": "fieldnote",
+    "f": "barros-512-fd6aeec3fb.png",
+    "digest": "fd6aeec3fb9031ff645717f8d9469321737c1e77440745b7a088bb95eca1d9cd",
+    "match": true
+  },
+  {
+    "name": "fieldnote",
+    "f": "barros-card-7f614d8a03.jpg",
+    "digest": "7f614d8a031ff6e39ae5e2e91100b9e2425eb77f690e76768bc2e3d4cbefbc48",
+    "match": true
+  },
+  {
+    "name": "fieldnote",
+    "f": "bridge.js",
+    "digest": "4ab9de7e3ada15d97ad78322e70c057b99ada00f1f7b4269eff4007f7b4a32c3",
+    "match": true
+  },
+  {
+    "name": "fieldnote",
+    "f": "favicon.ico",
+    "digest": "4860f9367d398177e39ca193f4f5b33f4814406f91297a23b72486ee03b3cb9e",
+    "match": true
+  },
+  {
+    "name": "fieldnote",
+    "f": "fresh/index.html",
+    "digest": "ca67c50560832e5918103c6f1a491344e5604ea2c5ddb2b6e08ec458abc0210b",
+    "match": true
+  },
+  {
+    "name": "fieldnote",
+    "f": "hashes-license.txt",
+    "digest": "4f221aee6e072336700c408c68ab3b96a3fc09f6aebe6f48f1bd99e5ef13faec",
+    "match": true
+  },
+  {
+    "name": "fieldnote",
+    "f": "index.html",
+    "digest": "9a9a764d042c826c0224d6be23a638a7c41eeb0a6f52fc90486199fac886e3c5",
+    "match": true
+  },
+  {
+    "name": "fieldnote",
+    "f": "llama-license.txt",
+    "digest": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+    "match": true
+  },
+  {
+    "name": "fieldnote",
+    "f": "mark.svg",
+    "digest": "bd9a3d81917378f88e0f25b0b53efc2bbd7988f65f4241ec93dfdd36fdd5600b",
+    "match": true
+  },
+  {
+    "name": "fieldnote",
+    "f": "Notice.txt",
+    "digest": "636945f910b20ac2320d31c75b1ee52687900eada63424c22b2158bc9b199312",
+    "match": true
+  },
+  {
+    "name": "fieldnote",
+    "f": "open.css",
+    "digest": "c54bf95ea1c0a61495089a9548757c9d78cf30b779d2d60e425fc7a50ff1949a",
+    "match": true
+  },
+  {
+    "name": "fieldnote",
+    "f": "open.js",
+    "digest": "0345787b637be1520f3b134796b3d7be6540d6df0271e7f8788e89bb661df5ae",
+    "match": true
+  },
+  {
+    "name": "fieldnote",
+    "f": "sans-license.txt",
+    "digest": "e07fd1167c2aaaa6fb965dd66e1e73b13c9c95b76b2d648b6e938780f30b37af",
+    "match": true
+  },
+  {
+    "name": "fieldnote",
+    "f": "sans.woff2",
+    "digest": "153fc85b70298beeb1d61a5f723331649e7f23bb77302a66e61cb3e2fbdb5e79",
+    "match": true
+  },
+  {
+    "name": "fieldnote",
+    "f": "serif-license.txt",
+    "digest": "c052aafd2a71e90bcee6e69f475029d430a10d548c08ffcae350171f0e9668b1",
+    "match": true
+  },
+  {
+    "name": "fieldnote",
+    "f": "serif.woff2",
+    "digest": "e0c764a8e9e1cce92163c55bac4b2ad6cd4cf8c696ce2289ab5c41565e65b7e2",
+    "match": true
+  },
+  {
+    "name": "fieldnote",
+    "f": "share-v1.png",
+    "digest": "a47b9cdbf92df0dd5ce03f154abf554f3b558245e197a7dc56ddbf3a117e6a54",
+    "match": true
+  },
+  {
+    "name": "fieldnote",
+    "f": "start.css",
+    "digest": "c54bf95ea1c0a61495089a9548757c9d78cf30b779d2d60e425fc7a50ff1949a",
+    "match": true
+  },
+  {
+    "name": "fieldnote",
+    "f": "style.css",
+    "digest": "c54bf95ea1c0a61495089a9548757c9d78cf30b779d2d60e425fc7a50ff1949a",
+    "match": true
+  },
+  {
+    "name": "fieldnote",
+    "f": "talk.css",
+    "digest": "c54bf95ea1c0a61495089a9548757c9d78cf30b779d2d60e425fc7a50ff1949a",
+    "match": true
+  },
+  {
+    "name": "fieldnote",
+    "f": "version.json",
+    "digest": "a526bed14b8176439755a3a7c4119b5d0279e79e7430bcc13773674defb1ad1b",
+    "match": true
+  },
+  {
+    "name": "fieldnote",
+    "f": "wllama-license.txt",
+    "digest": "5866e3bd7e3cbd3f7c8bea6efd8a1e7fa7cc8de68c30f428aff7c6584a0fb720",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "apple-touch-icon.png",
+    "digest": "0f7e45326df705adda53390b96e0abd2bc1c348a4fd70f1be5ee1ddae71906e8",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "assets/dm-sans-extra-wght-normal-C8QhzAqN.woff2",
+    "digest": "923c65661531ab0ff013fa6ed7b0e3e9c141ae1d7a6762587f1b062d6ea275bf",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "assets/dm-sans-latin-ext-wght-normal-B9sJhHgp.woff2",
+    "digest": "641ba948b9f80ce8e1ba88c3ef3b82c88cfb495f83ef8b0823a6468086c4247d",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "assets/dm-sans-latin-wght-normal-DZLx6dj7.woff2",
+    "digest": "b5f52e5eba8007b16858c9ef7768bbc3aa6a63e8a516ff2a940fe7b0d29ef82b",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "assets/index-DMRgwjDY.js",
+    "digest": "14f32b8a1a1ebe35043d2d637190e5d55bbe0250a711e4b888ea43bba8e58f04",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "assets/index-DQj3mJMX.css",
+    "digest": "f007a8d6cdf26725451f24b4fc86b2d8e4cd2fcc447fb5d6c94436b300e99f71",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "assets/newsreader-latin-400-italic-BYNE7ggQ.woff2",
+    "digest": "016de9b62672ce6ba8bb43beab8f708a80023f7d733c35aca5a837a92e5c4df6",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "assets/newsreader-latin-400-normal-Cp6Ial6N.woff2",
+    "digest": "ab04c10b0e29c43718e3e4b524225898dcfed4cbdd8da7bfa51eb7974cc1f7c8",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "compat.wasm",
+    "digest": "2e2607e958db4acb1938fdda61bced292eefbde8d79bb6e3293db2392be8cd3d",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "index.html",
+    "digest": "47e0c31f17ff6f05a3022756030a0c808a254e7bc4758b8f44e807f2a89446c3",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "manifest.webmanifest",
+    "digest": "92954f6ba890bf7915b21ea7a1d609aaabf2261ba876f3d006b96f38643aada6",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "native.wasm",
+    "digest": "4479bbad00e1d88b434c846313ceac3e47b4fb96107e691546e78ea3d99f62f5",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "notices.txt",
+    "digest": "99313e045e0010c5a823884f753dbcc9d73ca2f11946ae0ff65d457d2fce136b",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "notices/Apache-2.0.txt",
+    "digest": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "notices/CognitionForge-LICENSE.txt",
+    "digest": "67b177c702c2d9c4fd414e620de62331f413a57a9caf4797144e07578b5cfa5e",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "notices/CognitionForge-NOTICE.txt",
+    "digest": "7482ddedd0415ab5d2fc6f4b4a293d6c76873e78f7160e96fefb82b916f144e5",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "notices/Fieldnote-NOTICE.txt",
+    "digest": "c087f2e5cc638579abde532ccb499656425e80f1d195340f8825d9454bfde73e",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "notices/hashes-license.txt",
+    "digest": "4f221aee6e072336700c408c68ab3b96a3fc09f6aebe6f48f1bd99e5ef13faec",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "notices/llama-license.txt",
+    "digest": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "notices/lucide-license.txt",
+    "digest": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "notices/Notice.txt",
+    "digest": "636945f910b20ac2320d31c75b1ee52687900eada63424c22b2158bc9b199312",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "notices/sans-license.txt",
+    "digest": "2af94f4fb533be8fa23282eb33e08ca311ddf47c2f32777e2040b282deeec65c",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "notices/serif-license.txt",
+    "digest": "806bdd7d159dc2965b41a80078851b8a549b97103f0b64519849aa662b371297",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "notices/Surface-LICENSE.txt",
+    "digest": "0c8de374a9eb2584268962a2d03972cee4859249c4df48f16524eeb021519d4c",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "notices/Surface-NOTICE.txt",
+    "digest": "1c60f1ed270eeacbe838a119be2250898d32201ff195757909aaec84e2261976",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "notices/webllm-license.txt",
+    "digest": "87935f332472db09253871326ef23d5d6a45f4fd2e6c96772f72052866dfab0d",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "notices/wllama-license.txt",
+    "digest": "5866e3bd7e3cbd3f7c8bea6efd8a1e7fa7cc8de68c30f428aff7c6584a0fb720",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "notices/yaml-license.txt",
+    "digest": "5bba27375d93e9119f76c1015f7672cf9ad5f70952296e0842fb2243d6376869",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "phone-worker.js",
+    "digest": "48b4ed65ea4f5f444d937d8a1e3880fbde75f55f822734e7ad13b66180c51d8f",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "version.json",
+    "digest": "7565110fe9e7bd0eb71128b2eb3e66b5c208fdb90ef5431c6d48ff17aeac45e1",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "worker.js",
+    "digest": "7f4068322091046869d068faa586efefdc68131ed391b9047fbb629467bfde27",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "workforge-1024.png",
+    "digest": "dc0abca6f308f8b87b4f15deeea0645d98bc5cf54cad4552fe4db8e488a9af84",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "workforge-192.png",
+    "digest": "ae8c0c9bde514fb930d3588167f326763362efcbc6bcbb8206ec6c621d83211a",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "workforge-32.png",
+    "digest": "0e4a443621bf7563f4d976ad3844e0ca4411a0d8a80eadbe20bd2004104a62c4",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "workforge-512.png",
+    "digest": "f6ae21c1aa3790b051c20b60335ffaaa6ef4b3a594cfd1c450468964112378a2",
+    "match": true
+  },
+  {
+    "name": "host",
+    "f": "workforge-social.png",
+    "digest": "69637e7953ffd665cebb473eab8172eafd7e23a767c356be76297b8a13a46acc",
+    "match": true
+  },
+  {
+    "name": "lex",
+    "f": "app.webmanifest",
+    "digest": "eac90b2f7517cef28148f515c7af151d28906fd97b34051f856e85e0c7d50306",
+    "match": true
+  },
+  {
+    "name": "lex",
+    "f": "apple.png",
+    "digest": "b704fc501af6fcf7a741793cbd68d595938ad4fc19003efedbfd78f8856f695f",
+    "match": true
+  },
+  {
+    "name": "lex",
+    "f": "assets/english.js",
+    "digest": "841915e930bb1927067cadee3ebc500611c4e93ff0ce48240a9b1f2cd8fd1ad1",
+    "match": true
+  },
+  {
+    "name": "lex",
+    "f": "assets/index-BCRoQpja.css",
+    "digest": "58555fae4246e37b463463b9a5d70e5d1f46f6d7630d66bcec44c81ce5834fe1",
+    "match": true
+  },
+  {
+    "name": "lex",
+    "f": "assets/index-BwNaP3wn.js",
+    "digest": "92a234591d98f03ad3c83e4ba3ba8aa77c009cdcdf8774566e7c93d135bfb65e",
+    "match": true
+  },
+  {
+    "name": "lex",
+    "f": "assets/inter-cyrillic-ext-wght-normal-msQlbvh4.woff2",
+    "digest": "3dbdfc81234bd786067d769931f1d0906c68d28680f642b5a3f2de7b46abb0fe",
+    "match": true
+  },
+  {
+    "name": "lex",
+    "f": "assets/inter-cyrillic-wght-normal-2agz58b6.woff2",
+    "digest": "1edcfd00add24ab7d3d5615c581ebcfcb05f18490679092d25ed39551dba086c",
+    "match": true
+  },
+  {
+    "name": "lex",
+    "f": "assets/inter-greek-ext-wght-normal-B3KD7d9_.woff2",
+    "digest": "9f4d457df581f97116a801ebbb317f42fd18c15362ac63622dcd783d757de798",
+    "match": true
+  },
+  {
+    "name": "lex",
+    "f": "assets/inter-greek-wght-normal-Cya7PFu9.woff2",
+    "digest": "3200c2fa36ae1ea9bf3090889e9c3fb97cab4422df551400eb46c2dca3c93ae3",
+    "match": true
+  },
+  {
+    "name": "lex",
+    "f": "assets/inter-latin-ext-wght-normal-D1UEuuI2.woff2",
+    "digest": "8bfb02595f5ea5b0869793008207c2b3cd9f8bebb4760c53f761c23c5d80b110",
+    "match": true
+  },
+  {
+    "name": "lex",
+    "f": "assets/inter-latin-wght-normal-B-_oQOMI.woff2",
+    "digest": "7607354f1c7c3affaa83d5efbc70b35528d5f4a9d2976f5537c21a5ffc9caa90",
+    "match": true
+  },
+  {
+    "name": "lex",
+    "f": "assets/inter-vietnamese-wght-normal-DhWuCktV.woff2",
+    "digest": "b3d4ae8f6a279afbc6693def1554dfdd725aa35e3fef0ded09e227c644a858be",
+    "match": true
+  },
+  {
+    "name": "lex",
+    "f": "assets/language-core.js",
+    "digest": "eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680",
+    "match": true
+  },
+  {
+    "name": "lex",
+    "f": "assets/pages.js",
+    "digest": "b4c8353ded0d88d2e2009574a29eb4e0c3ff7e942ecdf51ef5f71566a9667f31",
+    "match": true
+  },
+  {
+    "name": "lex",
+    "f": "assets/reader.js",
+    "digest": "87b315f443ebde87ad2636f9de265fb8f3e6c208e57bf2f69521b22e4272f23b",
+    "match": true
+  },
+  {
+    "name": "lex",
+    "f": "assets/source-serif-4-cyrillic-ext-wght-normal-DHTKMUil.woff2",
+    "digest": "da49e14ae1d459f3d04cf4555fb954f6e54b247b708f8cfe2d8e7e4ee3c6829b",
+    "match": true
+  },
+  {
+    "name": "lex",
+    "f": "assets/source-serif-4-cyrillic-wght-normal-B1g8a0vD.woff2",
+    "digest": "a81082707b85203d7f2ae33833f7ae0bf832db167c8710f92f805a9808fb051a",
+    "match": true
+  },
+  {
+    "name": "lex",
+    "f": "assets/source-serif-4-greek-wght-normal-BpXpdlRW.woff2",
+    "digest": "54c4728aa0fd97d59b89b6d89b230065794b4c088c55efe71abc9ce882cfa853",
+    "match": true
+  },
+  {
+    "name": "lex",
+    "f": "assets/source-serif-4-latin-ext-wght-normal-BVZ5su8S.woff2",
+    "digest": "d10ccbbd0dc4ebae2938958dc1f622a53460fe297e9c958564742dd684309c3f",
+    "match": true
+  },
+  {
+    "name": "lex",
+    "f": "assets/source-serif-4-latin-wght-normal-DMe4EKeb.woff2",
+    "digest": "382475f38242c52d42a3e5ff8dc69b5d73f10d0d21e4550b5fe232984688779a",
+    "match": true
+  },
+  {
+    "name": "lex",
+    "f": "assets/source-serif-4-vietnamese-wght-normal-BsaNuasd.woff2",
+    "digest": "c3de01b5144e1a2d7e70eeaf66ab92afdedcc4424ed1d7ffc1993a657d1c762a",
+    "match": true
+  },
+  {
+    "name": "lex",
+    "f": "barros-180-0ff49d81ae.png",
+    "digest": "0ff49d81aeefd8cee95109ceffa5ac2ae1f69c0b03ed808ae8cb093ae3033ecc",
+    "match": true
+  },
+  {
+    "name": "lex",
+    "f": "barros-192-68fbc0ff33.png",
+    "digest": "68fbc0ff3395b196094adc8bb2d307f24b1e7bc1689df18c67a2987a329a472e",
+    "match": true
+  },
+  {
+    "name": "lex",
+    "f": "barros-32-7ae4d797e0.png",
+    "digest": "7ae4d797e0f7ef860ff2c45a2dc670c56115b9f468dde99d84bd16c3be775f5d",
+    "match": true
+  },
+  {
+    "name": "lex",
+    "f": "barros-512-d891c40150.png",
+    "digest": "d891c401500f2ddd3d9d4c20670337a5b767ee2474e3819505ac112e940073a1",
+    "match": true
+  },
+  {
+    "name": "lex",
+    "f": "barros-card-e4db3fcde2.jpg",
+    "digest": "e4db3fcde2eb3d795b873f2baa87641d9aec4f2269736170a2a2bcd24485e2b3",
+    "match": true
+  },
+  {
+    "name": "lex",
+    "f": "bridge.js",
+    "digest": "50b0adb8134a13a4e77a2b62cec86157073af00172c7041acf3c27ff5a227731",
+    "match": true
+  },
+  {
+    "name": "lex",
+    "f": "fresh/index.html",
+    "digest": "ca67c50560832e5918103c6f1a491344e5604ea2c5ddb2b6e08ec458abc0210b",
+    "match": true
+  },
+  {
+    "name": "lex",
+    "f": "icon.png",
+    "digest": "8c97c20559dde93e4c1555ada95573facb8510ff21f4692860f74cce87cc8950",
+    "match": true
+  },
+  {
+    "name": "lex",
+    "f": "index.html",
+    "digest": "7bb94890659d31d1d9d858d076b627fccb22cc257705cc469ad0445ebebdd2a1",
+    "match": true
+  },
+  {
+    "name": "lex",
+    "f": "large.png",
+    "digest": "3fb52a25427cae0e2aad1b32118ee33ac8af39c8f01b49e0f320e8ac6f6e81a8",
+    "match": true
+  },
+  {
+    "name": "lex",
+    "f": "notices.txt",
+    "digest": "51ab73480f41b91c2df7db1fdb3ecb01ef0deab9da8f0bad4cfba3b57e189a99",
+    "match": true
+  },
+  {
+    "name": "lex",
+    "f": "share.png",
+    "digest": "e8f75fdb2f5d05dee37b8c0c2b409f7054dc0d12f61e8d6b978283c75aba16d2",
+    "match": true
+  },
+  {
+    "name": "realty",
+    "f": "app.js",
+    "digest": "a643bb062793f67ccf63f4ae0faabf53778990fca96f805904f2c3a654fe2509",
+    "match": true
+  },
+  {
+    "name": "realty",
+    "f": "app.webmanifest",
+    "digest": "ef8ba06036ac3b3d41fca168c42d147f25ca0de25f50be0d382e078fe2bb719e",
+    "match": true
+  },
+  {
+    "name": "realty",
+    "f": "assets/english.js",
+    "digest": "841915e930bb1927067cadee3ebc500611c4e93ff0ce48240a9b1f2cd8fd1ad1",
+    "match": true
+  },
+  {
+    "name": "realty",
+    "f": "assets/language-core.js",
+    "digest": "eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680",
+    "match": true
+  },
+  {
+    "name": "realty",
+    "f": "assets/pages.js",
+    "digest": "b4c8353ded0d88d2e2009574a29eb4e0c3ff7e942ecdf51ef5f71566a9667f31",
+    "match": true
+  },
+  {
+    "name": "realty",
+    "f": "assets/reader.js",
+    "digest": "87b315f443ebde87ad2636f9de265fb8f3e6c208e57bf2f69521b22e4272f23b",
+    "match": true
+  },
+  {
+    "name": "realty",
+    "f": "barros-180-abee1241fe.png",
+    "digest": "abee1241fe3f1265c801935ad653bc6573ba072ff6c4b7c96ad7d2a517d15e15",
+    "match": true
+  },
+  {
+    "name": "realty",
+    "f": "barros-192-67a98a6f2f.png",
+    "digest": "67a98a6f2fedffbf6ce2e3dc86db5c29c62f64a97461526fba791e282ffbc80c",
+    "match": true
+  },
+  {
+    "name": "realty",
+    "f": "barros-32-c0d6acc100.png",
+    "digest": "c0d6acc10036611ace7e9191801855af0e234bd8e7f53148205437f36c1efe44",
+    "match": true
+  },
+  {
+    "name": "realty",
+    "f": "barros-512-8cea6b218d.png",
+    "digest": "8cea6b218d3baae33b680617a0662a08adbbe3a4d18d179c81262755eeade657",
+    "match": true
+  },
+  {
+    "name": "realty",
+    "f": "barros-card-bcb39aa3c7.jpg",
+    "digest": "bcb39aa3c728d41b1d7e4478c61bf3558daaf6bd765fc837546a144f176f5bf2",
+    "match": true
+  },
+  {
+    "name": "realty",
+    "f": "bridge.js",
+    "digest": "9353453b0e379e17524270b486dff09054a356ec5a38d54c101bfdc1a845aaa8",
+    "match": true
+  },
+  {
+    "name": "realty",
+    "f": "estate.webp",
+    "digest": "9537e0db9c9a25426ff89a9cb5ffd092d2858101acc9090df59223f5ca24c57e",
+    "match": true
+  },
+  {
+    "name": "realty",
+    "f": "fresh/index.html",
+    "digest": "ca67c50560832e5918103c6f1a491344e5604ea2c5ddb2b6e08ec458abc0210b",
+    "match": true
+  },
+  {
+    "name": "realty",
+    "f": "homes.webp",
+    "digest": "dfd7393d1f076350e8dc00814b00db8312ae7236333c3c349c14b5ab1a5bd154",
+    "match": true
+  },
+  {
+    "name": "realty",
+    "f": "index.html",
+    "digest": "55173177c0d71f3b59cc0bf2826a57b657e573619c08a789fc6045b9bbc00d1c",
+    "match": true
+  },
+  {
+    "name": "realty",
+    "f": "notices.txt",
+    "digest": "c50d88f397660b6a5294332ae0ad23e976753c9f00fd952d5baecb99bf58c0d2",
+    "match": true
+  },
+  {
+    "name": "realty",
+    "f": "style.css",
+    "digest": "d896c3b4021ae7cc64a9090831da8929f752f6607cd5575d87189a9f89e4412d",
+    "match": true
+  }
+]

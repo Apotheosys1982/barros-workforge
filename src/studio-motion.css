@@ -1,0 +1,114 @@
+/* SV2's panel, mirrored to the navigation trigger. Keep the closed rail
+   mounted so rapid reversals continue from its actual position. */
+#rail {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+#rail:empty,
+#rail[inert] {
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(calc(-100% - var(--wm-motion-slide-medium)), 0, 0);
+  opacity: 0;
+}
+#tray-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  background: rgba(4, 12, 24, 0);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.opened #tray-shade {
+  pointer-events: auto;
+  background: rgba(4, 12, 24, 0.34);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tray-motion #rail {
+    transition:
+      transform var(--wm-motion-duration-slow) var(--wm-motion-ease-standard),
+      opacity var(--wm-motion-duration-standard) var(--wm-motion-ease-standard),
+      visibility 0s linear;
+  }
+  .tray-motion #rail[inert] {
+    transition-delay: 0s, 0s, var(--wm-motion-duration-slow);
+  }
+  #tray-shade {
+    transition:
+      background-color var(--wm-motion-duration-standard)
+        var(--wm-motion-ease-standard),
+      backdrop-filter var(--wm-motion-duration-standard)
+        var(--wm-motion-ease-standard);
+  }
+  @supports (-webkit-backdrop-filter: blur(0)) and
+    (not (backdrop-filter: blur(0))) {
+    #tray-shade {
+      transition-property:
+        background-color,
+        -webkit-backdrop-filter;
+    }
+  }
+  /* Maintain a fixed panel width as the desktop workspace takes its place. */
+  @media (min-width: 961px), (min-width: 801px) and (min-height: 501px) {
+    body.tray-motion {
+      transition: grid-template-columns var(--wm-motion-duration-slow)
+        var(--wm-motion-ease-standard);
+    }
+  }
+  #rail summary::after,
+  #rail :is(button, a, summary),
+  .wm-assistant-chrome :is(button, #ask) {
+    transition:
+      background-color var(--wm-motion-duration-fast)
+        var(--wm-motion-ease-standard),
+      border-color var(--wm-motion-duration-fast) var(--wm-motion-ease-standard),
+      box-shadow var(--wm-motion-duration-fast) var(--wm-motion-ease-standard),
+      transform var(--wm-motion-duration-fast) var(--wm-motion-ease-standard);
+  }
+  #conversation .arriving,
+  #conversation .reply-phase {
+    animation: studio-arrive var(--wm-motion-duration-fast)
+      var(--wm-motion-ease-standard);
+  }
+  dialog[open] {
+    animation: studio-arrive var(--wm-motion-duration-standard)
+      var(--wm-motion-ease-standard);
+  }
+  dialog[open]::backdrop {
+    animation: studio-shade var(--wm-motion-duration-standard)
+      var(--wm-motion-ease-standard);
+  }
+}
+@keyframes studio-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(var(--wm-motion-slide-short));
+  }
+}
+@keyframes studio-shade {
+  from {
+    opacity: 0;
+  }
+}
+/* The shared 1ms fallback otherwise also transitions all default properties
+   during keyboard resizing, when the textarea needs its final height now. */
+@media (prefers-reduced-motion: reduce) {
+  body,
+  body *,
+  body *::before,
+  body *::after {
+    transition-property: none !important;
+  }
+}
+
+/* Ordinary article navigation retains its smaller reading header. */
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.short-view) #canvas.scroll-motion:not(.chat-surface) > #bar {
+    transition-property: margin-bottom, padding-top, padding-bottom;
+    transition-duration: var(--wm-motion-duration-standard);
+    transition-timing-function: var(--wm-motion-ease-standard);
+  }
+}

@@ -1,0 +1,116 @@
+[
+  {
+    "id": "T08.01",
+    "lead": "A professional message helps a particular reader decide or act. Tell the AI what that person needs to know, what they can do next and which commitments you can actually make. Those three details usually change the draft more than asking for a “professional tone.”",
+    "sections": [
+      [
+        "Build a small fact sheet first",
+        "Imagine your workshop has moved to a larger room. Before asking for polished prose, dictate what changed and what remains uncertain. Ask the assistant to separate public facts from internal details. Correct the list while it is short. A mistake repeated across six messages takes much longer to undo."
+      ],
+      [
+        "Write for the reader’s next move",
+        "A visitor needs the room, start time and anything they must bring. A colleague setting up the room needs a task, a deadline and a way to flag a problem. Ask for both versions from one approved fact sheet. This makes a contradiction easier to spot and keeps the internal setup conversation out of the invitation."
+      ],
+      [
+        "Edit the promise, then the style",
+        "Read the verbs first. “We will provide” commits someone to deliver. “Please bring” assigns responsibility to the reader. If parking is still being discussed, ask the AI to remove any promise of a space. Then adjust warmth, length or vocabulary. Preserve each decision when you change the tone."
+      ]
+    ],
+    "prompt": "Draft two unsent messages from these fictional notes. Saturday’s drawing workshop starts at 10 a.m. in Room 4, replacing Room 2. Visitors bring a pencil. Parking is unconfirmed. The setup lead needs to check 12 chairs by 9:30 a.m. and flag shortages to me. Give visitors a warm update and the lead a concise request. Avoid promises about parking. Include a subject for each.",
+    "result": "Visitor draft · Unsent\nSubject — Saturday drawing workshop moves to Room 4\nWe’ll meet in Room 4 this Saturday at 10 a.m. Please bring a pencil. We look forward to drawing with you!\n\nSetup draft · Unsent\nSubject — Room 4 chair check by 9:30 Saturday\nPlease check that Room 4 has 12 chairs by 9:30 a.m. on Saturday. Let me know right away if any are missing. The workshop begins at 10 a.m. Thank you.",
+    "check": "Change only the setup deadline to 9:15. The visitor message should remain unchanged. Inspect both drafts for the correct room and any invented promise. Sending requires a separate action.",
+    "transfer": "Save the fact sheet, reader descriptions and approved tone as reusable instructions. For a service delay, write separately to the affected customer and the colleague responsible for follow-up."
+  },
+  {
+    "id": "T08.02",
+    "lead": "A report describes what happened. A proposal describes work someone could authorize. An executive memo helps a decision-maker choose what to do next. You can ask AI to produce all three from one evidence set, but each document needs a different opening and a different standard of proof.",
+    "sections": [
+      [
+        "Find the decision hiding in the notes",
+        "Start with a question such as “Which part of this would a director actually need to decide?” If the answer is “whether to extend hours,” ask what evidence would show that extra hours solve the problem. A count of missed appointments tells you the size of a problem. It cannot tell you why people missed them."
+      ],
+      [
+        "Keep sources close to their claims",
+        "Give each cleared source a short label. Ask the assistant to carry that label beside any number it uses and distinguish observation from interpretation. An executive should be able to remove a questionable source and see exactly which recommendation needs reconsideration. Keep a longer comparison as an attachment so the memo can lead with the decision."
+      ],
+      [
+        "Use the proposal to define the next permission",
+        "Ask for an editable paragraph describing owner, duration, evidence to collect and a stopping rule. Give the reader the option to decline. If the evidence is too weak to justify an operating change, a short investigation may be the better proposal."
+      ]
+    ],
+    "prompt": "Use these fictional sources. Attendance log L1 records 8 missed visits among 40 bookings in June. Interview note N2 says five callers wanted evening hours, but the note may include repeat calls. The director can authorize a two-week inquiry only. Write a short report line, a decision memo for one page, a trade-off attachment and an editable proposal. Then withdraw N2 and show which claims change.",
+    "result": "Report · June missed visits were 8 of 40, or 20% [L1].\n\nDecision memo · Authorize a two-week inquiry into missed visits. N2 suggests timing may matter. Repeat calls make the number of distinct people uncertain. We lack evidence that changing hours would improve attendance.\n\nAttachment · Keeping the schedule costs no extra staff time but leaves the cause unclear. An inquiry uses staff time and can distinguish timing from transport or other barriers. Extended hours need a separate decision.\n\nProposal · The desk lead will record voluntary, anonymous reasons for two weeks, report totals and stop. Keep hours unchanged.\n\nAfter withdrawing N2 · Remove the timing signal and repeat-call claim. Retain the rate, broad inquiry and limit on schedule changes.",
+    "check": "Recalculate the rate and trace every number back to its label. Ask a reader who sees only the memo to identify what can be authorized today.",
+    "transfer": "Save the source index and editable proposal alongside each revision. In a software purchase, separate observed delays from an untested claim about how much time a new tool would save."
+  },
+  {
+    "id": "T08.03",
+    "lead": "A PDF preserves a page layout for distribution. Keep an editable source alongside it so you can fix a wrong figure or an awkward page break without reconstructing the document. Ask an AI with file tools for both artifacts, then open each one independently.",
+    "sections": [
+      [
+        "Design for the person using the page",
+        "A printed desk guide needs a title people can spot at arm’s length and a short sequence they can follow while working. A reader on a phone needs selectable text, clear headings and a sensible reading order when zoomed. Tell the assistant which use matters most. A narrow single column is often a good compromise."
+      ],
+      [
+        "Give illustrations a job",
+        "Use an approved screenshot only when it helps someone locate a real control or recognize an exception. Crop away unrelated information before sharing it with the agent. Ask for a caption stating what to notice, alternative text describing the relevant information and adjacent written instructions. Check the smallest label at the size readers will actually see."
+      ],
+      [
+        "Produce a file you can recover",
+        "Open WorkForge’s printable collection and the accompanying six-page PDF. Find “A read-only pilot for repair intake” in both. Select a line in the PDF and paste it into a plain-text editor. Compare the wording and order. This is a way to detect a page that looks fine but is difficult to search or quote."
+      ],
+      [
+        "When file creation is unavailable",
+        "Ask for a complete editable source in the response. Paste it into a document editor, apply heading styles, insert approved figures and use its PDF export. A chat message saying “your guide is ready” gives you nothing to distribute until you locate and open the file."
+      ]
+    ],
+    "prompt": "Create an editable one-page guide and a PDF for a volunteer desk. Approved note D3 says to count returned keys, record the count and leave discrepancies for the supervisor. Use a clear heading, short numbered steps, a visible stop instruction and a source line. Keep the stop instruction together. Include no invented screenshot. If you cannot create files, give me the complete source text and say what remains.",
+    "result": "First draft · Key returns desk guide\n\n1. Count the returned keys.\n2. Record the number you counted.\n3. Compare it with the expected count.\n\nStop if the counts differ. Leave the discrepancy for the supervisor.\n\nSource · Desk note D3\n\nEditorial check · Step 3 assumes an expected count is available. Confirm the source of that count before distributing the guide.",
+    "check": "Compare the first draft with the corrected one-page HTML and PDF below. The files already use “If an expected count is supplied, compare it with your count.” Reopen both, confirm the conditional wording and source line, check page breaks, then print a fresh PDF from the editable guide. A readable PDF still needs accessibility review.",
+    "transfer": "Retain the source, approved images and dated PDF together. Use the same production method for a proposal, with a source label next to every chart."
+  },
+  {
+    "id": "T08.04",
+    "lead": "A spreadsheet becomes useful when its structure makes a mistake visible. Ask AI to define what one row represents, what units each column uses and how the sheet should handle missing information. Then have it create an editable workbook and a plain copy for exchange.",
+    "sections": [
+      [
+        "Settle the meaning of a blank",
+        "One row here represents one item line. Ordered and Billed are quantities. Unit Price is dollars per unit. An empty Billed cell means the record is incomplete. Zero means someone explicitly billed zero units. A formula that treats both as zero can create a discrepancy nobody observed."
+      ],
+      [
+        "Read a formula in plain language",
+        "With the columns below, enter =IF(COUNT(B2:D2)<3,\"\",(C2-B2)*D2) in E2 and fill it down through E4. COUNT checks for three numbers. If any are missing, the result displays as blank. Otherwise the sheet subtracts ordered from billed and multiplies by price. Use =SUM(E2:E4) for known impact and =3-COUNT(E2:E4) for incomplete rows in this three-row example."
+      ],
+      [
+        "Decide which file to send",
+        "A workbook can keep formulas, number formats and validation rules. A values-only CSV is plain text with commas separating fields. It carries the calculated numbers as a snapshot. Changing a quantity in that copy will leave the impact column unchanged until someone calculates it again. Use the workbook for revision and the CSV when another system needs just the records."
+      ]
+    ],
+    "prompt": "Create a workbook and a values-only CSV from these fictional rows. Columns are Item, Ordered, Billed, Unit Price USD and Impact USD. A has 10, 100, 25. B has 5, 5, 10. C has 4, blank, 15. Require whole nonnegative quantities and nonnegative prices, allowing missing inputs. Calculate (Billed minus Ordered) times price only for complete numeric rows. Show known impact and count incomplete rows separately in the workbook. Keep the CSV to the header and three item rows.",
+    "result": "Item,Ordered,Billed,Unit Price USD,Impact USD\nA,10,100,25,2250\nB,5,5,10,0\nC,4,,15,\n\nThe workbook should show $2,250 of known impact and one incomplete row. The final total is still open.",
+    "check": "Change C2 to 10 in the workbook. Known impact becomes $0. Enter 3 in C4. The total becomes −$15 and incomplete rows fall to zero. Try a negative quantity and inspect the warning. Reopen the original CSV to confirm it still contains the old values.",
+    "transfer": "Save the formula-bearing source and date the export. For staffing, replace item lines with shifts and calculate scheduled versus recorded hours before assigning a cost."
+  },
+  {
+    "id": "T08.05",
+    "lead": "AI can turn a stack of documents into a useful index of claims, quotations and open questions. The essential skill is keeping every extracted value connected to the exact place it came from. That connection lets you catch errors when a scan is difficult to read or two versions disagree.",
+    "sections": [
+      [
+        "Start with a source register",
+        "Give each approved document a stable identifier, revision and page count. Record whether the assistant can inspect the original image, a text extraction or only your description. Optical character recognition, often shortened to OCR, converts visible characters into text. A clean-looking line can still contain a mistaken digit."
+      ],
+      [
+        "Ask for a table you can challenge",
+        "Request one claim per row with a short quotation, page or section, source revision and uncertainty. Keep a transcription separate from any conversion or interpretation. In a matter folder, a tool such as Lex4I can help organize materials for inspection. Practice with fictional records and keep private originals inside the authorized environment."
+      ],
+      [
+        "Resolve conflicts by authority",
+        "A newer date alone may describe a draft awaiting approval. Ask who issued each version and which record governs the question. If you cannot establish precedence, keep both readings open. A citation that points to a missing page is a reason to return to the source."
+      ]
+    ],
+    "prompt": "Build a source index from these fictional excerpts only. Scan S1 page 2 line 4 appears to read “Batch 18” but the last digit is smudged. OCR gives “Batch 13.” Approved register R2 page 1 says “Batch 18, quantity 24.” Draft R3 page 1 says “Batch 18, quantity 42.” A summary claims approval on R3 page 7. No page 7 is supplied. Separate extraction, governing quantity and unresolved claims. Give the next inspection step.",
+    "result": "S1 · p.2 line 4 · Batch 1? · final digit unresolved. OCR suggests 13. Inspect a clearer scan before joining this record to Batch 18.\nR2 · p.1 · Batch 18, quantity 24 · approved reference.\nR3 · p.1 · Batch 18, quantity 42 · draft discrepancy of 18 units.\nR3 · p.7 · approval unverified. Request the referenced page and approval record. Keep 24 as the approved register value for Batch 18.",
+    "check": "Compare both register pages directly. If R3 later receives approval and explicitly replaces R2, the governing quantity changes to 42. The smudged identifier still needs separate inspection.",
+    "transfer": "Preserve the register, disputed readings and links to originals. The same method works for course catalogs, property records and service agreements when revisions change."
+  }
+]

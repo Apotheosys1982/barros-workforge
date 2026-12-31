@@ -1,0 +1,36 @@
+{
+  "work": "BRS-WORKFORGE-PLAYGROUND-004",
+  "version": "0.1.0-preview.5-candidate.1",
+  "build": "3c8f044e84f815bbbb23b89dd340fba577918326",
+  "production": "v0.1.0-preview.4.1",
+  "promoted": false,
+  "independentAcceptance": false,
+  "physicalIPhone": false,
+  "modelDownloads": 0,
+  "cachedGPU": true,
+  "sourceRebuild": "Five staging directories matched with prebuilt isolated applications",
+  "anonymousChecks": 139,
+  "gates": "verification/playground/ACCEPTANCE.md",
+  "drafts": {
+    "host": [
+      "6b3250fa6776af2a628ade06",
+      "https://mentor004--barros-workforge.netlify.app"
+    ],
+    "fieldnote": [
+      "6b3250db1fff6618d2724ff9",
+      "https://wf004-fieldnote--barros-workforge.netlify.app"
+    ],
+    "claims": [
+      "6b3250ed25e852449b2a3518",
+      "https://wf004-claims--barros-workforge.netlify.app"
+    ],
+    "realty": [
+      "6b3250f1310e57a9de21fdb7",
+      "https://wf004-realty--barros-workforge.netlify.app"
+    ],
+    "lex": [
+      "6b3250f57c39b5d56f0a4983",
+      "https://wf004-lex--barros-workforge.netlify.app"
+    ]
+  }
+}

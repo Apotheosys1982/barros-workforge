@@ -22,7 +22,7 @@ export const topics = [
   'WF-M03',
   'WF-M29',
   'WF-M23',
-  'WF-M16',
+  'WF-M13',
   'WF-M17',
 ]
 export function blank() {
@@ -147,7 +147,7 @@ export function prompt(j, t, s) {
     c = sample(j, t, s)
   return [
     `For ${c.audience}, prepare ${s.format || '[choose a deliverable]'} titled “${c.title}”.`,
-    c.goal,
+    c.goal === p.mission || (t && c.goal === p.challenge) ? '' : c.goal,
     t
       ? p.challenge + ' This task overrides any previous threshold.'
       : p.mission,
@@ -169,13 +169,19 @@ export function prompt(j, t, s) {
     'Acceptance',
     p.trap,
     'Run independent boundary, duplicate and missing-field cases. Return runnable local HTML, source, test evidence and a recovery procedure.',
-  ].join('\n')
+  ]
+    .filter(Boolean)
+    .join('\n')
 }
-export function graph(edges) {
+export function graph(
+  edges,
+  labels = nodes,
+  dependencies = [[], [0], [1], [1], [2, 3], [4]],
+) {
   const order = [],
     layers = []
-  while (order.length < nodes.length) {
-    const wave = nodes
+  while (order.length < labels.length) {
+    const wave = labels
       .map((_, i) => i)
       .filter(
         (i) => !order.includes(i) && edges[i].every((n) => order.includes(n)),
@@ -185,18 +191,18 @@ export function graph(edges) {
         layers,
         error:
           'Cycle detected. These steps are waiting on each other or a blocked step · ' +
-          nodes.filter((_, i) => !order.includes(i)).join(', '),
+          labels.filter((_, i) => !order.includes(i)).join(', '),
       }
     layers.push(wave)
     order.push(...wave)
   }
   const issues = []
-  for (const [i, required] of [[], [0], [1], [1], [2, 3], [4]].entries()) {
+  for (const [i, required] of dependencies.entries()) {
     for (const n of required)
       if (!edges[i].includes(n))
-        issues.push(nodes[i] + ' needs ' + nodes[n] + ' as a direct input.')
+        issues.push(labels[i] + ' needs ' + labels[n] + ' as a direct input.')
   }
-  if (layers.length > 5)
+  if (dependencies.length && layers.length > labels.length - 1)
     issues.push(
       'The two checks must be able to run in parallel. Remove the unnecessary dependency.',
     )
@@ -384,4 +390,24 @@ export function restore(text) {
     throw Error()
   s.complete = false
   return { j, t, s }
+}
+
+export function workedProject(j) {
+  const p = projects[j]
+  return {
+    ...blank(),
+    audience: p.client,
+    goal: 'Explain each exception and preserve the original rows.',
+    title: p.title,
+    format: 'a ranked queue and dashboard',
+    sources: [1, 2, 5],
+    checks: ['identity', 'fields', 'scope'],
+    retry: 1,
+    edges: [[], [0], [1], [1], [2, 3], [4]],
+    formula: 'right',
+    threshold: String(p.threshold || ''),
+    guess: String(p.keys[0][0]),
+    flags: p.keys[0][1],
+    reason: p.trap,
+  }
 }

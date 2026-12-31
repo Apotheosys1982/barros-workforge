@@ -1,0 +1,128 @@
+#content .bookcase {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 345px), 1fr));
+  max-width: 980px;
+  column-gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+}
+.bookcase > header,
+.bookcase > details {
+  grid-column: 1/-1;
+}
+.bookcase > header p {
+  max-width: 60ch;
+  line-height: 1.65;
+}
+.bookcase > header label {
+  display: block;
+  margin: 22px 0 6px;
+  font-weight: 600;
+}
+#book-search {
+  background: var(--paper);
+  color: var(--ink);
+  width: min(100%, 560px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px 16px;
+  font: inherit;
+  font-size: 16px;
+}
+#found-books {
+  display: block;
+  color: var(--muted);
+  font-size: 15px;
+  margin: 8px 0;
+}
+.bookcase .volume,
+.bookcase > details {
+  border-top: 1px solid var(--line);
+  margin-top: 24px;
+  padding: 24px 0 4px;
+  min-width: 0;
+}
+#content .bookcase .volume h2 {
+  margin: 10px 0 14px;
+  font-size: clamp(26px, 2.1vw, 32px);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.bookcase .volume ol {
+  margin: 0;
+  padding-left: 1.45em;
+}
+.bookcase .volume li {
+  margin: 0;
+  padding: 0;
+  list-style: decimal-leading-zero;
+}
+.bookcase .volume li::marker,
+.textbook .folio {
+  color: var(--muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+#content .volume li a {
+  display: block;
+  padding: 10px 5px;
+  line-height: 1.4;
+  font-size: 17px;
+  text-decoration: none;
+}
+#content .volume li a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.chapter-actions,
+.book-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin: 14px 0;
+  font-size: 16px;
+}
+.chapter-actions a,
+.book-links a {
+  padding: 8px 0;
+}
+.book-links {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.book-links a {
+  flex: 1;
+  line-height: 1.45;
+}
+.book-links a:last-child {
+  text-align: right;
+}
+#content .textbook .essay pre {
+  font: 400 16px/1.6 var(--body);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 12px;
+}
+#content .textbook h1 {
+  text-wrap: balance;
+}
+#content .textbook .folio {
+  margin: 24px 0 14px;
+  line-height: 1.5;
+}
+#content .textbook .essay h2 {
+  margin-top: 1.4em;
+}
+#content .textbook .outline {
+  min-height: 44px;
+}
+
+.bookcase > header {
+  background: transparent;
+  border: 0;
+}

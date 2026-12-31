@@ -3,7 +3,15 @@
     "commit": "5068c89ebdee0644fccf5943f37ee799e2a0405c",
     "files": {
       "src/executive.js": "0b25cfefc7a6a17f645c114b8537eeaf11c0fbe39643b10200fdf6b27477285f",
-      "src/response-policy.js": "9da6ea796901b6e64bc581b517188ed5a624b4ab1dc60b9722aee731adf024ae"
+      "src/response-policy.js": "9da6ea796901b6e64bc581b517188ed5a624b4ab1dc60b9722aee731adf024ae",
+      "src/registry.js": "a6a6c1bd46de15ee570c86a366a849b3b0e3a7643ad622b549d9311ca8339039",
+      "src/conversation.js": "f30f114146a7a48ab4d223023f43a171159715c2426321fd6c29fef2bb4e070f",
+      "src/boundaries.js": "f2ef08d31c6e88dac074b7ff40b7418c56f2c2936e3a83d86b0136aac64efefd",
+      "src/provider.js": "53f13f51cb9f3fcdc782768fefe37550120d54f1445418a5e20fff3d48433540",
+      "src/index.js": "713bfdf2555ba731995a6627fa46f968ba604fd155212ba22f180b02557fb611",
+      "src/models.js": "cda1890aacbe4902014b4cb5e934042560d743b6919492248303618511b7c829",
+      "src/dialogue-plan.js": "02af233677a60366d5f626f384613322d505f46dd3ca38120da99499e7186118",
+      "src/discourse.js": "40005165adc831cc5685c49e16183f781552b8d1c846feaeeb59bce237945a0f"
     }
   },
   "fieldnote": {
@@ -17,7 +25,10 @@
       "src/study-context.js": "f23046387199273dbdb7d0b0131faca7e5b8cb0ecc96ac75d0a1e82c506996cb",
       "src/dialogue.js": "244dd5bf82fc08ff227c0000f49af168bf6b431dc993ee28feb769145a59dc2c",
       "src/runtime/academic.js": "748e1699dbbfb5cbb60761922c2fe879653b51f63f1abbfeccedffa944ad81bf",
-      "vendor/barros-cooperative-runtime-0.1.0-rc.10.tgz": "80d533007499c367922096d81ab5a9788cf3869e12efadbdb77c06506b56bfa2"
+      "vendor/barros-cooperative-runtime-0.1.0-rc.10.tgz": "80d533007499c367922096d81ab5a9788cf3869e12efadbdb77c06506b56bfa2",
+      "src/landscape.js": "14166eb2845642d741ddeafa8a08e5b8cad83c8e1993689a396a1dbb098ccc22",
+      "static/style.css": "c54bf95ea1c0a61495089a9548757c9d78cf30b779d2d60e425fc7a50ff1949a",
+      "src/app.js": "9e39326cf2cfac39a4b7531b925ba686d0e42fcfb00dcd90c7263038936e53d7"
     }
   },
   "surface": {

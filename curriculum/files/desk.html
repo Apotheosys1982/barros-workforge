@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Key returns · Volunteer desk guide | WorkForge</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#193831;background:#eaf0eb;font:1rem/1.5 system-ui,sans-serif}
+nav,article{max-width:8.5in;margin:auto}
+nav{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;padding:1rem}
+nav p{flex:1 1 18rem;margin:0;font-size:.93rem}
+button{color:white;font:inherit;font-weight:600;padding:.55rem .85rem;border-radius:.65rem;border:1px solid #16493b;background:#16493b;cursor:pointer}
+button+button{color:#16493b;background:white}
+article{background:white;padding:clamp(1.25rem,7vw,.8in);overflow-wrap:anywhere}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-weight:600}
+header{padding-bottom:1rem;border-bottom:3px solid #14634e;letter-spacing:.08em;font-size:.82rem;text-transform:uppercase}
+h1{font:normal clamp(3rem,9vw,5rem)/1.1 Georgia,serif;letter-spacing:-.04em;margin:.7em 0 .5em}
+ol{counter-reset:step;padding:0;list-style-position:inside;margin:0 0 2rem}
+li{counter-increment:step;display:flex;align-items:baseline;gap:1em;border-top:1px solid #a9beb5;padding:1.1em 0;font-size:clamp(1.15rem,3vw,1.45rem)}
+li::before{flex:none;white-space:nowrap;content:counter(step,decimal-leading-zero);font-size:.82em;color:#17634d;font-weight:700}
+aside{border-left:.38rem solid #923716;padding:1.4rem;background:#fff1e4;color:#632508;break-inside:avoid}
+h2{font:700 1.55rem/1.3 system-ui,sans-serif;margin:0 0 .35em}
+aside p{font-size:1.25rem;margin:0}
+footer{margin-top:3rem;border-top:1px solid #a9beb5;color:#315a4f;font-size:.93rem;padding-top:1rem}
+:focus-visible{outline:3px solid #1958ab;outline-offset:4px}
+[contenteditable]:hover{outline:1px dashed #17634d;outline-offset:4px}
+@page{size:letter;margin:.75in}
+@media print{
+ body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ nav{display:none}
+ article{padding:0}li{font-size:1.65rem;text-wrap:balance}aside{padding:1.8rem}h2{font-size:1.8rem}aside p{font-size:1.45rem}
+ [contenteditable]{outline:0!important}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Document controls">
+<p>Edit the text directly, then save a copy. For PDF, choose Print and check that your revision fits on one page. Turn off browser headers and footers.</p>
+<button id="save">Save HTML</button><button id="print">Print</button>
+</nav>
+<article>
+<header><span contenteditable="plaintext-only">Volunteer desk guide</span><span contenteditable="plaintext-only">Revision 2</span></header>
+<h1 contenteditable="plaintext-only">Key returns</h1>
+<ol role="list">
+<li><span contenteditable="plaintext-only">Count the returned keys.</span></li>
+<li><span contenteditable="plaintext-only">Record the number you counted.</span></li>
+<li><span contenteditable="plaintext-only">If an expected count is supplied, compare it with your count.</span></li>
+</ol>
+<aside><h2 contenteditable="plaintext-only">Stop if the counts differ.</h2>
+<p contenteditable="plaintext-only">Leave the discrepancy for the supervisor.</p></aside>
+<footer><span contenteditable="plaintext-only">Source · Desk note D3</span><span>WorkForge</span></footer>
+</article>
+<script>
+document.getElementById('print').onclick=()=>window.print()
+document.getElementById('save').onclick=()=>{
+  const copy=document.documentElement.cloneNode(true)
+  const fields=document.querySelectorAll('[contenteditable]')
+  copy.querySelectorAll('[contenteditable]').forEach((item,index)=>{item.textContent=fields[index].innerText})
+  const link=document.createElement('a')
+  link.download='desk-revision.html'
+  link.href=URL.createObjectURL(new Blob(['<!doctype html>\n',copy.outerHTML],{type:'text/html;charset=utf-8'}))
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+</script>
+</body>
+</html>

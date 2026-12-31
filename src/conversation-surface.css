@@ -1,0 +1,419 @@
+/* Keep one thread per chapter. Reading gets a small, in-flow composer.
+   In a conversation, use the pinned Fieldnote layout with Surface colors. */
+#bar #focus-chat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: auto;
+  padding-inline: 0.85rem;
+  border-radius: 24px;
+  font-size: 14px;
+  color: var(--solid);
+}
+#focus-chat[aria-pressed='true'],
+#bar #focus-chat:hover {
+  background: var(--soft);
+}
+#thread-title,
+#intro,
+.free-chat #conversation,
+.focused-thread #conversation {
+  width: min(740px, calc(100% - 40px));
+  margin: 0 auto;
+}
+#thread-title {
+  padding-block: clamp(1rem, 6vh, 4rem) 1rem;
+}
+#thread-title h1 {
+  font: clamp(1.85rem, 3.8vw, 3.4rem)/1.12 var(--serif);
+  margin: 1.1rem 0;
+}
+#intro {
+  text-align: center;
+  padding-block: clamp(1rem, 6vh, 5rem) 1rem;
+  text-wrap: pretty;
+}
+#horizon {
+  display: block;
+  width: min(92%, 520px);
+  margin: auto;
+  height: auto;
+}
+[data-mode='dark'] #horizon {
+  filter: invert(1) hue-rotate(150deg);
+}
+#intro h1 {
+  font-size: clamp(2.35rem, 4.3vw, 4rem);
+  margin: 1.4rem 0 1rem;
+}
+#intro p {
+  max-width: 56ch;
+  margin-inline: auto;
+  color: var(--muted);
+  line-height: 1.55;
+}
+#openers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-block: 1.65rem;
+}
+#openers button,
+#begin-here button {
+  display: inline-flex;
+  gap: 0.55rem;
+  align-items: center;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 0.65rem 1rem;
+  color: var(--ink);
+  font: 500 16px var(--body);
+}
+#openers button:hover,
+#begin-here button:hover {
+  background: var(--soft);
+}
+#openers svg {
+  width: 18px;
+  height: 18px;
+  color: var(--solid);
+}
+#conversation:empty {
+  padding: 0;
+}
+#conversation .from {
+  margin-bottom: 32px;
+}
+#conversation .from small {
+  display: block;
+  letter-spacing: 0.01em;
+}
+#conversation .from pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#conversation .me {
+  word-break: normal;
+  max-width: 86%;
+  border: 1px solid var(--line);
+}
+#conversation .bodytext {
+  font: 400 1.08rem/1.68 var(--body);
+}
+#dock {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+#dock #ask {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--line);
+  padding: 8px 12px 4px 18px;
+}
+#dock #ask:focus-within {
+  border-color: var(--solid);
+  box-shadow: 0 0 0 2px var(--soft);
+}
+#dock #question {
+  font: 400 17px/1.5 var(--body);
+  height: 44px;
+  padding: 9px 0;
+  max-height: min(120px, calc(var(--view-height, 100dvh) * 0.25));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 6px;
+}
+#dock #question::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+#dock #send {
+  background: var(--solid);
+  color: var(--on-solid);
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+#dock #send svg {
+  width: 23px;
+  height: 23px;
+}
+#dock #cancel {
+  flex: none;
+  min-width: 4rem;
+  padding-inline: 0.55rem;
+}
+#dock .session,
+#dock .session button,
+#dock #persistence {
+  font-size: 13px;
+  color: var(--muted);
+}
+#dock .session {
+  gap: 10px;
+}
+#dock .session button {
+  min-height: 36px;
+  padding-inline: 6px;
+  max-width: 40%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#dock #persistence {
+  margin: 0 auto 0 0;
+}
+#dock #generation:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  min-height: 36px;
+  margin: 0;
+  font: inherit;
+  font-weight: 500;
+  color: var(--ink);
+}
+#dock #use-model[type='checkbox'] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--solid);
+}
+#dock.conversation #ask {
+  width: min(750px, calc(100% - 32px));
+  border-radius: 26px;
+  padding: 14px 16px 6px 20px;
+}
+#dock.conversation #question {
+  min-height: 60px;
+}
+#dock.conversation .compose {
+  align-items: flex-end;
+}
+#dock button:focus-visible,
+#focus-chat:focus-visible {
+  outline: 2px solid var(--solid);
+  outline-offset: 1px;
+}
+#dock.conversation .session button {
+  min-height: 44px;
+}
+#model-status {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 650px) {
+  #intro {
+    padding-top: 1.5rem;
+  }
+  #intro h1 {
+    margin: 0.85rem 0;
+  }
+  #horizon {
+    max-width: 300px;
+  }
+  #openers {
+    margin-block: 1rem;
+    gap: 0.5rem;
+  }
+  #openers button {
+    font-size: 14px;
+    padding: 0.5rem 0.75rem;
+  }
+  #bar #focus-chat {
+    padding-inline: 8px;
+  }
+  #dock #ask,
+  #dock.conversation #ask {
+    width: calc(100% - 18px);
+    padding: 7px 9px 2px 14px;
+    border-radius: 21px;
+  }
+  #dock #ask .session {
+    gap: 4px;
+  }
+  #dock .session,
+  #dock #ask .session button {
+    font-size: 12px;
+  }
+  #dock #ask .session button {
+    padding: 0 4px;
+    min-height: 39px;
+  }
+  #dock #persistence {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #dock #persistence[data-warning] {
+    position: static;
+    width: auto;
+    height: auto;
+    white-space: normal;
+    clip-path: none;
+  }
+  #dock:not(.conversation) #ask {
+    padding-block: 6px;
+  }
+  #dock:not(.conversation) #ask:has(#question:placeholder-shown) {
+    border-radius: 26px;
+  }
+  #dock.conversation #question {
+    min-height: 48px;
+  }
+  #thread-title,
+  #intro,
+  .free-chat #conversation,
+  .focused-thread #conversation {
+    width: calc(100% - 32px);
+  }
+  #canvas:has(#model-status) #dock .session {
+    display: flex;
+  }
+}
+/* The layout viewport can remain tall even with the keyboard open. */
+body.short-view #dock {
+  padding-block: 3px 5px;
+}
+body.short-view #dock #ask .session button {
+  min-height: 36px;
+}
+body.short-view #dock #ask .compose {
+  align-items: flex-end;
+}
+body.short-view #dock #ask {
+  padding-block: 5px 1px;
+}
+body.short-view #dock #ask #question {
+  min-height: 44px;
+}
+body.short-view #intro,
+body.short-view #thread-title {
+  padding-top: 0.5rem;
+}
+body.short-view #horizon {
+  display: none;
+}
+/* An open keyboard in landscape may leave only one line for the
+   transcript. Keep actual text visible even at either scroll boundary. */
+body.compact-view #conversation {
+  padding-bottom: 3px;
+}
+body.compact-view #conversation .me:first-child {
+  margin-top: 2px;
+  padding-block: 4px;
+}
+body.compact-view #bar {
+  padding-block: 0;
+}
+body.compact-view #bar button {
+  min-height: 36px;
+  height: 36px;
+}
+body.compact-view #dock #ask .session button,
+body.compact-view #dock #generation {
+  min-height: 29px;
+}
+body.compact-view #dock #ask #question {
+  min-height: 36px;
+  padding-block: 5px;
+}
+body.compact-view #dock {
+  padding-block: 2px 3px;
+}
+/* Keep the chapter identifier legible beside model controls. */
+@media (max-width: 430px) {
+  #dock .session:has(#generation:not([hidden])) .mode-detail {
+    display: none;
+  }
+}
+@media (max-width: 369px) {
+  #dock .session:has(#generation:not([hidden])) > span[title] {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+  }
+  #dock #generation:not([hidden]) {
+    margin-right: auto;
+  }
+  #bar:has(#focus-chat, #work-jump:not([hidden])) > span {
+    visibility: hidden;
+  }
+}
+/* Keep model access visible with the keyboard closed. */
+@media (max-width: 650px) {
+  #dock:not(.conversation) #ask .session {
+    gap: 4px;
+  }
+  #dock:not(.conversation) #ask .session button {
+    min-height: 34px;
+  }
+}
+#thread-transfer {
+  display: block;
+  width: 100%;
+  height: min(44dvh, 420px);
+  font: 16px/1.5 var(--body);
+  padding: 12px;
+  resize: vertical;
+}
+#conversation .from button {
+  margin: 4px 8px 4px 0;
+}
+#conversation .from [data-transfer] {
+  color: var(--solid);
+}
+
+/* A reviewed draft and a blank pattern have different reuse boundaries. */
+#conversation .handoff {
+  margin: 1.15rem 0 .8rem;
+  padding: 1rem 0;
+  border-block: 1px solid var(--line);
+}
+#conversation .handoff > small:first-child {
+  font-weight: 650;
+  color: var(--solid);
+}
+#conversation .handoff .request-copy {
+  margin: .6rem 0;
+  padding: .25rem 0 .25rem 1rem;
+  border-color: var(--line);
+}
+#conversation .handoff details {
+  margin: .45rem 0 0;
+  padding: 0;
+}
+#conversation .handoff summary {
+  padding-block: .7rem;
+  color: var(--solid);
+}
+#conversation .handoff > small:last-child {
+  margin-top: .5rem;
+}
+#studio-panel:has(.request-actions) {
+  width: min(94%, 640px);
+  padding: clamp(16px, 4vw, 30px);
+  overscroll-behavior: contain;
+}
+#studio-panel .request-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem;
+  margin: .75rem 0;
+}
+#studio-panel:has(.request-actions) #thread-transfer {
+  color: var(--ink);
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: var(--control);
+  height: clamp(140px, 34dvh, 360px);
+}

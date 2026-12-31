@@ -14,9 +14,30 @@ try {
   })
   await p.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' })
   for (const theme of ['light', 'dark']) {
-    if (theme === 'dark') await p.tap('[data-act=theme]')
+    // The Studio shell mounts the appearance control in the workspace.
+    if (theme === 'dark') {
+      await p.evaluate(() => (location.hash = 'chat'))
+      await p.tap('#theme:visible, [data-act=theme]:visible')
+      await p.waitForFunction(
+        () => document.documentElement.dataset.mode === 'dark',
+      )
+    }
     for (const r of [
       'home',
+      'textbooks',
+      'modules',
+      'prompts',
+      'resources',
+      'chat',
+      'coordinator',
+      'playground',
+      'settings',
+      'module/WF-M09',
+      'B01',
+      'B04-01',
+      'B04-03',
+      'B03-01',
+      'B12-02',
       'academy',
       'workshop',
       'workshop-0-1',
@@ -68,6 +89,7 @@ try {
     }
   }
   fs.writeFileSync('evidence/access.json', JSON.stringify(log, null, 2))
+  assert.equal(log.filter((x) => x.v.length).length, 0)
 } finally {
   await b.close()
 }

@@ -1,0 +1,379 @@
+#rail .work-links {
+  display: grid;
+  gap: 3px;
+}
+#rail .work-links a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  font-weight: 500;
+}
+.work-links svg,
+.start-links svg,
+.starting-note svg {
+  height: 18px;
+  width: 18px;
+  flex: none;
+  color: var(--solid);
+}
+#intro .start-links {
+  display: flex;
+  gap: 12px 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 22px 0;
+}
+#intro .start-links a,
+.starting-note button,
+.practice-guide .method-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--solid);
+  font-size: 15px;
+  font-weight: 600;
+  text-underline-offset: 4px;
+  min-height: 42px;
+}
+#intro .starting-note {
+  max-width: 520px;
+  margin: 0 auto 12px;
+  padding: 18px 24px 10px;
+  border-left: 3px solid var(--solid);
+  border-radius: 0 16px 16px 0;
+  background: color-mix(in srgb, var(--soft) 55%, var(--canvas));
+  text-align: left;
+}
+#intro .starting-note p {
+  font: 1.35rem/1.35 var(--serif);
+  color: var(--ink);
+  margin: 10px 0 0;
+}
+.folio {
+  text-transform: uppercase;
+  font-weight: 650;
+  color: var(--solid);
+  font-size: 0.75rem;
+  letter-spacing: 0.13em;
+}
+.starting-note button {
+  padding: 0;
+  background: none;
+  border: none;
+}
+#intro .byline {
+  font-size: 14px;
+}
+#intro {
+  padding-block: clamp(14px, 4vh, 40px) 16px;
+}
+#intro h1 {
+  font-size: clamp(2.1rem, 4vw, 3.45rem);
+  margin: 18px auto;
+}
+#intro #horizon {
+  max-width: min(460px, 84%);
+}
+#bar #work-jump {
+  display: inline-flex;
+  width: auto;
+  gap: 6px;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 24px;
+  color: var(--solid);
+  background: var(--soft);
+}
+#bar #work-jump span {
+  font-weight: 600;
+}
+#bar #work-jump[hidden],
+#work-record[hidden],
+#intro[hidden] {
+  display: none;
+}
+#work-record {
+  max-width: 740px;
+  margin: 0 auto 32px;
+  width: calc(100% - 36px);
+  scroll-margin-block: 14px;
+  outline-offset: 4px;
+}
+.work-record {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 18px;
+  padding: 20px;
+  overflow-wrap: anywhere;
+}
+.record-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.record-label strong {
+  font: 1.5rem/1.1 var(--serif);
+}
+.record-label span,
+.work-record .hand-note {
+  font: 14px/1.5 var(--body);
+  color: var(--muted);
+}
+.work-record details {
+  margin: 16px 0 0;
+  border-block: 1px solid var(--line);
+  background: transparent;
+  border-radius: 0;
+  padding: 12px 0;
+}
+.work-record summary,
+.work-record a {
+  cursor: pointer;
+  color: var(--solid);
+  font: 600 14px/1.6 var(--body);
+}
+.work-record p {
+  white-space: pre-wrap;
+  margin: 12px 0;
+  font: 16px/1.55 var(--body);
+}
+.work-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+.work-choices button,
+.practice-guide button {
+  border: 1px solid var(--line);
+  padding: 9px 14px;
+  background: var(--canvas);
+  border-radius: 12px;
+  min-height: 44px;
+  cursor: pointer;
+  font: 500 15px/1.3 var(--body);
+}
+.work-choices button:hover,
+.practice-guide button:hover {
+  background: var(--soft);
+}
+#conversation .from [data-edit-work] {
+  color: var(--solid);
+  font-weight: 600;
+}
+.practice-guide {
+  max-width: 720px;
+}
+.practice-guide h2 {
+  margin-top: 2.2rem;
+}
+.practice-guide blockquote {
+  padding: 20px 22px;
+  border-left: 4px solid var(--solid);
+  background: var(--soft);
+  border-radius: 0 14px 14px 0;
+  margin: 16px 0;
+  color: var(--ink);
+}
+.practice-guide h1 {
+  max-width: 22ch;
+}
+@media (min-width: 1220px) {
+  #canvas.has-project:is(.focused-thread, .free-chat):not(.field-manual) {
+    grid-template-columns: minmax(0, 1fr) clamp(286px, 24vw, 352px);
+  }
+  #canvas.has-project:is(.focused-thread, .free-chat):not(.field-manual) #bar {
+    grid-column: 1/-1;
+  }
+  #canvas.has-project:is(.focused-thread, .free-chat):not(.field-manual)
+    #work-record {
+    grid-column: 2;
+    grid-row: 2/4;
+    align-self: stretch;
+    overflow: auto;
+    max-height: 100%;
+    width: 100%;
+    margin: 0;
+    border-left: 1px solid var(--line);
+    background: color-mix(in srgb, var(--soft) 24%, var(--canvas));
+  }
+  #canvas.has-project:is(.focused-thread, .free-chat):not(.field-manual)
+    .work-record {
+    background: none;
+    border: none;
+    padding: 32px 22px;
+  }
+  #canvas.has-project:is(.focused-thread, .free-chat):not(.field-manual)
+    .work-choices {
+    display: grid;
+  }
+  #canvas.has-project:is(.focused-thread, .free-chat):not(.field-manual)
+    .work-choices
+    button {
+    text-align: left;
+    background: var(--paper);
+  }
+  #canvas.has-project:is(.focused-thread, .free-chat):not(.field-manual)
+    .work-choices
+    button:hover {
+    background: var(--soft);
+  }
+}
+@media (max-width: 650px) {
+  #bar #work-jump {
+    padding: 0;
+    width: 42px;
+    justify-content: center;
+  }
+  #bar #work-jump span {
+    display: none;
+  }
+  #intro .start-links {
+    margin: 12px auto;
+    gap: 0 12px;
+  }
+  #intro .start-links a {
+    width: 100%;
+    justify-content: center;
+  }
+  #intro .starting-note {
+    padding: 14px 16px 8px;
+  }
+  #intro .starting-note p {
+    font-size: 1.15rem;
+  }
+  #intro h1 {
+    font-size: 2.28rem;
+  }
+  #intro p {
+    font-size: 16px;
+  }
+  #intro .byline {
+    font-size: 13px;
+  }
+  .work-record {
+    padding: 16px;
+  }
+  .work-choices button {
+    font-size: 14px;
+    padding-inline: 10px;
+  }
+}
+#canvas.publication #dock,
+#canvas.publication #conversation {
+  display: none;
+}
+#canvas.publication #scroll {
+  grid-row: 2 / -1;
+}
+#canvas.publication .chapter {
+  overflow-wrap: anywhere;
+}
+#canvas.publication .chapter pre {
+  white-space: pre-wrap;
+}
+@media (max-width: 680px) {
+  #canvas.reading-mode:not(.focused-thread):not(.has-turns)
+    #ask:not(:focus-within):has(textarea:placeholder-shown):has(
+      #generation[hidden]
+    )
+    .session {
+    display: none;
+  }
+  #canvas.reading-mode:not(.focused-thread):not(.has-turns)
+    #ask:not(:focus-within):has(textarea:placeholder-shown):has(
+      #generation[hidden]
+    ) {
+    padding-block: 4px;
+  }
+}
+
+/* Use the available chat pane for the introduction. Keep the composer in its
+   own grid row. On short screens the introduction scrolls like a conversation. */
+#canvas.free-chat #content:has(> #intro:not([hidden])) {
+  min-height: 100%;
+  display: flex;
+}
+#canvas.free-chat #intro:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(8px, 2dvh, 20px) 0 6px;
+}
+#canvas.free-chat #intro #horizon {
+  margin: 0 auto;
+  max-width: min(100%, 510px);
+}
+#canvas.free-chat #intro h1 {
+  margin: clamp(10px, 2dvh, 20px) 0 10px;
+}
+#canvas.free-chat #intro p {
+  margin: 0 auto;
+  line-height: 1.48;
+}
+#canvas.free-chat #intro .start-links {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(6px, 1.25dvh, 14px);
+  width: min(100%, 548px);
+  margin: auto;
+  padding: clamp(14px, 2.4dvh, 28px) 0;
+}
+#canvas.free-chat #intro .start-links a {
+  display: flex;
+  width: 100%;
+  border-radius: 16px;
+  padding: clamp(10px, 1.45dvh, 16px) 15px;
+  text-align: left;
+  justify-content: flex-start;
+  gap: 14px;
+  font-size: 16px;
+  line-height: 1.35;
+}
+#canvas.free-chat #intro .start-links a span {
+  flex: 1;
+}
+#canvas.free-chat #intro .start-links small {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  margin-top: 3px;
+  color: var(--muted);
+}
+#canvas.free-chat #intro p.byline {
+  max-width: 60ch;
+  font-size: 14px;
+  margin: 0 auto;
+}
+@media (max-width: 480px) {
+  #canvas.free-chat #intro .start-links a {
+    gap: 10px;
+    padding: 10px 12px;
+    font-size: 15px;
+  }
+  #canvas.free-chat #intro .start-links small {
+    font-size: 13px;
+  }
+  #canvas.free-chat #intro .start-links svg:last-child {
+    width: 15px;
+  }
+}
+@media (max-height: 735px) {
+  #canvas.free-chat #intro .start-links small {
+    display: none;
+  }
+  #canvas.free-chat #intro #horizon {
+    max-width: min(72%, 340px);
+  }
+}
+body.short-view #canvas.free-chat #intro .start-links small,
+body.short-view #canvas.free-chat #intro #horizon {
+  display: none;
+}
+body.short-view #canvas.free-chat #intro {
+  padding-top: 0;
+}

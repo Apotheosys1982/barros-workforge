@@ -474,3 +474,13 @@ export async function replay(saved) {
   )
   return state
 }
+
+export function caseList(index, change) {
+  const c = cases[index]
+  return c.rows
+    .map((r) => (change && c.change.row[0] === r[0] ? c.change.row : r))
+    .filter(include[index])
+    .map((r) => r[0])
+    .sort()
+    .join(', ')
+}

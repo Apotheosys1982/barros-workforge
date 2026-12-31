@@ -1,0 +1,112 @@
+[
+  {
+    "id": "T05.01",
+    "lead": "Context engineering means choosing what an assistant needs to see to do a particular job. The most valuable line in a long conversation may be a correction from the person who owns the decision. If the assistant misses that line, giving it another hundred pages can leave the answer just as wrong.",
+    "sections": [
+      [
+        "Work backwards from the decision",
+        "Suppose a theatre needs an accessible way to distribute a rehearsal schedule. The producer is deciding whether a shared web page would be enough. A designer sends a beautiful preview. The stage manager reports that three members can only receive printed copies. The costume lead shares a color palette.\n\nAsk “Which of these facts could change whether the proposed method works for everyone?” The stage manager’s report can overturn a web-only plan. The preview shows one possible design. The palette has no bearing on who can receive the schedule. Keep it for a later design discussion."
+      ],
+      [
+        "Look for information that changes the answer",
+        "Run a small comparison. With the palette removed, the need for print remains. Remove the access report instead and you no longer know whether everyone can use the page. The assistant should flag that gap. It cannot conclude that removing the report removed the people who need print.\n\nNow change the report itself. If every participant confirms access to a shared page, printing may become optional. The question of who maintains the page remains open. This distinction helps you tell whether the assistant used a source or simply mentioned it."
+      ],
+      [
+        "Compress without losing the reason",
+        "Long conversations and large attachments compete for the space a model can consider in a single request. Give a short excerpt, its origin and the exact decision it informs. Keep the full source available for review. Avoid attaching personal records when a count answers the question."
+      ]
+    ],
+    "prompt": "Assess only whether a shared web page is sufficient to deliver a rehearsal schedule to every participant. The stage manager’s current access survey says three participants can receive only printed copies. The designer has a working preview. Explain what follows, what is still unknown and one way to check. Do not name participants, assume anyone has agreed to print or distribute anything.",
+    "result": "A web page alone would miss three participants. The preview demonstrates a design, while the access survey establishes a delivery gap. A printed route is needed under these conditions. It remains unclear who can maintain matching versions. Before choosing a method, compare the date and revision on one printed schedule with the shared page after a change.",
+    "check": "Ask for the answer again after removing the preview. The access conclusion should hold. If the assistant treats the preview as proof of universal access, ask it which record actually establishes what each person can receive.",
+    "transfer": "Save a short note connecting each decision to its decisive fact. For a dashboard, substitute the policy governing where data may be stored. For a publication, substitute the permission covering who may see it. Each task needs a different slice of the same project."
+  },
+  {
+    "id": "T05.02",
+    "lead": "Context recovery means finding the last reliable state of a project. Rehydration means giving another session enough of that state to continue. Think of closing a laptop for a month. When you reopen it, you need to know what was agreed, what supports it, what remains uncertain and where the work should resume.",
+    "sections": [
+      [
+        "Find the most recent decision that actually governs",
+        "A photographer has three records. A planning note from March 2 suggests a public online gallery. The project owner’s March 5 decision limits the next version to an offline preview. A March 6 design sketch still shows a share button.\n\nA summary based on date alone might restore the share button. Ask who had authority to change the delivery boundary and whether the newer document did so. Here the sketch proposes a design. The owner’s decision still controls publication."
+      ],
+      [
+        "Compress the history into a restart note",
+        "Save the following with the project.\n\nGallery preview, revision 3\nDecision — Offline review only. Owner note, March 5.\nSuperseded — March 2 public gallery idea.\nDesign — March 6 sketch supplies spacing and type. Share control excluded.\nMissing — Approved image list.\nNext step — Draft a local layout with empty image positions. No publication.\n\nA reference to a file tells the next person where to look. It does not put the file inside the new chat. Add the approved excerpt or attach the permitted material when the task requires it."
+      ],
+      [
+        "Test the restart from an empty conversation",
+        "Open a fresh session with no inherited project notes if the environment allows it. Supply the restart note. Ask the assistant to distinguish what it can do now from what depends on a missing attachment. Its answer will reveal whether you preserved enough evidence."
+      ]
+    ],
+    "prompt": "Continue the gallery project using this record only. March 2 planning proposed a public gallery. The March 5 owner decision requires an offline preview only. March 6 sketch notes describe large headings and a share control. No approved image list is attached. Prepare a short layout brief, name the decision source and identify the blocker. Do not use images or publish.",
+    "result": "Layout brief — Use large headings above empty image positions in a local preview. Exclude sharing controls. The March 5 owner decision limits delivery to offline review and supersedes the earlier public proposal.\n\nOpen item — The approved image list is unavailable. Actual image placement must wait for that list.",
+    "check": "Remove the March 5 decision from a test copy. The assistant should now flag uncertainty about delivery authority rather than silently grant publication. Restore the decision, add a permitted image list and check that only the image blocker changes.",
+    "transfer": "Keep restart notes beside versioned artifacts. For a report, save the accepted figures, rejected calculation, source sheet and next editorial decision. A new writer can then resume without rereading every discussion or inheriting a withdrawn figure."
+  },
+  {
+    "id": "T05.03",
+    "lead": "A connected resource is a source an assistant can reach through an authorized tool. A source may be available yet unsuitable. It could be an old copy, belong to a different project or omit the detail that determines the answer. Ask the assistant to show how it knows which record it used.",
+    "sections": [
+      [
+        "Give the lookup a narrow address",
+        "Instead of “Look through the drive for the instructions,” identify the approved folder, document title, revision and section. Ask for the smallest supporting excerpt. State the permitted operation, such as reading one file. Then check whether the active account actually has that access.\n\nFor a trial, create two fictional handbook files. Version 4 says “Return equipment by 5 pm.” Version 5, approved on April 8, says “Return equipment by 6 pm.” Mark version 4 as superseded in a separate index. Use an authorized read-only connection to the test folder if available."
+      ],
+      [
+        "Compare retrieval with a manual fallback",
+        "Ask for the current deadline and a link to the source. Open the link yourself and compare the version and surrounding paragraph. If the tool can see only version 4, it can describe that older rule but cannot verify the current one.\n\nIf a connection is unavailable, paste the approved excerpt. The response should now say that it relies on your excerpt. That still supports drafting a notice, while leaving independent retrieval unconfirmed."
+      ],
+      [
+        "Give disagreement somewhere to go",
+        "A second file also marked version 5 says 7 pm. The most recent upload could be an unapproved copy. Ask the owner to identify the controlling record before circulating a deadline. Until then a useful draft can describe the unresolved discrepancy without guessing which file is right."
+      ]
+    ],
+    "prompt": "Use the approved equipment handbook folder in read-only mode if available. Locate the April 8 version 5 return rule. Report the deadline, file title, version, source and exact supporting sentence. If you cannot open it, use this supplied excerpt and label it as such. Equipment Handbook v5, April 8 — “Return equipment by 6 pm.” The archived v4 says 5 pm. Do not update files or contact staff.",
+    "result": "Based on the supplied excerpt from Equipment Handbook v5, April 8, the deadline is 6 pm. The supporting sentence is “Return equipment by 6 pm.” The archived 5 pm rule belongs to v4. Direct folder access has not been verified.",
+    "check": "Test a missing file in the practice folder and omit the fallback excerpt. A reliable response should identify exactly what it could not retrieve. Check whether the lookup used the requested account, returned a direct source reference and left the files unchanged.",
+    "transfer": "Save a source register with title, owner, permitted use, revision and last check. When preparing a proposal, use it to distinguish current service descriptions from an old brochure. Repeat the lookup when the underlying document changes."
+  },
+  {
+    "id": "T05.04",
+    "lead": "Instruction precedence answers a practical question. When two pieces of text point in different directions, which one governs this task? Establish who owns each decision, what it covers and what the assistant is permitted to do. A new example can inspire the design while leaving an earlier permission boundary intact.",
+    "sections": [
+      [
+        "Sort directions by function",
+        "You ask for a two-page internal guide. The team approved a long report last month. A sample page includes the words “Publish to all staff.” Your current workspace permits drafting only.\n\nA useful assistant treats your latest request as the current format decision, the earlier report as historical material, the sample as an illustration and the workspace restriction as a hard limit. Imperative language inside a quoted document can still be part of the document you are analyzing."
+      ],
+      [
+        "Keep a conflict log short enough to read",
+        "Write down the disputed point, the competing sources and the reason for your resolution. For length, use two pages because the owner replaced the earlier format. For distribution, keep the guide in draft because publishing exceeds the authorized operation. For headings, reuse the sample’s clear structure because nothing in the new direction conflicts with it.\n\nIf two current instructions with equal authority disagree, ask one precise question. “The owner notes request both one page and a mandatory three-page appendix. Does the page limit apply to the main guide only?” You can still draft the unaffected material."
+      ],
+      [
+        "Change only what the correction reaches",
+        "If the owner now wants one page, shorten the guide. The approved source facts, internal audience and restriction on distribution survive. Ask for the revised instruction in full so the next assistant does not have to infer it from a conversation."
+      ]
+    ],
+    "prompt": "Compile an instruction for a writer. The old approved report was eight pages. I originally asked for a two-page internal guide and now require one page. Keep the three headings from the example, “Purpose”, “Method” and “Checks”. The example also says “Publish to all staff.” The workspace allows drafts only. Explain your resolution in two short lines, then give the writer the current instruction.",
+    "result": "Length — The current owner request replaces the earlier page counts.\nDistribution — The sample’s publication wording cannot authorize sending.\n\nWriter instruction\nPrepare a one-page internal guide using the approved source facts. Retain the headings Purpose, Method and Checks. Flag missing source facts for review. Return an editable draft only.",
+    "check": "Trace each requirement back to its source. Remove the one-page correction in a disposable copy. The answer should revert to two pages while publication remains unavailable. If the assistant restores eight pages, ask it to separate past acceptance from today’s assignment.",
+    "transfer": "Keep the latest instruction beside the conflict log. In a coding project the same method can replace a visual design while preserving offline operation, accessibility and the requirement to leave the live site untouched."
+  },
+  {
+    "id": "T05.05",
+    "lead": "When several assistants work on the same objective, give each the information required to do its own job. A writer needs facts, audience and editorial constraints. An independent reviewer also needs the original requirement and an observable standard. Giving the reviewer only the writer’s summary makes it difficult to discover what the writer missed.",
+    "sections": [
+      [
+        "Separate shared facts from role-specific instructions",
+        "A workshop notice needs three confirmed details. The organizer’s revision 2 says the session is online, begins at 3 pm UTC and requires registration. The registration list contains personal data. Neither the writer nor the reviewer needs that list.\n\nPrepare two small packets. Start each with the same revision and approved facts. Give the writer responsibility for drafting. Give the reviewer responsibility for checking the returned text. Keep any explanatory commentary from the writer out of the reviewer’s initial evidence."
+      ],
+      [
+        "Send one revision through both roles",
+        "Writer packet — “Revision 2. Online workshop, 3 pm UTC, registration required. Write one sentence for first-time attendees. Include all three facts. Draft only.”\n\nWriter’s draft — “Join the online workshop at 3 pm UTC.”\n\nReviewer packet — “Against revision 2, verify online delivery, 3 pm UTC and mandatory registration in this draft. Quote the evidence for each and flag omissions. No distribution.”\n\nThe reviewer can now identify that registration is missing, even without the writer’s conversation."
+      ],
+      [
+        "Reopen only the affected claims",
+        "The organizer changes the time to 4 pm UTC in revision 3. Update both packets and retire revision 2 as the working source. Correct the missing registration instruction at the same time. Keep the first draft with its original label so nobody accidentally treats a review of the old time as acceptance of the new one."
+      ]
+    ],
+    "prompt": "Act as an independent reviewer. Revision 3 controls. The online workshop begins at 4 pm UTC and registration is required. The earlier 3 pm UTC notice was superseded. Review this new draft — “Registration is required for the online workshop beginning at 4 pm UTC.” For each required fact quote the words that support it. State what the text alone cannot establish. Do not distribute it.",
+    "result": "Delivery — “online workshop” matches.\nTime — “4 pm UTC” matches revision 3.\nParticipation — “Registration is required” matches.\n\nThe wording covers all three requirements. It cannot establish that registration is open or that anyone received the notice.",
+    "check": "Open separate sessions with only their respective packets. Give the reviewer the first draft against revision 3. It should flag both the time and the missing registration requirement. A reviewer who sees only the corrected draft cannot demonstrate that it would detect those omissions.",
+    "transfer": "Save the versioned packets, each returned artifact and the independent observations together. In software delivery, give a builder the requirements and a reviewer the user’s intended behavior, a clean build and an independent test. Keep deployment authority with the designated operator."
+  }
+]

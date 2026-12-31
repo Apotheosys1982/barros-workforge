@@ -1,0 +1,348 @@
+/* One conversation surface for the reader, studio and Coordinator.
+   The viewport grid owns position. Nothing here fixes the dock to the page. */
+#canvas #dock {
+  container-type: inline-size;
+  padding: 6px env(safe-area-inset-right) max(12px, env(safe-area-inset-bottom))
+    env(safe-area-inset-left);
+  background: var(--canvas);
+}
+#canvas #dock #ask {
+  width: min(736px, calc(100% - 44px));
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0 auto;
+  padding: 11px 13px 5px 18px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid color-mix(in srgb, var(--muted) 46%, var(--paper));
+  border-radius: 25px;
+  box-shadow: 0 4px 18px #1638290b;
+}
+#canvas #dock #ask:focus-within {
+  border-color: var(--solid);
+  box-shadow: 0 0 0 2px var(--soft);
+}
+#canvas #dock #ask .compose {
+  width: 100%;
+  align-items: flex-end;
+  min-width: 0;
+  gap: 9px;
+}
+#canvas #dock #ask #question {
+  display: block;
+  width: 100%;
+  height: 44px;
+  min-height: 44px;
+  max-height: min(72px, calc(var(--room-visible, 100dvh) * 0.25));
+  color: inherit;
+  background: transparent;
+  min-width: 0;
+  margin: 0;
+  padding: 9px 0;
+  line-height: 25px;
+  font-family: var(--body);
+  font-size: 17px;
+  font-weight: 400;
+  border: none;
+  border-radius: 0;
+  resize: none;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  caret-color: var(--solid);
+}
+#canvas #dock #ask #question::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+#canvas #dock #ask :is(#send, #cancel) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  height: 44px;
+  min-height: 44px;
+  border-radius: 999px;
+  text-decoration: none;
+  background: var(--solid);
+  color: var(--on-solid);
+  border: 0;
+  padding: 0;
+}
+#canvas #dock #ask #send {
+  width: 44px;
+}
+#canvas #dock #ask #send svg {
+  width: 23px;
+  height: 23px;
+  stroke-width: 2;
+}
+#canvas #dock #ask #cancel {
+  gap: 7px;
+  padding-inline: 13px;
+  font: 600 14px/1 var(--body);
+  background: var(--ink);
+  color: var(--canvas);
+}
+#canvas #dock #ask #cancel::before {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: currentColor;
+}
+#canvas #dock #ask :is(#send, #cancel):hover {
+  filter: brightness(1.12);
+}
+#canvas #dock #ask .session {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font: 450 13px/1.4 var(--body);
+}
+#canvas #dock #ask .session > span[title] {
+  flex: 0 1 auto;
+  margin: 0;
+}
+#canvas #dock #ask .session #persistence {
+  font-size: 12px;
+  margin: 0 auto 0 0;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#canvas #dock #ask .session #persistence[data-warning] {
+  position: static;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+  color: var(--attention);
+}
+#canvas #dock #ask .session button {
+  display: block;
+  background: none;
+  border: none;
+  font: 550 13px/1.4 var(--body);
+  color: var(--muted);
+  border-radius: 12px;
+  padding-inline: 8px;
+  min-height: 40px;
+  max-width: 43%;
+  text-decoration: none;
+}
+#canvas #dock #ask .session :is(button:hover, button:focus-visible) {
+  background: var(--soft);
+  color: var(--solid);
+}
+#canvas #dock #ask #generation:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  font: 550 13px/1.4 var(--body);
+  gap: 6px;
+  margin: 0;
+  min-height: 40px;
+}
+#canvas #dock #ask #use-model {
+  flex: none;
+  height: 18px;
+  width: 18px;
+  margin: 0;
+  accent-color: var(--solid);
+}
+#canvas #conversation {
+  width: min(736px, calc(100% - 48px));
+  margin-inline: auto;
+  padding-block: 0 24px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+#canvas #conversation:empty {
+  padding: 0;
+}
+#canvas #conversation .me {
+  padding: 13px 19px;
+  margin: 30px 0 24px auto;
+  border-radius: 22px 22px 5px 22px;
+  background: var(--soft);
+  border: none;
+  max-width: 84%;
+  font: 400 17px/1.52 var(--body);
+  white-space: pre-wrap;
+}
+#canvas #conversation .from {
+  margin: 0 0 26px;
+  min-width: 0;
+}
+#canvas #conversation .from > small:first-child {
+  color: var(--muted);
+  font: 550 14px/1.55 var(--body);
+  letter-spacing: 0;
+}
+#canvas #conversation .from > small:first-child::before {
+  content: "";
+  display: inline-block;
+  margin-right: 8px;
+  width: 21px;
+  height: 21px;
+  vertical-align: middle;
+  background: var(--solid);
+  clip-path: polygon(
+    2% 14%,
+    27% 24%,
+    27% 67%,
+    2% 56%,
+    2% 14%,
+    36% 27%,
+    60% 14%,
+    60% 77%,
+    36% 91%,
+    36% 27%,
+    2% 14%,
+    71% 17%,
+    96% 7%,
+    96% 54%,
+    71% 67%,
+    71% 17%
+  );
+}
+#canvas #conversation .from .bodytext {
+  color: var(--ink);
+  padding: 10px 0 13px;
+  font: 400 17px/1.65 var(--body);
+}
+#canvas #conversation .from button {
+  max-width: 100%;
+  min-height: 40px;
+  margin: 5px 7px 4px 0;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  font: 550 14px/1.3 var(--body);
+  color: var(--solid);
+  text-decoration: none;
+  white-space: normal;
+}
+#canvas #conversation .from button:hover {
+  background: var(--soft);
+}
+#canvas #conversation .from .bodytext:focus-visible {
+  outline: 2px solid var(--solid);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+@container (max-width: 650px) {
+  #canvas #dock #ask {
+    width: calc(100% - 22px);
+    padding: 8px 10px 3px 14px;
+    border-radius: 23px;
+  }
+  #canvas #dock #ask #question {
+    font-size: 16px;
+  }
+  #canvas #dock #ask .session {
+    gap: 4px;
+    font-size: 12px;
+  }
+  #canvas #dock #ask .session button,
+  #canvas #dock #ask #generation:not([hidden]) {
+    font-size: 12px;
+    padding-inline: 4px;
+    min-height: 40px;
+  }
+  #canvas #dock #ask .session #ai {
+    margin-left: auto;
+  }
+  #canvas #dock #ask .session #persistence:not([data-warning]) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+}
+@container (max-width: 395px) {
+  #canvas #dock .session:has(#generation:not([hidden])) .mode-detail {
+    display: none;
+  }
+  #canvas #dock #ask .session button {
+    padding-inline: 3px;
+  }
+  #canvas #dock #ask #generation:not([hidden]) {
+    gap: 4px;
+    padding-inline: 0;
+  }
+}
+@media (max-width: 650px) {
+  #canvas #dock {
+    padding-block: 4px max(8px, env(safe-area-inset-bottom));
+  }
+  #canvas #conversation {
+    width: calc(100% - 36px);
+  }
+  #canvas #conversation .me {
+    max-width: 91%;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    font-size: 16px;
+  }
+  #canvas #conversation .from .bodytext {
+    font-size: 16px;
+  }
+  #canvas #conversation .from > small:first-child {
+    font-size: 13px;
+  }
+}
+body.short-view #canvas #dock {
+  padding-block: 3px;
+}
+body.short-view #canvas #dock #ask {
+  padding-block: 5px 1px;
+}
+body.short-view
+  #canvas
+  #dock
+  #ask
+  .session
+  :is(button, #generation:not([hidden])) {
+  min-height: 34px;
+}
+body.compact-view #canvas #dock #ask {
+  padding-block: 5px;
+}
+body.compact-view #canvas #dock #ask .session:not(:has([data-warning])) {
+  display: none;
+}
+body.compact-view #canvas #dock {
+  padding-block: 2px;
+}
+body.compact-view #canvas #dock #ask #question {
+  min-height: 36px;
+  padding-block: 5px;
+}
+body.compact-view #canvas #conversation {
+  padding-bottom: 3px;
+}
+body.compact-view #canvas #conversation .me:first-child {
+  margin-top: 2px;
+  padding-block: 4px;
+}
+
+/* Keep the editing line accessible when the landscape keyboard is up. */
+body.keyboard-space #canvas .conversation#dock {padding-bottom: 8px}
+body.tight-editor #canvas #dock #ask .session:not(:has([data-warning])),
+body.tight-editor #reader-chat #reader-context {display: none}
+body.tight-editor #canvas #dock #ask {padding-block: 3px}
+body.tight-editor #canvas #dock {padding-block: 2px 8px}
+body.tight-editor #canvas #dock #ask #question {max-height: 44px}
+@media (min-width: 1220px) {
+  #canvas.has-project.free-chat.chat-surface:not(.field-manual) > #work-record {
+    grid-row: 2;
+    padding-top: var(--bar-space);
+  }
+}

@@ -1,0 +1,556 @@
+/* The reader keeps its own scroll position. The bottom row reserves real space
+   so a final line or a chapter link is never behind the composer. */
+#reader-strip {
+  padding: 6px max(12px, env(safe-area-inset-right))
+    max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  background: var(--canvas);
+  min-width: 0;
+}
+.reader-actions {
+  display: flex;
+  width: min(100%, 736px);
+  margin: auto;
+  gap: 8px;
+  align-items: center;
+}
+#reader-launch {
+  display: flex;
+  justify-content: flex-start;
+  gap: 12px;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  background: var(--paper);
+  color: var(--muted);
+  font: 450 16px/1.3 var(--body);
+  padding: 5px 7px 5px 17px;
+  height: 52px;
+  border-radius: 30px;
+  border: 1px solid color-mix(in srgb, var(--solid) 30%, var(--paper));
+  box-shadow: 0 3px 16px #13281f0d;
+}
+#reader-launch > svg {
+  color: var(--solid);
+  width: 19px;
+  flex: none;
+}
+#reader-launch span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#reader-launch i {
+  margin-left: auto;
+  background: var(--solid);
+  color: var(--on-solid);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  flex: none;
+}
+#reader-launch i svg {
+  width: 19px;
+}
+#reader-launch:hover {
+  border-color: var(--solid);
+}
+#reader-stop {
+  min-height: 44px;
+  color: var(--ink);
+  border-radius: 26px;
+}
+#canvas.reading-mode :is(button, a):focus-visible {
+  outline: 2px solid var(--solid);
+  outline-offset: 2px;
+}
+#reader-chat {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  animation: none;
+  overflow: hidden;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr);
+  color: var(--ink);
+  background: var(--canvas);
+}
+#reader-chat:not([open]) {
+  display: none;
+}
+#reader-chat[open] {
+  display: grid;
+}
+#reader-chat::backdrop {
+  background: var(--canvas);
+  animation: none;
+}
+#reader-bar {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  padding: max(6px, env(safe-area-inset-top))
+    max(10px, env(safe-area-inset-right)) 6px
+    max(10px, env(safe-area-inset-left));
+  border-bottom: 1px solid var(--line);
+}
+#reader-chat #thread-title {
+  padding: 0;
+  margin: 0 auto 0 4px;
+  width: auto;
+  min-width: 0;
+}
+#reader-chat #thread-title h1 {
+  margin: 0;
+  font: 600 16px/1.35 var(--body);
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#reader-bar button,
+#reader-context button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--solid);
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  border-radius: 22px;
+}
+#reader-bar button {
+  min-width: 44px;
+  flex: none;
+}
+#reader-bar button:hover,
+#reader-context button:hover {
+  background: var(--soft);
+}
+#reader-bar svg,
+#reader-context svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+#reader-bar #reader-close svg {
+  width: 24px;
+  height: 24px;
+}
+#reader-bar #save-thread[aria-pressed='true'] {
+  background: var(--soft);
+}
+#chat-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  scroll-padding: 16px;
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+}
+#chat-scroll:focus-visible {
+  outline: 2px solid var(--solid);
+  outline-offset: -2px;
+}
+#begin-here {
+  max-width: 580px;
+  width: calc(100% - 44px);
+  margin: 0 auto;
+  padding-block: clamp(12px, calc(var(--view-height, 100dvh) * 0.05), 44px) 12px;
+  text-align: center;
+}
+.reader-mark {
+  margin: 0 auto 12px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  background: var(--soft);
+  color: var(--solid);
+  border-radius: 50%;
+}
+#begin-here h2 {
+  font: 400 clamp(26px, 4vw, 40px)/1.08 var(--serif);
+  letter-spacing: -0.035em;
+  margin: 12px auto;
+  color: var(--ink);
+  text-wrap: balance;
+}
+#begin-here p {
+  font: 400 clamp(16px, 1.55vw, 19px)/1.58 var(--body);
+  color: var(--muted);
+  margin: 14px auto;
+  text-wrap: pretty;
+}
+#reader-context {
+  width: min(736px, calc(100% - 28px));
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+}
+#reader-context button {
+  font: 500 13px/1.3 var(--body);
+  padding-inline: 10px;
+}
+#reader-context #reader-source {
+  min-width: 0;
+  background: var(--soft);
+  justify-content: flex-start;
+}
+#reader-source span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#reader-context svg {
+  width: 16px;
+  height: 16px;
+}
+#reader-context #reader-unlink {
+  min-width: 44px;
+}
+#reference-list {
+  display: grid;
+  gap: 8px;
+}
+#reference-list button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding: 12px;
+  font-size: 15px;
+}
+#reference-list button[aria-pressed='true'] {
+  background: var(--soft);
+  border-color: var(--solid);
+}
+#reference-list span {
+  display: block;
+  margin-top: 6px;
+  line-height: 1.47;
+}
+#reader-chat .passage-credit {
+  display: block;
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+#reader-chat #work-record {
+  max-width: 740px;
+}
+#reader-chat #dock {
+  min-width: 0;
+}
+#canvas #reader-chat #dock #ask .session:not(:has([data-warning])) {
+  display: flex;
+}
+#canvas #reader-chat #dock #ask .session > span[title] {
+  flex-shrink: 1;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#canvas #reader-chat #dock #ask .session button {
+  max-width: none;
+  flex: none;
+}
+#canvas #reader-chat #dock #ask {
+  padding-block: 7px 2px;
+}
+#canvas #reader-chat #dock .compose {
+  flex-wrap: nowrap;
+}
+#reader-chat a {
+  min-height: auto;
+  display: inline;
+}
+#reader-chat [hidden],
+#reader-strip [hidden] {
+  display: none !important;
+}
+@media (max-width: 650px) {
+  #reader-bar #work-jump span {
+    display: none;
+  }
+  #reader-bar {
+    padding-inline: 6px;
+  }
+  #reader-bar #thread-title h1 {
+    font-size: 15px;
+  }
+  #reader-chat #dock .session:has(#generation:not([hidden])) > span[title] {
+    display: none;
+  }
+}
+body.short-view #reader-bar {
+  padding-block: 0;
+}
+#chat-scroll {
+  container: transcript / size;
+}
+#passage-preview {
+  text-align: left;
+  border-block: 1px solid var(--line);
+  margin-top: clamp(16px, 5cqh, 32px);
+  padding: clamp(14px, 3vw, 22px);
+}
+#passage-preview strong {
+  color: var(--solid);
+  font: 600 15px/1.4 var(--body);
+}
+#begin-here #passage-preview p {
+  margin: 6px 0 0;
+  line-height: 1.5;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+#begin-here .passage-tip {
+  display: none;
+}
+@container transcript (min-height: 510px) {
+  #begin-here:not([hidden]):has(#passage-preview:not([hidden])) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+  }
+  #begin-here #passage-preview {
+    margin: auto 0;
+    text-align: start;
+  }
+  #begin-here #passage-preview:not([hidden]) + .passage-tip {
+    display: block;
+    padding-top: 16px;
+    margin: 0 auto;
+    font-size: 14px;
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+}
+@container transcript (max-height:420px) {
+  #passage-preview {
+    display: none;
+  }
+}
+@container transcript (max-height:300px) {
+  #begin-here {
+    padding-block: 4px;
+  }
+  #begin-here .reader-mark {
+    display: none;
+  }
+  #begin-here h2 {
+    margin: 10px auto 6px;
+  }
+  #begin-here p {
+    margin: 6px auto;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+}
+body.short-view #canvas #reader-chat #dock #ask {
+  padding-block: 3px;
+}
+body.compact-view
+  #canvas
+  #reader-chat
+  #dock
+  #ask
+  .session:not(:has([data-warning])) {
+  display: none;
+}
+body.compact-view #reader-chat #reader-context button {
+  min-height: 32px;
+}
+body.compact-view #reader-bar button {
+  min-height: 36px;
+}
+body.compact-view #reader-context {
+  max-height: 34px;
+}
+body.compact-view #reader-chat #dock textarea {
+  max-height: 44px;
+}
+
+#content .chapter[data-reader] {
+  width: min(720px, calc(100% - 42px));
+  padding-top: clamp(12px, 1.9vw, 26px);
+  overflow-wrap: anywhere;
+}
+#content .chapter[data-reader] h1 {
+  text-wrap: balance;
+  margin: 15px 0 22px;
+}
+#content .essay {
+  margin: 0 0 30px;
+}
+#content .essay p {
+  white-space: pre-wrap;
+  line-height: 1.72;
+  margin: 0 0 18px;
+}
+#content .essay .essay-lead {
+  font-size: clamp(19px, 1.7vw, 22px);
+  line-height: 1.54;
+  color: var(--ink);
+}
+#content .essay .spoken-line {
+  padding: 2px 0 2px 16px;
+  border-left: 3px solid var(--line);
+  font-size: 0.98em;
+}
+#content .essay .spoken-line.assistant {
+  border-color: var(--solid);
+}
+#content .essay pre {
+  font: 500 16px/1.65 var(--body);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--soft);
+  border: 0;
+}
+#content .essay .essay-action {
+  margin: 0 0 20px;
+}
+#content .essay-contents {
+  border-block: 1px solid var(--line);
+  padding: 13px 0;
+  margin: 26px 0 24px;
+}
+#content .essay-contents strong {
+  display: block;
+  margin: 0 0 6px;
+  color: var(--muted);
+  font: 600 12px/1.5 var(--body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+#content .essay-contents button {
+  text-align: left;
+  justify-content: flex-start;
+  font: 500 15px/1.45 var(--body);
+  min-height: 44px;
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  padding: 6px 2px;
+  border: 0;
+  background: none;
+  border-radius: 0;
+  color: var(--solid);
+}
+#content .essay-contents button:hover {
+  text-decoration: underline;
+}
+#content .essay-contents button::before {
+  content: attr(data-index);
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+#content .chapter .worked-divider {
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 500px) {
+  #content .chapter[data-reader] {
+    width: calc(100% - 36px);
+  }
+  #content .chapter[data-reader] h1 {
+    font-size: clamp(36px, 9.6vw, 46px);
+  }
+  #content .essay p {
+    font-size: 17px;
+  }
+  #content .essay p.essay-lead {
+    font-size: 19px;
+  }
+}
+#canvas.reading-mode #bar #work-jump,
+#canvas.reading-mode #bar #save-thread {
+  display: none;
+}
+#content .chapter-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  justify-content: space-between;
+}
+#content .lesson-download {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--solid);
+  text-decoration: none;
+}
+#content .lesson-download:hover {
+  text-decoration: underline;
+}
+
+/* The surface, outline and corners move as one. The full-size editor
+   doesn't change its intrinsic width during the opening gesture. */
+#reader-chat[data-moving] {
+  background: transparent;
+  isolation: isolate;
+}
+#reader-sheet {
+  display: none;
+}
+#reader-chat[data-moving] #reader-sheet {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--canvas);
+}
+
+.chapter .essay pre,
+.from .request-copy {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  max-inline-size: 100%;
+}
+.from .request-copy {
+  margin: 1rem 0;
+  padding: .4rem 1rem;
+  border-inline-start: 3px solid currentColor;
+  font: inherit;
+  line-height: 1.55;
+  user-select: text;
+}
+
+/* With a keyboard onscreen, leave the last lines of the answer in view.
+   Keep all actions, but don't stack two sets of end-of-message gutters. */
+body.keyboard-space #canvas #reader-chat #conversation {
+  padding-block-end: 0;
+}
+body.keyboard-space #canvas #reader-chat #conversation .from:last-child {
+  margin-bottom: 4px;
+}
+body.keyboard-space #canvas #reader-chat #conversation .return-lesson {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+body.keyboard-space #canvas #reader-chat #conversation .from button {
+  margin-block: 2px;
+  padding-inline: 10px;
+}

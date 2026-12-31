@@ -1,0 +1,636 @@
+[
+  {
+    "number": 1,
+    "title": "Working With Artificial Intelligence",
+    "chapters": [
+      {
+        "id": "T01.01",
+        "title": "Your first conversation with AI",
+        "modules": [
+          "B01-01",
+          "WF-M01"
+        ]
+      },
+      {
+        "id": "T01.02",
+        "title": "Developing ideas through conversation",
+        "modules": [
+          "B01-01",
+          "WF-M07",
+          "WF-M11"
+        ]
+      },
+      {
+        "id": "T01.03",
+        "title": "Understanding AI capabilities",
+        "modules": [
+          "WF-M06",
+          "WF-M25",
+          "B11-03"
+        ]
+      },
+      {
+        "id": "T01.04",
+        "title": "Context and continuity",
+        "modules": [
+          "WF-M03",
+          "WF-M08",
+          "WF-M15"
+        ]
+      },
+      {
+        "id": "T01.05",
+        "title": "From conversation to useful work",
+        "modules": [
+          "WF-M02",
+          "WF-M12",
+          "B03-01"
+        ]
+      }
+    ]
+  },
+  {
+    "number": 2,
+    "title": "Building Your Personal AI Environment",
+    "chapters": [
+      {
+        "id": "T02.01",
+        "title": "Custom instructions",
+        "modules": [
+          "WF-M01",
+          "WF-M02",
+          "WF-M20"
+        ]
+      },
+      {
+        "id": "T02.02",
+        "title": "Persistent context and memory",
+        "modules": [
+          "WF-M03",
+          "WF-M15"
+        ]
+      },
+      {
+        "id": "T02.03",
+        "title": "Projects and organized conversations",
+        "modules": [
+          "WF-M03",
+          "WF-M15",
+          "WF-M22"
+        ]
+      },
+      {
+        "id": "T02.04",
+        "title": "Specialized assistants and connected accounts",
+        "modules": [
+          "WF-M20",
+          "WF-M30",
+          "B11-02"
+        ]
+      },
+      {
+        "id": "T02.05",
+        "title": "Reusable skills and personal operating doctrine",
+        "modules": [
+          "WF-M06",
+          "WF-M11",
+          "WF-M26",
+          "WF-M27"
+        ]
+      }
+    ]
+  },
+  {
+    "number": 3,
+    "title": "Prompt Engineering and Instruction Design",
+    "chapters": [
+      {
+        "id": "T03.01",
+        "title": "Natural-language prompting",
+        "modules": [
+          "WF-M01",
+          "WF-M02",
+          "WF-M07"
+        ]
+      },
+      {
+        "id": "T03.02",
+        "title": "Structured and hierarchical prompting",
+        "modules": [
+          "WF-M12",
+          "WF-M19"
+        ]
+      },
+      {
+        "id": "T03.03",
+        "title": "PascalCase macros and mobile text replacement",
+        "modules": [
+          "WF-M04",
+          "WF-M05",
+          "WF-M06",
+          "WF-M39"
+        ]
+      },
+      {
+        "id": "T03.04",
+        "title": "Meta-prompting and reusable instructions",
+        "modules": [
+          "WF-M07",
+          "WF-M11",
+          "WF-M12"
+        ]
+      },
+      {
+        "id": "T03.05",
+        "title": "Requirements, constraints and acceptance criteria",
+        "modules": [
+          "WF-M02",
+          "WF-M08",
+          "WF-M13",
+          "WF-M16"
+        ]
+      }
+    ]
+  },
+  {
+    "number": 4,
+    "title": "Creating Software and Operational Dashboards",
+    "chapters": [
+      {
+        "id": "T04.01",
+        "title": "Your first AI-directed application",
+        "modules": [
+          "B03-01",
+          "WF-M13",
+          "WF-M14",
+          "WF-M25"
+        ]
+      },
+      {
+        "id": "T04.02",
+        "title": "HTML, CSS and JavaScript",
+        "modules": [
+          "B03-01",
+          "B06-01",
+          "B06-02"
+        ]
+      },
+      {
+        "id": "T04.03",
+        "title": "Operational dashboards and data visualization",
+        "modules": [
+          "B04-01",
+          "B04-02",
+          "B04-03",
+          "B04-04"
+        ]
+      },
+      {
+        "id": "T04.04",
+        "title": "Browser execution and deployment",
+        "modules": [
+          "B11-01",
+          "B03-02",
+          "WF-M25",
+          "WF-M29"
+        ]
+      },
+      {
+        "id": "T04.05",
+        "title": "Professional UI, branding and verification",
+        "modules": [
+          "B06-01",
+          "B06-02",
+          "WF-M36"
+        ]
+      }
+    ]
+  },
+  {
+    "number": 5,
+    "title": "Context Engineering",
+    "chapters": [
+      {
+        "id": "T05.01",
+        "title": "Context as an operational resource",
+        "modules": [
+          "WF-M03",
+          "WF-M08",
+          "B05-01"
+        ]
+      },
+      {
+        "id": "T05.02",
+        "title": "Context recovery and rehydration",
+        "modules": [
+          "WF-M03",
+          "WF-M15",
+          "WF-M28"
+        ]
+      },
+      {
+        "id": "T05.03",
+        "title": "Knowledge sources and connected resources",
+        "modules": [
+          "WF-M15",
+          "WF-M30",
+          "B05-02",
+          "B11-02"
+        ]
+      },
+      {
+        "id": "T05.04",
+        "title": "Requirements hierarchy and instruction precedence",
+        "modules": [
+          "WF-M08",
+          "WF-M19",
+          "WF-M29"
+        ]
+      },
+      {
+        "id": "T05.05",
+        "title": "Managing context across agents",
+        "modules": [
+          "WF-M21",
+          "WF-M22",
+          "WF-M23"
+        ]
+      }
+    ]
+  },
+  {
+    "number": 6,
+    "title": "Strategic Deliberation and Cross-Model Intelligence",
+    "chapters": [
+      {
+        "id": "T06.01",
+        "title": "Assigning analytical perspectives",
+        "modules": [
+          "WF-M09",
+          "WF-M21",
+          "WF-M33"
+        ]
+      },
+      {
+        "id": "T06.02",
+        "title": "Professional council simulations",
+        "modules": [
+          "WF-M09",
+          "WF-M31",
+          "WF-M33",
+          "WF-M39"
+        ]
+      },
+      {
+        "id": "T06.03",
+        "title": "Adversarial review and red teaming",
+        "modules": [
+          "WF-M10",
+          "WF-M35"
+        ]
+      },
+      {
+        "id": "T06.04",
+        "title": "Independent cross-model review",
+        "modules": [
+          "WF-M34",
+          "WF-M40"
+        ]
+      },
+      {
+        "id": "T06.05",
+        "title": "Synthesizing findings into decisions",
+        "modules": [
+          "WF-M19",
+          "WF-M32",
+          "WF-M35",
+          "WF-M37",
+          "B09-01"
+        ]
+      }
+    ]
+  },
+  {
+    "number": 7,
+    "title": "Harness Engineering and Agent Execution",
+    "chapters": [
+      {
+        "id": "T07.01",
+        "title": "Understanding agent capabilities",
+        "modules": [
+          "WF-M14",
+          "WF-M20",
+          "WF-M25"
+        ]
+      },
+      {
+        "id": "T07.02",
+        "title": "Tools, connectors, APIs and MCP",
+        "modules": [
+          "WF-M30",
+          "B11-02"
+        ]
+      },
+      {
+        "id": "T07.03",
+        "title": "Harness engineering",
+        "modules": [
+          "WF-M26",
+          "WF-M29",
+          "B11-03"
+        ]
+      },
+      {
+        "id": "T07.04",
+        "title": "Graph engineering and execution dependencies",
+        "modules": [
+          "WF-M23",
+          "WF-M24",
+          "B08-01"
+        ]
+      },
+      {
+        "id": "T07.05",
+        "title": "Work orders and authorization",
+        "modules": [
+          "WF-M13",
+          "WF-M29",
+          "WF-M37"
+        ]
+      }
+    ]
+  },
+  {
+    "number": 8,
+    "title": "Professional Documents and Information Production",
+    "chapters": [
+      {
+        "id": "T08.01",
+        "title": "Professional written communications",
+        "modules": [
+          "WF-M02",
+          "WF-M08"
+        ]
+      },
+      {
+        "id": "T08.02",
+        "title": "Reports, proposals and executive memoranda",
+        "modules": [
+          "WF-M02",
+          "WF-M19",
+          "B12-02"
+        ]
+      },
+      {
+        "id": "T08.03",
+        "title": "Professional PDF production",
+        "modules": [
+          "B06-01",
+          "B06-02",
+          "WF-M16",
+          "WF-M36"
+        ]
+      },
+      {
+        "id": "T08.04",
+        "title": "Spreadsheets and structured records",
+        "modules": [
+          "B04-02",
+          "B04-04",
+          "WF-M02",
+          "WF-M16"
+        ]
+      },
+      {
+        "id": "T08.05",
+        "title": "Document intelligence and verification",
+        "modules": [
+          "B05-01",
+          "B05-02",
+          "WF-M08",
+          "WF-M16"
+        ]
+      }
+    ]
+  },
+  {
+    "number": 9,
+    "title": "AI for Organizational Operations",
+    "chapters": [
+      {
+        "id": "T09.01",
+        "title": "Discovering operational AI opportunities",
+        "modules": [
+          "B07-01",
+          "WF-M11",
+          "WF-M19"
+        ]
+      },
+      {
+        "id": "T09.02",
+        "title": "Administrative and customer operations",
+        "modules": [
+          "B04-03",
+          "B07-01",
+          "WF-M02",
+          "WF-M14"
+        ]
+      },
+      {
+        "id": "T09.03",
+        "title": "CRM, document and exception workflows",
+        "modules": [
+          "B04-01",
+          "B04-02",
+          "B05-02",
+          "WF-M30"
+        ]
+      },
+      {
+        "id": "T09.04",
+        "title": "Workforce enablement and SOP development",
+        "modules": [
+          "B12-01",
+          "WF-M26",
+          "WF-M27"
+        ]
+      },
+      {
+        "id": "T09.05",
+        "title": "Commercial research and implementation",
+        "modules": [
+          "WF-M19",
+          "WF-M24",
+          "WF-M25",
+          "B04-04"
+        ]
+      }
+    ]
+  },
+  {
+    "number": 10,
+    "title": "Executive Coordination and Multi-Agent Operations",
+    "chapters": [
+      {
+        "id": "T10.01",
+        "title": "Establishing strategic direction",
+        "modules": [
+          "WF-M19",
+          "WF-M21",
+          "WF-M29"
+        ]
+      },
+      {
+        "id": "T10.02",
+        "title": "Assigning specialized agents",
+        "modules": [
+          "WF-M14",
+          "WF-M20",
+          "WF-M21",
+          "WF-M26"
+        ]
+      },
+      {
+        "id": "T10.03",
+        "title": "Concurrent operational workstreams",
+        "modules": [
+          "WF-M23",
+          "WF-M24",
+          "B08-01"
+        ]
+      },
+      {
+        "id": "T10.04",
+        "title": "Repository-mediated handoffs",
+        "modules": [
+          "WF-M13",
+          "WF-M22",
+          "WF-M28",
+          "B10-01"
+        ]
+      },
+      {
+        "id": "T10.05",
+        "title": "Cross-model executive synthesis",
+        "modules": [
+          "WF-M32",
+          "WF-M34",
+          "WF-M35",
+          "WF-M37",
+          "WF-M40"
+        ]
+      }
+    ]
+  },
+  {
+    "number": 11,
+    "title": "Engineering Governance and Independent Verification",
+    "chapters": [
+      {
+        "id": "T11.01",
+        "title": "Symbolic versus substantive compliance",
+        "modules": [
+          "WF-M08",
+          "WF-M16",
+          "WF-M36"
+        ]
+      },
+      {
+        "id": "T11.02",
+        "title": "Independent acceptance",
+        "modules": [
+          "WF-M16",
+          "WF-M36",
+          "WF-M40",
+          "B10-01"
+        ]
+      },
+      {
+        "id": "T11.03",
+        "title": "Behavioral and counterfactual testing",
+        "modules": [
+          "WF-M10",
+          "WF-M16",
+          "WF-M35"
+        ]
+      },
+      {
+        "id": "T11.04",
+        "title": "Intervention ledgers and root cause analysis",
+        "modules": [
+          "WF-M17",
+          "WF-M27",
+          "WF-M38"
+        ]
+      },
+      {
+        "id": "T11.05",
+        "title": "Recovery, provenance and continuous improvement",
+        "modules": [
+          "WF-M18",
+          "WF-M28",
+          "WF-M38",
+          "B03-02",
+          "B10-01"
+        ]
+      }
+    ]
+  },
+  {
+    "number": 12,
+    "title": "Building an Integrated AI Operating Architecture",
+    "chapters": [
+      {
+        "id": "T12.01",
+        "title": "Personal operating architecture",
+        "modules": [
+          "WF-M06",
+          "WF-M19",
+          "WF-M20",
+          "WF-M21",
+          "B11-03"
+        ]
+      },
+      {
+        "id": "T12.02",
+        "title": "Institutional memory and reusable capabilities",
+        "modules": [
+          "WF-M15",
+          "WF-M18",
+          "WF-M27"
+        ]
+      },
+      {
+        "id": "T12.03",
+        "title": "Cross-domain operational leverage",
+        "modules": [
+          "WF-M11",
+          "WF-M18",
+          "WF-M25",
+          "B07-01"
+        ]
+      },
+      {
+        "id": "T12.04",
+        "title": "Resilience and resource efficiency",
+        "modules": [
+          "WF-M25",
+          "WF-M28",
+          "WF-M29",
+          "WF-M30",
+          "B11-02"
+        ]
+      },
+      {
+        "id": "T12.05",
+        "title": "Continuous architectural expansion",
+        "modules": [
+          "WF-M17",
+          "WF-M18",
+          "WF-M36",
+          "WF-M38"
+        ]
+      }
+    ]
+  }
+]

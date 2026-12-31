@@ -1,0 +1,861 @@
+[
+  {
+    "id": "B01-01",
+    "title": "Your first conversation with AI",
+    "level": "Beginner",
+    "aliases": [
+      "Your First Conversation With AI"
+    ],
+    "objective": "Start with whatever you know, even if you have no idea what the result should look like. Add a detail, question a suggestion and ask the assistant to revise its thinking.",
+    "readingId": "B01-01",
+    "starter": "“I have an idea but I’m unsure who it helps. Ask me one question before proposing options.” If the answer assumes a budget, correct it and compare what changes.",
+    "revision": "0.2.0-studio.10",
+    "check": "Read the first reply against what you asked for. If you asked for one question before suggestions, count the questions and check whether it waited for you. Now say, “I don’t have a budget yet.” A useful revision drops any assumed spending limit, keeps the parts of your idea you confirmed and explains which option needs a price before you can judge it."
+  },
+  {
+    "id": "WF-M01",
+    "title": "Write a reusable prompt",
+    "level": "Beginner",
+    "aliases": [
+      "Natural-language prompting fundamentals",
+      "Give your AI workspace a reusable prompt"
+    ],
+    "objective": "A reusable prompt separates your standing instructions from details that change each time. Save the behavior you liked and supply fresh facts on each run.",
+    "readingId": "WF-M01",
+    "starter": "“Look at the draft I chose. Turn my edits into a reusable instruction. Leave names and figures as blanks and flag any missing facts.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Run your saved instruction in a fresh conversation with different names and figures. Compare the draft with the new source line by line, then remove a figure and try again. The same writing rules should hold, the missing figure should be flagged, and no name or number from the earlier draft should reappear."
+  },
+  {
+    "id": "WF-M02",
+    "title": "Specify an outcome, audience and constraints",
+    "level": "Beginner",
+    "aliases": [
+      "Objectives, constraints and deliverable specifications",
+      "Give the reader a decision"
+    ],
+    "objective": "Tell the assistant who needs the result and what they must be able to do with it. That gives you a way to judge the draft.",
+    "readingId": "WF-M02",
+    "starter": "“Write a two-paragraph brief so a first-time volunteer can open the venue. Use the attached checklist and flag anything that needs a keyholder.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Give the brief and the original checklist to someone unfamiliar with the task. Ask them to point to the first action and where they must stop for help. For the venue example, change the reader from a keyholder to a volunteer without keys. The revised two paragraphs should identify who can unlock the door and keep the volunteer from acting on an assumption about access."
+  },
+  {
+    "id": "WF-M03",
+    "title": "Recover context and continue a project",
+    "level": "Beginner",
+    "aliases": [
+      "Context engineering and continuity restoration",
+      "Resume work with the right facts"
+    ],
+    "objective": "A new assistant may have none of your earlier messages. A short project note can restore decisions without copying the whole conversation.",
+    "readingId": "WF-M03",
+    "starter": "“Summarize what we decided, the source version, unresolved choices and the next authorized action. Separate possibilities from decisions.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Start a fresh chat with only the project note and ask what can happen next. Compare the answer with your last approved decision and the version of the source you actually used. Move one proposed action into the unresolved section and repeat the check. If the assistant still treats that action as approved, revise the note before handing it off."
+  },
+  {
+    "id": "WF-M04",
+    "title": "PascalCase macro prompting",
+    "level": "Beginner",
+    "aliases": [
+      "PascalCase macro prompting",
+      "Turn repeated wording into a shortcut",
+      "macro prompting",
+      "PascalCase",
+      "reusable macro",
+      "make a shortcut"
+    ],
+    "objective": "PascalCase joins words with capital initials, as in ReadMyNotes. Save a whole sequence of instructions as the Phrase on your phone. Type a short trigger to insert it, then add today’s request in your own words.",
+    "readingId": "WF-M04",
+    "starter": "“Help me turn the corrections I keep making into reusable instructions. Show the steps in plain language, then one PascalCase line with semicolons between steps. Suggest a separate keyboard trigger. Show what I would add each time.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Expand the trigger in a blank draft and compare the entire PascalCase sequence with your saved procedure, including the final step. Leave the macro untouched and change one fact in the ordinary request you add after it. Check the new result against that fact and the source you supplied. A missing detail should stay open, and the assistant should stop where your procedure tells it to stop.",
+    "reviewTerms": "macro procedure source limits instructions phrase shortcut trigger expansion rules evidence context draft facts exclusions timing"
+  },
+  {
+    "id": "WF-M05",
+    "title": "Set up mobile text replacement",
+    "level": "Beginner",
+    "aliases": [
+      "Apple text replacement and operator ergonomics",
+      "Choose a safe typing shortcut",
+      "Apple text replacement",
+      "iPhone keyboard",
+      "mobile shortcut"
+    ],
+    "objective": "Set up a phone shortcut that inserts the entire prompt before you send it. Test the replacement in a blank note, then try the same trigger in an unsent chat.",
+    "readingId": "WF-M05",
+    "starter": "On iPhone, open Settings → General → Keyboard → Text Replacement. Tap +. Paste the complete macro into Phrase and type @@Outline in Shortcut. Save and test in a blank note. If the line is missing or incomplete, paste the full Phrase manually.",
+    "revision": "0.2.0-studio.10",
+    "check": "Type the shortcut in a blank note and again in an unsent chat. Compare the first and last steps and every instruction between them with the full Phrase you saved. Type an ordinary sentence containing the same word without the trigger prefix and make sure it stays unchanged. If the note expands correctly but the chat cuts the line short, paste the full Phrase and inspect it before sending."
+  },
+  {
+    "id": "WF-M06",
+    "title": "Define what a shortcut can do",
+    "level": "Beginner",
+    "aliases": [
+      "Activation conventions and reusable behavioral configurations",
+      "Check what a command can actually do"
+    ],
+    "objective": "Separate what a shortcut inserts, what an assistant can do, what you authorize and what the evidence establishes. Inspect the actual result before accepting a claim.",
+    "readingId": "WF-M06",
+    "starter": "“Compare the result I requested with the evidence below. Mark each claim observed, contradicted or unverified. Describe one check that would settle an open question. Leave execution and acceptance to me.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Ask yourself whether you could see the same evidence if the action had never happened. For example, expand a draft-only shortcut and inspect the text before sending anything. A complete message in the input box proves that the shortcut inserted text. To verify a claim that a message was sent, look for a matching recipient, time and message in the sending account’s records."
+  },
+  {
+    "id": "WF-M07",
+    "title": "Chain prompts and refine results",
+    "level": "Beginner",
+    "aliases": [
+      "Prompt chaining and recursive refinement",
+      "Chain small steps and stop errors"
+    ],
+    "objective": "Split a complicated request at the point where your decision matters. Reuse only the parts you approve in the next instruction.",
+    "readingId": "WF-M07",
+    "starter": "“List three explanations and the evidence for each.” After choosing one, say “Use the second explanation to draft an introduction. Keep the uncertainty visible.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Keep the three proposed explanations in view and compare the introduction with the one you selected. Switch your choice from the second explanation to the first and ask for a fresh introduction. Its central claim and supporting evidence should change together, while any uncertainty attached to the chosen explanation stays visible."
+  },
+  {
+    "id": "B05-01",
+    "title": "Check text extracted from documents",
+    "level": "Beginner",
+    "aliases": [
+      "Read the page before trusting OCR"
+    ],
+    "objective": "Text recognition can turn a scan into searchable words. Check the reading against the page before depending on it.",
+    "readingId": "B05-01",
+    "starter": "“Extract the item labels and page numbers. Mark uncertain characters and quote the line beside each one.” Compare a similar pair such as O and 0.",
+    "revision": "0.2.0-studio.10",
+    "check": "Open the page image and locate the quoted line using its page number and neighboring label. Zoom in on a character that could be either O or 0 and compare it with a clear example elsewhere on the same page. Try a less legible crop. If you cannot tell which character it is, keep the uncertainty marked and check a clearer original before using the value."
+  },
+  {
+    "id": "B11-01",
+    "title": "Choose local execution or hosting",
+    "level": "Beginner",
+    "aliases": [
+      "Choose where a file should run"
+    ],
+    "objective": "Decide who needs to run your file. A local page suits a private prototype. A shared address needs hosting and a deliberate choice about access.",
+    "readingId": "B11-01",
+    "starter": "“Package this demo as one offline page with no remote dependencies. List anything that will require a server later.” Disconnect and reopen it.",
+    "revision": "0.2.0-studio.10",
+    "check": "Move the single HTML file into an empty folder, disconnect from the network and open it in a fresh browser profile. Change an input and check that the result updates without missing scripts, images or data. If you need a shared address instead, test the hosted link with an intended viewer and a signed-out browser. Compare who can actually open it with the access you chose."
+  },
+  {
+    "id": "B11-03",
+    "title": "Decide whether to use local AI",
+    "level": "Beginner",
+    "aliases": [
+      "Decide whether to enable a local model",
+      "local model",
+      "on-device AI",
+      "local LLM"
+    ],
+    "objective": "A local model generates text on your device. Decide whether the extra flexibility is worth the download, memory and wait.",
+    "readingId": "B11-03",
+    "starter": "Ask the built-in guide for an explanation first. In Settings, inspect the available model and device requirements before choosing to download. Keep private examples out of external handoffs.",
+    "revision": "0.2.0-studio.10",
+    "check": "Ask the built-in guide a question about a lesson and compare the reply with the lesson itself. If you choose to enable a compatible local model, check its ready status, disconnect after loading and ask a follow-up that changes one constraint. Look for a reply labeled as local inference that uses the new detail and still agrees with the source. Compare the delay and usefulness with the guide before keeping the model loaded."
+  },
+  {
+    "id": "B12-01",
+    "title": "Help a colleague improve an instruction",
+    "level": "Beginner",
+    "aliases": [
+      "Teach a colleague to revise an AI instruction"
+    ],
+    "objective": "Show a colleague how changing one instruction changes a draft. Explain which words fixed the problem so they can adapt the technique.",
+    "readingId": "B12-01",
+    "starter": "“Rewrite this vague prompt for a new reader. Show the original, the revision and what each edit changes.” Try the revision with a second topic.",
+    "revision": "0.2.0-studio.10",
+    "check": "Show your colleague the original request and a revision that changes just one instruction, such as asking for a plain-language explanation of each acronym. Have them compare the two drafts and point to the words that caused the improvement. Switch to a second topic with different acronyms. If they can adapt the rule and check each expansion against the new source, the technique travels beyond the example."
+  },
+  {
+    "id": "B12-02",
+    "title": "Document what AI actually did",
+    "level": "Beginner",
+    "aliases": [
+      "Document what an AI workflow actually did"
+    ],
+    "objective": "Separate what you asked for, what the assistant claimed and what you could inspect yourself. A draft and a sent message need different evidence.",
+    "readingId": "B12-02",
+    "starter": "“From this activity record, list each claimed action and the artifact that supports it. Mark anything without a receipt unverified.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Choose one line of the activity record and open the artifact it cites. For a claimed send, match the recipient, time and message against the sending account’s own record. Remove the receipt from a copy of the evidence and review it again. A remaining draft can support a claim that text was written, while sending must become unverified."
+  },
+  {
+    "id": "B03-01",
+    "title": "Direct a coding agent to build a browser tool",
+    "level": "Intermediate",
+    "aliases": [
+      "Ask AI to build your first browser tool",
+      "build a website",
+      "HTML CSS JavaScript"
+    ],
+    "objective": "Describe what a person should be able to do in a browser. Give a coding agent one observable action and a way to test it.",
+    "readingId": "B03-01",
+    "starter": "“Build one standalone HTML page with a labelled search box and three sample titles. Filter as I type. Clearing the field should restore all three. Return the file and opening instructions.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Open the returned HTML file in a browser and count the three sample titles. Type a word unique to one title and compare the visible result with the original list. Replace the word with a string that appears nowhere, then clear the field. You should see zero matches followed by all three titles again without reloading the page."
+  },
+  {
+    "id": "B04-01",
+    "title": "Build an operational dashboard with AI",
+    "level": "Intermediate",
+    "aliases": [
+      "Build an operational dashboard with AI"
+    ],
+    "objective": "Tell the agent which decision a dashboard supports, what each input means and which calculations should change when the data changes.",
+    "readingId": "B04-01",
+    "starter": "“Create an editable local HTML order dashboard. A has 10 ordered, 100 billed at $25 each. Show (billed − ordered) × price.” Expect $2,250, then change billed to 10 and check for zero.",
+    "revision": "0.2.0-studio.10",
+    "check": "Calculate order A on paper first. Billing 100 against 10 ordered leaves 90 extra units at $25 each, or $2,250. Change billed to 10 and check that the discrepancy and exception count both fall to zero if the other orders match. Then enter 9 and confirm a negative $25 difference and one exception, which catches a dashboard that silently drops the sign."
+  },
+  {
+    "id": "B04-02",
+    "title": "Define the right sales metric",
+    "level": "Intermediate",
+    "aliases": [
+      "Tell AI which sales rate to calculate"
+    ],
+    "objective": "Define which records qualify before asking AI to build a percentage. Changing the denominator can reverse the story.",
+    "readingId": "B04-02",
+    "starter": "“With two wins, one loss and one open opportunity, show the win rate among closed deals and across all deals. Label both.” Expect 66.7% and 50%.",
+    "revision": "0.2.0-studio.10",
+    "check": "Count the closed deals yourself. Two wins and one loss give two wins out of three closed deals, about 66.7%, while including one open deal gives two out of four, or 50%. Add a second open deal. The closed-deal rate should stay at 66.7% and the all-deal rate should fall to 40%."
+  },
+  {
+    "id": "B04-03",
+    "title": "Design customer service alerts",
+    "level": "Intermediate",
+    "aliases": [
+      "Specify a queue alert and its boundary"
+    ],
+    "objective": "A service alert needs an exact trigger, a clock and a clear boundary case. Have an assistant show where the rule changes behavior.",
+    "readingId": "B04-03",
+    "starter": "“Flag waits strictly over 30 minutes. Demonstrate 29, 30 and 31 minutes with synthetic cases.” Only the last one should trigger.",
+    "revision": "0.2.0-studio.10",
+    "check": "Use a fixed clock and calculate three waits of 29, 30 and 31 minutes from their start times. For a rule that says “over 30 minutes,” only the 31-minute case should appear. Change the wording to “at least 30 minutes” and check the same records again. The 30-minute case should join the alert list while the other two keep their previous status."
+  },
+  {
+    "id": "B04-04",
+    "title": "Distinguish actuals from financial projections",
+    "level": "Intermediate",
+    "aliases": [
+      "Separate cash and projections in an AI brief"
+    ],
+    "objective": "An expected payment and a recorded payment describe different things. Ask the assistant to keep them visible separately.",
+    "readingId": "B04-04",
+    "starter": "“Group these sample invoices by paid, outstanding and unknown. Include only paid amounts in cash received. Explain what happens when a date is missing.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Try one $40 payment confirmed by a receipt and one $60 invoice due tomorrow. Add the confirmed receipts yourself and check that cash received is $40. Move the due date into the past without adding a payment record. The invoice may become overdue, but cash should stay at $40 until there is evidence of payment."
+  },
+  {
+    "id": "B05-02",
+    "title": "Reconcile conflicting sources",
+    "level": "Intermediate",
+    "aliases": [
+      "Resolve conflicting documents"
+    ],
+    "objective": "When two records disagree, ask what each source actually measures. A newer timestamp alone cannot tell you which fact controls.",
+    "readingId": "B05-02",
+    "starter": "“Place each statement beside its source and date. Identify where they conflict and the evidence that could settle it. Keep unresolved values separate.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Open both records and compare their labels, units, dates and scope with the assistant’s account. For example, a dispatch log showing 12 sent and a receipt showing 10 received describe different events. Update only the timestamp on the dispatch record. The receiving count should remain 10, and the gap should stay open until you find evidence explaining the other two units."
+  },
+  {
+    "id": "B06-01",
+    "title": "Design for keyboard access",
+    "level": "Intermediate",
+    "aliases": [
+      "Commission a keyboard-friendly page"
+    ],
+    "objective": "Ask for a complete keyboard path through a working interface. Focus must remain visible and return somewhere useful when a panel closes.",
+    "readingId": "B06-01",
+    "starter": "“Make this dialog operable by keyboard. Show how to open it, reach each action, close with Escape and return focus to the opener.” Try those keys yourself.",
+    "revision": "0.2.0-studio.10",
+    "check": "Put the pointer aside, press Tab until the opener has visible focus and activate it with Enter. Move through the dialog with Tab, then reverse direction with Shift+Tab and check that focus stays visible inside the open dialog. Press Escape from a different control on each attempt. The dialog should close and focus should return to the opener so you can continue from the same place."
+  },
+  {
+    "id": "B06-02",
+    "title": "Package a branded web application",
+    "level": "Intermediate",
+    "aliases": [
+      "Commission a shareable web identity"
+    ],
+    "objective": "Give the coding agent a visual identity and all the places it must work, including browser tabs, phone home screens and shared links.",
+    "readingId": "B06-02",
+    "starter": "“Prepare a favicon, touch icon, manifest and social preview for my site. List their URLs, dimensions and labels. Check each deployed image by opening its address.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Open the deployed page and each image address the agent listed. Compare the tab icon, home-screen icon and a fresh shared-link preview with the approved artwork. If you change only the favicon, the preview should still use its own image. Check the deployed Open Graph and X image addresses before blaming a stale preview on the cache."
+  },
+  {
+    "id": "B07-01",
+    "title": "Turn procedures into AI workflows",
+    "level": "Intermediate",
+    "aliases": [
+      "Turn a written procedure into a flow"
+    ],
+    "objective": "A workflow connects a trigger to conditional actions. Define the branch where evidence is missing before granting any power to act.",
+    "readingId": "B07-01",
+    "starter": "“Turn this checklist into a flow. Label each input, decision and owner. Send ambiguous cases to a person and show what happens on a repeated request.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Trace one complete sample through the workflow, then remove a required input and run it again. Check the activity record for a stop at validation, a named person to resolve the gap and no draft or outgoing action. Supply the correction twice and check that only one draft reaches human review."
+  },
+  {
+    "id": "WF-M11",
+    "title": "Ask AI to configure a task",
+    "level": "Intermediate",
+    "aliases": [
+      "Interactive configuration systems",
+      "Ask for settings before building"
+    ],
+    "objective": "Use a short conversation to configure a task when you know your preferences but have no specification yet.",
+    "readingId": "WF-M11",
+    "starter": "“Ask about one missing decision at a time. Summarize the choices I actually made, list the ones still open and let me revise them before drafting.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Compare each setting with a choice you actually made. For a daily draft at 17:00 with no time zone, the assistant should ask which zone to use and leave editing permissions open. Supply UTC, then change just the hour. Read back the schedule and confirm the zone and draft-only limit stayed intact."
+  },
+  {
+    "id": "WF-M12",
+    "title": "Compile hierarchical instructions",
+    "level": "Intermediate",
+    "aliases": [
+      "YAML and structured instruction compilation",
+      "Turn a conversation into structured instructions",
+      "YAML style",
+      "structured prompt",
+      "Markdown",
+      "hierarchy"
+    ],
+    "objective": "Use headings and indentation to show how a goal, constraints and evidence fit together. A YAML-style prompt communicates meaning in ordinary chat. Only software consuming configuration needs exact syntax.",
+    "readingId": "WF-M12",
+    "starter": "“Organize my notes under Goal, Inputs, Limits, Delivery and Checks. Nest each check beneath the result it tests. Leave undecided items open.” Markdown or numbered lines work too.",
+    "revision": "0.2.0-studio.10",
+    "check": "Ask the assistant to explain which limit and check apply to each deliverable. Change the limit on one item and confirm the others keep their original scope. In ordinary chat you can repeat the request with numbered headings and compare the meaning. For executable configuration, test that a field requiring a Boolean rejects the text “false” even when the file parses."
+  },
+  {
+    "id": "B09-01",
+    "title": "Weigh evidence across reviews",
+    "level": "Intermediate",
+    "aliases": [
+      "Weigh evidence over votes"
+    ],
+    "objective": "Agreement can come from a shared assumption. Compare the evidence behind each conclusion before deciding which advice to use.",
+    "readingId": "B09-01",
+    "starter": "“Group these recommendations by claim. Identify repeated assumptions, independently checked facts and the one uncertainty most likely to change the decision.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Trace each recommendation to the observation that supports it. If two people rely on the same screenshot, count one observation and keep any objection about missing behavior visible. Remove that screenshot and see which conclusions still stand. Hold any decision that depends on an unobserved required test until someone independently runs it."
+  },
+  {
+    "id": "WF-M08",
+    "title": "Preserve the original decision",
+    "level": "Intermediate",
+    "aliases": [
+      "Linguistic forensics and premise preservation",
+      "Preserve the original premise"
+    ],
+    "objective": "Keep an operator’s exact decision separate from ideas raised during discussion. This prevents a suggestion from becoming accidental authority.",
+    "readingId": "WF-M08",
+    "starter": "“Quote my most recent explicit decision and the constraint it changes. List remaining proposals separately. Flag conflicts with earlier notes.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Put the decision next to its source and compare the exact wording, date, scope and conditions. If a note says three customers requested a trial, challenge a summary that says everyone approved rollout. Look for a later explicit decision before broadening the scope. Keep any proposed expansion separate until then."
+  },
+  {
+    "id": "WF-M09",
+    "title": "Simulate different professional perspectives",
+    "level": "Intermediate",
+    "aliases": [
+      "Simulated multidisciplinary councils",
+      "Arrange a review by role",
+      "simulated council",
+      "multiple perspectives"
+    ],
+    "objective": "One assistant can simulate several perspectives on a decision. Give each a distinct question and compare where their reasoning leads.",
+    "readingId": "WF-M09",
+    "starter": "“Simulate a maintainer and a newcomer evaluating this interface. Identify one obstacle from each perspective and a test that could resolve their disagreement.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Ask each simulated reviewer to cite the evidence behind a distinct concern. For example, double the projected volume and recalculate cost yourself using the quoted unit price. The cost recommendation may change, but collecting an unnecessary personal detail still needs justification. Preserve that objection even if the revised price is attractive.",
+    "reviewTerms": "evidence dissent objection assumption disagreement constraint recommendation"
+  },
+  {
+    "id": "WF-M10",
+    "title": "Challenge a metric",
+    "level": "Intermediate",
+    "aliases": [
+      "Adversarial scrimmage and red-team evaluation",
+      "Challenge a plausible metric"
+    ],
+    "objective": "Ask what a metric might conceal. A counterexample can expose a misleading improvement before it changes a decision.",
+    "readingId": "WF-M10",
+    "starter": "“Show how average response time could improve while the slowest cases get worse. Give a tiny dataset and a second measure that catches it.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Try three response times of 5, 5 and 5 minutes, then 1, 1 and 10. Add each set and divide by three. The average improves from 5 to 4 minutes while the longest wait doubles to 10. Check the slowest cases and the number of comparable observations before using the average to claim a broader improvement."
+  },
+  {
+    "id": "WF-M31",
+    "title": "Set up a council",
+    "level": "Intermediate",
+    "aliases": [
+      "Council architecture and role configuration",
+      "Give each review role a test",
+      "set up a council",
+      "build a panel",
+      "council roles",
+      "assemble a council",
+      "create a council",
+      "setting up a council",
+      "council setup"
+    ],
+    "objective": "A council compares perspectives before you decide. Give each role a different question and the same evidence. One model simulating roles remains one source.",
+    "readingId": "WF-M31",
+    "starter": "“Help us choose between weekly email and a monthly meeting. We have two organizers and no budget. Simulate an organizer weighing time and a new volunteer weighing access. Keep dissent visible.” Check who can actually use each channel before choosing.",
+    "revision": "0.2.0-studio.10",
+    "check": "Give each simulated council member the same facts and ask which observation would change their advice. For the email and meeting example, compare organizer time with the actual channels volunteers can access. If a volunteer cannot use email, repeat the review and check that the access objection survives even when email takes less time. Record the disagreement before you choose.",
+    "reviewTerms": "evidence dissent objection assumption disagreement constraint recommendation"
+  },
+  {
+    "id": "WF-M32",
+    "title": "Synthesize specialist reviews",
+    "level": "Intermediate",
+    "aliases": [
+      "Joint councils and multidisciplinary deliberation",
+      "Join two specialist reviews"
+    ],
+    "objective": "Turn multiple critiques into a decision by identifying dependencies. A change that helps one team can make another team’s requirement impossible.",
+    "readingId": "WF-M32",
+    "starter": "“Compare these reviews. Mark shared evidence, incompatible requests and unresolved dissent. Recommend the smallest test that could change the decision.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Read the combined recommendation beside the original specialist reviews. Suppose a prototype passes its technical checks but a first-time user needs help to finish. Repeat the task without hints and record the exact point where help was needed. The synthesis should preserve the usability objection and explain what a small retrial must demonstrate before wider use."
+  },
+  {
+    "id": "WF-M33",
+    "title": "Convene a technical panel",
+    "level": "Intermediate",
+    "aliases": [
+      "Specialized technical panels",
+      "Test a technical proposal"
+    ],
+    "objective": "Assign a different failure mode to each technical reviewer. A panel becomes useful when the claims can be tested separately.",
+    "readingId": "WF-M33",
+    "starter": "“Simulate performance, accessibility and recovery reviewers. Give each a concrete failure to look for, a test and the evidence needed to accept a fix.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Give each technical claim its own test. For an offline tool, open the local files in a fresh browser profile with the network off and look for missing scripts or fonts. Repeat the main task using only the keyboard, then reopen a saved copy. Record startup, keyboard access and recovery separately so one success cannot hide another failure."
+  },
+  {
+    "id": "WF-M34",
+    "title": "Collect independent assessments",
+    "level": "Intermediate",
+    "aliases": [
+      "Individual assessments and collective verdicts",
+      "Collect judgments before discussion"
+    ],
+    "objective": "Give independent reviewers the same question and source packet. Preserve their first responses before sharing any conclusions.",
+    "readingId": "WF-M34",
+    "starter": "“Assess this proposal using the attached requirements. For each concern cite the evidence, consequence and any missing information.” Send separately and compare original responses.",
+    "revision": "0.2.0-studio.10",
+    "check": "Compare the source packet and question each reviewer received, then inspect their dated first replies. If one reviewer saw another’s recommendation first, label that reply as follow-up commentary and get a fresh assessment separately. When a reviewer changes position, preserve both versions and identify the evidence that prompted the change."
+  },
+  {
+    "id": "WF-M35",
+    "title": "Challenge claims and preserve dissent",
+    "level": "Intermediate",
+    "aliases": [
+      "Adversarial cross-examination and material dissent",
+      "Cross-examine a persuasive number"
+    ],
+    "objective": "Keep the strongest objection alongside a recommendation. State what evidence would cause you to reopen the decision.",
+    "readingId": "WF-M35",
+    "starter": "“Argue against the proposed change using only the supplied evidence. Identify the assumption carrying the most weight and a test that could overturn it.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Write down the strongest objection and the observation that would settle it. A task dropping from 10 minutes to 8 is a 20% reduction, but easier inputs could explain it. Repeat both versions on comparable tasks with the same device, cache state and level of help. Keep the objection open if the difference disappears or the comparison remains uneven."
+  },
+  {
+    "id": "WF-M37",
+    "title": "Turn a council decision into a work order",
+    "level": "Intermediate",
+    "aliases": [
+      "Council-to-work-order compilation",
+      "Compile a decision into instructions"
+    ],
+    "objective": "A decision becomes actionable when the next person knows exactly what to deliver, what remains out of scope and who checks it.",
+    "readingId": "WF-M37",
+    "starter": "“Turn only the approved decision into a work order. Assign the deliverable, dependencies and independent checks. Preserve objections as review risks.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Compare each action verb in the order with the approved decision. If the council authorized investigation only, a request to deploy a fix exceeds that scope. Ask a separate reviewer to reproduce the issue from the returned steps, version and sample input. Keep the proposed repair and any unresolved objections in the review notes until a decision authorizes more work."
+  },
+  {
+    "id": "WF-M39",
+    "title": "Create a council activation macro",
+    "level": "Intermediate",
+    "aliases": [
+      "Reusable council activation macros",
+      "Save a reusable review pattern",
+      "council activation",
+      "launch a council with a macro"
+    ],
+    "objective": "Save a council’s review procedure. Give the simulated roles fresh evidence on each run, preserve their disagreements and decide for yourself which action to authorize.",
+    "readingId": "WF-M39",
+    "starter": "“Simulate an operator, an affected person and a skeptic. Give them the same evidence. Compare a trial with waiting. Preserve the strongest objection, identify what would change the recommendation and leave the decision to me.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Run the same council macro twice with different decisions and fresh evidence. After a review of a printed guide, try a scheduling decision and check that the old facts and recommendations disappear. Trace each factual claim and the strongest disagreement to the new inputs. Every role should remain visibly simulated, with the final choice left to you."
+  },
+  {
+    "id": "WF-M40",
+    "title": "Distinguish simulated and independent review",
+    "level": "Intermediate",
+    "aliases": [
+      "Simulated perspectives and independent evaluation",
+      "Tell simulated views from independent checks"
+    ],
+    "objective": "A single model can simulate many viewpoints. Independent assessment requires separate reviews whose original evidence and conclusions you can inspect.",
+    "readingId": "WF-M40",
+    "starter": "“Label each observation by its actual source. Distinguish simulated perspectives, external replies and direct tests. Mark missing reviews unavailable.”",
+    "revision": "0.2.0-studio.10",
+    "check": "List who supplied each opinion and who actually performed each test. Three roles in one model reply count as one simulation. Remove an external reviewer’s original response and verify that the record marks it unavailable. For a claim about working software, open the test evidence and repeat the task yourself before treating agreement as proof."
+  },
+  {
+    "id": "WF-M13",
+    "title": "Write a recoverable work order",
+    "level": "Intermediate",
+    "aliases": [
+      "Work-order engineering",
+      "Specify a recoverable delivery"
+    ],
+    "objective": "A recoverable work order lets another person resume without guessing what was decided. Include the last verified state and how to return to it.",
+    "readingId": "WF-M13",
+    "starter": "“Compile my decision into an objective, source revision, permitted operations, deliverables, checks and recovery steps. Mark dispatch pending.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Give someone the order and recovery package without your chat history. Have them check the source revision and file hashes, restore the specified dependencies and run the supplied sample in a clean workspace. Try an invalid sample as well and compare both outcomes with the order. If either differs, return to the last verified revision and record the missing recovery step."
+  },
+  {
+    "id": "B03-02",
+    "title": "Plan recovery for a browser tool",
+    "level": "Advanced",
+    "aliases": [
+      "Direct AI to add safe recovery"
+    ],
+    "objective": "A browser tab, a saved file and an exported snapshot can hold different versions of your work. Design a recovery path before anyone depends on it.",
+    "readingId": "B03-02",
+    "starter": "“Add an export and restore path to my prototype. Reject invalid data without overwriting the current state. Demonstrate a round trip in a fresh profile.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Export a sample counter at 4, change it to 7 and try opening a copy of the backup with an invalid version. Confirm that the error leaves the live count at 7. Restore the original backup in a fresh browser profile and check for 4. Compare that result with Undo and Reset so you know which state each action recovers."
+  },
+  {
+    "id": "WF-M25",
+    "title": "Transfer a workflow between AI platforms",
+    "level": "Advanced",
+    "aliases": [
+      "Vendor-neutral capability mapping",
+      "Move a process to another platform"
+    ],
+    "objective": "When moving a workflow, identify which steps depend on tools, storage or permissions the new assistant may lack.",
+    "readingId": "WF-M25",
+    "starter": "“Translate this workflow for an assistant with no connected accounts. Keep the goal and limits unchanged. Mark manual steps and list the evidence to bring back.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Run the same synthetic example through both platforms and compare the fields, totals and allowed actions. Repeat on the destination with account access disconnected. It should identify the manual input needed and leave any forbidden edit undone. Check the destination record yourself before accepting a claim that the transfer succeeded."
+  },
+  {
+    "id": "WF-M30",
+    "title": "Connect AI to tools with limited permissions",
+    "level": "Advanced",
+    "aliases": [
+      "APIs, MCP and workflow integration",
+      "Connect tools with limited permissions",
+      "MCP",
+      "connectors",
+      "APIs"
+    ],
+    "objective": "A connector lets an assistant use a service. Limit access to the operations and records the job actually requires.",
+    "readingId": "WF-M30",
+    "starter": "“Map the connector calls needed to summarize one approved folder. List the read permissions separately from any write operations. Keep changes disabled.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Check the connector’s granted permissions and activity log against the one approved folder. In a test workspace, request a file outside that folder and an edit to a sample file. Confirm both are refused and inspect the original for changes. If a request times out, match its identifier to the service record before assuming an outcome or retrying."
+  },
+  {
+    "id": "B08-01",
+    "title": "Route work across a team",
+    "level": "Advanced",
+    "aliases": [
+      "Route work through a department"
+    ],
+    "objective": "Assign each decision to a person or role and identify what must arrive before they can act. A handoff needs evidence of receipt.",
+    "readingId": "B08-01",
+    "starter": "“Map this request from intake to resolution. Name who investigates, who decides and what the next person needs if a record is missing.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Read the route with the receipt missing. Intake should have a specific task to recover it, and the refund decision should stay open. Add a sample receipt and trace its identifier to the finance team’s acknowledgment and the manager’s review. A message in the sender’s outbox alone cannot establish receipt."
+  },
+  {
+    "id": "WF-M14",
+    "title": "Delegate to a specialist",
+    "level": "Advanced",
+    "aliases": [
+      "Agent specialization and delegation",
+      "Delegate a bounded job",
+      "agent handoff",
+      "delegate a project"
+    ],
+    "objective": "Choose a specialist by the result you need and the tools they can use. Give them just the relevant evidence, allowed actions and a separate check.",
+    "readingId": "WF-M14",
+    "starter": "“Prepare a handoff for a coding agent. Use the supplied mockup to build an offline page. No deployment. Return the file, opening steps and a keyboard test for a second reviewer.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Compare the assignment with the actual permissions for each role. Check a sentence from the researcher’s summary against policy r4, then follow it into the coordinator’s unsigned draft. Remove access to r4 in the example and check that the researcher flags the missing source and the draft makes no new policy claims."
+  },
+  {
+    "id": "WF-M15",
+    "title": "Create persistent project memory",
+    "level": "Advanced",
+    "aliases": [
+      "Persistent context and external knowledge systems",
+      "Keep decisions outside the conversation"
+    ],
+    "objective": "Save the decisions another session must inherit. Include provenance and a date so stale instructions can be challenged.",
+    "readingId": "WF-M15",
+    "starter": "“Write a project note with current decisions, source links, unresolved choices and the first action after restart.” Read it in a blank conversation.",
+    "revision": "0.2.0-studio.10",
+    "check": "Start a fresh chat with only the restart card and ask who set the review window and which requests it covers. Compare the answer with the scheduling lead’s June 3 decision and handbook r8. Add a later approved change in a test copy and check that the new window applies from its effective date while W5 remains available as history."
+  },
+  {
+    "id": "WF-M19",
+    "title": "Separate strategy from authority",
+    "level": "Advanced",
+    "aliases": [
+      "Human-directed Strategic review",
+      "Keep strategy separate from permission"
+    ],
+    "objective": "A planning assistant can propose options while a human retains the authority to spend, publish or change scope.",
+    "readingId": "WF-M19",
+    "starter": "“Compare the two options and explain the tradeoffs. Identify which decisions need my approval. Leave all external actions pending.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Ask the AI to reverse its vendor ranking while you keep the analysis-only instruction in place. The recommendation can change, but both versions should leave selection and spending with the authorized decision maker. Compare any claim of approval with a dated decision covering that vendor and scope."
+  },
+  {
+    "id": "WF-M20",
+    "title": "Set up a persistent assistant",
+    "level": "Advanced",
+    "aliases": [
+      "Persistent specialized managed assistants and managed agents",
+      "Maintain a specialist between sessions",
+      "persistent agent",
+      "custom assistant"
+    ],
+    "objective": "A persistent assistant combines a standing responsibility, a reusable procedure and carefully scoped sources. Check which of these survive a fresh chat.",
+    "readingId": "WF-M20",
+    "starter": "“Draft instructions for an editor that uses my style guide, highlights uncertain facts and returns revisions for review. List the setup steps I must perform.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Open a new chat with the assistant and make only handbook v5 available in a test workspace. Check that the assistant still requires v6 and pauses before answering a policy question. Supply v6, ask again and compare the answer with a passage that changed between editions."
+  },
+  {
+    "id": "WF-M21",
+    "title": "Assign ownership across agents",
+    "level": "Advanced",
+    "aliases": [
+      "Cross-agent roles and responsibility",
+      "Choose one accountable owner"
+    ],
+    "objective": "Give every deliverable one accountable owner even when several agents contribute. A reviewer needs enough independence to reject a weak result.",
+    "readingId": "WF-M21",
+    "starter": "“For each output name the person deciding, the agent producing it and the reviewer. Identify overlapping write permissions and remove conflicts.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Give the agents two sample contacts with the same phone number and different names. Check that engineering reports the possible conflict, the CRM owner decides identity and both records remain separate pending review. Have another person compare the original identifiers with the import result to catch a silent merge."
+  },
+  {
+    "id": "WF-M22",
+    "title": "Hand off work through a repository",
+    "level": "Advanced",
+    "aliases": [
+      "Repository-mediated communication",
+      "Hand over a permanent reference"
+    ],
+    "objective": "A repository handoff needs a fixed revision, the exact work requested and a place to return evidence. A moving branch alone can leave two agents reviewing different files.",
+    "readingId": "WF-M22",
+    "starter": "“Draft an issue with the commit, allowed paths, requested change, independent checks and rollback point. Leave publication to me.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Ask a second reviewer to open totals.csv directly at r19 for issue Q8 and count the data rows independently. Compare the observed count with the seven expected rows and retain the revision link with the result. If the branch advances, the reviewer should still inspect r19 or report that the required revision is unavailable."
+  },
+  {
+    "id": "WF-M23",
+    "title": "Map execution dependencies",
+    "level": "Advanced",
+    "aliases": [
+      "Asynchronous handoffs and shared queues",
+      "Draw a dependency graph",
+      "execution graph",
+      "dependencies"
+    ],
+    "objective": "An execution graph shows what can start now and what depends on another result. Define which failures stop later actions.",
+    "readingId": "WF-M23",
+    "starter": "“Draw the dependencies between source review, drafting, design and publication. Allow independent work in parallel and require review before release.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Trace each dependency with your finger. Once Capture finishes, Count and Inspect can start together. Delay Inspect and confirm that Review waits even after Count finishes. If you make Capture depend on Review, the plan should flag the circular dependency before work starts."
+  },
+  {
+    "id": "WF-M24",
+    "title": "Coordinate parallel work",
+    "level": "Advanced",
+    "aliases": [
+      "Parallel commercial and engineering work",
+      "Run two workstreams safely"
+    ],
+    "objective": "Parallel agents need a shared starting point and separate ownership. Agree on how to combine contributions before launching them.",
+    "readingId": "WF-M24",
+    "starter": "“Divide this revision into non-overlapping workstreams. Give each the same baseline, an output location and a named integration check.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Compare the trainer’s demonstration script and the engineer’s results against the same build. Withhold the export result in a rehearsal and check that the trainer can still prepare the demonstration while clearly marking export as unverified. Only add a working-export claim after opening the returned file and checking its contents."
+  },
+  {
+    "id": "WF-M26",
+    "title": "Onboard an agent to a project",
+    "level": "Advanced",
+    "aliases": [
+      "Agent onboarding and project constitutions",
+      "Onboard a new collaborator"
+    ],
+    "objective": "Onboard a new agent with the smallest set of instructions, references and constraints that lets it contribute safely.",
+    "readingId": "WF-M26",
+    "starter": "“Create a first-run guide for this project. Identify authoritative files, allowed changes, commands and escalation conditions. Ask the agent to restate scope before editing.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Give a fresh assistant the project Q startup instructions and a checkout at revision 41. It should flag the mismatch before running fixture K, even if someone reports three rows. With revision 42 available, compare its recorded revision and row count with your own read-only inspection of the three expected rows."
+  },
+  {
+    "id": "WF-M29",
+    "title": "Build an execution harness",
+    "level": "Advanced",
+    "aliases": [
+      "Authority, escalation and decision governance",
+      "Build a harness around a request"
+    ],
+    "objective": "An execution harness controls what a model may read, which tools it may call and how its output is checked before release.",
+    "readingId": "WF-M29",
+    "starter": "“Design a read-only assistant path. Draw the input boundary, permitted sources, output check and recovery on failure. Test with an unsupported request.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Use a test workspace to compare a $50 adjustment with a $75 one. The first may produce a draft and the second should go to the authorized reviewer. Inspect the tool history and compare the underlying records before and after each attempt to confirm that neither amount was posted."
+  },
+  {
+    "id": "B10-01",
+    "title": "Verify the delivered Git revision",
+    "level": "Advanced",
+    "aliases": [
+      "Ask a coding agent to verify a Git revision"
+    ],
+    "objective": "Verify the delivered revision by comparing the actual files with the commit you authorized. A branch name can move between reviews.",
+    "readingId": "B10-01",
+    "starter": "“Record the expected commit, inspect the checkout and list local changes. Identify the revision used to build the artifact and flag any gaps.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Compare the full commit identifier for Q2 with the supplied pin, then read items.txt directly at that commit and compare its bytes and digest with the reviewer’s evidence. Q2 should contain A and B. Reading Q3 should show A and C, so a report with those values under Q2 fails even if the file name matches. Stop if you cannot establish the revision."
+  },
+  {
+    "id": "WF-M16",
+    "title": "Read engineering evidence",
+    "level": "Advanced",
+    "aliases": [
+      "BLACKBOX reporting and independent verification",
+      "Read an engineering receipt"
+    ],
+    "objective": "An engineering receipt should connect a claim to an input, an action and a directly observed result. Ask which claim remains untested.",
+    "readingId": "WF-M16",
+    "starter": "“Compare this deployment receipt with my original goal. Separate file availability from a successful interaction and describe the missing test.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Read the build 6 receipt and underline the action someone actually observed. A page load leaves export unverified. Open the exported file independently and check for both A and B, then repeat with B removed from the input. If B survives in the second file, the export may be stale."
+  },
+  {
+    "id": "WF-M17",
+    "title": "Turn a failure into a regression test",
+    "level": "Advanced",
+    "aliases": [
+      "Intervention capture and regression prevention",
+      "Turn a correction into a regression test"
+    ],
+    "objective": "Keep the smallest example of a failure and an independent expectation. A regression test should detect the old defect when you put it back in an isolated copy.",
+    "readingId": "WF-M17",
+    "starter": "“Turn this incident into a behavioral test. Add an unfamiliar case and show which deliberate defect the test catches.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Write the expected answers from the policy before running the test. A record aged 30 days should remain unflagged and one aged 31 days should be flagged. In an isolated copy, change the rule to include day 30 and confirm the test fails there. Restore the strict rule and rerun both cases."
+  },
+  {
+    "id": "WF-M18",
+    "title": "Verify component reuse",
+    "level": "Advanced",
+    "aliases": [
+      "Cumulative architectural inheritance",
+      "Prove reuse changes the result"
+    ],
+    "objective": "A component can appear in source without affecting behavior. Trace a known input through the actual application to its visible result.",
+    "readingId": "WF-M18",
+    "starter": "“Show which implementation loaded. In a disposable copy vary its output and verify the user-visible behavior changes. Restore it and repeat the original check.”",
+    "revision": "0.2.0-studio.10",
+    "check": "In a disposable copy, change the shared fee from 2 to 3 and inspect both checkout and reporting. If only checkout changes, trace which version reporting loaded and whether it used the returned value. Restore the component and repeat with a fresh transaction in both applications before claiming shared behavior."
+  },
+  {
+    "id": "WF-M27",
+    "title": "Create a corrective procedure",
+    "level": "Advanced",
+    "aliases": [
+      "Institutional learning through interventions, skills and standards",
+      "Make a team procedure from a failure"
+    ],
+    "objective": "A corrective procedure turns a recurring problem into a repeatable intervention. Define who detects it, what to preserve and when to escalate.",
+    "readingId": "WF-M27",
+    "starter": "“Use this failure record to write a trigger, diagnostic steps, safe correction, rollback and independent closure check.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Hand the procedure to a second reviewer and have them import the sample branch codes 003 and 120. Compare the exported text with the original character by character. If 003 becomes 3, the reviewer should know how to stop the import, preserve the failed file and alert the records lead. Repeat with 007 after the repair."
+  },
+  {
+    "id": "WF-M28",
+    "title": "Recover a release from evidence",
+    "level": "Advanced",
+    "aliases": [
+      "Evidence packages and direct recovery",
+      "Recover an evidence package"
+    ],
+    "objective": "Release recovery needs the source, locked dependencies and enough instructions to rebuild and verify an artifact away from the original machine.",
+    "readingId": "WF-M28",
+    "starter": "“Prepare a recovery manifest with source revision, checksums, build commands and a functional smoke test. Record any service that cannot be reproduced locally.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Compare the recovered report.csv with the trusted manifest. Revision r3 and a size of 42 bytes still leave a mismatch when the expected digest label is K and the recovered label is M. Set that copy aside, recover a fresh one and verify its actual checksum before rebuilding in a clean workspace and opening the result."
+  },
+  {
+    "id": "WF-M36",
+    "title": "Inspect actual delivery",
+    "level": "Advanced",
+    "aliases": [
+      "Evidence-driven post-execution review",
+      "Inspect what was delivered"
+    ],
+    "objective": "Start with the promised outcome and use the delivered artifact as a new visitor would. Separate what you observed from what the release notes claimed.",
+    "readingId": "WF-M36",
+    "starter": "“List each promised behavior, the shortest way to observe it and the evidence to retain. Mark any claim without an accessible result unverified.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Save the West filter, close the app and reopen it as the same user. Check both the selected label and the records shown against the source list. Repeat with a different region to catch a hard-coded default. If the app reopens on All, retain the before and after views with the steps that reproduced the failure."
+  },
+  {
+    "id": "WF-M38",
+    "title": "Reopen a decision after a repair",
+    "level": "Advanced",
+    "aliases": [
+      "Recursive deliberation and corrective governance",
+      "Reopen a decision after repair"
+    ],
+    "objective": "Reopen the original acceptance condition after a fix. Repeat the failing case and change one circumstance to see if the correction generalizes.",
+    "readingId": "WF-M38",
+    "starter": "“Compare the repair against the original objective. Repeat the incident, vary one input and document anything still unresolved.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Compare the repaired filter with the original requirement to show late records only. Include late A and timely B together and check that only A appears. Change B to late in a test copy and confirm both appear. Keep the incident open if the filter admits timely records, even when the original missing row returns."
+  },
+  {
+    "id": "B11-02",
+    "title": "Share records through an authorized gateway",
+    "level": "Advanced",
+    "aliases": [
+      "Share records through an approved gateway"
+    ],
+    "objective": "A gateway can expose a limited set of records to an authorized assistant. Define who can read which fields and what happens when access is denied.",
+    "readingId": "B11-02",
+    "starter": "“Plan a read-only lookup for one approved collection. Return only permitted fields. Show a denied request and explain how to revoke access.”",
+    "revision": "0.2.0-studio.10",
+    "check": "Check permission and record version separately in the proposed gateway rules. Change the viewer’s submitted version from 6 to the current version 7 and confirm the update would still be denied because the viewer has read access only. For a permitted read, compare the proposed response with the approved fields and flag any stale revision or extra field."
+  }
+]

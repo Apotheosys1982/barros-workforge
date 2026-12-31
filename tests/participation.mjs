@@ -55,7 +55,7 @@ try {
     if (mode === 'original') assert.equal(color, rgb(ink))
     else if (mode === 'substitute') assert.equal(color, rgb(toggle))
     else assert.notEqual(color, rgb(ink))
-    await p.click('footer [data-act=ai]')
+    await p.click('#ai')
     await p.waitForSelector('#available h3')
     const text = await p.innerText('#available')
     assert(text.includes(MODEL.id))
@@ -63,13 +63,12 @@ try {
     assert.equal(text.includes(probe), mode === 'substitute')
     assert.equal(await p.innerText('#model-status'), 'Off')
     await p.keyboard.press('Escape')
-    await p.click('[data-act=guide]')
-    await p.fill('#mentor textarea', 'Explain net vs gross and fixture checks')
-    await p.click('#mentor button.primary')
-    await p.waitForSelector('[role=log] aside')
-    const reply = await p.innerText('[role=log] aside')
+    await p.click('#fresh')
+    await p.fill('#question', 'Explain net vs gross and fixture checks')
+    await p.click('#send')
+    await p.waitForSelector('#reply-0')
+    const reply = await p.innerText('#reply-0')
     assert.match(reply, /absolute values.*unassessed/)
-    await p.keyboard.press('Escape')
     results.push({
       mode,
       color,

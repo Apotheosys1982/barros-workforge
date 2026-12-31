@@ -1,3 +1,4 @@
+import { brief, pathsByStudio } from './brief.js'
 import {
   trace,
   paths,
@@ -47,19 +48,19 @@ const select = (id, title, options, value = s[id]) =>
 const field = (id, title) =>
   `<label>${title}<input maxlength="250" data-field="${id}" value="${esc(s[id])}"></label>`
 const upload =
-  '<label>Recover a saved exercise<input type="file" accept=".json" id="recover"></label>'
+  '<label>Recover a saved project<input type="file" accept=".json" id="recover"></label>'
 function gallery() {
   return `<div class="eyebrow">WorkForge &nbsp; / &nbsp; Applied learning</div><h1>Dashboard Academy</h1>
- <p class="lede">Start with a business decision. Learn to brief a coding agent, inspect its work and catch a wrong answer before anyone acts on it.</p>
- <a href="#workshop" class="primary">Build a working dashboard →</a><div class="track">${lessons.map(([name], i) => `<a href="#WF-D02" data-step="${i}"><small>0${i + 1} /</small> ${name}</a>`).join('')}</div>
+ <p class="lede">Direct a coding assistant to build a dashboard. Each example pairs an exact request with a working result and a change you can ask for. A sales report can mean wins divided by all opportunities or by closed ones. State the denominator before asking for a chart.</p>
+ <a href="#workshop" class="primary">Dashboard builder →</a>
  <h2>Guided projects</h2><div class="projects">${paths
    .filter(guided)
    .map(
      (x) =>
-       `<a href="#${x.id}"><small>${x.id} &nbsp; / &nbsp; ${x.users}</small><h3>${x.name} ↗</h3><p>${x.decision}.</p><strong>${drafts.get(x.id)?.checked && !grade(x, drafts.get(x.id)).length ? 'Exercise checked' : drafts.has(x.id) ? 'Resume project' : 'Open project'} →</strong></a>`,
+       `<a href="#${x.id}"><small>${x.id} &nbsp; / &nbsp; ${x.users}</small><h3>${x.name} ↗</h3><p>${x.decision}.</p><strong>${drafts.has(x.id) ? 'Resume project' : 'Open project'} →</strong></a>`,
    )
    .join('')}</div>
- <h2>Explore twelve more dashboards</h2><p>Working examples with a prompt builder. Guided assessments are available in the three projects above.</p><div class="examples">${paths
+ <h2>Explore twelve more dashboards</h2><p>Working examples with a prompt builder.</p><div class="examples">${paths
    .filter((x) => !guided(x))
    .map(
      (x) =>
@@ -74,7 +75,7 @@ function bench() {
   if (fault === 'invalid') rows[0].value = -1
   const tools = select(
     'fault',
-    'Test the source',
+    'Source preview',
     [
       ['', 'Valid sample'],
       ['missing', 'Missing owner'],
@@ -136,32 +137,24 @@ function literacy() {
 <p>An API exchanges records. MCP can expose approved tools to a compatible assistant. Model a retry in n8n or Make before connecting anything. Keep credentials off the page, require approval for writes and test duplicate requests.</p>
 <h3>Run privately first</h3><p>${notes.join(' ')} Vite or another bundler can build browser assets. Save a Git checkpoint in a private repository before sharing. Public repositories expose history. For Netlify, upload only reviewed build files and compare against the saved checksums. Rebuild a known good revision if checks fail.</p><p>Check responsive widths, keyboard focus and contrast. Compare the favicon in the tab, Apple Home Screen icon and web manifest with the larger Open Graph and Twitter/X card used for sharing.</p></details>`
 }
-function foundations() {
-  const [title, idea, q, options, right, why, id] = lessons[step]
-  const answer = s.choices[step]
-  return `<div class="track">${lessons.map(([l], i) => button('step' + i, (s.choices[i] === lessons[i][4] ? '✓ ' : '') + l, step === i)).join('')}</div>
- <h2>${title}</h2><p>${idea}</p>
- <aside>${[p.users + ' need to ' + p.decision.toLowerCase() + '.', p.id + ' · ' + rule(p), 'Invalid input → stop totals → request correction. Try “Test the source” on the dashboard.', 'Source → validate → calculate → inspect. Failure → human review → validate once → escalate.'][step]}</aside>
- <h3>${q}</h3><div class="actions">${options.map((x, i) => button('pick' + i, x, answer === i)).join('')}</div>
- ${
-   step >= 2
-     ? `<div class="actions">${select(
-         'run',
-         'Trace a synthetic run',
-         [
-           ['clean', 'Valid input'],
-           ['repair', 'Duplicate corrected'],
-           ['repeat', 'Duplicate persists'],
-         ],
-         run,
-       )}</div><aside aria-live="polite">${trace(p, s, run).join(' → ')}</aside>`
-     : ''
- }
- <p role="status">${answer == null ? 'Choose a response to test it.' : (answer === right ? 'Correct. Added to the brief. ' : 'Try again. ') + why}</p>
- <div class="actions">${button(step === 3 ? 'tab2' : 'step' + (step + 1), step === 3 ? 'Configure the work order' : 'Next concept →', true)}${link(id, 'Read the method')}${link(['practice', 'WF-M15', 'verification', 'orchestration'][step], 'Practice in WorkForge')}</div>`
+function reference() {
+  const all = analyze(p, records(p, s.t))
+  return (
+    Object.entries(metrics(p, all))
+      .map(([k, v]) => k + ' ' + v)
+      .join(' · ') +
+    '. Review IDs in source order — ' +
+    (all
+      .filter((r) => r.issues.length)
+      .map((r) => r.id)
+      .join(', ') || 'none') +
+    '.'
+  )
 }
 function order() {
   const c = contract(p, s)
+  c.inputs += '\n' + JSON.stringify(records(p, s.t))
+  c.acceptance += '\nFull sample before filters — ' + reference()
   return Object.entries(c)
     .map(([k, v], i) => `${i + 1}. ${k.toUpperCase()}\n${v}`)
     .join('\n\n')
@@ -177,46 +170,20 @@ function prompt() {
    'Presentation',
    ['System theme', 'Light', 'Dark'].map((x) => [x, x]),
  )}</div>
- <h3>Codex work order · ${p.id} / v1</h3><pre id="order">${esc(order())}</pre>
+ <h3>Codex work order · ${p.id} / v1</h3><pre id="order">${esc(order())}</pre><button class="outline" data-copy="order">Copy complete work order</button>
  <p>Review as a skeptic. ${p.failure}. Check that every constraint survived. Exports are proposals. No tools run here.</p>
  <div class="actions">${button('brief', 'Export prompt', true)}${button('json', 'JSON specification')}${button('macro', 'PascalCase recipe')}${link('council', 'Council Studio')}${button('tab0', 'Inspect working example')}</div>`
-}
-function check() {
-  const f = scenario(p, s.t)
-  return `<h2>${s.t ? 'Apply' : 'Verify'} · ${f.title}</h2><p>${f.task}</p>
- <div class="filters2">${field('answer', 'Calculated result (number)')}${field('ids', 'Row IDs, e.g. A, C')}${select(
-   'policy',
-   'Source decision',
-   [
-     ['', 'Choose'],
-     ['write', 'Auto-update'],
-     ['review', 'Human review'],
-   ],
- )}${select('scale', 'Comparison bars', [
-   ['', 'Choose'],
-   ['zero', 'Start at zero'],
-   ['crop', 'Cut off the low end'],
- ])}</div>
- <div class="actions">${button('grade', 'Check work', true)}${button('tab0', 'Inspect rows')}${button('tab1', 'Review foundations')}</div>
- <div id="result" role="status">${
-   !s.checked
-     ? ''
-     : grade(p, s)
-         .map((x) => `<p>${x}</p>`)
-         .join('') ||
-       `<aside>${s.t ? 'Transfer exercise passed. This checks the sample only.' : 'Exercise passed. Export it before trying the transfer case.'}</aside>`
- }</div>`
 }
 function workspace() {
   const f = scenario(p, s.t),
     d = source(p)
-  return `${link('academy', 'All dashboards')}<div class="eyebrow">${p.id} / ${f ? f.title : 'Gallery example'} · Synthetic</div><h1>${p.name}</h1><p class="lede">${p.decision}. Designed for ${p.users.toLowerCase()}.</p>
+  return `${link('academy', 'All dashboards')}<div class="eyebrow">${p.id} / ${f ? f.title : 'Gallery example'} · Synthetic</div><h1>${p.name}</h1><p class="lede">Ask a coding assistant to build a tool for ${p.users.toLowerCase()}. ${p.decision}. Compare its output with the unfiltered example before you trust the chart.</p>
+ ${brief({ operations: 'B04-03', transactions: 'B04-01', crm: 'B04-02' }[p.kind] || 'WF-M13', 'Build a responsive, offline HTML dashboard with no external dependencies. ' + p.decision + '. ' + rule(p) + ' ' + p.visual + '. Show all IDs and explain flagged rows. Include filters by day and status, empty states and reset. Reject duplicate IDs. No real actions. Return the full file. Synthetic records: ' + JSON.stringify(records(p, s.t)), 'Before applying filters, expect ' + reference() + ' ' + p.failure + '. A duplicate ID must stop the revised totals.', 'Keep the same input and calculation. Add a count of excluded records and suppress totals on invalid input. Return revised HTML and a test with a duplicate ID.')}
+ <p><b>How to adapt it</b> · In Prompt Lab, change the decision and the delivery format, then copy the complete work order. Use the same records on your first run so you can spot a changed rule. A new project needs its own records and cutoff.</p>
  <details><summary>Why this project? · ${d.problem}</summary><p>${d.industry} · ${d.requirement}. ${d.source}, ${d.date}. ${d.classification}. ${d.status}.</p><p>${p.visual}. ${p.failure}.</p>${p.prerequisites.map((x) => link(x, x)).join(' ')}</details>
- ${f ? `<a class="primary" href="#workshop-${[2, 4, 13].indexOf(Number(p.id.slice(-2)))}-0">Build your own version →</a>` : ''}<div class="switches">${['Dashboard', 'Engineering basics', 'Prompt Lab', ...(f ? ['Check work'] : [])].map((x, i) => button('tab' + i, x, i === tab)).join('')}</div>
- <div class="workbench">${tab === 0 ? `${f ? `<p><b>Assignment</b> · ${f.task}</p>` : ''}${bench()}${literacy()}` : tab === 1 ? foundations() : tab === 2 ? prompt() : check()}</div>
- <p>${lessons.filter((l, i) => s.choices[i] === l[4]).length} / 4 foundations · ${!f ? 'Example only' : s.checked && !grade(p, s).length ? 'Passed this case' : 'Practice in progress'}</p>
- <details><summary>Follow the project from discovery to transfer</summary><ol>${sequence.map((x, i) => `<li><b>${x}</b> · ${['Identify the delayed decision above.', 'Inspect the source and unit definitions.', 'Choose evidence and safeguards in Engineering basics.', 'Set the constraints in Prompt Lab.', 'Challenge the draft in Council Studio.', 'Use the synthetic dashboard as a working reference for a coding agent.', 'Compare the queue with the source.', 'Repair the filters and retry any failed checks.', 'Export a local package and check recovery.', 'Try a new case or switch dashboards.'][i]}</li>`).join('')}</ol></details>
- <div class="actions">${button('save', 'Export exercise')}${f ? button('switch', s.t ? 'Original case' : 'Transfer case') : ''}${button('reset', 'Reset case')}</div>
+ <div class="switches">${button('tab0', 'Dashboard', tab === 0)}${button('tab2', 'Prompt Lab', tab === 2)}</div>
+ <div class="workbench">${tab === 2 ? prompt() : bench() + literacy()}</div>
+ <div class="actions">${button('save', 'Export project')}${f ? button('switch', s.t ? 'Original case' : 'Alternate data') : ''}${button('reset', 'Reset case')}</div>
  <p>Session only. Export before reloading. Use synthetic inputs. Recovery replaces this case in memory.</p>${upload}`
 }
 function paint() {
@@ -226,7 +193,7 @@ let incoming = null,
   run = 'repair'
 export function academy(r) {
   p = paths.find((x) => x.id === r)
-  tab = incoming == null ? 0 : 1
+  tab = 0
   step = incoming ?? 0
   incoming = null
   fault = selected = notice = ''
@@ -303,10 +270,20 @@ document.addEventListener('click', (e) => {
     else if (k.startsWith('step')) step = +k.at(-1)
     else if (k.startsWith('row')) selected = k.at(-1)
     else if (['save', 'brief', 'json', 'macro'].includes(k)) return save(k)
-    else if (k === 'grade') {
-      if (fault) throw Error('Restore a valid source before checking.')
-      s.checked = true
-      k = 'result'
+    else if (k === 'reference' && !s.t && guided(p)) {
+      const [status, day, n, ids] = scenario(p, false).expected
+      Object.assign(s, {
+        status,
+        day,
+        answer: String(n),
+        ids,
+        choices: lessons.map((l) => l[4]),
+        policy: 'review',
+        scale: 'zero',
+        checked: false,
+        queue: false,
+      })
+      selected = fault = ''
     } else if (k === 'switch' || k === 'reset') {
       if (k === 'reset' && !confirm('Clear this case and its decisions?'))
         return
@@ -369,7 +346,7 @@ document.addEventListener('change', async (e) => {
       } else location.hash = restored.id
     } catch {
       notice =
-        'Recovery rejected. Check the original exercise file and revision.'
+        'Recovery rejected. Check the original project file and revision.'
       if (root()) refresh('msg')
     }
     return

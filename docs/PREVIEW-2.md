@@ -18,4 +18,4 @@ Chrome and WebKit exercised the dashboard cases, exports and recovery. The publi
 
 [Tagged source](https://github.com/Apotheosys1982/barros-workforge/tree/v0.1.0-preview.2) · [SHA-256 inventory](https://github.com/Apotheosys1982/barros-workforge/blob/v0.1.0-preview.2/verification/SHA256SUMS) · [Recovery](https://github.com/Apotheosys1982/barros-workforge/blob/v0.1.0-preview.2/recovery/RECOVERY.md) · [Live version](https://barros-workforge.netlify.app/version.json)
 
-Verify the attached source ZIP with the companion checksum. The archive excludes weights, private evidence and separately controlled owners. Building requires applicable permissions. Product direction and methodology by John P. Barros III. Engineering by Codex. Documentary Genesis by TERMINUS.
+Verify the attached source ZIP with the companion checksum. The archive excludes weights, private evidence and separately controlled owners. Building requires applicable permissions. Product direction and methodology by the product owner. Engineering by Codex. Documentary Genesis by the review operator.

@@ -1,0 +1,124 @@
+[
+  {
+    "id": "T12.01",
+    "lead": "Your personal AI operating system can begin with a conversation, a place to keep decisions and one way to check a result. The architecture is the relationship among those parts. You can add a specialist, a connected service or a local model when it solves a problem you have actually encountered.",
+    "sections": [
+      [
+        "Start with one recurring need",
+        "Picture a teacher who explains difficult ideas through everyday examples. The first conversation might begin, “I can explain tides to adults, but younger readers get lost. Help me find where the explanation breaks down.” The next useful result might be a question, an analogy or an illustrated page. There is no need to choose the artifact before discussing the difficulty."
+      ],
+      [
+        "Map the work to people and tools",
+        "A compact version of the BARROS method looks like this.\n\nYour conversation → working idea → comparison of approaches → instruction you approve\nChosen assistant or specialist → draft or working file → separate inspection\nDecision record → next conversation or a revised instruction\n\nYou can return to any earlier point. The human chooses the objective and release boundary. A coordinator carries that decision between roles. An optional language model helps explain and explore. A file editor produces the copy you can actually reopen."
+      ],
+      [
+        "Keep personal context in the right place",
+        "Write standing preferences once, such as “use short paragraphs and explain technical terms.” Keep the latest discussion, sources and decisions in a separate project note. Limit an assistant’s access to the relevant material. If no persistent project feature exists, paste the cleared note into a fresh conversation. Test what survived before depending on memory."
+      ]
+    ],
+    "prompt": "Design a minimal personal AI workspace for developing short science explanations. I work by dictation, keep learner records private and choose when to share. I have a chat assistant and a document editor. No account connections are authorized. Give me a working routine, a reusable instruction, an optional extension and a way to recover next week.",
+    "result": "Routine · Dictate the difficult idea. Compare two explanations and choose one. Move the draft into the editor, check it against a reliable source and ask another reader where it becomes confusing.\n\nReusable instruction · Explain my topic in ordinary language. Ask who needs the explanation. Offer two approaches, identify a limitation of each and wait for my choice before drafting.\n\nOptional extension · Try a supported local model for a second explanation using cleared material.\n\nRestart note · Save the topic, source, chosen approach, remaining uncertainty and draft location. Keep personal records outside the note.",
+    "check": "Start a fresh conversation with just the restart note. Can the assistant recover the decision without inventing a learner’s identity or treating the draft as published?",
+    "transfer": "Keep the routine small. For a product demonstration, exchange the science source for verified product behavior and the reader for an independent user."
+  },
+  {
+    "id": "T12.02",
+    "lead": "Institutional memory is the part of your work another person can recover after the conversation ends. A reusable skill tells them how to perform a recurring task. A decision record explains why the procedure changed. Keep these together so the next person can tell which instructions are current and what they protect.",
+    "sections": [
+      [
+        "Extract the invariant part",
+        "Read two successful conversations side by side. Highlight the instructions that still make sense after you remove dates, names, project details and private excerpts. Ask AI to turn those instructions into a procedure with required inputs, steps, stop conditions and an example of a correct result. Keep the example clearly separate from the procedure."
+      ],
+      [
+        "Give the procedure an owner and a revision",
+        "Suppose an early skill summarized meeting notes accurately but converted suggestions into commitments. A corrected skill should require explicit evidence of a decision. Preserve the old version for recovery, mark it retired and identify where copies were installed. A procedure copied into a phone shortcut can remain stale long after the master document changes."
+      ],
+      [
+        "Move the method, then prove the transfer",
+        "Try the revised procedure with a different project using only its approved notes. Compare the new result against the original commitments. If a past name, date or instruction reappears, inspect what was stored in the reusable text, project memory and examples. Remove the source of the carryover before expanding access."
+      ]
+    ],
+    "prompt": "Create a reusable decision-record skill and a change note. Version 1 grouped all suggestions as actions. Version 2 must separate explicit decisions, proposals and unresolved questions. Test it on two independent fictional excerpts. Museum note M4 says “We chose audio guides. Consider a late opening.” Garden note G9 says “Could we add benches? Watering remains at dawn.” Keep the projects separate.",
+    "result": "Decision record · Version 2 · Owner is the meeting lead\nRead one approved excerpt. Cite the note identifier. Record an adopted choice or standing rule only where the wording supports it. Keep suggestions open. Flag missing owners or dates without guessing. Stop before assigning work.\n\nM4 · Audio guides chosen. Late opening proposed. No owner or date supplied.\nG9 · Dawn watering remains in force. Benches remain an open question. No owner or date supplied.\n\nChange note · Retire version 1 because suggestions were mistaken for assignments. Update saved copies and retain the original for inspection.",
+    "check": "Run the garden note alone in a clean session. It should contain no museum references. Replace the question with “We approved two benches.” Only that decision should change.",
+    "transfer": "Store the procedure, change reason, source locations and a list of consumers together. Apply the same version discipline to a reporting formula, review checklist or saved prompt."
+  },
+  {
+    "id": "T12.03",
+    "lead": "A capability becomes more valuable when you can reuse it in a second setting without copying the first setting’s records or assumptions. The trick is to describe the reasoning operation precisely enough that another project can supply its own inputs and rules.",
+    "sections": [
+      [
+        "Find the shared question",
+        "A study assistant may need to answer “Which passage supports this explanation?” A document workspace may need to answer “Which version supports this date?” Both need to locate permitted evidence, identify its source and indicate uncertainty. A model can help explain the evidence. A deterministic lookup can restrict which records are even eligible for review."
+      ],
+      [
+        "Compare real application roles",
+        "In WorkForge’s Playground, Fieldnote illustrates assistance tied to learning material. Lex4I illustrates the importance of keeping a document’s source and matter together. RealtyForge places a proposed transaction change beside a timeline. ClaimsForge lets you examine a difference between records. Each example helps you design a different part of the same human-directed process.\n\nThe teaching guide has limited visibility into embedded applications. If you can see a quantity on screen, the assistant may still lack access to it. Ask what the guide can inspect and check the original view yourself. Never transfer private case records just to make a demonstration more realistic."
+      ],
+      [
+        "Specify the shared behavior and the local exceptions",
+        "Ask an agent to reuse the evidence lookup and the way it reports a missing source. Let each project supply its own permitted collection, vocabulary and authority rules. A learning explanation can cite a passage. A proposed change to a property record still needs appropriate review, even when a new date appears in a document."
+      ],
+      [
+        "Follow one change across a whole system",
+        "Here is a public illustration of the BARROS workflow. A client asks for a better way to teach new staff to check a discrepancy. The commercial lead writes down the desired change in behavior. The operator decides that a trainee must be able to explain why a difference occurred, correct an input and show the changed total. Only fictional orders may leave the team.\n\nIn the strategy conversation the operator asks which part can be demonstrated without a connected account. The coordinator retrieves the approved arithmetic and example from shared project notes. It gives a coding agent a narrow job. Build an offline table, keep every sample editable and show the signed difference. At the same time, a separate reviewer derives expected results from the original rule and keeps one changed row private. Both assignments refer to the same version on the team's work board.\n\nThe coding agent returns a file. The reviewer treats it as a black box and changes the billed quantity from 100 to 9 for a ten-unit order at $25. A page showing $25 has lost the direction of the error. The reviewer records −$25 as the expected value, saves the faulty version and returns a correction. The operator can hold distribution while the writer continues preparing the guide."
+      ],
+      [
+        "Carry the correction to the next project",
+        "The calculation belongs to tested code. The learning assistant can retrieve the signed-difference rule and the accepted example. If the reader enables browser inference, the model can help explain the sign from that approved context. It cannot change the order, approve the file or silently turn the explanation into a new rule.\n\nAfter the independent check succeeds, the coordinator stores the revised file, the changed-row test and the decision together. The commercial lead can now demonstrate the calculation using cleared data. For a property timeline the team can reuse the method of comparing expected and observed values, while replacing dollar rules with the agreed time zone and due date. A fresh assistant should get the new rule, the source and the unresolved exceptions. Copying the whole client conversation would expose details it does not need."
+      ]
+    ],
+    "prompt": "Design a reusable source check using only these fictional examples. Lesson L2 says “The trial lasts ten days.” Property file P5 records closing on 12 May. Unsigned proposal U1 suggests 15 May. For each domain, return the current supported statement, source and unresolved issue. Specify what may be shared and what must remain separate. No updates.",
+    "result": "Shared procedure · Search the permitted collection for the requested claim. Return its source, status and any conflict. If no eligible source exists, say what is missing.\n\nLearning · The trial lasts ten days [L2]. The starting date is unknown.\nProperty · Closing remains recorded as 12 May [P5]. The proposed 15 May [U1] remains unconfirmed.\n\nShare the procedure and response structure. Keep collections, permissions, decisions and histories separate.",
+    "check": "Remove L2. The learning answer should lose its support while the property answer stays unchanged. Remove P5 separately. U1 alone cannot establish a confirmed closing date.",
+    "transfer": "Save a common procedure with separate examples and checks for each consumer. The same design can connect a public FAQ to a private service desk without mixing their records."
+  },
+  {
+    "id": "T12.04",
+    "lead": "A resilient workflow keeps its most important function available when a service disappears, a device runs low on storage or a model cannot start. Decide which parts of the work need generation and which can be done by searching, calculating or opening an existing file.",
+    "sections": [
+      [
+        "Match the expense to the operation",
+        "For a known formula, a deterministic calculation gives you a result you can reproduce. For a question about a passage, a built-in guide may already contain the explanation. A local model can help explore unfamiliar wording when the browser has enough resources. A hosted model may offer broader capabilities, subject to permission to share the material and any cost limits."
+      ],
+      [
+        "Budget for the whole operation",
+        "A download size measures only part of the space required. The device may need temporary files, a persistent cache and working memory to initialize a model. Browser quota and free disk space describe different limits. If acquisition fails, note the exact stage and error. Before starting over, check whether the existing cache can be reused and whether the device has enough room."
+      ],
+      [
+        "Keep recovery separate from escalation",
+        "An unavailable graphics processor may leave a supported CPU option. That path can take longer and still consume substantial memory. Ask the user whether the task warrants it. A failed local operation never grants permission to transmit the prompt elsewhere or spend money. Preserve the current draft before changing browser storage."
+      ]
+    ],
+    "prompt": "Plan recovery for a study workspace. The reader needs a saved explanation and an optional second interpretation. The laptop has 500 MB free, the proposed local model download is 750 MB and the GPU is unavailable. The network drops. External disclosure and paid usage are prohibited. Explain what remains possible, what must wait and how to test recovery without repeated downloads.",
+    "result": "Keep the saved explanation and any already available local search. Open the saved file offline and verify its contents. The download exceeds available space by at least 250 MB before temporary storage. Pause acquisition. Preserve the draft and inspect existing cache status without deleting user data.\n\nAfter storage and connectivity recover, check CPU support and available resources. Reuse a verified cache if possible. Otherwise offer one deliberate acquisition. Keep the second interpretation pending until actual inference succeeds. No hosted fallback.",
+    "check": "Disconnect the network in a test environment and open the saved file. A remote page that was never saved may be unavailable. Reconnect and confirm that no download or paid request starts simply because access returned.",
+    "transfer": "Save a recovery note with the failure stage, retained work, cost boundary and next action. Use the same pattern when a shared repository or document service is temporarily unavailable."
+  },
+  {
+    "id": "T12.05",
+    "lead": "The best reason to expand an AI operating system is a failure or opportunity you can describe in concrete terms. Start with what someone could not accomplish. Decide whether a shared improvement would solve it, then prove the change in each place that depends on it.",
+    "sections": [
+      [
+        "Trace one problem across the system",
+        "In WorkForge, a learner could change a detail and still receive an earlier or empty version when moving work elsewhere. That is a reason to examine the relationship among the conversation, the coordinator’s current decisions, the text shown on screen and the saved copy. Improving the appearance of one button leaves the other paths untouched."
+      ],
+      [
+        "Choose where the change belongs",
+        "Ask a strategic assistant to recover the original purpose and identify affected users. Ask the coordinator to list every consumer of the shared procedure. Give an engineer a bounded change request and a separate reviewer the original failure. Keep long-term memory in a versioned record so a new conversation can recover the decision without inheriting stale data."
+      ],
+      [
+        "Make the improvement visible to the person using it",
+        "A useful revision can let someone inspect a working copy, see which details are still open and recover a saved file. The optional model can explain the change using approved context. It should never silently replace the operator’s selected facts. A readable version history helps people understand whether they are looking at an earlier draft or the current one."
+      ],
+      [
+        "Know how to step back",
+        "Keep the last usable release and the format of its saved files. Decide in advance what would justify reverting the change. If a new reader cannot open older work, a safe recovery path may require retaining both versions until migration is verified."
+      ]
+    ],
+    "prompt": "Draft a change order for two fictional tools that share a prompt exporter. The teaching tool needs a blank reusable copy. The planning tool needs a current copy with the latest audience. Yesterday both exported stale details. Specify ownership, visible behavior, separate checks, a new negative test and rollback. Authorize disposable copies only.",
+    "result": "Owner · The operator defines the two outcomes. The coordinator lists both consumers and preserves the prior release. The engineer separates reusable instructions from current facts in a test copy.\n\nTeaching tool · Export a blank template and inspect it for personal details.\nPlanning tool · Change the audience, export and reopen. Only the revised audience should appear.\nNegative case · Remove the audience completely. Neither export may revive it from history.\n\nAn independent reviewer repeats both paths with unfamiliar data. If either leaks or loses work, withhold rollout, restore the prior working path and retain the failure for correction.",
+    "check": "Check that both applications actually use the revised procedure. In a disposable environment, disconnect the change from one consumer. The corresponding test should detect the old behavior. Restore it before repeating the review.",
+    "transfer": "Preserve the reason for the change, affected versions, observations and open questions. Begin the next conversation with what still needs attention. You can revisit any earlier decision while keeping useful work intact."
+  }
+]

@@ -1,0 +1,112 @@
+[
+  {
+    "id": "T11.01",
+    "lead": "When AI reports success, ask what the evidence actually proves. A file can exist, open correctly and still omit the one change you requested. To distinguish the appearance of completion from useful completion, follow your instruction all the way into the result someone will use.",
+    "sections": [
+      [
+        "A failure in WorkForge itself",
+        "In an earlier WorkForge release, a reader could ask for a prompt to take into another assistant. The guide could identify the lesson, display a polished template and offer a copy button. In a repeatable check, the reader supplied a project name and an audience, then changed the audience. The resulting template still omitted both the project name and the new audience."
+      ],
+      [
+        "Why a successful test could miss it",
+        "Imagine a test that checks whether the lesson loaded, the template matched the author’s original and the copy button produced the displayed text. All three checks can pass. The error lies in supplying a blank template when the reader asked for their current draft. An exact copy preserves the mistake perfectly."
+      ],
+      [
+        "Follow the meaning through each step",
+        "Ask the assistant to state two different outcomes. For “give me a blank template,” a personal detail would be a leak. For “revise my draft,” its absence could be a defect. A later WorkForge correction separated those outputs. The original check then retained the revised facts. That finding applies to the tested exchange. A new task can still expose a misunderstanding of what the facts mean."
+      ]
+    ],
+    "prompt": "Audit this fictional handoff against my actual goal. I asked for a plain-text invitation brief for River Choir, first for parents and later for local conductors. I asked to keep the project name and change the audience. The app displayed “Write an invitation for [audience] about [project].” Its copy action returned exactly that text. Explain what passed, what failed and what should change. Give me a usable replacement.",
+    "result": "Copy fidelity passed. The current draft failed because two known values became blanks. Return a filled request and reserve the empty version for explicit reuse.\n\nWrite a plain-text invitation for local conductors to attend [event] hosted by River Choir on [date]. Leave unknown logistics open for confirmation. Return a draft for review. Do not send it.",
+    "check": "Open the saved file in a separate editor. Check the new audience, absence of the old audience and retention of the project. Ask for a blank copy separately and verify that neither audience appears.",
+    "transfer": "Keep the failed and corrected files beside the original request. Apply the same check to a chart whose title updates while the values still come from an earlier period."
+  },
+  {
+    "id": "T11.02",
+    "lead": "Independent acceptance begins before someone builds the solution. Write down what a person must be able to accomplish, who will observe it and what would count as failure. The builder can use technical tests throughout development. A separate reviewer should keep control of the final evaluation.",
+    "sections": [
+      [
+        "Write the outcome without guessing the interface",
+        "“Click the green button” describes one design. “Save a draft and recover the same wording in a fresh session without sending it” describes a capability. Ask AI to propose several ways a design could meet the capability. If only one color or exact sentence could pass your test, check whether that detail really came from the requirement."
+      ],
+      [
+        "Separate the claims",
+        "A checksum helps establish whether a file matches a trusted copy. Opening the file and changing an input tests behavior. Reading its contents against the original request tests meaning. Observing an unfamiliar person use the method on their own task provides evidence about learning. Each claim calls for its own observation."
+      ],
+      [
+        "Reserve a few cases for the evaluator",
+        "Give the builder the required capability, important boundaries and illustrative cases. Let the reviewer choose additional examples without publishing the answers in advance. If the requirement changes, keep the old version and the reason for the change. Ask the owner to settle a dispute about purpose before rewriting the evaluation."
+      ]
+    ],
+    "prompt": "Help me prepare an independent review brief before commissioning a portable draft feature. A writer must recover the latest wording in a new browser session without sending anything. Different layouts and examples are acceptable. Specify roles, a normal case, a failure case, evidence and the limit of each conclusion. Leave unseen cases to a separate reviewer.",
+    "result": "Owner · Approve the recovery requirement and no-send boundary.\nBuilder · Deliver a candidate and identify the revision tested.\nReviewer · Record the candidate version, change one supplied detail, save, close the session and reopen independently. Compare the recovered wording with the revised original. Inspect delivery records for any external action.\n\nFailure case · Try an unreadable copy. The app should explain the problem and leave the valid draft intact.\n\nEvidence · Keep file identity, restored text and observed side effects separately. An unobserved delivery channel remains unverified. Human learning requires its own study.",
+    "check": "Ask whether a different interface with the same recovery behavior would pass. Then imagine a genuine, unchanged file from the wrong draft. A strong review catches the content error despite a valid checksum.",
+    "transfer": "Keep the dated criteria and reviewer findings outside the builder’s editable test data. Reuse the separation when reviewing an AI-written proposal or a generated workbook."
+  },
+  {
+    "id": "T11.03",
+    "lead": "A behavioral test observes what happens when someone uses the product. A counterfactual test asks what should happen if one meaningful circumstance changes. Together they reveal whether an AI is following your objective or repeating a familiar answer.",
+    "sections": [
+      [
+        "Choose what must stay the same",
+        "Suppose you want a reusable instruction for matching invoices with receipts. Your phone determines how you store the shortcut. It has no bearing on whether duplicate invoice numbers deserve attention. Write those two facts separately. When you change the phone, predict the setup guidance should change while the matching procedure stays intact."
+      ],
+      [
+        "Use a change that should make no difference",
+        "Replace a demonstration about a bicycle shop with one about a theater’s equipment purchases. Keep the same transaction fields and requested checks. A sound evaluation accepts either illustration. If it insists on the word “bicycle,” it is protecting an example the author happened to choose."
+      ],
+      [
+        "Deliberately break an important outcome",
+        "In a disposable copy of an answer, remove one of three requested options. Ask a reviewer to compare the edited answer with the original instruction without revealing what you removed. If the review still passes, strengthen the check for completeness. This is a small form of mutation testing. It tests the reviewer as well as the product."
+      ]
+    ],
+    "prompt": "Design a behavioral comparison for two independent requests. Request A asks for invoice and receipt matching, duplicate invoice flags and Android setup. Request B asks for a spreadsheet, an offline HTML tool and a hosted dashboard to be compared without choosing. Predict what should happen if the business example changes, if an answer gives iPhone-only directions, if a comparison drops the spreadsheet, and if matching is replaced with a list of tradeoffs.",
+    "result": "Different business example · Accept if the same records are matched and duplicates remain visible.\n\niPhone-only instructions · Reject for A. The device guidance conflicts with Android.\n\nSpreadsheet omitted · Reject for B. The answer must cover all three alternatives and leave the decision open.\n\nTradeoffs in place of matching · Reject for A. A useful check pairs records and identifies exceptions. Comparing business strategies answers another question.",
+    "check": "Try a record pair with quantities four and five and a repeated invoice identifier. Inspect whether the answer explains a one-unit difference and holds the duplicate for review. A fluent paragraph using the word “compare” proves neither behavior.",
+    "transfer": "Save the original, variation, prediction and observation together. For a translation, vary the audience while keeping the factual claims fixed. For a dashboard, change the data while preserving the formula."
+  },
+  {
+    "id": "T11.04",
+    "lead": "An intervention ledger records why someone had to interrupt a process and what will prevent the same failure next time. Its value comes from locating the first wrong decision. Recording only the last error message can lead you to repair a symptom repeatedly.",
+    "sections": [
+      [
+        "Rebuild the sequence before proposing a fix",
+        "Collect the original requirement, the input that exposed the problem, the returned artifact and the first observation that contradicted the claim of success. Record the revision and environment. Keep sensitive material in its authorized location and use a harmless reproduction when possible. Ask the AI to distinguish observed facts from hypotheses."
+      ],
+      [
+        "Test competing explanations",
+        "In the WorkForge handoff case, an earlier audience could be missing because the conversation forgot it, because the wrong template was chosen or because the copy step dropped it. Inspect what existed at each boundary. If the visible draft already omits the audience and the clipboard matches it exactly, changing the clipboard control cannot restore the missing fact."
+      ],
+      [
+        "Make recurrence expensive to miss",
+        "A durable control exercises both a filled current request and a clean reusable template. It also checks what happens after a correction, a removal and a new conversation. Preserve failed runs even after the repair succeeds. They show what a future change must continue to prevent."
+      ]
+    ],
+    "prompt": "Write a short intervention record for this training reconstruction. A reader supplied a project and revised its audience. The display returned a blank template. The downloaded text matched the display. Inspection showed that the template step used a clean reusable source without inserting supplied values. The same issue appeared in another lesson. A new version separates the two outputs. Independent review is pending. Include a discarded explanation and a reopening rule.",
+    "result": "Incident · Revised facts disappeared in two lessons.\nExpected · Retain the project, replace only the audience and keep a separate blank copy.\nObserved · Both displayed and downloaded drafts lacked the known facts.\nDiscarded explanation · Download corruption cannot explain the already-empty display.\nCause · Current facts were omitted when preparing the template.\nChange · Build the current draft and reusable copy separately.\nControl · A reviewer tries an unfamiliar project, changes and removes a fact, then opens both exports in a fresh session.\nStatus · Open. Reopen after closure if an old fact returns or a blank copy leaks current details.",
+    "check": "Ask which observation rules out the discarded explanation. If none exists, relabel it unresolved. Keep an owner and a concrete independent closure condition beside the record.",
+    "transfer": "Append new findings with dates. For recurring document errors, trace a bad figure from source to extracted value to final layout before deciding where to intervene."
+  },
+  {
+    "id": "T11.05",
+    "lead": "A release is recoverable when someone can identify the right version, restore its dependencies and reproduce useful behavior on a clean setup. Provenance is the record of where the pieces came from. Without it, a folder named “final” tells a future operator almost nothing.",
+    "sections": [
+      [
+        "Ask for a recovery package",
+        "Have the agent include the source revision, dependency versions, build instructions, expected file list, checksums and a small fictional example with a known answer. Record which parts require an account or a separate installation. Keep credentials outside the archive. Obtain the reference checksums from a trusted release record so the comparison has a meaningful baseline."
+      ],
+      [
+        "Rebuild away from the original workspace",
+        "Extract into an empty folder or temporary profile. Follow the instructions exactly and record missing files, paths or permissions. If the build silently uses a library already installed elsewhere, another person may be unable to reproduce it. Ask the agent to identify the actual loaded version through the build output or application diagnostics."
+      ],
+      [
+        "Check what reached the reader",
+        "The rebuilt application and a hosted copy can differ. A browser may still have an older script even when the page advertises a new release. Inspect the loaded asset identity in a fresh profile and compare it with the expected version. Repeat the original failure and one changed input before deciding that recovery succeeded."
+      ]
+    ],
+    "prompt": "Write a recovery decision from these fictional observations. Release R5 requires calculator v2. One archive file fails its trusted checksum. A separate verified copy restores in a clean folder. The hosted page says R5 but loads calculator v1. The corrected local copy computes billed minus ordered times unit price. Ordered 4, billed 7, price $10. Give a second input and tell me what remains open.",
+    "result": "Quarantine the mismatched archive and recover from the verified copy. Confirm calculator v2 in the clean build. The first expected difference is (7 − 4) × $10 = $30. Set billed to 3. The expected result becomes −$10.\n\nHold hosted acceptance. The page still loads v1. Correct the asset reference or stale delivery path, then repeat both calculations on the public copy. Keep the previous qualified release available for recovery.",
+    "check": "A reviewer should retrieve the release independently, open it, observe the correct loaded version and change a value. Each observation supports a different part of the recovery claim.",
+    "transfer": "Add any missing step to the next recovery guide. Apply the same principle to a PDF by preserving its editable source, fonts, linked figures and a reopened export."
+  }
+]

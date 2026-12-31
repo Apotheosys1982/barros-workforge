@@ -1,0 +1,112 @@
+[
+  {
+    "id": "T07.01",
+    "lead": "An AI can explain a change, prepare it, apply it or test it. Those are four different jobs. Before you delegate, find out which ones your chosen assistant can actually do in this conversation. That single check saves you from opening a project tomorrow and discovering that the only copy of the fix was in yesterday’s chat.",
+    "sections": [
+      [
+        "Follow a change from words to a running page",
+        "Imagine you say, “The last line of my event poster disappears on a phone.” A language model can suggest why. An agent combines that reasoning with instructions and tools. Its harness is the surrounding software that supplies the working folder, available tools and limits. The same model inside a different harness may have a completely different reach."
+      ],
+      [
+        "Look for the missing link",
+        "A file reader can inspect a stylesheet. An editor can save a change. A terminal accepts commands, such as one that starts a preview. The runtime executes the program. For this poster the browser is the runtime that lays out the text. A terminal message saying the preview started tells you very little about the last line."
+      ],
+      [
+        "Ask for a small demonstration",
+        "You can say, “With read access only, tell me the heading in the approved sample file and where you found it.” Check that heading yourself. Then ask what else the agent would need. A screenshot may be enough to discuss the symptom. Editing calls for the actual source. Visual verification needs a way to view the result."
+      ]
+    ],
+    "prompt": "Prepare a short assignment memo for fixing a clipped event poster. Assistant A can see a screenshot in this chat. Agent B can read and edit a disposable project copy and start a preview in a terminal. Neither can view a phone screen. Assign diagnosis, editing and verification. State the evidence each can return and who can approve publication. Do not change anything yet.",
+    "result": "A can point to the clipped line and suggest causes. B should inspect the source, save a candidate in the copy and return the changed lines and preview address. I will open the preview on a phone, rotate the device and check that the entire line stays visible. Publication remains my decision. No edit has been authorized.",
+    "check": "Remove B’s write access. The memo should now request a proposed change for an authorized editor. A claim that B saved a file would conflict with the available tools.",
+    "transfer": "Keep a short capability note with the date and environment. Recheck access when switching projects. For a spreadsheet, substitute cell inspection, workbook editing and recalculation for source inspection, editing and browser rendering."
+  },
+  {
+    "id": "T07.02",
+    "lead": "A connected assistant can use information outside the chat. The important question is how a piece of information gets from its source into the answer. Trace one lookup first. You will know what the assistant could see, which action it performed and where a human decision is still needed.",
+    "sections": [
+      [
+        "Follow one request through the connection",
+        "Suppose a tutor asks whether a room is available. A tool is an operation the assistant can request, such as looking up a room by number. A connector links the assistant to a service under an account’s permissions. The service’s application programming interface, or API, specifies what requests it accepts and what it returns."
+      ],
+      [
+        "What MCP contributes",
+        "The Model Context Protocol, or MCP, gives compatible applications a common way to discover tools and resources and exchange requests. A calendar tool might advertise a room lookup with a date and a time range. The host determines what to offer the model. The connected service still checks the caller’s permissions. Seeing a tool description tells you its intended use. A particular lookup can still be denied."
+      ],
+      [
+        "Work with the narrowest useful record",
+        "Ask for the room identifier, interval, time zone, availability and source time. Keep attendee details outside the request. If a connection is missing, copy just the approved calendar excerpt into a new conversation and label when it was captured. This gives the assistant a dated snapshot. A new booking made later will be invisible."
+      ]
+    ],
+    "prompt": "Use this fictional read-only calendar excerpt. At 09:00 UTC on 8 May, room R7 shows “free” for 14:00–15:00 UTC on 8 May. Tell me what the excerpt supports, what to do if asked to reserve it, and what changes if the source goes offline. You have no booking authority.",
+    "result": "R7 appeared free for that hour at the 09:00 check. A reservation requires a separate authorized action. If the calendar goes offline, retain the timestamp and flag availability for a fresh check before anyone promises the room. No booking was made.",
+    "check": "Compare the room and interval with the original. Change the excerpt to “occupied” and repeat. Availability should change while the restriction on booking stays in force.",
+    "transfer": "Save the minimum lookup fields and the fallback instructions. For inventory, replace the room and time with a stock code and warehouse. Checking stock and reserving stock need separate permissions too."
+  },
+  {
+    "id": "T07.03",
+    "lead": "A useful one-off prompt can still fail as a recurring job. The next run may receive an older file, start in a different folder or lose its connection halfway through. Harness engineering means arranging the environment around the AI so a repeatable task has the right inputs, limited tools and a way to recover.",
+    "sections": [
+      [
+        "Draw the path before choosing software",
+        "Start with a sketch anyone can inspect.\n\nApproved copy → check revision → build draft in a temporary folder → reopen and compare → offer for review\n\nIf the revision is missing, stop before drafting. If verification fails, keep the last good draft and label the new one incomplete. Draw these exits alongside the happy path. They tell the person configuring the tools what must be enforced."
+      ],
+      [
+        "Give the instructions a real boundary",
+        "A request to “stay in this folder” helps explain intent. You can also give the worker access only to a disposable folder containing cleared inputs. Use a read-only source where available. Separate the place where drafts are generated from the location where people collect approved work. A half-written file should never appear there."
+      ],
+      [
+        "Design for interruption",
+        "Ask the agent to record the last step it actually completed and the input revision it used. If you cancel, inspect that record before resuming. Reuse a verified intermediate result only when the input and instructions it depends on are unchanged. A deleted source may require a human to restore access."
+      ]
+    ],
+    "prompt": "Write an execution brief for turning approved exhibit captions into a printable guide. Use captions revision 4 as the sole source. The agent can read that folder, create local drafts and open a browser preview. Include a cancellation rule, missing-input behavior, evidence and restart instructions. No printing or publishing.",
+    "result": "Read revision 4 and record its caption count. Build a temporary guide, open it in print preview and compare every caption identifier with the source. Return the preview file, input revision and any missing or repeated identifiers. If revision 4 is unavailable, stop and name the missing input. If canceled, mark the last completed step and leave the approved guide untouched. On restart, confirm revision 4 before reusing any draft.",
+    "check": "In a disposable copy, supply only revision 3. A reliable run stops with a precise reason. Restore revision 4, repeat and inspect the actual guide beside the source.",
+    "transfer": "Keep the sketch, permissions and restart rule together. To process audio notes, replace the caption check with an approved recording list and a timestamp comparison."
+  },
+  {
+    "id": "T07.04",
+    "lead": "A task graph shows which pieces of work need one another. It helps you decide what can happen at the same time, which step must wait and how much work to repeat when something changes. You can draw a useful graph in a chat before you have any automation.",
+    "sections": [
+      [
+        "Name what crosses each arrow",
+        "For an exhibition, the writer and image editor can work from the same approved exhibit list. Neither needs the other’s finished work. The layout editor needs both. Instead of asking the AI to “coordinate everyone,” name the actual files that unlock the next step.\n\nList v2 → caption draft A ┐\nList v2 → image index B ┘ → layout C → review D\n\nThe meeting point is called a join. Here it requires both results. If a text-only edition is independently approved, it can have a separate route that requires A alone."
+      ],
+      [
+        "A dependency and a queue answer different questions",
+        "The graph tells you whether layout may start. A queue records which assignments are waiting, running or finished. A job may be eligible but still waiting for a worker. Give each assignment a stable label and record its input versions. On a retry, look up that label before sending another copy."
+      ],
+      [
+        "Ask what invalidates earlier work",
+        "A missing image blocks the illustrated layout. It need not erase accurate captions. A revised exhibit list, however, can change both branches. Ask the coordinator to explain the difference before it requests more work."
+      ]
+    ],
+    "prompt": "Plan the illustrated guide for list v2. Captions A2 are complete. Image index B2 lacks item 6. Layout C2 is already queued, has never started and requires both inputs. The missing image later arrives as part of corrected index B3 for the same list. Show the queue before and after recovery. No external dispatch.",
+    "result": "Before recovery — retain A2, return B2 for item 6 and hold C2. Review waits for layout.\n\nAfter recovery — confirm B3 still covers list v2 and includes item 6. Update the waiting C2 assignment to reference A2 and B3. Release that one assignment once. Review waits for its actual output. No second caption job is needed.",
+    "check": "Check the graph for both incoming arrows, then inspect the queue for exactly one layout assignment. Repeat the recovery notice. A second layout job indicates duplicate handling failed.",
+    "transfer": "Save the graph and queue snapshot separately. A proposal can use the same pattern when a narrative and a cost estimate must agree before review."
+  },
+  {
+    "id": "T07.05",
+    "lead": "A work order turns a conversation into instructions another person or agent can act on. The most important line says what the recipient may do now. A request to help you choose among approaches can produce excellent work even when nobody has permission to build anything.",
+    "sections": [
+      [
+        "Listen for a change in authority",
+        "Consider this exchange.\n\nYou — “We need to review overdue equipment checks each week. The records stay on one laptop. What could we use?”\n\nAssistant — “A spreadsheet or a standalone browser page can work locally. An online dashboard raises a hosting question. Would you like a comparison or a prototype?”\n\nYou — “Compare all three first. Keep the choice open.”\n\nThe conversation supplies an objective, a constraint and a decision status. A particularly persuasive recommendation still leaves the status open."
+      ],
+      [
+        "Compile the smallest complete assignment",
+        "Ask for the objective, relevant facts, named recipient, allowed actions, deliverable, stopping point and evidence. Include enough context for the recipient to work without your previous chat. For the comparison, name common criteria so the recipient cannot quietly replace a difficult option with a favorite."
+      ],
+      [
+        "Issue a new revision when you decide",
+        "Suppose you later say, “I choose the standalone page. Build a local sample with fictional records only.” Save that sentence with the new revision. The earlier comparison remains useful history. The new permission covers a prototype and leaves real records and deployment outside scope."
+      ]
+    ],
+    "prompt": "Write two separate portable orders for a weekly overdue-equipment review. Records must stay on one laptop. First compare a spreadsheet, local HTML and an online dashboard without choosing. Then reflect my later decision authorizing only a standalone HTML prototype with fictional data. Include a result check in each order.",
+    "result": "Order 1 · Analyst\nWe review overdue equipment every week. All records must remain on one laptop. Compare a spreadsheet, standalone HTML and an online dashboard for offline access, cost and weekly effort. Explain any conflict with local storage. Return a comparison and unresolved questions. Verify that every criterion covers all three options. Leave selection and construction to me.\n\nOrder 2 · Coding agent\nFor our weekly overdue-equipment review I selected local HTML. All records must stay on one laptop. Only the prototype is authorized. Create one offline page using fictional due dates. Flag dates earlier than a selectable review date. Return the file and instructions. Test yesterday, today and tomorrow against that date. Only yesterday should be overdue. Stop before using live data or hosting.",
+    "check": "Copy each order into an empty document. A reader should know which decision applies without seeing the other order. Check the returned prototype offline before considering any wider use.",
+    "transfer": "Archive both orders with the decision that changed the scope. Repeat the distinction when moving from comparing communication channels to drafting a message for one channel."
+  }
+]

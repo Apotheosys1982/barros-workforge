@@ -3,7 +3,7 @@
  "name":"BARROS WorkForge",
  "short_name":"WorkForge",
  "description":"Practice prompting, build reusable instructions and review AI work.",
- "start_url":"/",
+ "start_url":"/#chat",
  "scope":"/",
  "display":"standalone",
  "background_color":"#faf9f4",

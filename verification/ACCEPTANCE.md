@@ -1,3 +1,7 @@
+## Instructional candidate 9.1
+
+Permanent independent novice gate. Keep instructional acceptance non-green until each foundation chapter has observed, unassisted reproduction by a consenting first-time AI user. Record time, assistance, recovery and failures outside the public checkout. Unseen transfer requires a separate exercise and independent observation. Technical acceptance cannot override either gate. See [reading guide](../docs/READING.md).
+
 # Preview 4.1 · Netlify badge
 
 The [live public badge](badge.json) opened and closed in Chrome and mobile WebKit without frame policy errors. The [executive run](live-ops.json) completed all sectors and 11 sampled states in each engine without the previous contrast finding. All 15 Node tests, mobile interruption recovery and [36 hosted files](served.json) passed. No new tab or external form submission was tested. Phone profiles do not qualify physical devices.
@@ -30,3 +34,7 @@ The executable [browser suite](../tests/operations.mjs) uses a new isolated prof
 ## Earlier evaluations
 
 [Preview 4 historical contrast finding](https://github.com/Apotheosys1982/barros-workforge/blob/v0.1.0-preview.4/verification/ACCEPTANCE.md) · [Preview 3 record](https://github.com/Apotheosys1982/barros-workforge/blob/v0.1.0-preview.3/verification/ACCEPTANCE.md) · [Preview 2 record](https://github.com/Apotheosys1982/barros-workforge/blob/v0.1.0-preview.2/verification/ACCEPTANCE.md)
+
+## AI instruction and transfer
+
+For each route identify the AI skill, why it matters, exact instruction, revision, observable result, independent check with a failing case and transfer to a different setting. Test whether editing a sample alone can earn credit. Reject that path. Compare actual files across versions and reopen saved work. Keep role-only source, download and build checks in force. Run tests/direction.mjs against the local preview after the reading regressions. Report model-free reference use, learner-directed output and unassisted human transfer separately. No automated run confers instructional acceptance.

@@ -1,0 +1,18 @@
+{
+  "fieldnote": {
+    "digest": "ee8f83f9915f0798d0b0dead8e46f3228e2e16fff3bb48793b35b9f43ec4a7c9",
+    "size": 612168
+  },
+  "claims": {
+    "digest": "d8f7a006f637514e65ec44093e4720d062c696cce731e03dfc25501298e25c64",
+    "size": 11074915
+  },
+  "realty": {
+    "digest": "592eca2422db93c7427ea06ded853c185fe9c3f68507fa9b94285e89e9ea235b",
+    "size": 11587264
+  },
+  "lex": {
+    "digest": "421b54ef6426f045ad295af1af1627ab7dcfff59ef21b91d2a3a829747a7f450",
+    "size": 11244475
+  }
+}

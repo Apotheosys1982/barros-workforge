@@ -1,4 +1,4 @@
-node_modules/
+node_modules
 dist/
 .vite/
 *.local
@@ -6,3 +6,6 @@ dist/
 public/
 .netlify/
 evidence/
+
+src/fieldnote.local.js
+src/fieldnote.local.css

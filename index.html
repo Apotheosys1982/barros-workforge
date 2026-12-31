@@ -2,44 +2,321 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#092e28" />
     <meta name="referrer" content="no-referrer" />
     <title>BARROS WorkForge — The AI Operator’s Studio</title>
-    <meta name="description" content="Learn to direct AI. Practice writing prompts, build reusable instructions and review AI work in a browser studio. No account or model required." />
+    <meta
+      name="description"
+      content="Ask about a technique, follow worked examples, draft documents and build useful browser tools. Optional AI handoffs and local assistance."
+    />
     <link rel="canonical" href="https://barros-workforge.netlify.app/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="BARROS WorkForge" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://barros-workforge.netlify.app/" />
     <meta property="og:title" content="WorkForge — The AI Operator’s Studio" />
-    <meta property="og:description" content="Explore 40 AI techniques, practice prompting and turn an idea into a reviewed work order. Start without a model download." />
-    <meta property="og:image" content="https://barros-workforge.netlify.app/workforge-social.png" />
-    <meta property="og:image:secure_url" content="https://barros-workforge.netlify.app/workforge-social.png" />
+    <meta
+      property="og:description"
+      content="Explore 40 AI techniques, practice prompting and turn an idea into a reviewed work order. Start without a model download."
+    />
+    <meta
+      property="og:image"
+      content="https://barros-workforge.netlify.app/workforge-social.png"
+    />
+    <meta
+      property="og:image:secure_url"
+      content="https://barros-workforge.netlify.app/workforge-social.png"
+    />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="BARROS WorkForge. Learn to direct intelligence. A gold and mint wire sculpture on deep green." />
+    <meta
+      property="og:image:alt"
+      content="BARROS WorkForge. Learn to direct intelligence. A gold and mint wire sculpture on deep green."
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="WorkForge — The AI Operator’s Studio" />
-    <meta name="twitter:description" content="Explore 40 AI techniques and practice writing prompts, building macros and reviewing results. No account required." />
-    <meta name="twitter:image" content="https://barros-workforge.netlify.app/workforge-social.png" />
-    <meta name="twitter:image:alt" content="BARROS WorkForge. Learn to direct intelligence. A gold and mint wire sculpture on deep green." />
+    <meta
+      name="twitter:description"
+      content="Explore 40 AI techniques and practice writing prompts, building macros and reviewing results. No account required."
+    />
+    <meta
+      name="twitter:image"
+      content="https://barros-workforge.netlify.app/workforge-social.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="BARROS WorkForge. Learn to direct intelligence. A gold and mint wire sculpture on deep green."
+    />
     <meta name="apple-mobile-web-app-title" content="WorkForge" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="mobile-web-app-capable" content="yes" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" href="/workforge-32.png" sizes="32x32" />
-    <link rel="icon" type="image/png" href="/workforge-192.png" sizes="192x192" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="/workforge-192.png"
+      sizes="192x192"
+    />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="describedby" type="text/markdown" href="/okf/index.md" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Guide for AI assistants"
+      href="/llms.txt"
+    />
+    <link rel="stylesheet" href="/src/landing.css" />
+    <!--web-app-->
   </head>
-  <body>
+  <body class="landing-open">
     <a class="skip" href="#content">Skip to content</a>
-    <header></header>
-    <main id="content" tabindex="-1"></main>
-    <footer></footer>
-    <dialog aria-labelledby="panel-title"></dialog>
-    <script type="module" src="/src/main.js"></script>
+    <nav id="rail" aria-label="WorkForge"></nav>
+    <div id="tray-shade" aria-hidden="true"></div>
+    <div id="canvas">
+      <div id="bar" class="wm-assistant-chrome" role="banner"></div>
+      <div id="scroll">
+        <main id="content" tabindex="-1"></main>
+        <div id="conversation" role="region" aria-label="Conversation"></div>
+      </div>
+      <div
+        id="dock"
+        class="wm-assistant-chrome"
+        role="region"
+        aria-label="Ask the Assistant"
+      ></div>
+    </div>
+    <dialog id="studio-panel" aria-labelledby="panel-title"></dialog>
+    <div id="studio-load" role="status">Opening Studio…</div>
+    <div id="site" tabindex="-1">
+      <a href="#welcome" class="site-skip">Skip to introduction</a>
+      <header class="sheet" id="home" tabindex="-1">
+        <a class="mast" href="#home" aria-label="BARROS WorkForge home">
+          <svg viewBox="0 0 28 26" aria-hidden="true" fill="currentColor">
+            <path d="M1 3l6 3v12l-6-3zm9 3 7-4v18l-7 4zm10-1 7-3v12l-7 4z" />
+          </svg>
+          <span><b>BARROS</b> WorkForge</span>
+        </a>
+        <nav aria-label="Explore WorkForge">
+          <a href="#modules">Modules</a>
+          <a href="#textbooks">Textbooks</a>
+          <a href="#playground">Playground</a>
+          <a href="#releases">Release notes</a>
+          <a class="enter" href="#chat"
+            >Open Studio <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </header>
+      <div role="main" id="welcome" tabindex="-1">
+        <div class="sheet frontispiece">
+          <section class="invitation">
+            <div class="kicker">The AI Operator’s Studio</div>
+            <h1>Start with an idea.<br /><em>Learn to direct AI.</em></h1>
+            <p>
+              Describe something you want to do, even if you’re still figuring
+              it out. WorkForge teaches you how to explore options with AI, give
+              clear instructions and check the work you get back.
+            </p>
+            <div class="actions">
+              <a href="#chat" class="launch"
+                >Open Studio <span aria-hidden="true">→</span></a
+              >
+              <a href="#modules">Browse modules</a>
+            </div>
+            <img
+              class="horizon"
+              aria-hidden="true"
+              alt=""
+              src="/src/fieldnote-horizon.webp"
+              width="2040"
+              height="408"
+            />
+          </section>
+          <aside class="update" aria-labelledby="update-heading">
+            <!--update-->
+          </aside>
+        </div>
+        <noscript
+          ><p class="sheet">
+            Reading this page requires no setup. Enable JavaScript to open
+            Studio, or use the <a href="/okf/index.md">Open Knowledge guide</a>.
+          </p></noscript
+        >
+        <section class="sheet pathways">
+          <div class="section-head">
+            <h2>Where would you like to begin?</h2>
+            <a href="#modules">All modules <span aria-hidden="true">→</span></a>
+          </div>
+          <p>
+            Open a lesson and read at your own pace. Ask about any passage, without
+            an account or a model download.
+          </p>
+          <div class="paths">
+            <a href="#module/WF-M04">
+              <span class="kicker">Beginner</span>
+              <h3>Reuse a prompt</h3>
+              <span
+                >Turn instructions you use often into a short PascalCase command
+                you can type on your phone.</span
+              >
+            </a>
+            <a href="#module/WF-M31">
+              <span class="kicker">Intermediate</span>
+              <h3>Set up a council</h3>
+              <span
+                >Ask AI to examine a decision from several perspectives. Find
+                out where the arguments disagree.</span
+              >
+            </a>
+            <a href="#module/WF-M14">
+              <span class="kicker">Advanced</span>
+              <h3>Delegate to a specialist</h3>
+              <span
+                >Give an agent the context and limits it needs. Decide what
+                evidence you’ll use to check the result.</span
+              >
+            </a>
+          </div>
+          <div class="reading-line">
+            New to AI?
+            <a href="#T01.01"
+              >Read Your First Conversation With AI
+              <span aria-hidden="true">→</span></a
+            >
+          </div>
+        </section>
+        <div class="in-practice">
+          <section class="sheet demonstration">
+            <div>
+              <div class="kicker">A worked example</div>
+              <h2>From a thought to a useful draft</h2>
+              <p>
+                “I keep explaining the same thing to new volunteers. How can I
+                make it easier?”
+              </p>
+              <p>
+                AI might suggest a handbook or a welcome message. You decide
+                that one sentence on a phone is enough. Keep the instruction so
+                you can reuse it.
+              </p>
+              <blockquote>
+                Turn these notes into one warm welcome sentence. Use only the
+                details I give you. River cleanup, 9 am, east gate. Bring
+                gloves.
+              </blockquote>
+              <p>
+                <strong>Draft</strong> &nbsp; Join us for the river cleanup at
+                the east gate at 9 am, and please bring gloves!
+              </p>
+              <p>
+                Check the time, place and supplies against the notes. The date
+                is missing. Add it before you send the message.
+              </p>
+              <a href="#prompts"
+                >Explore the Prompt Library <span aria-hidden="true">→</span></a
+              >
+            </div>
+            <figure>
+              <a href="#B01-01"
+                ><img
+                  src="/src/opening.webp"
+                  alt="First chapter of Working With Artificial Intelligence in Studio"
+                  width="800"
+                  height="720"
+                  loading="lazy"
+              /></a>
+              <figcaption>
+                Inside Studio &nbsp; / &nbsp;
+                <a href="#textbooks">Browse the textbooks</a>
+              </figcaption>
+            </figure>
+          </section>
+        </div>
+        <section class="sheet workspace">
+          <div class="section-head">
+            <h2>Choose how to work</h2>
+            <a href="#resources">Resources <span aria-hidden="true">→</span></a>
+          </div>
+          <dl>
+            <div>
+              <dt><a href="#chat">Built-in guide</a></dt>
+              <dd>
+                Ask about a technique or a passage. The guide uses WorkForge
+                readings and built-in procedures. It works without a language
+                model.
+              </dd>
+            </div>
+            <div>
+              <dt><a href="#settings">Optional local AI</a></dt>
+              <dd>
+                Choose a model in Settings for more flexible replies in your
+                browser. The Coordinator limits what it receives and reviews the
+                draft. Check its advice before acting.
+              </dd>
+            </div>
+            <div>
+              <dt><a href="#coordinator">Executive Coordinator</a></dt>
+              <dd>
+                Turn a decision into a brief for another assistant. Review the
+                details, transfer it yourself and compare the returned work with
+                your instructions.
+              </dd>
+            </div>
+            <div>
+              <dt><a href="#playground">Playground</a></dt>
+              <dd>
+                Explore AI-directed software with sample data. See how
+                <a href="#play-fieldnote">Fieldnote</a> supports reading,
+                <a href="#play-claims">ClaimsForge</a> compares records,
+                <a href="#play-realty">RealtyForge</a> tracks transactions and
+                <a href="#play-lex">Lex 4i</a> organizes evidence.
+              </dd>
+            </div>
+          </dl>
+        </section>
+        <section id="releases" class="sheet archive" tabindex="-1">
+          <h2>Release notes</h2>
+          <div><!--history--></div>
+        </section>
+      </div>
+      <footer>
+        <div class="sheet">
+          <div class="end-links">
+            <span
+              >© 2026 BARROS · WorkForge
+              <!--edition--></span
+            >
+            <a href="#releases">Release notes</a
+            ><a href="/notices.txt">Notices</a
+            ><a href="/okf/index.md">Open Knowledge</a
+            ><a href="/llms.txt">AI agent guide</a
+            ><a href="#chat">Open Studio <span aria-hidden="true">↗</span></a>
+          </div>
+          <details id="privacy">
+            <summary>Privacy and local storage</summary>
+            <p>
+              History is optional. With history off, drafts and conversations
+              last until reload. Saved chats and model files use this browser’s
+              storage on this site. Check
+              <a href="#settings">Settings</a> before sharing a device. A model
+              download contacts its host. Review any text you copy or export
+              before sharing it with another service.
+            </p>
+          </details>
+          <details id="accessibility">
+            <summary>Accessibility</summary>
+            <p>
+              Use Tab and Enter to follow links. In Studio, use Escape to close
+              the tray on a phone and choose Settings to change appearance.
+              Enable Reduce Motion on your device to minimize transitions.
+            </p>
+          </details>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="/src/entry.js"></script>
   </body>
 </html>

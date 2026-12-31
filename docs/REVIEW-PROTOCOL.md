@@ -1,6 +1,6 @@
 # Independent acceptance protocol · WorkForge Preview 4
 
-For TERMINUS and separately recruited, consenting reviewers. Keep each result attributed to its actual evaluator. Use one browser tab, no model, a fresh profile and invented data. Record version, engine, device, accessibility settings, assistance and date. Keep personal information out of receipts.
+For the review operator and separately recruited, consenting reviewers. Keep each result attributed to its actual evaluator. Use one browser tab, no model, a fresh profile and invented data. Record version, engine, device, accessibility settings, assistance and date. Keep personal information out of receipts.
 
 ## Independent operator trial
 

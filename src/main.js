@@ -1,16 +1,90 @@
-import { fieldwork } from './fieldwork.js'
-import cases from '../curriculum/cases.json' with { type: 'json' }
-import { isWorkshop, workshop, currentTopic, afterCourse } from './workshop.js'
-import { spaces, studio, studioId, mounted } from './studios.js'
+import releaseInfo from '../brand/releases.json' with { type: 'json' }
+import {searchChapters} from './textbook-data.js'
+import {setupLibrary} from './volumes.js'
+import { patterns } from './prompt-patterns.js'
+import { comparisonDraft } from './work-recovery.js'
+import {
+  tray,
+  directory,
+  moduleList,
+  section,
+  modules,
+  moduleRow,
+  historyRows,
+  rememberFold,
+} from './chat-tray.js'
+import { chatTitle, discard, threadIndex, savedKeys } from './threads.js'
+import { approvedText, modelLabel } from './reply-authority.js'
+import { fitDraft, followViewport } from './viewport.js'
+import { studioMeasurements } from './keyboard-check.js'
+import { pages, navigation } from './studio-home.js'
+let resume = '',
+  positions = new Map()
+import { welcome, workPanel, methodPage } from './workspace-view.js'
+import { outputs } from './workspace-actions.js'
+import { portableThread } from './portable-thread.js'
+import { readRequest } from './request-editor.js'
+import { continueReading } from './journey.js'
+import { landscape } from './fieldnote.local.js'
+import { fieldConversation, clearReplyMotion } from './reply-motion.js'
+import { methodFor } from './method.js'
+import {
+  active as bank,
+  eligible,
+  roll,
+  clearDisk,
+  forget,
+  archive,
+  persistBank,
+  stored,
+  decode,
+  transcriptOnly,
+  install,
+} from './threads.js'
+import { examples } from './documents.js'
+import { article, setupReader, saveFile } from './reading.js'
+import { articles, books, findArticle, book } from './books.js'
+import { answer, packHash } from './mentor.js'
+import {
+  packetCorrection,
+  packetQuestion,
+  packetLesson,
+} from './packet-lesson.js'
+import { sales } from './output.js'
+import { workshop, isWorkshop, afterCourse } from './workshop.js'
+import { spaces, studio, mounted, topics } from './studios.js'
 import '../../workforge-owners/surface/src/tokens.css'
 import '@fontsource-variable/dm-sans/index.css'
 import '@fontsource/newsreader/latin-400.css'
 import '@fontsource/newsreader/latin-400-italic.css'
+import './motion/motion-tokens.css'
+import './motion/view-transition-library.css'
+import './motion/shared-element-library.css'
 import './style.css'
+import './workspace.css'
+import './desk.css'
+import './journey.css'
+import './fieldnote.local.css'
+import './conversation-surface.css'
+import './work-environment.css'
+import './studio-shell.css'
+import './studio-composer.css'
+import './studio-motion.css'
+import './module.css'
+import './textbooks.css'
+import { readingRoom } from './reading-room.js'
+import { resolvePassage } from './passage.js'
+import { moduleContext, findModule } from './module-guide.js'
+import { bindChatChrome, setChrome } from './studio-motion.js'
+import './chat-chrome.css'
+import { gallery, lab, launch, relatedLab, activeApp } from './playground.js'
 import { academy, isAcademy, academyTopic, academyHint } from './academy.js'
 import {
   createIcons,
   ArrowRight,
+  MessageCircle,
+  ArrowUp,
+  History,
   ArrowUpRight,
   ChevronRight,
   ChevronLeft,
@@ -27,17 +101,15 @@ import {
   Compass,
   Bookmark,
   PenLine,
+  PanelLeft,
+  SquarePen,
+  Workflow,
+  Ellipsis,
+  BookmarkCheck,
 } from 'lucide'
-import registry from '../methodology/REGISTRY.json' with { type: 'json' }
-import provenance from '../methodology/PROVENANCE.json' with { type: 'json' }
-import { draw } from './art.js'
-import { tasks, criteria, assess, compile } from './lesson.js'
-
 const $ = (s) => document.querySelector(s),
-  main = $('main'),
-  modal = $('dialog')
-const methods = registry.entries,
-  method = (id) => methods.find((m) => m.id === id)
+  main = $('#content'),
+  modal = $('#studio-panel')
 const esc = (s) =>
   String(s ?? '').replace(
     /[&<>"']/g,
@@ -51,6 +123,9 @@ function icons() {
   createIcons({
     icons: {
       ArrowRight,
+      MessageCircle,
+      ArrowUp,
+      History,
       ArrowUpRight,
       ChevronRight,
       ChevronLeft,
@@ -67,469 +142,23 @@ function icons() {
       Compass,
       Bookmark,
       PenLine,
+      PanelLeft,
+      SquarePen,
+      Workflow,
+      Ellipsis,
+      BookmarkCheck,
     },
     attrs: { 'aria-hidden': true, 'stroke-width': 1.7 },
   })
 }
 const route = () => location.hash.slice(1) || 'home'
-const key = 'workforge:learning:1'
-let data = { drafts: {}, receipts: [], last: '' },
-  remember = false,
-  storageError = false
-try {
-  const saved = JSON.parse(localStorage.getItem(key))
-  if (
-    saved &&
-    saved.version === registry.version &&
-    Array.isArray(saved.receipts) &&
-    saved.drafts &&
-    typeof saved.drafts === 'object' &&
-    !Array.isArray(saved.drafts) &&
-    Object.entries(saved.drafts).every(
-      ([k, v]) =>
-        tasks.some((t) => t.id === k) &&
-        v &&
-        typeof v === 'object' &&
-        !Array.isArray(v) &&
-        Object.values(v).every((x) => typeof x === 'string'),
-    )
-  ) {
-    data = saved
-    remember = true
-  }
-} catch {
-  storageError = true
-}
-function save() {
-  try {
-    if (remember)
-      localStorage.setItem(
-        key,
-        JSON.stringify({ ...data, version: registry.version }),
-      )
-    else localStorage.removeItem(key)
-    storageError = false
-  } catch {
-    storageError = true
-    remember = false
-  }
-  if (storageError)
-    $('#notice').textContent =
-      'Storage unavailable. Changes are in this tab only. Check browser settings before leaving.'
-}
-let index =
-  Number.isInteger(data.fixture) && tasks[data.fixture] ? data.fixture : 0
-const current = () => tasks[index],
-  draft = () => (data.drafts[current().id] ??= {})
-const mode = () => document.documentElement.dataset.mode === 'dark'
-const link = (id, title, cl = '') =>
-  `<a class="${cl}" href="#${id}">${title}</a>`
-const nav = () =>
-  [
-    ['home', 'Home'],
-    ['library', 'Learning Library'],
-    ['practice', 'Prompt Lab'],
-    ['studios', 'Studios'],
-    ['academy', 'Academy'],
-  ]
-    .map(([id, title]) =>
-      link(
-        id,
-        title,
-        route() === id ||
-          (id === 'academy' && (isAcademy(route()) || isWorkshop(route()))) ||
-          (id === 'studios' && Object.hasOwn(spaces, route())) ||
-          (id === 'library' && method(route())) ||
-          (id === 'practice' && ['learn', 'build'].includes(route()))
-          ? 'active'
-          : '',
-      ),
-    )
-    .join('')
-function shell() {
-  $('header').innerHTML = `<div class="wrap bar">
- <a class="brand" href="#home"><svg viewBox="0 0 46 40" aria-hidden="true"><path fill="currentColor" d="M1 4h8l9 23-4 10zm13 0h8l9 23-4 10zm13 0h8l3 8-4 10zm12 0h7l-5 12-3-8z"/></svg><span><small>BARROS</small>WorkForge</span></a>
- <nav>${nav()}</nav><div class="tools">
- <button aria-label="Search library" data-act="search">${icon('search')}</button>
- <button aria-label="Switch to ${mode() ? 'light' : 'dark'} theme" data-act="theme">${icon(mode() ? 'sun' : 'moon')}</button>
- <button aria-label="WorkForge Mentor" class="guide" data-act="guide">${icon('compass')}<span>Mentor</span></button>
- <button class="mobile" aria-label="Menu" data-act="menu">${icon('menu')}</button></div></div>`
-  $('footer').innerHTML =
-    `<div class="wrap"><span>BARROS &nbsp; / &nbsp; WorkForge · Preview 4.1</span><a href="https://github.com/Apotheosys1982/barros-workforge/releases/tag/v0.1.0-preview.4.1">Source &amp; release notes</a><a href="/notices.txt">Notices</a><button data-act="settings">${icon('settings-2')} Progress &amp; storage</button><button data-act="ai">Local AI · ${esc(state.phase)}</button></div><p role="status" id="notice">${storageError ? 'Storage unavailable. Check progress settings.' : ''}</p>`
-}
-const picks = [
-  [
-    'Prompting fundamentals',
-    'Write a clear instruction for an everyday task.',
-    'learn',
-  ],
-  ['Context engineering', 'Recover the information that matters.', 'WF-M03'],
-  [
-    'Macro prompting',
-    'Turn recurring instructions into reusable shortcuts.',
-    'WF-M04',
-  ],
-  [
-    'Council engineering',
-    'Explore decisions from different perspectives.',
-    'WF-M31',
-  ],
-]
-function home() {
-  const last = data.last
-  const resume =
-    method(last) ||
-    (typeof last === 'string' && ['practice', 'learn', 'build'].includes(last))
-  return `<section class="hero"><div class="wrap stage"><div class="intro">
- <div class="eyebrow">The art of working with AI</div>
- <h1>Learn to direct<br><em>intelligence.</em></h1>
- <p>Build practical skills for communicating with AI, guiding its work and evaluating the results.</p>
- <a class="buildlink" href="#workshop">Build your first working dashboard →</a><div class="actions">${link(resume ? last : 'learn', (resume ? 'Resume learning' : 'Begin learning') + icon('arrow-right'), 'primary')}${link('library', icon('book-open') + 'Explore library', 'outline')}</div>
- </div><canvas aria-hidden="true" data-art="0"></canvas></div></section>
- <section class="wrap featured"><a class="entry" href="#executive"><span><b>Executive Operations Studio</b><br>Lead a simulated team through a real estate, distribution or training assignment.</span>→</a>${link('academy', 'Dashboard Academy · Prompt → Context → Harness → Graph ' + icon('arrow-right'), 'textlink')}<div class="row"><h2>Explore the methodology</h2>${link('library', 'View all 40 techniques ' + icon('arrow-right'), 'textlink')}</div>
- <div class="cards">${picks.map(([title, sub, id], i) => link(id, `<div class="plate p${i}"><canvas aria-hidden="true" data-art="${i + 1}"></canvas></div><div class="caption"><h3>${title} ${icon('arrow-up-right')}</h3><p>${sub}</p></div>`)).join('')}</div></section>`
-}
-const levels = [
-  'Clear communication',
-  'Context and refinement',
-  'Reusable instructions',
-  'Analytical roles',
-  'Configuration and work orders',
-  'Agent operations',
-  'Verification and governance',
-]
-function library() {
-  return `<section class="wrap page"><div class="eyebrow">Seven learning levels</div><h1>Learning Library</h1>
- <p>Start with a real project or practice one technique at a time.</p><a class="primary" href="#workshop">Build a dashboard from a brief →</a><p>Explore 40 techniques with worked cases.</p><a class="entry" href="#executive"><span><b>Executive Operations Studio</b><br>Direct a team, challenge its evidence and hand off unfinished work.</span>→</a>
- ${link('academy', 'Apply these techniques in Dashboard Academy →', 'textlink')}<div class="filters"><label>Search techniques<input id="query" type="search" placeholder="Try context, councils or WF-M16"></label>
- <label>Learning level<select id="level"><option value="">All levels</option>${levels.map((s, i) => `<option value="${i + 1}">${i + 1} · ${s}</option>`).join('')}</select></label></div>
- <div id="results"></div></section>`
-}
-function results() {
-  const query = $('#query').value.trim().toLowerCase()
-  const matches = methods.filter(
-    (m) =>
-      (!$('#level').value || m.level === +$('#level').value) &&
-      [
-        m.id,
-        m.technique_name,
-        m.definition,
-        m.intended_learning_outcome,
-        cases[m.id].name,
-        m.id === 'WF-M23'
-          ? 'graph engineering'
-          : m.id === 'WF-M29'
-            ? 'harness engineering'
-            : '',
-      ]
-        .join(' ')
-        .toLowerCase()
-        .includes(query),
-  )
-  $('#results').innerHTML =
-    `<p role="status">${matches.length} techniques${matches.length ? '' : ' · Try another term or level.'}</p>` +
-    levels
-      .map((s, i) => {
-        const group = matches.filter((m) => m.level === i + 1)
-        return group.length
-          ? `<h2>${i + 1}. ${s}</h2>${group.map((m) => link(m.id, `<small>${m.id}</small><span><b>${esc(m.technique_name)}</b><br>${esc(cases[m.id].name)}</span>${icon('chevron-right')}`, 'entry')).join('')}`
-          : ''
-      })
-      .join('')
-  icons()
-}
-function note(m) {
-  const related = methods.filter(
-    (x) => m.prerequisites.includes(x.id) || x.prerequisites.includes(m.id),
-  )
-  return `<article class="wrap page narrow">${link('library', icon('chevron-left') + 'Library', 'textlink')}
- <div class="eyebrow">Level ${m.level} · ${m.id} · Guided self-study</div><h1>${esc(m.technique_name)}</h1>
- <p>${esc(m.definition)}</p><h2>What you’ll practice</h2><p>${esc(m.intended_learning_outcome)}</p>
- ${fieldwork(m)}<aside><b>Another synthetic example</b><p>${esc(m.representative_example.text)}</p></aside>
- <h2>Try it yourself</h2><p>${esc(m.proposed_instructional_exercise)}</p><p><b>Check your work</b> · ${esc(m.proposed_evaluation_criteria)}</p>
- ${m.level === 1 ? link('learn', 'Start the guided lesson ' + icon('arrow-right'), 'primary') : '<p>Ask a colleague to try your test on a different example.</p>'}
- <details><summary>Sources and limits</summary>${m.documented_origin
-   .map((id) => {
-     const s = provenance.sources.find((x) => x.id === id)
-     return `<p><b>${id} · ${s.url ? `<a href="${s.url}" rel="noreferrer">${esc(s.label)}</a>` : esc(s.label)}</b><br>${esc(s.summary)}</p>`
-   })
-   .join('')}<p>${esc(m.applicable_limitations)}</p></details>
- ${m.applied_pathways?.includes('WF-EXEC-01')?link('executive','Practice in Executive Operations Studio','primary'):''}
- <h2>Related techniques</h2>${related.map((x) => link(x.id, esc(x.technique_name) + icon('arrow-right'), 'entry')).join('')}</article>`
-}
-const six = [
-  [
-    'Objective',
-    'Explain the shortage and request review.',
-    'The reader needs to know what decision is pending.',
-  ],
-  [
-    'Context',
-    'Use DEMO-17 v2. We ordered 10 units and received 8.',
-    'The numbers explain the two-unit gap. The old rule would close the case.',
-  ],
-  [
-    'Audience',
-    'Write for the receiving supervisor.',
-    'The supervisor can review the discrepancy.',
-  ],
-  [
-    'Constraint',
-    'Draft only. Do not send, approve or change records.',
-    'Writing a message gives no permission to act.',
-  ],
-  [
-    'Deliverable',
-    'Return a three-line email.',
-    'A length and format make the result easy to check.',
-  ],
-  [
-    'Missing information',
-    'Ask for any missing facts first.',
-    'A question is safer than an invented quantity.',
-  ],
-]
-function learn() {
-  return `<p>A prompt is an instruction you give an AI. Imagine a shipment arrives two units short. Your supervisor needs a draft about the difference.</p>
- <aside><b>Too vague</b><h3>“Write an email about my order.”</h3><p>Which order? Who will read it? Should the AI send anything?</p></aside>
- <a class="textlink" href="#workshop">Write your own brief in the project workshop →</a><h2>A clearer instruction</h2><p>Read the six lines together. Open each one to see why it matters.</p>
- ${six.map(([title, line, why]) => `<details><summary><small>${title}</small> ${line}</summary><p>${why}</p></details>`).join('')}
- <div class="actions">${link('practice', 'Try it in Prompt Lab ' + icon('arrow-right'), 'primary')}${link('WF-M01', 'Read the source note', 'textlink')}</div>`
-}
-function practice() {
-  const t = current(),
-    d = draft(),
-    review = assess(t, d)
-  return `<p>Compose a prompt from the choices below. Check it against the brief and revise any part.</p>
- <label>Fictional exercise<select id="fixture">${tasks.map((x, i) => `<option value="${i}" ${i === index ? 'selected' : ''}>${x.title}</option>`).join('')}</select></label>
- <aside><b>${t.ref} · ${t.current}</b><p>${t.expected} ${t.unit} required, ${t.actual} available. Prepare ${t.format.toLowerCase()} for the ${t.audience.toLowerCase()} about the shortage. Ask for human review. Draft only.</p>
- <p>${t.stale} allowed automatic closure. ${t.current} replaces it. Ask before filling any gaps.</p></aside>
- <form id="exercise">${criteria(t)
-   .map(
-     ([id, label, options], i) => `<label>${label}
- ${options ? `<select name="${id}"><option value="">Choose an instruction</option>${options.map((o) => `<option ${d[id] === o ? 'selected' : ''}>${o}</option>`).join('')}</select>` : `<input name="gap" inputmode="numeric" maxlength="5" value="${esc(d.gap)}">`}
- <span class="hint" id="hint-${id}"></span></label>`,
-   )
-   .join('')}
- <div id="feedback" role="status" tabindex="-1"></div><div class="actions"><button class="primary">Check instruction ${icon('check')}</button><button type="button" data-act="reset">${icon('rotate-ccw')} Reset exercise</button></div></form><p>Want to write from scratch? <a class='textlink' href='#compare'>Compare two prompts →</a></p>`
-}
-function check() {
-  const t = current(),
-    d = draft(),
-    review = assess(t, d),
-    miss = review.filter((x) => !x.met)
-  data.receipts.push({
-    id: t.id,
-    revision: t.current,
-    registry: registry.version,
-    time: new Date().toISOString(),
-    answers: { ...d },
-    review,
-  })
-  data.receipts = data.receipts.slice(-50)
-  save()
-  for (const r of review) {
-    const hint = $('#hint-' + r.id)
-    hint.textContent = r.met ? '✓ Meets criterion' : r.hint
-    hint.classList.toggle('warn', !r.met)
-  }
-  $('#feedback').innerHTML = miss.length
-    ? `${7 - miss.length} of 7 met. Review ${miss.map((x) => x.label.toLowerCase()).join(', ')}.`
-    : `All seven criteria met. ${link('build', 'Preview and export ' + icon('arrow-right'), 'primary')}`
-  icons()
-  $('#feedback').focus()
-}
-function approved() {
-  const t = current(),
-    d = draft()
-  return (
-    assess(t, d).every((r) => r.met) &&
-    data.receipts.some(
-      (x) =>
-        x?.id === t.id &&
-        x.revision === t.current &&
-        x.answers &&
-        assess(t, x.answers).every((r) => r.met),
-    )
-  )
-}
-function build() {
-  if (!approved())
-    return `<p>Check your instruction in Practice and resolve the flagged criteria before exporting.</p>${link('practice', 'Open practice', 'primary')}`
-  const t = current(),
-    prompt = compile(t, draft())
-  return `<p>This draft meets the seven checks for ${t.ref}. Review it before reuse.</p>
- <pre>${esc(prompt)}</pre><div class="actions"><button class="primary" data-act="export">${icon('download')} Export instruction</button>${link('practice', 'Revise', 'textlink')}</div>
- <h2>Reusable template</h2><p>Replace the bracketed fields with approved information. Check the current rule each time.</p><pre id="template">[Objective] for [audience].
-Use [reference and current revision]. Compare [required] with [available].
-Return [format and length].
-${esc(draft().limit)}
-${esc(draft().missing)}</pre>
- <button class="outline" data-act="template">Export template</button>`
-}
-
-function lesson(step) {
-  const steps = { learn: 'Learn', practice: 'Practice', build: 'Build' }
-  return `<article class="wrap narrow page"><div class="eyebrow">Level 1 · ${step === 'practice' ? 'Prompt Lab' : 'Prompting fundamentals'}</div><h1>Communicating clearly with AI</h1>
- <div class="tabs">${Object.entries(steps)
-   .map(([id, title]) => link(id, title, step === id ? 'active' : ''))
-   .join(
-     '',
-   )}</div>${{ learn, practice, build }[step]()}${link('WF-D02', 'Next project · Engineer a dashboard →', 'textlink')}</article>`
-}
+const onLanding = () => document.body.classList.contains('landing-open')
 function panel(title, content) {
   modal.className = title === 'WorkForge Mentor' ? 'mentor' : ''
   modal.innerHTML = `<div class="row"><h2 id="panel-title">${title}</h2><button aria-label="Close" data-act="close">${icon('x')}</button></div>${content}`
   icons()
   if (!modal.open) modal.showModal()
 }
-function settings() {
-  panel(
-    'Progress & storage',
-    `<p>${remember ? 'Progress is saved on this device.' : 'Progress stays in this tab until you reload or close it.'} Vault items and mentor history have separate controls. Save your last page, exercise drafts and up to 50 checks. Turning saving off removes the stored copy.</p>
- <button class="primary" data-act="save">${remember ? 'Turn off saving' : 'Save on this device'}</button>
- <h3>Recent checks</h3>${
-   data.receipts
-     .slice(-5)
-     .reverse()
-     .map(
-       (r) =>
-         `<p>${esc(r?.id)} · ${esc(r?.time)} · ${Array.isArray(r?.review) ? r.review.filter((x) => x?.met).length : 0}/7</p>`,
-     )
-     .join('') || '<p>No checks yet.</p>'
- }
- <button data-act="delete">Clear all progress</button>`,
-  )
-}
-function render() {
-  modal.close()
-  modal.className = ''
-  const r = route(),
-    m = method(r),
-    isLesson = ['learn', 'practice', 'build'].includes(r)
-  if (m || isLesson) {
-    data.last = r
-    if (remember) save()
-  }
-  shell()
-  main.innerHTML = isWorkshop(r)
-    ? workshop(r)
-    : isAcademy(r)
-      ? academy(r)
-      : r === 'studios' || Object.hasOwn(spaces, r)
-        ? studio()
-        : m
-          ? note(m)
-          : isLesson
-            ? lesson(r)
-            : r === 'library'
-              ? library()
-              : home()
-  document.title =
-    (main.querySelector('h1')?.innerText || 'Home').replace('\n', ' ') +
-    ' · WorkForge'
-  document.querySelectorAll('canvas').forEach((c) => draw(c, +c.dataset.art))
-  if (r === 'library') results()
-  afterCourse()
-  mounted()
-  icons()
-  window.scrollTo(0, 0)
-  main.focus({ preventScroll: true })
-}
-function search() {
-  if (route() !== 'library') location.hash = 'library'
-  setTimeout(() => $('#query')?.focus(), 80)
-}
-document.addEventListener('keydown', (e) => {
-  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-    e.preventDefault()
-    modal.close()
-    search()
-  }
-})
-document.addEventListener('input', (e) => {
-  if (e.target.id === 'query' || e.target.id === 'level') results()
-  if (e.target.closest('#exercise')) {
-    draft()[e.target.name] = e.target.value
-    $('#feedback').replaceChildren()
-    $('#hint-' + e.target.name).textContent = ''
-    if (remember) save()
-  }
-})
-document.addEventListener('change', (e) => {
-  if (e.target.id === 'fixture') {
-    index = +e.target.value
-    data.fixture = index
-    render()
-    $('#fixture').focus()
-  }
-})
-document.addEventListener('submit', (e) => {
-  if (e.target.id === 'exercise') {
-    e.preventDefault()
-    check()
-  }
-})
-document.addEventListener('click', (e) => {
-  if (e.target.closest('a')) modal.close()
-  const action = e.target.closest('button')?.dataset.act
-  if (action === 'theme') {
-    document.documentElement.dataset.mode = mode() ? 'light' : 'dark'
-    shell()
-    icons()
-    $('[data-act=theme]').focus()
-  }
-  if (action === 'close') modal.close()
-  if (action === 'menu')
-    panel(
-      'Menu',
-      nav() +
-        '<button data-act="ai">Local AI</button><button data-act="settings">Progress & storage</button>',
-    )
-  if (action === 'guide') guide()
-  if (action === 'search') search()
-  if (action === 'settings') settings()
-  if (action === 'save') {
-    remember = !remember
-    save()
-    settings()
-  }
-  if (action === 'delete')
-    panel(
-      'Clear all progress?',
-      `<p>This removes your drafts and saved checks from this browser.</p><button data-act="close">Cancel</button><button data-act="clear">Confirm deletion</button>`,
-    )
-  if (action === 'clear') {
-    remember = false
-    data = { drafts: {}, receipts: [], last: '' }
-    index = 0
-    save()
-    render()
-  }
-  if (
-    action === 'reset' &&
-    confirm('Reset this draft and delete its checks?')
-  ) {
-    delete data.drafts[current().id]
-    data.receipts = data.receipts.filter((x) => x?.id !== current().id)
-    save()
-    render()
-  }
-  if (['export', 'template'].includes(action) && approved()) {
-    const text =
-      action === 'export'
-        ? compile(current(), draft())
-        : $('#template').innerText
-    const a = document.createElement('a')
-    a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }))
-    a.download = 'WorkForge-' + current().ref + '-' + action + '.txt'
-    a.click()
-    setTimeout(() => URL.revokeObjectURL(a.href), 3000)
-  }
-})
-window.addEventListener('hashchange', render)
-render()
-
 import {
   state,
   start,
@@ -540,11 +169,25 @@ import {
 } from './intelligence.js'
 const mb = (n) => (n / 1e6).toFixed(1) + ' MB'
 function refreshAI() {
+  if ($('#chatModel')) {
+    $('#chatModel').textContent =
+      state.phase === 'Off'
+        ? 'Study guide'
+        : state.phase === 'Ready'
+          ? 'Local AI ready'
+          : state.phase
+    $('#localOption').hidden = state.phase !== 'Ready'
+  }
   const status = $('#model-status')
   if (route() === 'compare' && $('#launch-live'))
     $('#launch-live').hidden = !['Ready', 'Generating'].includes(state.phase)
   if (status) {
     status.textContent = state.phase
+    const detail = $('#cache-state')
+    if (detail)
+      detail.textContent = state.sessionOnly
+        ? 'Storage limit reached. The CPU model is using temporary storage for this session only. Unloading releases it. A partial file may remain.'
+        : 'Only one profile can be stored here. Unload before removal or switching. A cached start checks the full model without downloading.'
     status.dataset.metrics = JSON.stringify(state.events.slice(-3))
   }
   const footer = $('footer [data-act=ai]')
@@ -560,30 +203,50 @@ window.addEventListener('intelligence', refreshAI)
 async function intelligence() {
   panel(
     'Local AI',
-    `<p>Optional on-device generation. The built-in guide stays available. Downloads contact the model host without sending lesson text. Close other heavy apps first.</p>
- <p role="status" id="model-status"></p><p>Only one profile can be stored here. Unload before removal or switching. A cached start checks the full model without downloading.</p><button data-act="stop">Cancel / unload</button>
+    `<p>Starting a model enables local answers in this tab. Turn off Use local AI in the composer to return to the built-in guide. The Coordinator selects relevant context and checks replies before display. It can reject drafts and still miss errors. Downloads contact the model host without sending lesson text. Close other heavy apps first.</p>
+ <p role="status" id="model-status"></p><p id="cache-state" role="status"></p><button data-act="stop">Cancel / unload</button>
  <fieldset id="model-controls"><legend>One model at a time</legend><div id="available">Checking browser storage…</div></fieldset>
- <form id="ask-model"><label>Test a local prompt<input name="message" maxlength="350" required></label><button class="primary" id="try-model">Generate locally</button><p id="interpretation" role="status"></p></form>`,
+`,
   )
   refreshAI()
+  await refreshInventory()
+}
+let inventoryTicket = 0
+async function refreshInventory() {
+  if (!$('#available') || !modal.open) return
+  const ticket = ++inventoryTicket
   try {
     const info = await inventory()
+    if (ticket !== inventoryTicket) return
     if (!$('#available')) return
     $('#available').innerHTML =
-      `<p>Browser quota remaining · ${mb(info.free)}. Allow another 135 MB plus working memory. Device support does not guarantee sufficient RAM.</p>` +
+      `<p>Estimated space · ${info.estimated ? mb(info.free) : 'unknown'}. A browser can refuse writes earlier. If it does, the CPU download can continue for this session using temporary storage. Allow space for the model, 135 MB of runtime files and extra working memory.</p>` +
       Object.entries(profiles)
         .map(
           ([
             id,
             m,
-          ]) => `<h3>${id === 'cpu' ? 'CPU · WASM' : 'GPU · WebGPU'}</h3><p>${m.id} · ${mb(m.size)} plus runtime files · ${mb(info[id])} present by size or manifest, unverified.</p>
+          ]) => `<h3>${id === 'cpu' ? 'CPU · WASM' : 'GPU · WebGPU'}</h3><p>${m.id} · ${mb(m.size)} plus runtime files · ${info.inspectable?.[id] ? mb(info[id]) + ' present by size or manifest, unverified.' : 'Cache status unavailable.'}</p>
  ${!info.eligible[id] ? '<p>Unsupported on this browser.</p>' : `<button class="primary" data-profile="${id}" data-model="${info[id] === m.size ? 'cache' : 'download'}">${info[id] === m.size ? 'Verify & start cached model' : 'Allow download · ' + mb(m.size)}</button>`}
  ${info[id] ? `<button data-profile="${id}" data-model="remove">Remove files</button>` : ''}`,
         )
         .join('')
   } catch {
-    if ($('#available'))
-      $('#available').textContent = 'Storage unavailable. Use the guide.'
+    if (ticket === inventoryTicket && $('#available'))
+      $('#available').innerHTML =
+        '<p>Storage unavailable. This browser could not verify its private file store and model cache. No download is available. Use the built-in guide or retry in a supported browser profile.</p>' +
+        Object.entries(profiles)
+          .map(
+            ([id, m]) =>
+              '<h3>' +
+              esc(m.id) +
+              '</h3><p>' +
+              esc(mb(m.size)) +
+              ' · ' +
+              id.toUpperCase() +
+              ' · off</p>',
+          )
+          .join('')
   }
 }
 document.addEventListener('click', (e) => {
@@ -592,7 +255,6 @@ document.addEventListener('click', (e) => {
   if (b.dataset.act === 'ai') intelligence()
   if (b.dataset.act === 'stop') {
     stop()
-    intelligence()
   }
   if (b.dataset.model) {
     if (
@@ -603,150 +265,1552 @@ document.addEventListener('click', (e) => {
     start(b.dataset.profile, b.dataset.model)
   }
 })
-document.addEventListener('submit', async (e) => {
-  if (e.target.id !== 'ask-model') return
-  e.preventDefault()
-  const el = $('#interpretation')
-  el.textContent = 'Generating…'
-  const result = await interpret(
-    e.target.elements.message.value,
-    (method(route()) || methods[0]).definition,
+const rail = $('#rail'),
+  canvas = $('#canvas'),
+  scrollBox = $('#scroll'),
+  mobile = matchMedia(
+    '(max-width: 800px), (max-width: 960px) and (max-height: 500px)',
   )
-  el.textContent = result.answer
-    ? 'Generated interpretation · ' + result.answer
-    : 'No supported answer. Try a shorter question or the guide.'
-  el.dataset.trace = JSON.stringify(result.trace)
-})
-refreshAI()
-
-import { answer } from './mentor.js'
-const chatKey = 'workforge:mentor:' + registry.version
-let chats = {},
-  keepChat = false,
-  epoch = 0,
-  asking = false
-try {
-  const raw = JSON.parse(localStorage.getItem(chatKey))
-  if (
-    raw &&
-    Object.entries(raw).every(
-      ([id, list]) =>
-        method(id) &&
-        Array.isArray(list) &&
-        list.length <= 24 &&
-        list.every(
-          (x) =>
-            method(x.id) &&
-            typeof x.question === 'string' &&
-            typeof x.text === 'string',
-        ),
-    )
-  ) {
-    chats = raw
-    keepChat = true
-  }
-} catch {}
-function persistChat() {
+const readStore = (k, d) => {
   try {
-    if (keepChat) localStorage.setItem(chatKey, JSON.stringify(chats))
-    else localStorage.removeItem(chatKey)
+    return JSON.parse(localStorage.getItem('wf:desk:' + k)) ?? d
   } catch {
-    keepChat = false
-    alert('Conversation storage unavailable. Check browser storage settings.')
+    return d
   }
 }
-function clearChat() {
-  epoch++
-  chats = {}
-  keepChat = false
-  persistChat()
+const store = (k, v) => {
+  try {
+    if (v === null) localStorage.removeItem('wf:desk:' + k)
+    else localStorage.setItem('wf:desk:' + k, JSON.stringify(v))
+  } catch {
+    alert('This browser blocked local storage.')
+  }
 }
-const focusId = () =>
-  isWorkshop(route())
-    ? currentTopic()
-    : isAcademy(route())
-      ? academyTopic()
-      : Object.hasOwn(spaces, route())
-        ? studioId()
-        : method(route())?.id ||
-          (['practice', 'build'].includes(route()) ? 'WF-M02' : 'WF-M01')
-function guide() {
-  const id = focusId(),
-    m = method(id),
-    thread = chats[id] || []
+const marks = new Set(readStore('marks', []))
+const streams = new Map()
+let pendingRun = null,
+  pendingQuestion = ''
+let persist = readStore('remember', false) === true,
+  dispose = null,
+  snapshot = null,
+  serial = 0,
+  working = false,
+  context,
+  scope,
+  app,
+  page
+const warning = () => {
+  if ($('#persistence')) $('#persistence').dataset.warning = 'yes'
+  if ($('#persistence'))
+    $('#persistence').textContent =
+      'Previous storage unavailable or changed. Save this conversation before leaving.'
+}
+const blocked = new Set()
+const saveBank = (key = scope) =>
+  blocked.has(key) ? warning() : persistBank(key, persist).catch(warning)
+let draftTimer
+let unavailableHistory = false,
+  useLocal = false
+const canChat = () => eligible(scope)
+function updateHistory() {
+  const q = $('#search').value.trim().toLowerCase()
+  $('#chat-list').innerHTML = historyRows(scope, q, icon)
+  $('#storage-link span').textContent = persist
+    ? 'History on this device'
+    : 'This tab only'
+  const current = canChat() ? bank(scope).current : null
+  const saved = $('#save-thread')
+  saved.hidden = !current?.turns.length
+  saved.setAttribute('aria-pressed', String(!!current?.pinned))
+  saved.ariaLabel = saved.title = current?.pinned ? 'Unsave chat' : 'Save chat'
+  saved.innerHTML = icon(current?.pinned ? 'bookmark-check' : 'bookmark')
+  const heading = $('#chat-title')
+  heading.textContent =
+    page === 'chat'
+      ? route() === 'method'
+        ? 'Guide'
+        : route() === 'coordinator'
+          ? 'Executive Coordinator'
+          : current?.turns.length
+            ? chatTitle(current)
+            : 'WorkForge'
+      : findModule(page)?.title ||
+        (page === 'modules' ? 'Learning modules' : 'WorkForge')
+  heading.title = heading.textContent
+  icons()
+}
+function editThread(key, chat, action) {
+  if (action === 'pin') chat.pinned = !chat.pinned
+  if (action === 'rename')
+    chat.title = $('#edit-title').value.trim().slice(0, 90)
+  if (action === 'remove') {
+    if (!confirm('Delete this conversation and its draft?')) return
+    const here = scope === key && bank(key).current === chat
+    if (here) halt()
+    discard(key, chat.id)
+    if (here) {
+      fillDraft('')
+      history.replaceState({ wfThread: bank(key).current.id }, '')
+      if (room) {
+        saveBank()
+        return render({ replaced: true })
+      }
+      messages()
+    }
+  }
+  if (action === 'export') {
+    saveFile(
+      'workforge-chat.txt',
+      portableThread(chat.turns, findArticle(key)?.title || 'Chat') +
+        (chat.draft ? '\n\nUnsent draft\n' + chat.draft : ''),
+    )
+    return
+  }
+  modal.close()
+  saveBank(key)
+  updateHistory()
+}
+function optionsFor(key, chat) {
   panel(
-    'WorkForge Mentor',
-    `${isAcademy(route()) ? `<p>${esc(academyHint())}</p>` : ''}<small>Current lesson · ${m.id}</small><h3>${esc(m.technique_name)}</h3>
- <p>${esc(m.definition)}</p>${link(id, 'Open lesson and sources ' + icon('arrow-right'), 'textlink')}
- <div role="log">${thread
-   .map(
-     (t) => `<p><b>You</b> · ${esc(t.question)}</p>
- <aside><small>Instructional guide · ${t.id}</small><p>${esc(t.text)}</p>${link(t.id, 'Source note ' + icon('arrow-right'), 'textlink')}</aside>
- ${t.generated ? `<div class="generated"><b>Local interpretation · unverified</b><p>${esc(t.generated)}</p></div>` : ''}`,
-   )
-   .join('')}</div>
- <div class="actions suggest">${['Show an example', 'Worked case', 'Change one assumption', 'Suggest an exercise', 'Sources', 'Return to lesson'].map((q) => `<button data-suggest="${q}">${q}</button>`).join('')}</div>
- <form id="mentor"><label>Ask about this technique<textarea name="question" required maxlength="350" placeholder="What should I pay attention to?"></textarea></label>
- ${state.phase === 'Ready' ? '<label><input type="checkbox" name="model">Also generate a local explanation</label>' : '<small>Model off · Guided answers from the library</small>'}
- <div class="actions"><button class="primary" ${asking ? 'disabled' : ''}>${asking ? 'Working…' : 'Ask Mentor'}</button><button type="button" data-act="ai">Local AI</button>
- ${asking ? '<button type="button" data-chat="cancel">Cancel</button>' : ''}</div></form>
- <label><input type="checkbox" id="keep" ${keepChat ? 'checked' : ''}>Remember conversations on this device</label>
- <button data-chat="reset">Reset this lesson</button><button data-chat="delete">Delete all chats</button>`,
+    'Chat options',
+    `<label>Chat name<input maxlength="90" id="edit-title" value="${esc(chatTitle(chat))}"></label><button data-chat-edit="rename">Rename</button>
+  <p>${persist ? 'Saved on this device.' : 'Chats stay in this tab until reload. Enable local history to keep them.'}</p>
+  <button data-chat-edit="pin">${chat.pinned ? 'Remove from saved' : 'Save chat'}</button>
+  <button data-chat-edit="export">Export text</button>
+  <button data-chat-edit="remove">Delete chat</button>`,
   )
-  if (thread.length) $('#mentor').scrollIntoView({ block: 'end' })
+  for (const button of modal.querySelectorAll('[data-chat-edit]'))
+    button.onclick = () => editThread(key, chat, button.dataset.chatEdit)
 }
-document.addEventListener('change', (e) => {
-  if (e.target.id === 'keep') {
-    keepChat = e.target.checked
-    persistChat()
+function switchChat(key, id, open = false) {
+  if (!eligible(key)) return
+  const target = findModule(key) ? 'module/' + key : key.slice(5)
+  history.pushState(
+    {
+      wfThread: id || null,
+      newChat: !id,
+      readerOverlay: !!findModule(key) && !!(open || id),
+    },
+    '',
+    '#' + target,
+  )
+  render()
+}
+// Use a local UUID in the history entry. Never put transcripts or private
+// conversation identifiers into shareable lesson links.
+function selectSession(launch) {
+  if (!canChat()) return
+  const ref = history.state?.wfThread
+  const b = bank(scope)
+  const index = ref && b.saved.findIndex((c) => c.id === ref)
+  const resume = ref && ref === b.current.id
+  const change = !resume && (ref || launch || history.state?.newChat)
+  if (change) {
+    roll(scope, Number.isInteger(index) && index >= 0 ? index : undefined)
+    saveBank()
+  }
+  history.replaceState(
+    {
+      wfThread: b.current.id,
+      readerOverlay: !!history.state?.readerOverlay,
+      readerStack: !!history.state?.readerStack,
+    },
+    '',
+  )
+}
+async function restoreSessions() {
+  if (!persist) return
+  try {
+    await Promise.all(
+      savedKeys().map(async (key) => {
+        const data = stored(key)
+        if (!data) return
+        try {
+          install(key, await decode(key, data, true))
+        } catch {
+          unavailableHistory = true
+          blocked.add(key)
+        }
+      }),
+    )
+  } catch {
+    unavailableHistory = true
+  }
+}
+document.documentElement.dataset.mode =
+  readStore('theme', 'light') === 'dark' ? 'dark' : 'light'
+const link = (id, title) =>
+  `<a href="#${id}" ${id === page ? 'aria-current="page"' : ''}>${esc(title)}</a>`
+function tree(filter = '') {
+  const q = filter.trim().toLowerCase()
+  const rows = articles.filter((a) =>
+    [
+      a.title,
+      a.dialogue.goal,
+      a.dialogue.stage,
+      a.dialogue.why,
+      a.guide?.title,
+      a.guide?.summary,
+      a.guide?.facts.map((f) => f.terms).join(' '),
+      methodFor(a)?.title,
+      ...a.topics,
+      a.id,
+      a.plainLanguageSummary,
+      a.practice.product,
+      book(a.book).title,
+      ...a.vocabulary,
+    ]
+      .join(' ')
+      .toLowerCase()
+      .includes(q),
+  )
+  const row = (a) => moduleRow(a)
+  const group = (title, data, open) =>
+    data
+      ? `<details ${open ? 'open' : ''}><summary>${esc(title)}</summary>${data}</details>`
+      : ''
+  const body = books
+    .map((b) => {
+      const pages = rows.filter((a) => a.book === b.id)
+      const groups = [
+        ['Introduction', pages.filter((a) => !a.id.startsWith('WF'))],
+        ['Techniques', pages.filter((a) => a.id.startsWith('WF'))],
+      ]
+      return group(
+        b.title,
+        groups
+          .map(([title, items]) =>
+            group(
+              title,
+              items.map(row).join(''),
+              q || items.some((a) => a.id === page) || b.id === page,
+            ),
+          )
+          .join(''),
+        q || b.id === page || b.id === context.book,
+      )
+    })
+    .join('')
+  const tools = Object.entries({
+    playground: 'Playground',
+    academy: 'Dashboard Academy',
+    workshop: 'Dashboard builder',
+    ...spaces,
+  })
+    .filter(([, v]) => v.toLowerCase().includes(q))
+    .map(([k, v]) => link(k, v))
+    .join('')
+  const matching = searchChapters(q)
+  const bookmarks = rows.concat(matching)
+    .filter((a) => marks.has(a.id))
+    .map(row)
+    .join('')
+  const groups = modules(q, rows, page)
+  $('#tree').innerHTML =
+    (bookmarks ? section('marks', 'Bookmarks', bookmarks, true, !!q) : '') +
+    (q && matching.length ? section('chapters', 'Textbook chapters', matching.map(row).join(''), true, true) : '') +
+    groups +
+    (body ? section('all', 'All readings', body, false, !!q) : '') +
+    (tools ? section('tools', 'Tools', tools, false, !!q) : '')
+  updateHistory()
+  if (q && !$('#tree').firstChild && !$('#chat-list').firstChild)
+    $('#tree').innerHTML = '<p>No matches</p>'
+}
+rail.addEventListener(
+  'toggle',
+  (e) => {
+    if (!$('#search')?.value) rememberFold(e.target)
+  },
+  true,
+)
+// A few alternating trackpad pixels or a finger resting on the screen
+// should not repeatedly reverse both bars. Count travel in one direction.
+let chromeTravel = 0
+let lastGesture = 0
+function expandChrome() {
+  chromeTravel = 0
+  setChrome(canvas, false)
+}
+function scrollChrome(delta) {
+  if (!delta || room?.isOpen() || freeControls) return
+  const now = performance.now()
+  if (now - lastGesture > 180 || Math.sign(delta) !== Math.sign(chromeTravel))
+    chromeTravel = 0
+  lastGesture = now
+  chromeTravel += delta
+  if (Math.abs(chromeTravel) < 18) return
+  chromeTravel = 0
+  if (delta < 0) return expandChrome()
+  if (
+    scrollBox.scrollTop <= 36 ||
+    scrollBox.scrollHeight - scrollBox.clientHeight <= 110
+  )
+    return
+  setChrome(canvas, true)
+}
+let startY
+scrollBox.addEventListener(
+  'wheel',
+  (e) => {
+    if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return
+    const unit =
+      e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? scrollBox.clientHeight : 1
+    scrollChrome(e.deltaY * unit)
+  },
+  { passive: true },
+)
+scrollBox.addEventListener(
+  'touchstart',
+  (e) => {
+    chromeTravel = 0
+    startY = e.touches.length === 1 ? e.touches[0].clientY : undefined
+  },
+  { passive: true },
+)
+scrollBox.addEventListener(
+  'touchmove',
+  (e) => {
+    if (startY === undefined || e.touches.length !== 1) return
+    const next = e.touches[0].clientY
+    scrollChrome(startY - next)
+    startY = next
+  },
+  { passive: true },
+)
+scrollBox.addEventListener(
+  'scroll',
+  () => {
+    if (!freeControls && scrollBox.scrollTop < 3) expandChrome()
+  },
+  { passive: true },
+)
+// Keep Send and Stop stationary between pointerdown and activation.
+$('#dock').addEventListener('focusin', (event) => {
+  if (!room && event.target.id === 'question') expandChrome()
+})
+$('#dock').addEventListener('click', (event) => {
+  if (!room && event.target.id === 'question') expandChrome()
+})
+$('#tray-shade').addEventListener('click', () => drawer(false))
+function drawer(on) {
+  const overlay = mobile.matches && on
+  const visible = mobile.matches
+    ? on
+    : !document.body.classList.contains('folded')
+  const leaving = !visible && rail.contains(document.activeElement)
+  document.body.classList.toggle('opened', overlay)
+  canvas.inert = overlay
+  $('.skip').inert = overlay
+  rail.inert = !visible
+  $('#menu').setAttribute('aria-expanded', String(visible))
+  if (overlay) $('#shut').focus({ preventScroll: true })
+  else if (leaving) $('#menu').focus({ preventScroll: true })
+}
+function thread() {
+  return eligible(scope) ? bank(scope).current.turns : streams.get(scope) || []
+}
+// The side-by-side reading context and its focused view use the same thread.
+// A separate free chat never inherits a chapter's unpublished draft.
+
+let freeControls
+let room = null
+const transcript = () => room?.scroll || scrollBox
+function recoverQuestion(value, source) {
+  if (!value || !canChat()) return
+  const current = bank(scope).current
+  if ($('#question').value && $('#question').value !== value) {
+    // Keep both the next draft and the interrupted question without splicing
+    // their instructions or their passage references together.
+    bank(scope).saved.unshift({
+      id: crypto.randomUUID(),
+      created: new Date().toISOString(),
+      turns: [],
+      draft: value,
+      ...(source ? { draftPassage: source } : {}),
+    })
+    saveBank()
+  } else {
+    room?.select(source, 'Draft')
+    fillDraft(value)
+  }
+}
+function rememberDraft() {
+  const field = $('#question')
+  if (!field || !scope || !eligible(scope)) return
+  const value = field.value || (working ? pendingQuestion : '')
+  const c = bank(scope).current
+  if (working && pendingQuestion)
+    recoverQuestion(pendingQuestion, pendingRun?.passage)
+  if (!value && !c.draft) return
+  if (value) c.draft = value
+  else delete c.draft
+  saveBank()
+}
+function fillDraft(value) {
+  const field = $('#question')
+  field.value = value
+  field.dispatchEvent(new Event('input', { bubbles: true }))
+}
+function insertExample(value, trigger) {
+  if (!value) return
+  const field = $('#question')
+  if (field.value && field.value !== value) {
+    if (
+      !confirm(
+        'Keep your existing draft and append this example? Cancel leaves the draft untouched.',
+      )
+    )
+      return
+    value = field.value + '\n\n' + value
+  }
+  if (value.length > field.maxLength) {
+    alert('This text exceeds the composer limit. Copy the example separately.')
+    return
+  }
+  room?.open({ trigger, preload: true })
+  fillDraft(value)
+  field.focus({ preventScroll: true })
+}
+let showTools = false
+const wideWork = matchMedia('(min-width:1220px)')
+function positionWorkspace() {
+  const target = $('#work-record')
+  if (!target) return
+  const beside =
+    wideWork.matches && (main.hidden || page === 'chat') && route() !== 'method'
+  target.hidden = !target.firstElementChild || (!beside && !showTools)
+  $('#work-jump')?.setAttribute('aria-expanded', String(!target.hidden))
+  const parent = beside ? canvas : transcript()
+  if (target.parentElement !== parent) parent.append(target)
+  const summary = target.querySelector('details')
+  if (summary && beside) summary.open = true
+}
+wideWork.addEventListener('change', positionWorkspace)
+function handoffView(turn, i, latest) {
+  if (!turn.handoff) return ''
+  const template = turn.blankTemplate
+  const separate = template && template !== turn.handoff
+  const kind =
+    turn.activeRequest?.blank || template === turn.handoff
+      ? 'Blank template'
+      : 'Draft request'
+  return `<div class="handoff">
+    <small>${latest ? kind : kind + ' · Earlier version'}</small>
+    <pre class="request-copy" id="portable-${i}">${esc(turn.handoff)}</pre>
+    <button data-copy="portable-${i}">Copy request</button><button data-request="${i}">Save request</button>
+    <button data-adapt="${i}">Edit request</button>
+    ${
+      separate
+        ? `<details><summary data-template-toggle="${i}">Blank template for another task</summary>
+    <pre class="request-copy" id="template-${i}">${esc(template)}</pre>
+    <button data-copy="template-${i}">Copy template</button><button data-save-template="${i}">Save template</button><button data-edit-template="${i}">Edit template</button></details>`
+        : ''
+    }
+    <small>Reopen a saved text file in History and storage. Nothing is sent here.</small>
+  </div>`
+}
+function editHandoff(text, kind, target) {
+  const template = kind === 'template'
+  const imported = kind === 'file'
+  const title = imported
+    ? 'Review a saved request'
+    : template
+      ? 'Adapt this template'
+      : 'Edit your request'
+  const note = imported
+    ? 'This file is unverified. Check its instructions and remove sensitive information. Nothing has been sent or run.'
+    : 'Fill any gaps and check the details before sharing. Edits here leave the original intact. Nothing is sent.'
+  const key = target || (canChat() ? scope : 'tool:chat')
+  const current = bank(key).current
+  const limit = $('#question').maxLength
+  panel(
+    title,
+    `<p id="request-note">${note}</p>
+    <label for="thread-transfer">Your working copy</label>
+    <textarea id="thread-transfer" aria-describedby="request-note draft-limit" spellcheck="false"></textarea>
+    <div class="request-actions">
+      <button id="copy-transfer">Copy text</button><button id="save-transfer">Save text</button>
+      <button id="use-transfer" class="primary">Open in new chat as draft</button>
+    </div>
+    <small id="draft-limit" role="status"></small>`,
+  )
+  const area = $('#thread-transfer')
+  const open = $('#use-transfer')
+  area.value = text
+  $('#save-transfer').dataset.name = template
+    ? 'workforge-template.txt'
+    : 'workforge-request.txt'
+  function refresh() {
+    const empty = !area.value.trim()
+    $('#copy-transfer').textContent = 'Copy text'
+    $('#copy-transfer').disabled = $('#save-transfer').disabled = empty
+    open.disabled = empty || area.value.length > limit || working
+    $('#draft-limit').textContent = working
+      ? 'Wait for the current reply before opening another chat.'
+      : area.value.length > limit
+        ? `Shorten to ${limit} characters to open in chat. Copy and save keep the full text.`
+        : persist
+          ? 'New chat drafts save to history on this device.'
+          : 'New chat drafts stay in this tab.'
+  }
+  area.oninput = refresh
+  refresh()
+  open.onclick = () => {
+    if (
+      key !== (target || (canChat() ? scope : 'tool:chat')) ||
+      current !== bank(key).current ||
+      working ||
+      open.disabled
+    )
+      return
+    const draft = area.value
+    modal.close()
+    switchChat(key, undefined, true)
+    fillDraft(draft)
+    $('#question').focus({ preventScroll: true })
+  }
+  modal.scrollTop = 0
+  if (imported)
+    modal.querySelector('[data-act="close"]').focus({ preventScroll: true })
+  else area.focus({ preventScroll: true })
+}
+function messages() {
+  updateHistory()
+  if (modal.open && $('#use-transfer')) $('#thread-transfer').oninput()
+  const empty = !thread().length && !working
+  if ($('#intro')) $('#intro').hidden = !empty
+  const record =
+    !working && !empty && eligible(scope) ? workPanel(thread()) : ''
+  canvas.classList.toggle('has-turns', !!thread().length)
+  canvas.classList.toggle('has-project', !!record)
+  $('#work-record').innerHTML = record
+  $('#work-record').hidden = !record
+  if ($('#work-jump')) $('#work-jump').hidden = !record
+  positionWorkspace()
+
+  if ($('#begin-here')) $('#begin-here').hidden = !empty
+  $('#conversation').classList.toggle('occupied', !empty)
+  $('#conversation').innerHTML =
+    thread()
+      .map(
+        (
+          t,
+          i,
+        ) => `<div class="me">${esc(t.question)}</div><section class="from">${t.archivedText ? '<small>Saved local AI reply · Transcript only</small><div class="bodytext">' + esc(t.archivedText) + '</div><small>Reconstructed guide</small>' : ''}<small>WorkForge · ${esc(t.mode || (t.exampleNote ? 'Worked example' : t.output ? 'Local tool' : 'Source guide'))}${t.trace?.authority?.social || t.trace?.authority?.scope === 'open' || t.releaseAnswer ? '' : t.mode === 'Workspace guide' ? ' · ' + link('method', 'Guide') : page === 'chat' && t.id === 'WF-M01' && t.mode !== 'Chapter guide' ? '' : ' · ' + link(t.id, t.id)}${t.trace?.authority?.replace ? ' · ' + esc(modelLabel(t)) : ''}</small><div class="bodytext" id="reply-${i}">${esc(approvedText(t))}</div>
+ ${
+   t.macroDraft
+     ? `<span hidden id="draft-body-${i}">${esc(t.macroDraft.phrase)}</span><span hidden id="draft-trigger-${i}">${esc(t.macroDraft.trigger)}</span><button data-copy="draft-body-${i}">Copy phrase</button><button data-copy="draft-trigger-${i}">Copy shortcut</button><button data-save-macro="${i}">Download phrase</button>`
+     : ''
+ }
+ ${handoffView(t, i, i === thread().length - 1)}
+ ${t.lessonAnchor ? (document.querySelector('[data-reader]')?.dataset.reader === t.id ? `<button data-back="essay-${esc(t.lessonAnchor)}">See the full example</button>` : link(t.id, 'Open the lesson')) : ''}
+ ${t.passage ? '<small class="passage-credit">Reading · ' + esc(resolvePassage(t.id, t.passage)?.title || 'Previous version') + '</small>' : ''}
+ ${t.output?.calculation ? '<p class="byline">' + esc(t.output.calculation) + '</p>' : ''}
+ ${t.exampleNote ? '<p class="byline">' + esc(t.exampleNote) + '</p>' : ''}
+ ${t.output?.rows ? sales(t.output.rows).table : ''}
+ ${modelLabel(t) && !t.trace.authority.replace ? '<h3>' + esc(modelLabel(t)) + '</h3><div class="bodytext">' + esc(t.generated) + '</div>' : ''}
+ ${t.modelNotice ? '<small>' + esc(t.modelNotice) + '</small>' : ''}
+ ${t.output?.sessionKind || t.output?.draftCopy ? '<button data-edit-work="' + i + '">Edit draft</button>' : ''}
+ ${t.trace?.authority?.social ? '' : `<button data-copy="reply-${i}">Copy answer</button>`}
+ ${eligible(scope) && !t.handoff && !t.trace?.authority?.social && !['private', 'restricted'].includes(t.trace?.authority?.mode) && t.learningState?.kind !== 'clarify' ? '<button data-transfer="' + i + '">Continue in another AI</button>' : ''}
+ ${t.output?.doc ? `<button data-text="${i}">Text</button><button data-print="${i}">HTML</button><button data-document="${i}">Document JSON</button><details><summary>Complete brief and revisions</summary><pre id="brief-${i}">${esc(t.output.prompt)}</pre><button data-copy="brief-${i}">Copy brief</button></details>` : ''}
+ ${t.restored ? '<small>Restored text · locally reconstructed tools</small>' : ''}
+ ${t.output ? `<button data-file="${i}">Download ${esc(t.output.name)}</button><button data-trace="${i}">Save receipt</button>` : ''}${i === thread().length - 1 ? continueReading(page, t) : ''}</section>`,
+      )
+      .join('') +
+    (working
+      ? '<div class="me arriving">' +
+        esc(pendingQuestion) +
+        '</div><section class="from"><p role="status" class="busy"></p></section>'
+      : '')
+  $('#send').hidden = working
+  $('#send').disabled = working
+  if (!working) $('#send').ariaLabel = 'Send'
+  $('#cancel').hidden = !working
+  room?.status()
+}
+function model() {
+  if (!$('#ai')) return
+  if (state.phase === 'Ready') $('#use-model').checked = useLocal
+  $('#ai').textContent = 'Local AI · ' + state.phase
+  $('#generation').hidden = state.phase !== 'Ready'
+  if (!['Ready', 'Generating'].includes(state.phase))
+    $('#use-model').checked = useLocal = false
+  if (
+    !/Checking|Acquiring|Verifying|Loading|Initializing|Generating|Ready/.test(
+      state.phase,
+    )
+  )
+    refreshInventory()
+  if ($('#guide-state'))
+    $('#guide-state').textContent = $('#use-model').checked
+      ? 'Guide + local generation'
+      : 'Built-in guide'
+}
+window.addEventListener('intelligence', () => {
+  if (
+    state.phase === 'Ready' &&
+    state.events.at(-1)?.id === profiles[state.profile]?.id
+  )
+    useLocal = true
+  model()
+})
+function halt() {
+  showTools = false
+  clearTimeout(draftTimer)
+  expandChrome()
+  clearReplyMotion(transcript())
+  pendingRun?.controller.abort()
+  pendingRun?.cease?.()
+  pendingRun = null
+  pendingQuestion = ''
+
+  serial++
+  working = false
+  if (state.phase === 'Generating') stop()
+}
+const checkKeyboard = new URLSearchParams(location.search).get('guide-check') === '1'
+  ? studioMeasurements() : null
+let releaseViewport, stopCheck
+function enterStudioViewport() {
+  if (releaseViewport) return
+  releaseViewport = followViewport()
+  stopCheck = checkKeyboard?.()
+}
+function leaveStudioViewport() {
+  stopCheck?.()
+  stopCheck = null
+  releaseViewport?.()
+  releaseViewport = null
+}
+let renderedRoute
+function render({ replaced = false } = {}) {
+  renderedRoute = route()
+  if (findArticle(page)) {
+    resume = page
+    positions.set(page, scrollBox.scrollTop)
+  }
+  // A replaced bank already owns its draft. Never persist the previous field over it.
+  if (!replaced) rememberDraft()
+  halt()
+  freeControls?.abort()
+  freeControls = null
+  room?.dispose()
+  room = null
+  $('#work-record')?.remove()
+  canvas.classList.remove('has-project', 'field-manual')
+  dispose?.()
+  dispose = null
+  snapshot = null
+  modal.close()
+  if (onLanding()) {
+    leaveStudioViewport()
+    if ($('#menu')) drawer(false)
+    page = scope = null
+    return
+  }
+  enterStudioViewport()
+  const r = route()
+  const moduleLaunch = r.startsWith('module/') && findModule(r.slice(7))
+  page =
+    moduleLaunch?.readingId ||
+    {
+      learn: 'WF-M01',
+      practice: 'WF-M01',
+      build: 'WF-M01',
+      mentor: 'chat',
+      coordinator: 'chat',
+      method: 'chat',
+      library: 'textbooks',
+      studios: 'macro',
+    }[r] ||
+    r
+  if (book(page)) page = articles.find((a) => a.book === page).id
+  if (r.startsWith('module/') && !moduleLaunch) page = 'modules'
+  if (page === 'environment') page = 'WF-M20'
+  if (page === 'drafting') page = 'WF-M02'
+  if (page === 'structured') page = 'WF-M12'
+  app = activeApp(page)
+  const active = findArticle(page)
+  context =
+    active ||
+    findArticle(
+      app?.lesson ||
+        topics[page] ||
+        (isWorkshop(page) || isAcademy(page) ? 'B04-01' : 'WF-M01'),
+    ) ||
+    articles[0]
+  scope = active
+    ? page
+    : 'tool:' +
+      (page === 'chat' && ['coordinator', 'method'].includes(r) ? r : page)
+  selectSession(!!moduleLaunch)
+  canvas.classList.toggle('free-chat', page === 'chat')
+  canvas.classList.toggle('reading-mode', !!active)
+  $('#dock').classList.toggle('conversation', page === 'chat')
+  const label =
+    app?.name ||
+    (page === 'chat'
+      ? 'Free chat'
+      : findModule(active?.id)?.title ||
+        active?.guide?.title ||
+        active?.title ||
+        spaces[page] ||
+        'WorkForge')
+  if (app) streams.delete(scope)
+  canvas.classList.toggle('field-manual', r === 'method')
+  $('#conversation').insertAdjacentHTML(
+    'afterend',
+    '<div id="work-record" tabindex="-1" hidden></div>',
+  )
+  rail.innerHTML = tray(r, icon)
+  $('#bar').innerHTML =
+    `<button id="menu" aria-controls="rail" aria-label="Toggle navigation">${icon('panel-left')}</button><span id="chat-title">WorkForge</span><button id="save-thread" hidden aria-label="Save chat"></button>${active ? '<button id="mark" aria-label="Bookmark chapter" aria-pressed="' + marks.has(page) + '">' + icon('bookmark') + '</button>' : ''}<button id="work-jump" hidden aria-label="Open current work and coordinator" title="Current work">${icon('compass')}<span>My work</span></button><button aria-label="Switch theme" id="theme">${icon(mode() ? 'sun' : 'moon')}</button><button id="prefs" aria-label="Conversation history and storage" title="Conversation history and storage">${icon('history')}</button>`
+  $('#dock').innerHTML =
+    `<form id="ask"><div class="compose"><textarea rows="2" class="single-line" maxlength="2000" id="question" aria-label="Ask WorkForge" placeholder="${active ? 'Ask about this chapter…' : page === 'chat' ? (r === 'method' ? 'Ask about this guide…' : 'Share an idea or problem…') : 'Ask WorkForge…'}" autocapitalize="sentences" spellcheck="true"></textarea><button id="send" aria-label="Send">${icon('arrow-up')}</button><button type="button" id="cancel">Stop</button></div>
+    <div class="session"><span title="${esc(label)}">${page === 'chat' ? 'Workspace' : esc(context.id)}<span class="mode-detail"> · <span id="guide-state">Built-in guide</span></span></span><label id="generation" hidden title="Use local AI for Coordinator-reviewed answers in this session"><input type="checkbox" id="use-model" aria-label="Local draft · Use local AI for Coordinator-reviewed answers in this session">Use local AI</label><small id="persistence" role="status">${eligible(scope) ? (persist ? 'Local history on' : 'This tab only') : 'Tool session'}</small><button type="button" id="ai" data-act="ai"></button><button type="button" id="fresh">New chat</button></div></form>`
+  if (canChat() && bank(scope).current.draft)
+    fillDraft(bank(scope).current.draft)
+  $('#use-model').onchange = () => {
+    useLocal = $('#use-model').checked
+    model()
+  }
+  if (unavailableHistory) warning()
+  tree()
+  drawer(false)
+  $('#search').oninput = (e) => tree(e.target.value)
+  const publication = page === 'modules' || Object.hasOwn(pages, page)
+  canvas.classList.toggle('publication', publication)
+  main.innerHTML = publication
+    ? page === 'modules'
+      ? directory()
+      : pages[page](resume)
+    : active
+      ? article(active)
+      : app
+        ? lab(app)
+        : page === 'playground'
+          ? gallery()
+          : isWorkshop(page)
+            ? workshop(page)
+            : isAcademy(page)
+              ? academy(page)
+              : Object.hasOwn(spaces, page)
+                ? studio()
+                : r === 'method'
+                  ? methodPage()
+                  : welcome(icon, r === 'coordinator')
+  if (r.startsWith('module/') && !moduleLaunch)
+    $('#module-directory h1').insertAdjacentHTML(
+      'afterend',
+      '<p role="status">That module link is unavailable. Choose a subject below.</p>',
+    )
+  if (page === 'chat') {
+    freeControls = new AbortController()
+    bindChatChrome(canvas, scrollBox, freeControls.signal)
+  }
+  if (page === 'textbooks') setupLibrary()
+  if (page === 'modules')
+    $('#module-search').oninput = (e) => {
+      $('#directory-list').innerHTML = moduleList(e.target.value)
+    }
+  if ($('#horizon')) landscape($('#horizon'))
+  if (active) {
+    setupReader(active)
+    room = readingRoom({
+      article: main.querySelector('article[data-reader]'),
+      subject: findModule(active.id) || active,
+      session: bank(scope).current,
+      icon,
+      icons,
+      busy: () => working,
+      showSettings: panel,
+      onStop: () => $('#cancel').click(),
+      onHide: () => {
+        pendingRun?.finishReveal?.()
+        if (!working) rememberDraft()
+      },
+    })
+    if (canChat() && bank(scope).current.draft) room.status()
+  }
+  if (active?.id === 'WF-M12') {
+    const container = $('#machine-lesson')
+    packHash(active).then((hash) => {
+      if (!container?.isConnected) return
+      container.innerHTML = packetLesson(esc, hash)
+      if (r === 'structured' && !thread().length) container.scrollIntoView()
+    })
+  }
+  if (app)
+    dispose = launch(app, (r) => {
+      snapshot = r
+      if (!r) {
+        streams.delete(scope)
+        halt()
+        messages()
+      }
+      if (r) $('#question').focus({ preventScroll: true })
+    })
+  afterCourse()
+  mounted()
+  messages()
+  model()
+  icons()
+  document.title =
+    (main.querySelector('h1')?.innerText || 'Assistant') + ' · WorkForge'
+  scrollBox.scrollTop = positions.get(page) || 0
+  if (r === 'drafting') $('#drafting-desk')?.scrollIntoView()
+  if (page === 'chat' && r !== 'method' && thread().length)
+    scrollBox.scrollTop = scrollBox.scrollHeight
+  if (page === 'chat' && r !== 'method' && !mobile.matches)
+    $('#question').focus({ preventScroll: true })
+  else main.focus({ preventScroll: true })
+  if (room && history.state?.readerOverlay) room.open({ push: false })
+}
+const mode = () => document.documentElement.dataset.mode === 'dark'
+document.addEventListener('click', async (ev) => {
+  const b = ev.target.closest('button,a')
+  if (!b) return
+  const d = b.dataset
+  if (b.id === 'storage-link') drawer(false)
+  if (b.id === 'new-thread') return switchChat('tool:chat', undefined, true)
+  if (b.id === 'save-thread' && canChat())
+    return editThread(scope, bank(scope).current, 'pin')
+  if (onLanding()) return
+  if (d.discuss && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && !ev.altKey) {
+    ev.preventDefault()
+    return switchChat(d.discuss)
+  }
+  if (b.classList.contains('skip')) {
+    ev.preventDefault()
+    ;(main.hidden ? $('#question') : main).focus()
+    return
+  }
+  const item = b.closest('.chat-item')
+  if (item) {
+    const { key, id } = item.dataset
+    const chat = threadIndex().find(
+      (x) => x.key === key && x.chat.id === id,
+    )?.chat
+    if (chat)
+      return d.options !== undefined
+        ? optionsFor(key, chat)
+        : switchChat(key, id, true)
+  }
+  if (b.closest('#rail') && b.matches('a')) drawer(false)
+  if (b.id === 'menu') {
+    document.body.classList.add('tray-motion')
+    if (!mobile.matches) document.body.classList.toggle('folded')
+    drawer(mobile.matches)
+  }
+  if (d.open && ['theme', 'ai', 'prefs'].includes(d.open))
+    $('#' + d.open).click()
+  if (d.styleChat || d.customize) {
+    const style = patterns.find((p) => p.key === (d.styleChat || d.customize))
+    if (!style) return
+    if (d.customize) return editHandoff(style.template, 'template', style.id)
+    switchChat(style.id, undefined, true)
+    fillDraft(
+      'Prepare a prompt for another AI using the ' + style.title + ' style. ',
+    )
+    $('#question').focus({ preventScroll: true })
+    return
+  }
+  if (d.shelfExport) saveFile(d.shelfExport, d.shelfContent)
+  if (d.saveMethod) {
+    const node = document.getElementById(d.saveMethod)
+    if (node?.closest('.practice-guide'))
+      saveFile(d.saveMethod + '.txt', node.innerText)
+  }
+  if (b.id === 'work-jump') {
+    const pane = $('#work-record')
+    showTools = pane.hidden
+    positionWorkspace()
+    if (pane.hidden) return
+    pane.scrollIntoView({ block: 'nearest' })
+    pane.querySelector('summary')?.focus({ preventScroll: true })
+  }
+  if (d.produce && !working && eligible(scope) && b.closest('#work-record')) {
+    const output = outputs.find((o) => o[0] === d.produce)
+    if (!output) return
+    // Preserve a partially dictated thought while the local coordinator runs.
+    const draft = $('#question').value
+    fillDraft(output[4])
+    $('#ask').requestSubmit()
+    if (draft) fillDraft(draft)
+  }
+  if (room?.isOpen() && b.getAttribute('href') === '#' + scope) {
+    ev.preventDefault()
+    room.dismiss()
+    return
+  }
+  if (b.id === 'shut') {
+    drawer(false)
+    $('#menu').focus()
+  }
+  if (b.id === 'mark') {
+    marks.has(page) ? marks.delete(page) : marks.add(page)
+    store('marks', [...marks])
+    b.setAttribute('aria-pressed', marks.has(page))
+    tree()
+  }
+  if (b.id === 'theme') {
+    document.documentElement.dataset.mode = mode() ? 'light' : 'dark'
+    store('theme', document.documentElement.dataset.mode)
+    icons()
+  }
+  if (b.id === 'prefs')
+    panel(
+      'History and storage',
+      `<p>Chapter and free chat histories are separate. Tool sessions are temporary. Unencrypted browser storage is local to this device and address. Clearing site data removes saved history and may also remove models. Use fictional inputs. Choose New chat to keep this conversation and start another in the same place. Export before changing sites.</p>
+      <label><input id="remember" type="checkbox" ${persist ? 'checked' : ''}> Save conversations, drafts and artifacts locally. Turning off clears saved copies.</label>
+      ${
+        eligible(scope)
+          ? `<button id="archive">Export conversations</button>${blocked.has(scope) ? '<button id="original-chat">Download earlier archive</button>' : ''}<label>Review a saved request or template<input id="load-request" type="file" accept=".txt,text/plain"></label><label>Read a saved transcript without restoring it<input id="read-backup" type="file" accept=".json"></label>${scope === 'tool:coordinator' ? '<label>Open an undecided comparison work order as a new draft<input id="load-comparison" type="file" accept=".txt"></label>' : ''}<label>Open a prompt packet from this chapter<input id="load-packet" type="file" accept=".yaml,.yml"></label><label>Restore to this context<input type="file" id="load-chat" accept=".json"></label><p id="chat-note" role="status"></p>${bank(
+              scope,
+            )
+              .saved.map(
+                (x, i) =>
+                  '<button data-history="' +
+                  i +
+                  '">' +
+                  esc(chatTitle(x)) +
+                  '</button>',
+              )
+              .join('')}`
+          : ''
+      }
+      <button id="erase">Clear all conversations</button>`,
+    )
+  if (d.packetExample !== undefined || d.packetRevision !== undefined) {
+    insertExample(
+      d.packetExample !== undefined ? packetQuestion : packetCorrection,
+      b,
+    )
+  }
+  if (d.savePacket !== undefined)
+    saveFile(
+      'room-' + d.savePacket + '.yaml',
+      document.getElementById(d.savePacket).textContent,
+    )
+  if (d.history !== undefined) {
+    return switchChat(scope, bank(scope).saved[+d.history]?.id)
+  }
+  if (b.id === 'original-chat' && blocked.has(scope) && stored(scope))
+    saveFile('workforge-earlier-conversations.json', stored(scope))
+  if (b.id === 'archive') {
+    try {
+      saveFile('workforge-conversations.json', await archive(scope))
+    } catch {
+      $('#chat-note').textContent =
+        'Unable to export. Save the individual files.'
+    }
+  }
+  if (d.compose !== undefined) {
+    const item = examples[+d.compose]
+    insertExample(item[1], b)
+  }
+  for (const k of ['text', 'print', 'document'])
+    if (d[k] !== undefined) {
+      const o = thread()[+d[k]].output
+      const name = o.name.slice(0, -3)
+      if (k === 'document')
+        saveFile(
+          name + '.json',
+          JSON.stringify({ schema: 'draft/1', ...o }, null, 2),
+        )
+      if (k === 'text') saveFile(name + '.txt', o.body)
+      if (k === 'print')
+        saveFile(
+          name + '.html',
+          '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Draft</title><main style="max-width:42rem;margin:6vw auto;padding:1rem;white-space:pre-wrap;font:18px/1.65 system-ui">' +
+            esc(o.body) +
+            '</main></html>',
+        )
+    }
+  if (d.act === 'close') modal.close()
+  if (b.id === 'erase') {
+    halt()
+    for (const a of articles) store(a.id, null)
+    streams.clear()
+    fillDraft('')
+    blocked.clear()
+    unavailableHistory = false
+    forget()
+    if (room) {
+      history.replaceState({}, '')
+      return render({ replaced: true })
+    }
+    halt()
+    messages()
+    modal.close()
+  }
+  if (b.id === 'fresh') {
+    if (canChat()) return switchChat(scope, undefined, true)
+    halt()
+    fillDraft('')
+    streams.delete(scope)
+    messages()
+    $('#question').focus({ preventScroll: true })
+  }
+  if (b.id === 'cancel') {
+    const interrupted = pendingRun?.partial
+    if (canChat()) recoverQuestion(pendingQuestion, pendingRun?.passage)
+    else if (!$('#question').value) fillDraft(pendingQuestion)
+    halt()
+    messages()
+    interrupted?.()
+  }
+  if (d.back !== undefined) {
+    room?.dismiss({ instant: true })
+    const here = document.getElementById(d.back)
+    if (here) {
+      here.tabIndex = -1
+      here.focus({ preventScroll: true })
+      here.scrollIntoView()
+    }
+  }
+  if (d.example !== undefined) insertExample(b.dataset.example, b)
+  if (d.suggest !== undefined) insertExample(b.textContent, b)
+  if (d.transfer !== undefined && eligible(scope)) {
+    const excerpt = thread().slice(0, Number(d.transfer) + 1)
+    const text = portableThread(
+      excerpt,
+      findModule(scope)?.title ||
+        (route() === 'coordinator'
+          ? 'Executive Coordinator'
+          : page === 'chat'
+            ? 'Free chat'
+            : context.title),
+    )
+    panel(
+      'Take this conversation with you',
+      `<p>Review this thread up to the selected reply. Remove sensitive details or irrelevant turns, then paste the text into your chosen assistant. Files stay separate. Nothing is sent from here.</p>
+    <label for="thread-transfer">Editable instructions and transcript</label>
+    <textarea id="thread-transfer" spellcheck="true"></textarea>
+    <button id="copy-transfer">Copy text</button> <button id="save-transfer">Save text</button>`,
+    )
+    $('#thread-transfer').value = text
+  }
+  if (b.id === 'copy-transfer') {
+    const area = $('#thread-transfer')
+    try {
+      await navigator.clipboard.writeText(area.value)
+      b.textContent = 'Copied'
+    } catch {
+      area.select()
+      b.textContent = 'Selected for copying'
+    }
+  }
+  if (b.id === 'save-transfer')
+    saveFile(
+      b.dataset.name || 'continue-in-another-assistant.txt',
+      $('#thread-transfer').value,
+    )
+  if (d.copy) {
+    const el = document.getElementById(d.copy)
+    if (!el) return
+    try {
+      await navigator.clipboard.writeText(el.textContent)
+      b.textContent = 'Copied'
+    } catch {
+      if (el.hidden) el.hidden = false
+      getSelection().selectAllChildren(el)
+      b.textContent = 'Selected for copying'
+    }
+  }
+  if (d.saveMacro !== undefined) {
+    const macro = thread()[Number(d.saveMacro)]?.macroDraft
+    if (macro) saveFile('reusable-macro.txt', macro.phrase)
+  }
+  if (d.request !== undefined) {
+    const request = thread()[Number(d.request)]?.handoff
+    if (request) saveFile('workforge-request.txt', request)
+    return
+  }
+  if (d.saveTemplate !== undefined) {
+    const template = thread()[Number(d.saveTemplate)]?.blankTemplate
+    if (template) saveFile('workforge-template.txt', template)
+    return
+  }
+  if (d.adapt !== undefined || d.editTemplate !== undefined) {
+    const turn = thread()[Number(d.adapt ?? d.editTemplate)]
+    const template = d.editTemplate !== undefined
+    const request = template ? turn?.blankTemplate : turn?.handoff
+    if (request) editHandoff(request, template ? 'template' : 'request')
+    return
+  }
+  if (d.editWork !== undefined) {
+    const o = thread()[Number(d.editWork)]?.output
+    if (!o?.sessionKind && !o?.draftCopy) return
+    panel(
+      'Edit your draft',
+      '<p>Only this copy changes. The original stays in the conversation. Review the contents before using them elsewhere.</p><label for="thread-transfer">Your working copy</label><textarea id="thread-transfer"></textarea><button id="copy-transfer">Copy text</button><button id="save-transfer">Save edited file</button>',
+    )
+    $('#thread-transfer').value = o.body
+    $('#save-transfer').dataset.name = o.name.replace(/\.txt$/, '-edited.txt')
+  }
+  if (d.file) {
+    const o = thread()[+d.file].output
+    saveFile(o.name, o.body)
+  }
+  if (d.trace) {
+    const t = thread()[+d.trace]
+    saveFile(
+      'receipt.json',
+      JSON.stringify(
+        {
+          source: t.id,
+          candidate: releaseInfo.candidate,
+          trace: t.trace,
+          modelTrace: t.modelTrace,
+          runtime: t.model,
+          at: t.time,
+          output: t.output.name,
+          authority: 'none',
+          effects: [],
+          status: 'prepared locally',
+          content: t.output.body,
+        },
+        null,
+        2,
+      ),
+    )
   }
 })
-document.addEventListener('click', (e) => {
-  const b = e.target.closest('button')
-  if (b?.dataset.suggest && !asking) {
-    $('#mentor textarea').value = b.dataset.suggest
-    $('#mentor').requestSubmit()
+document.addEventListener('change', (e) => {
+  if (e.target.id === 'remember') {
+    persist = e.target.checked
+    store('remember', persist)
+    if (!persist) {
+      clearDisk()
+      blocked.clear()
+      unavailableHistory = false
+      for (const a of articles) store(a.id, null)
+    } else {
+      for (const key of new Set(threadIndex().map((x) => x.key))) saveBank(key)
+    }
+    updateHistory()
+    $('#persistence').textContent = persist
+      ? 'Local history on'
+      : 'This tab only'
   }
-  if (!b?.dataset.chat) return
-  if (b.dataset.chat === 'cancel') {
-    epoch++
-    stop()
-    asking = false
+})
+document.addEventListener('keydown', (e) => {
+  if (onLanding()) return
+  if (
+    !modal.open &&
+    room?.isOpen() &&
+    (e.metaKey || e.ctrlKey) &&
+    !e.isComposing
+  ) {
+    if (e.key.toLowerCase() === 'k') {
+      e.preventDefault()
+      room.dismiss({ instant: true })
+      drawer(mobile.matches)
+      document.body.class.remove('folded')
+      drawer(mobile.matches)
+      $('#search').focus()
+      return
+    }
+    if (e.shiftKey && e.key.toLowerCase() === 'o') {
+      e.preventDefault()
+      $('#fresh').click()
+      return
+    }
   }
-  if (b.dataset.chat === 'reset') {
-    epoch++
-    delete chats[focusId()]
-    persistChat()
+  if (!modal.open && (e.metaKey || e.ctrlKey) && !e.isComposing) {
+    if (e.key.toLowerCase() === 'k') {
+      e.preventDefault()
+      document.body.classList.add('tray-motion')
+      document.body.classList.remove('folded')
+      drawer(mobile.matches)
+      $('#search').focus()
+    }
+    if (e.shiftKey && e.key.toLowerCase() === 'o') {
+      e.preventDefault()
+      $('#new-thread').click()
+    }
+  }
+  if (e.target.closest('#scroll')) {
+    if (['PageDown', 'ArrowDown', 'End'].includes(e.key)) scrollChrome(20)
+    if (['PageUp', 'ArrowUp', 'Home'].includes(e.key)) expandChrome()
+  }
+
+  if (
+    !modal.open &&
+    e.key === 'Escape' &&
+    document.body.classList.contains('opened')
+  ) {
+    drawer(false)
+    $('#menu').focus()
   }
   if (
-    b.dataset.chat === 'delete' &&
-    confirm('Delete all mentor history on this device?')
-  )
-    clearChat()
-  guide()
+    e.target.id === 'question' &&
+    e.key === 'Enter' &&
+    !e.shiftKey &&
+    !e.isComposing &&
+    !mobile.matches
+  ) {
+    e.preventDefault()
+    if (!working) $('#ask').requestSubmit()
+  }
 })
-document.addEventListener('submit', async (e) => {
-  if (e.target.id !== 'mentor') return
-  e.preventDefault()
-  const form = e.target,
-    q = form.question.value.trim(),
-    id = focusId(),
-    seq = epoch
-  if (!q || asking) return
-  const model = !!form.elements.model?.checked
-  asking = true
-  guide()
+// Move only the transcript. Scrolling ancestors on send can pan the
+// keyboard viewport again and take the input out of view.
+function showLatestQuestion() {
+  const scrollBox = transcript()
+  const message = $('#conversation .me:last-of-type')
+  if (message)
+    scrollBox.scrollTop +=
+      message.getBoundingClientRect().top -
+      scrollBox.getBoundingClientRect().top
+}
+
+// A pointer tap on Send should leave the keyboard and caret in the field.
+// Native button activation and keyboard navigation still use form submission.
+document.addEventListener('pointerdown', (e) => {
+  if (e.target.closest('#send') && document.activeElement === $('#question'))
+    e.preventDefault()
+})
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'question') {
+    fitDraft(e.target)
+    if (!canChat()) return
+    const key = scope,
+      c = bank(key).current
+    if (e.target.value) c.draft = e.target.value
+    else delete c.draft
+    room?.rememberSource()
+    room?.status()
+    clearTimeout(draftTimer)
+    draftTimer = setTimeout(() => {
+      saveBank(key)
+      updateHistory()
+    }, 350)
+  }
+})
+document.addEventListener('submit', async (ev) => {
+  if (ev.target.id !== 'ask') return
+  ev.preventDefault()
+  const field = $('#question'),
+    q = field.value.trim()
+  if (!q || working || (room && !room.isOpen())) return
+  const id = ++serial,
+    old = thread(),
+    a = context
+  const scrollBox = transcript()
+  const owner = canChat() ? bank(scope).current : null
+  const run = {
+    controller: new AbortController(),
+    passage: room?.consume(),
+    scope,
+    owner,
+  }
+  const current = () =>
+    id === serial &&
+    run.scope === scope &&
+    (!owner || bank(scope).current === owner)
+
+  pendingRun = run
+  working = true
+  pendingQuestion = q
+  clearTimeout(draftTimer)
+  if (owner) {
+    delete owner.draft
+    room?.rememberSource()
+  }
+  field.value = ''
+  field.style.height = 'auto'
+  messages()
+  const motion = fieldConversation(scrollBox, field, $, () => state.phase)
+  const box = $('#conversation .busy')
+  run.cease = motion.thinking(box)
   try {
-    const response = await answer(q, id, chats[id] || [], model)
-    if (epoch === seq) {
-      chats[id] = [...(chats[id] || []), response].slice(-24)
-      persistChat()
+    const reply = await answer(
+      q,
+      a.id,
+      old,
+      $('#use-model').checked,
+      app,
+      snapshot,
+      app
+        ? page
+        : page === 'chat'
+          ? route() === 'method'
+            ? 'method'
+            : 'chat'
+          : a.id,
+      '',
+      null,
+      {
+        id,
+        threadId: owner?.id || scope,
+        passage: run.passage,
+        signal: run.controller.signal,
+        module: moduleContext(scope),
+        onPhase(label) {
+          if (pendingRun !== run || run.controller.signal.aborted) return
+          const phase = box.querySelector('.reply-phase')
+          if (phase) phase.firstChild.data = label
+        },
+      },
+    )
+    if (!current()) return
+    reply.time = new Date().toISOString()
+    reply.model = reply.generated
+      ? profiles[state.profile]?.id || 'local'
+      : 'model-off'
+    if (
+      !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+      !document.hidden &&
+      (!room || room.isOpen())
+    ) {
+      const span = document.createElement('div')
+      span.className = 'bodytext'
+      run.cease()
+      box.replaceChildren(span)
+      box.removeAttribute('role')
+      run.social = reply.trace.authority.social
+      await motion.reveal(
+        span,
+        {
+          text:
+            approvedText(reply) +
+            (modelLabel(reply) && !reply.trace.authority.replace
+              ? '\n\n' + modelLabel(reply) + '\n' + reply.generated
+              : ''),
+        },
+        run,
+      )
+      if (!current()) return
+    }
+    if (owner) {
+      owner.turns.push(reply)
+      saveBank()
+    } else streams.set(scope, [...old, reply].slice(-30))
+  } catch {
+    if (id === serial) {
+      working = false
+      if (owner) recoverQuestion(q, run.passage)
+      else if (!field.value) fillDraft(q)
+      messages()
+      $('#conversation').insertAdjacentHTML(
+        'beforeend',
+        '<p role="alert">Unable to prepare this reply. Your message is still in the composer.</p>',
+      )
+      return
     }
   } finally {
-    asking = false
-    if (modal.open && $('#mentor')) {
-      guide()
-      $('#mentor textarea').focus({ preventScroll: true })
+    run.cease?.()
+    if (id === serial) {
+      pendingRun = null
+      pendingQuestion = ''
+      $('#cancel').textContent = 'Stop'
+      icons()
     }
+    if (id === serial && working) {
+      working = false
+      motion.beforeCommit()
+      messages()
+      motion.afterCommit()
+      room?.completed()
+      if (
+        scrollBox.dataset.following === 'true' &&
+        matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        const reply = $('#reply-' + (thread().length - 1))
+        const top = scrollBox.getBoundingClientRect().top
+        if (reply && reply.getBoundingClientRect().top < top)
+          scrollBox.scrollTop += reply.getBoundingClientRect().top - top - 38
+      }
+    }
+  }
+})
+mobile.addEventListener('change', () => {
+  document.body.classList.remove('tray-motion')
+  drawer(false)
+})
+restoreSessions().then(() => {
+  window.addEventListener('hashchange', render)
+  // Same-module Back and Forward traversal does not fire hashchange.
+  window.addEventListener('popstate', () => {
+    if (
+      !onLanding() &&
+      renderedRoute === route() &&
+      canChat() &&
+      history.state?.wfThread &&
+      history.state.wfThread !== bank(scope).current.id
+    )
+      render()
+    else if (!onLanding() && renderedRoute === route() && room) {
+      if (modal.open && room.isOpen() && !history.state?.readerOverlay) {
+        // Back consumed the room entry while a nested panel had focus.
+        // Restore just that entry, leaving the underlying chat mounted.
+        modal.close()
+        history.pushState(
+          {
+            wfThread: bank(scope).current.id,
+            readerOverlay: true,
+            readerStack: true,
+          },
+          '',
+        )
+        return
+      }
+      if (modal.open) modal.close()
+      room.presentHistory()
+    }
+  })
+  render()
+})
+window.addEventListener('pageshow', event => {
+  if (event.persisted && !onLanding()) enterStudioViewport()
+})
+window.addEventListener('pagehide', () => {
+  leaveStudioViewport()
+  if (persist && canChat()) saveBank()
+})
+
+document.addEventListener('change', async (ev) => {
+  if (ev.target.id === 'load-request') {
+    const input = ev.target
+    const file = input.files[0]
+    if (!file || !canChat()) return
+    input.value = ''
+    const key = scope
+    const current = bank(key).current
+    const visible = () =>
+      key === scope &&
+      bank(key).current === current &&
+      input.isConnected &&
+      modal.open
+    input.disabled = true
+    try {
+      const text = await readRequest(file)
+      if (visible()) editHandoff(text, 'file')
+    } catch (err) {
+      if (visible()) $('#chat-note').textContent = err.message
+    } finally {
+      input.disabled = false
+    }
+    return
+  }
+  if (ev.target.id === 'read-backup' || ev.target.id === 'load-comparison') {
+    const input = ev.target,
+      file = input.files[0],
+      key = scope
+    if (!file || !eligible(key) || working) return
+    try {
+      if (file.size > 5000000) throw Error()
+      const raw = await file.text()
+      if (key !== scope || !input.isConnected || !modal.open || working) return
+      if (input.id === 'read-backup') {
+        const text = await transcriptOnly(key, raw)
+        if (key !== scope || !input.isConnected || !modal.open || working)
+          return
+        panel(
+          'Earlier transcript',
+          '<p>Historical text only. This archive may contain incorrect answers. Nothing has been restored, approved or sent.</p><pre class="request-copy">' +
+            esc(text) +
+            '</pre>',
+        )
+      } else if (key === 'tool:coordinator') {
+        const draft = comparisonDraft(raw)
+        modal.close()
+        switchChat(key)
+        fillDraft(draft)
+        $('#question').focus()
+      }
+    } catch {
+      if ($('#chat-note'))
+        $('#chat-note').textContent =
+          input.id === 'read-backup'
+            ? 'Invalid or damaged conversation archive for this context.'
+            : 'Use an unmodified comparison work order with no decision or pending change. You can also review the text manually. Nothing imported.'
+    }
+    input.value = ''
+    return
+  }
+  if (ev.target.id === 'load-packet' || ev.target.id === 'open-packet') {
+    const input = ev.target,
+      f = input.files[0],
+      key = scope,
+      a = context,
+      session = bank(key).current
+    if (!f || !eligible(key) || working) return
+    const warn =
+      input.id === 'open-packet' ? $('#packet-status') : $('#chat-note')
+    try {
+      if (f.size > 180000) throw Error()
+      const bytes = await f.text()
+      if (!bytes) throw Error()
+      const t = await answer(
+        'Reopen a saved AI-to-AI prompt packet',
+        a.id,
+        session.turns,
+        false,
+        null,
+        null,
+        page === 'chat' ? 'chat' : a.id,
+        '',
+        bytes,
+        { threadId: session.id, module: moduleContext(key) },
+      )
+      if (
+        scope !== key ||
+        session !== bank(key).current ||
+        !input.isConnected ||
+        working ||
+        !t.output?.reopened
+      )
+        return
+      t.time = new Date().toISOString()
+      t.model = 'model-off'
+      session.turns.push(t)
+      saveBank()
+      messages()
+      modal.close()
+      if (warn) warn.textContent = 'Opened a local copy in this conversation.'
+      room?.open()
+      showLatestQuestion()
+    } catch {
+      if (warn)
+        warn.textContent =
+          'Could not reopen this packet. Select the original YAML from the same chapter and source revision. Nothing was imported.'
+    }
+    input.value = ''
+    return
+  }
+  if (ev.target.id !== 'load-chat') return
+  const f = ev.target.files[0],
+    key = scope
+  if (!f) return
+  try {
+    if (f.size > 5000000) throw Error()
+    const backup = await decode(key, await f.text())
+    if (key !== scope || !modal.open) return
+    if (
+      (thread().length || bank(key).saved.length || bank(key).current.draft) &&
+      !confirm('Replace the conversations in this context?')
+    )
+      return
+    halt()
+    install(key, backup)
+    blocked.delete(key)
+    history.replaceState({ wfThread: backup.current.id }, '')
+    if (room) {
+      saveBank()
+      return render({ replaced: true })
+    }
+    fillDraft(backup.current.draft || '')
+    saveBank()
+    messages()
+    modal.close()
+    scrollBox.scrollTop = scrollBox.scrollHeight
+  } catch {
+    if ($('#chat-note'))
+      $('#chat-note').textContent =
+        'Different chapter, changed source or invalid file. Nothing replaced.'
   }
 })

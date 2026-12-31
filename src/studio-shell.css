@@ -1,0 +1,390 @@
+/* The rail has a single scrollable middle so chat creation and privacy stay reachable. */
+#rail {
+  gap: 6px;
+  padding: max(10px, env(safe-area-inset-top)) 12px
+    max(8px, env(safe-area-inset-bottom));
+  overflow: hidden;
+  background: color-mix(in srgb, var(--soft) 32%, var(--canvas));
+}
+#rail svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+#rail .brand {
+  padding: 1px 0 6px;
+}
+#rail .brand a {
+  font: 26px/1 var(--serif);
+  letter-spacing: -0.04em;
+  padding: 6px 8px 0;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  min-height: 43px;
+}
+#rail .studio-mark {
+  width: 26px;
+  height: 26px;
+  color: var(--solid);
+  margin-top: -6px;
+}
+#rail
+  :is(
+    .tray-search,
+    #new-thread,
+    .coord,
+    .tray-end,
+    .tray-end button,
+    .chat-item,
+    .chat-item button,
+    .lesson-link
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#rail button,
+#rail a {
+  text-align: left;
+  min-height: 40px;
+  font-size: 14px;
+  justify-content: flex-start;
+  font-weight: 500;
+  line-height: 1.35;
+  border: 0;
+  border-radius: 10px;
+}
+#rail button {
+  padding: 6px 9px;
+}
+#rail #new-thread {
+  background: var(--solid);
+  color: var(--on-solid);
+  font-size: 15px;
+  min-height: 44px;
+  font-weight: 650;
+  padding-inline: 12px;
+}
+#rail #new-thread:hover {
+  filter: brightness(1.08);
+}
+#rail .tray-search {
+  color: var(--muted);
+  padding: 0 8px 2px 10px;
+  border-bottom: 1px solid var(--line);
+}
+#rail #search {
+  background: none;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  min-height: 42px;
+  height: 42px;
+  border: 0;
+  box-shadow: none;
+  font: 14px var(--body);
+  color: var(--ink);
+}
+#rail #search::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+#tray-scroll {
+  overflow: auto;
+  min-height: 0;
+  flex: 1;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+#rail .work-links {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 10px;
+  gap: 0;
+}
+#rail .work-links :is([href='#coordinator'], [href='#settings']) {
+  display: none;
+}
+#rail .tray-end {
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+  color: var(--muted);
+  justify-content: space-between;
+}
+#rail .tray-end a,
+#rail [data-options],
+#rail [data-discuss] {
+  width: 38px;
+  flex: none;
+  justify-content: center;
+  padding: 0;
+}
+#rail .tray-end button {
+  font-size: 13px;
+}
+#rail #tray-scroll details {
+  margin: 4px 0;
+  padding: 0;
+  border: none;
+}
+#rail #tray-scroll summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  list-style: none;
+  letter-spacing: 0.01em;
+  padding: 7px 10px;
+  color: var(--muted);
+  font: 600 12.5px/1.4 var(--body);
+  text-transform: none;
+}
+#rail summary::-webkit-details-marker {
+  display: none;
+}
+#rail #tray-scroll summary::after {
+  content: '';
+  display: block;
+  flex: none;
+  width: 6px;
+  height: 6px;
+  transform: rotate(-45deg);
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  margin-left: auto;
+  margin-right: 5px;
+}
+#rail #tray-scroll details[open] > summary::after {
+  transform: rotate(45deg);
+}
+#rail #tray-scroll details details summary {
+  font: 500 13px/1.4 var(--body);
+  color: var(--ink);
+}
+#rail #tray-scroll summary b {
+  font: 600 11px var(--body);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+#rail #tray-scroll details details details {
+  padding-left: 10px;
+  border-left: 1px solid var(--line);
+}
+#rail .empty-tray {
+  margin: 0 10px 10px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+#rail .chat-item,
+#rail .lesson-link {
+  gap: 0;
+  border-radius: 11px;
+}
+#rail :is(.chat-item, .lesson-link, button:not(#new-thread)):hover,
+#rail .chat-item[aria-current] {
+  background: var(--soft);
+  color: var(--solid);
+}
+#rail .chat-item [data-thread] {
+  min-width: 0;
+  flex: 1;
+  font-weight: 450;
+}
+#rail .chat-item [data-thread] :is(span, small) {
+  display: block;
+  min-width: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+#rail .chat-item small {
+  color: var(--muted);
+  font-size: 11px;
+}
+#rail .chat-item[aria-current] [data-thread] {
+  font-weight: 650;
+}
+#rail .lesson-link a {
+  font-size: 13px;
+  line-height: 1.35;
+  padding-left: 23px;
+  flex: 1;
+}
+#rail [data-options],
+#rail [data-discuss] {
+  color: var(--muted);
+}
+#rail :is([data-options], [data-discuss]):hover {
+  color: var(--ink);
+  background: var(--paper);
+}
+#bar #chat-title {
+  flex: 1;
+  min-width: 0;
+  font: 600 15px var(--body);
+  color: var(--ink);
+  letter-spacing: 0;
+}
+#bar #save-thread[hidden] {
+  display: none;
+}
+#bar #save-thread[aria-pressed='true'] {
+  background: var(--soft);
+  color: var(--solid);
+}
+#bar {
+  --header-gap: 7px;
+  padding: max(var(--header-gap), env(safe-area-inset-top)) 18px
+    var(--header-gap);
+}
+/* Move the bottom edge toward the top without ever moving the reading
+   origin, shrinking a touch target, or crossing the safe area. */
+#canvas.compact-chrome:not(.chat-surface) > #bar {
+  padding-block: env(safe-area-inset-top) 0;
+  margin-bottom: calc(
+    var(--header-gap) + max(0px, var(--header-gap) - env(safe-area-inset-top))
+  );
+}
+.free-chat #intro h1 {
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+.free-chat #intro p {
+  max-width: 48ch;
+  font-size: clamp(16px, 1.45vw, 19px);
+}
+.free-chat #intro .start-links {
+  gap: 10px;
+  margin: 30px auto 18px;
+}
+.free-chat #intro .start-links a {
+  padding: 9px 16px;
+  border-radius: 99px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 14px;
+  text-decoration: none;
+}
+.free-chat #intro .start-links a:is(:hover, :focus-visible) {
+  background: var(--soft);
+}
+.free-chat #intro p.byline {
+  font-size: 13px;
+  max-width: 52ch;
+  margin-top: 20px;
+}
+#rail button:focus-visible,
+#rail input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+@media (max-width: 800px), (max-width: 960px) and (max-height: 500px) {
+  #bar {
+    --header-gap: 4px;
+    padding-inline: 6px;
+  }
+  #bar #chat-title {
+    font-size: 14px;
+  }
+  #rail :is(button, a, summary, #tray-scroll summary) {
+    min-height: 44px;
+  }
+  #rail #search {
+    font-size: 16px;
+  }
+  #rail :is([data-options], [data-discuss]) {
+    width: 44px;
+  }
+  #rail #tray-scroll details details summary {
+    font-size: 14px;
+  }
+  .free-chat #intro .start-links {
+    flex-direction: column;
+    align-items: center;
+    margin-top: 18px;
+  }
+  .free-chat #intro .start-links a {
+    justify-content: flex-start;
+    width: min(100%, 245px);
+    font-size: 14px;
+  }
+}
+body.short-view #bar {
+  --header-gap: 0px;
+}
+body.short-view .free-chat #intro .start-links {
+  flex-direction: row;
+  margin: 8px auto;
+}
+body.short-view .free-chat #intro .start-links a {
+  width: auto;
+}
+body.short-view #rail {
+  overflow: auto;
+}
+body.short-view #tray-scroll {
+  min-height: 150px;
+}
+body.compact-view #bar button {
+  min-height: 30px;
+  height: 30px;
+}
+@media (max-width: 440px) {
+  #bar:has(#focus-chat) #save-thread {
+    display: none;
+  }
+}
+
+#rail .tray-end a[href='#settings'] {
+  width: 42px;
+  flex: none;
+}
+#rail .tray-end #storage-link {
+  white-space: nowrap;
+  flex: 1;
+}
+#rail #tray-scroll summary b {
+  white-space: nowrap;
+  flex: none;
+}
+#rail .tray-search {
+  margin: 0;
+}
+#rail #tray-scroll .empty-tray {
+  font-weight: 400;
+}
+#rail .chat-item [data-thread] span {
+  flex: 1;
+}
+#rail .chat-item [data-thread] svg {
+  flex: none;
+}
+#rail .tray-end,
+#rail .brand,
+#rail #new-thread,
+#rail .tray-search {
+  flex: none;
+}
+#rail #tray-scroll .lesson-link a {
+  min-width: 0;
+  width: auto;
+}
+#rail #tray-scroll .lesson-link button {
+  flex: none;
+}
+#rail #tray-scroll [data-thread] {
+  overflow: hidden;
+}
+#rail #tray-scroll summary {
+  gap: 8px;
+}
+#rail #tray-scroll {
+  padding-bottom: 10px;
+}
+#rail #tray-scroll .lesson-link {
+  margin-block: 2px;
+}

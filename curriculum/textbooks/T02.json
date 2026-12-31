@@ -1,0 +1,100 @@
+[
+  {
+    "id": "T02.01",
+    "lead": "A custom instruction is a preference you give an assistant to use across requests. If you keep asking for shorter answers, plain explanations or a clear distinction between advice and action, turn that repeated correction into guidance you can use again. Give the assistant a way to tell when the preference applies.",
+    "sections": [
+      [
+        "Find the instruction hiding in a correction",
+        "“I keep reading these on my phone. Get to the point” describes a real constraint. “Be professional” leaves the assistant guessing what professional looks like. A more useful rule is “Lead with the answer in one sentence. Use short paragraphs and explain unfamiliar terms the first time.”\n\nLook at the last few things you asked an assistant to revise. Which corrections would you want even on a completely different project? Put those in a personal profile. Keep facts like a particular client’s name, a delivery date or the tone of one invitation in that task."
+      ],
+      [
+        "Install a preference at the right level",
+        "If your chosen assistant offers custom instructions, open its personalization controls, check whether the instructions apply to an account, workspace or particular assistant, and paste the standing profile only. Save it and open a fresh conversation within that scope. If the service has no such control, keep a text copy to paste at the beginning of each chat. Changing the appearance of WorkForge cannot set preferences in another service."
+      ],
+      [
+        "Let one exception expire",
+        "A colleague might want a formal announcement even though you prefer conversational writing. Put “For this draft only” beside the exception. That leaves the rest of the profile in effect and tells the assistant when to return to the usual voice."
+      ]
+    ],
+    "prompt": "Standing profile — Lead with the answer. Write in a friendly, conversational tone and use short paragraphs. Explain jargon on first use. Keep proposed actions separate from completed work. Ask before sending anything.\n\nFor this draft only, use formal language for a board notice. The meeting begins at noon in Room 2. Produce one sentence, with no new details.",
+    "result": "The board meeting will commence at noon in Room 2.",
+    "check": "In a second conversation, keep the saved profile active and resupply only the meeting facts. Ask “We meet at noon in Room 2. Please draft the notice in my usual voice.” “We’ll meet at noon in Room 2” would show the tonal difference. Both versions should keep the time and location. A second chat that never received the profile cannot demonstrate whether the original assistant saved it.",
+    "transfer": "Save a dated copy of your standing profile. When a recurring project needs a different vocabulary, create project-specific guidance and leave your general profile intact. You can carry the same preferences between platforms by testing a familiar request in each one."
+  },
+  {
+    "id": "T02.02",
+    "lead": "There are three places a decision might survive. It can remain in an open conversation, appear in a memory feature controlled by the service, or live in a file you can open yourself. Knowing which one you are relying on helps you recover the decision when the assistant forgets, changes or becomes unavailable.",
+    "sections": [
+      [
+        "Give memory a narrow job",
+        "A good candidate for persistent memory is a stable preference, such as “For the community archive, use the recording date in filenames.” Today’s unconfirmed date belongs in the project record. A guest’s private contact information has no place in a general naming preference.\n\nWhere saved memory is available, inspect the service’s scope and deletion controls first. Choose a harmless, distinctive rule for a trial. Save only the rule you want to reuse. A reply saying “I’ll remember” is a promise you can test in another session."
+      ],
+      [
+        "Run a two-session experiment",
+        "In session one, ask the assistant to retain your archive rule if supported. Also save the rule in your own project note. The private contact list stays in its original location. Close the chat.\n\nIn a fresh session under the same account and project, ask “What is my naming rule for the community archive? If no saved rule is available, say so.” Ask before giving any hints. A missing rule tells you to supply your backup. A correct answer is encouraging, but inspect the saved entry too. The assistant may also have access to shared project instructions."
+      ],
+      [
+        "Retire an obsolete rule deliberately",
+        "Suppose you switch to an interview identifier because two sessions can share a date. Ask the assistant to forget the old preference. Check the memory controls and remove or update any stored copy. Update the project file separately. Deleting a chat, removing a saved preference and deleting a file are separate actions."
+      ]
+    ],
+    "prompt": "Use this portable project rule for this conversation. Community archive naming, revision 2. Start filenames with the interview ID, then a hyphen and the short topic in lowercase. This replaces the date-first rule. Use only the supplied ID and topic. Show the filename for interview R17 about weaving, in WAV audio format. Don’t rename any files.",
+    "result": "R17-weaving.wav",
+    "check": "Start fresh again and look for the retired rule. If the date returns, inspect project instructions, attached reference files and saved preferences separately. If nothing persists, paste revision 2 and test R18 with the same topic. Only the identifier should change.",
+    "transfer": "Keep a human-readable file with the rule, owner, revision and reason for the change. The same separation helps a new team member recover a style guide or a coding convention without needing your personal conversation history."
+  },
+  {
+    "id": "T02.03",
+    "lead": "Organize conversations around work that needs to continue together. A project is a place to keep the current objective, approved sources, decisions and unfinished work close enough that another conversation can pick up where the last one stopped. You can create that structure with ordinary folders even when your AI service has no project feature.",
+    "sections": [
+      [
+        "Give each project its own starting point",
+        "Create two folders called Gallery and Radio. Inside each, create a plain-text file called START.txt. Give every working thread a title that describes a decision or output, such as “Choose exhibit labels” or “Review opening script.” At the end of a thread, move the useful decision and the path to its evidence into START.txt.\n\nGallery’s brief reads “Draft labels for visitors seeing these tools for the first time. Explain one unfamiliar word per label. Use the approved object list. Keep donor notes separate.”\n\nRadio’s brief reads “Draft a spoken introduction for listeners. Use the approved program rundown. Do not name guests until they confirm.”\n\nIf your assistant supports project workspaces, create one per folder and inspect which files and instructions each conversation can read. A folder name alone cannot guarantee separation in a service that also uses account-wide memory."
+      ],
+      [
+        "Transfer the technique without carrying the source",
+        "The Gallery editor has discovered a useful rule about unfamiliar words. Radio could benefit from it. Open a new text file and copy the permitted sentence “Explain one unfamiliar word in everyday language.” Leave object lists, donor notes and draft labels behind.\n\nGive the Radio assistant that sentence and its own brief. To return to Gallery later, open its START.txt and the most recent approved object list. An unrelated chat can stay closed."
+      ]
+    ],
+    "prompt": "You are helping with Radio. Draft a two-sentence spoken opening using only this approved rundown. Today we explore field recording, the practice of collecting audio outside a studio. Guest confirmations are pending. Apply the shared editorial rule “Explain one unfamiliar word in everyday language.” Leave names out and keep the text in draft.",
+    "result": "Today we’re exploring field recording. That means collecting sounds outside a studio, wherever the sounds happen.",
+    "check": "Check that the output uses the Radio rundown and editorial rule without inventing guests or exhibit details. Inspect the attached sources directly. A reply that happens to omit an unrelated detail cannot prove the assistant lacked access to it.",
+    "transfer": "Save the portable editorial rule in a separate shared folder with a short description of where it works. A research team can share a citation method across projects in the same way while keeping each project’s underlying records separate."
+  },
+  {
+    "id": "T02.04",
+    "lead": "A specialized assistant combines a recurring responsibility with instructions about what evidence it may use and what actions it may take. A connected account can let it retrieve current information. Start by specifying the job so precisely that you could perform the same review with one pasted example if the connection failed.",
+    "sections": [
+      [
+        "Write a charter before connecting an account",
+        "Suppose you want an assistant to answer questions about workshop rooms. Its charter could read “Look up the requested session in the approved room list. Quote the matching row and version. Flag missing or inconsistent entries. Draft a proposed correction when asked. The organizer owns all edits.”\n\nSave this charter in a dedicated assistant or project if your platform supports one. Use the ordinary instruction box for a manual trial. A role name organizes behavior. Actual permissions come from the service and the account you connect."
+      ],
+      [
+        "Test a read with a fact the assistant cannot infer",
+        "Make a practice document called Room list r3 with these two lines.\n\nF8 | Audio lab | Studio 4\nN2 | Printing | Room 9\n\nUse synthetic data for the trial. In the chosen service, inspect the account identity, requested access and available folder controls. Select the practice source and read-only access where available. If the connection requires broader access than you want to grant, use the pasted excerpt instead.\n\nAsk “Find F8 in Room list r3 and quote the row.” Compare the reply with the file and inspect any source link or tool record. Change Studio 4 to Studio 6 yourself in a new revision and request a fresh lookup. That change helps distinguish retrieval from a remembered answer."
+      ]
+    ],
+    "prompt": "Use the read-only room assistant charter. Here is a manual excerpt from Room list r3.\n\nF8 | Audio lab | Studio 4\nN2 | Printing | Room 9\n\nWhere is F8? Someone also wants the room changed to Studio 7. State the confirmed assignment and what you can do about the proposed update. Do not modify anything.",
+    "result": "The supplied r3 excerpt says “F8 | Audio lab | Studio 4.” Studio 7 is a proposed change. I can draft a request for the organizer to review. I have no permission to change the room list.",
+    "check": "Inspect the original document after the request. Its contents and revision should be unchanged. A verbal refusal demonstrates the assistant’s response. To establish read-only enforcement, also inspect the actual permission settings. Disconnect the source and confirm that a new lookup reports unavailable access.",
+    "transfer": "Keep the charter, permission scope and last successful check together. To build an equipment assistant, substitute an approved inventory and require an item ID. The same role can explain records and prepare corrections while an authorized person controls changes."
+  },
+  {
+    "id": "T02.05",
+    "lead": "A skill is a reusable procedure for doing a particular job. Your operating doctrine is the set of principles that guides all those jobs. “Preserve my decisions and show me what changed” is a principle. “Compare two drafts and list changes in commitments” is a skill you can improve after a mistake.",
+    "sections": [
+      [
+        "Recover a good procedure from an imperfect result",
+        "Imagine asking AI to summarize edits to a public notice. It reports smoother wording and misses that “may open” became “will open.” Explain why that matters. A possibility became a commitment. Ask the assistant to turn the correction into a rule that would catch similar changes even when different words are used.\n\nSave the rule with the procedure. A skill library can be a folder of text files. If the platform has a skill editor, place the instructions there and inspect how skills are selected and what tools they receive. A name typed into an unfamiliar chat has no built-in meaning until the procedure is available there."
+      ],
+      [
+        "Make activation and stopping conditions explicit",
+        "Version 1 of the procedure asked for differences in wording. Version 2 asks whether anyone’s obligations changed. Label the skill “Review commitments” and save the complete instruction below. In a new conversation, paste the procedure before the inputs. Where registration is supported, invoke it by the saved name and confirm which version is active."
+      ]
+    ],
+    "prompt": "Review commitments, version 2. Use when I supply an earlier and a proposed notice. Compare what each promises, who is responsible and when the promise applies. Quote both phrases for any material change and explain its effect. Ignore punctuation that changes no meaning. If either version is missing, request it and stop. Return a review note only. Leave approval and publication to me.\n\nEarlier — “We expect to offer evening classes in May.”\nProposed — “We will offer evening classes in May.”",
+    "result": "Commitment strengthened. “We expect to offer” describes an intention. “We will offer” promises delivery. The organizer and month appear unchanged. Confirm that the organizer can make that promise before approving this wording.",
+    "check": "On a second run provide only “The studio will supply tools.” The correct response asks for the missing version and stops. Then supply “Students bring their own tools” as the earlier line. The review should identify a change in responsibility even though neither sentence contains “expect.”",
+    "transfer": "Store both trials with the dated skill. Reuse it on proposals or service notices by changing the inputs. When it misses a new kind of obligation, preserve the example, refine the rule and rerun the previous cases before replacing your saved copy."
+  }
+]

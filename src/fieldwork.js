@@ -4,18 +4,19 @@ const notes = new Map()
 export function fieldwork(m) {
   const id = m.id,
     c = cases[id],
-    draft = notes.get(id) || ['', '', '']
+    draft = notes.get(id) || [c.answer, c.solution, c.answer + ' ' + c.solution]
+  notes.set(id, draft)
   const pad = (i, text) =>
     `<label>${text}<textarea data-pad="${i}" maxlength="3000">${esc(draft[i])}</textarea></label>`
   const next = Object.keys(cases)[Object.keys(cases).indexOf(id) + 1]
   return `<section class="fieldwork" data-case="${id}">
  <div class="eyebrow">Case workshop · Fictional</div><h2>${esc(c.name)}</h2>
  <p>${esc(c.scene)}</p><b>${esc(c.task)}</b>
- ${pad(0, 'Write a first attempt')}
- <details><summary>Compare with a worked answer</summary><div class="exampleText">${esc(c.answer)}</div><h3>Why it works</h3><p>${esc(c.reason)}</p></details>
- <h3>Change one assumption</h3><p>${esc(c.twist)}</p>${pad(1, 'What changes in your approach?')}
- <details><summary>Check the revised case</summary><p>${esc(c.solution)}</p></details>
- <h3>Revise your work</h3><p>${esc(m.proposed_evaluation_criteria)}</p>${pad(2, 'Final version and one check another person could repeat')}
+ <h3>Worked approach</h3><p>${esc(c.answer)}</p><p>${esc(c.reason)}</p>
+ <h3>Change the situation</h3><p>${esc(c.twist)}</p><p>${esc(c.solution)}</p>
+ <details><summary>Review criteria</summary>${esc(m.proposed_evaluation_criteria)}</details>
+ ${pad(0, 'Edit the original approach')}${pad(1, 'Check the changed rule')}${pad(2, 'Keep the useful parts in your revision')}
+ <button class="outline" data-revert>Restore worked version</button>
  <button class="outline" data-case-save>Export my work</button><p role="status">Self-review · Drafts stay in this tab until reload.</p>
  ${next ? `<a class="textlink" href="#${next}">Next case · ${esc(cases[next].name)} →</a>` : ''}</section>`
 }
@@ -27,6 +28,15 @@ document.addEventListener('input', (e) => {
   notes.set(id, a)
 })
 document.addEventListener('click', (e) => {
+  if (e.target.matches('[data-revert]')) {
+    const box = e.target.closest('[data-case]'),
+      id = box.dataset.case,
+      c = cases[id],
+      d = [c.answer, c.solution, c.answer + ' ' + c.solution]
+    notes.set(id, d)
+    box.querySelectorAll('[data-pad]').forEach((el, i) => (el.value = d[i]))
+    return
+  }
   if (!e.target.matches('[data-case-save]')) return
   const box = e.target.closest('[data-case]'),
     id = box.dataset.case,

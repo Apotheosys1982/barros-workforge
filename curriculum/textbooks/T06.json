@@ -1,0 +1,104 @@
+[
+  {
+    "id": "T06.01",
+    "lead": "A perspective is a responsibility for noticing something that could change a decision. When you ask AI for “three expert opinions,” you may receive the same argument in three different voices. Give each perspective a different question, a reason to disagree and a way to discover that its first recommendation was wrong.",
+    "sections": [
+      [
+        "Give the discussion one decision",
+        "A course author has four hours to improve a guide. Out of ten observed readers, six asked where to begin. Three could not open the example file. A proposed rewrite would take all four hours. Repairing the file would take two hours.\n\nAsk the assistant to protect the interests of two groups. An educator should investigate why readers hesitate. A delivery specialist should ask whether the file reaches its intended users. Each receives the same evidence. Neither is entitled to assume the two groups of readers are separate."
+      ],
+      [
+        "Ask what else could explain the evidence",
+        "The educator might suspect that the introduction never identifies the first useful action. But perhaps the readers were asking for help because the file would not open. The delivery specialist might suspect a damaged file. Another explanation is that the readers used a preview screen that cannot run the example.\n\nA useful perspective suggests a way to distinguish those explanations. Give each role a separate first pass before asking for a joint recommendation. If one assistant performs both passes, label them simulated."
+      ]
+    ],
+    "prompt": "Simulate two reviews of how to spend four hours on a guide. Six of ten readers asked where to start and three could not open the example. Their overlap is unknown. A full rewrite takes four hours. A file repair is estimated at two. Give an educator and a delivery specialist different questions. For each provide a tentative recommendation, an alternative explanation and one observation that could change the advice. Leave the allocation open.",
+    "result": "Educator — Watch a reader with a working file explain what to do first. If the opening gives no usable direction, revise it. If the hesitation disappears once the file opens, a rewrite may waste time.\n\nDelivery specialist — Reproduce the failure using the same device and a normal browser. Repair the package if it fails in both. If only the preview fails, clearer opening instructions may be enough.\n\nOpen decision — Collect those observations before committing the four hours.",
+    "check": "Six plus three need not mean nine distinct people. Check that neither reviewer assumed an overlap or promised a fix without reproduction. Give both roles the same generic question and see whether you lose one of the diagnostic actions.",
+    "transfer": "Save the responsibilities and reversal conditions. For a new feature, assign a user advocate to examine usefulness and a maintainer to investigate repair cost. A change in the people affected should change the questions you ask."
+  },
+  {
+    "id": "T06.02",
+    "lead": "A simulated council is a structured conversation in which one AI explores a decision from several assigned perspectives. It helps you notice competing priorities before you commit. Its participants are fictional roles. Even a persuasive exchange supplies no independent testimony or real endorsement.",
+    "sections": [
+      [
+        "Give each role something to protect",
+        "Suppose a community arts group could release an online archive this month. Forty recordings are ready. Twelve have documented permission for public release. The group can prepare an index in one week or review the remaining records in four.\n\nAsk the assistant to simulate an audience advocate, a records steward and a coordinator. The advocate examines how people will find useful material. The steward checks the boundary on what may appear. The coordinator considers the sequence of work. Ask for separate assessments before showing a common recommendation."
+      ],
+      [
+        "Preserve a disagreement that matters",
+        "The advocate might propose publishing the twelve recordings immediately. The steward might object that an index could reveal names attached to the other twenty-eight. Both positions could survive a decision to prepare a limited preview. The remaining objection should become a specific check on the index.\n\nTry replacing the advocate with an accessibility reviewer. That change introduces a new question about transcripts and alternative formats. It does not erase the publication boundary or establish that those formats already exist."
+      ],
+      [
+        "Reuse the procedure",
+        "Save the council request separately from the archive facts. A short name like ReviewRelease can retrieve your saved procedure where supported. On a different project supply new evidence and name the decision owner. The activation itself has no connection to outside reviewers."
+      ]
+    ],
+    "prompt": "Simulate a council reviewing a proposed arts archive release. Forty recordings are ready. Twelve have documented public-release permission. An index takes one week and the remaining records review takes four. Give an audience advocate, a records steward and a coordinator one independent concern each. Compare a limited preview with waiting. Preserve the strongest objection and propose a reversible next step. Prepare advice only. Do not release anything.",
+    "result": "Simulated council memo\n\nAudience — A preview lets people test whether they can find an item now.\nRecords — A full index might disclose details of the other 28 recordings.\nCoordination — Preparing a limited index may reveal design problems before the four-week review ends.\n\nWaiting reduces repeat work if the whole structure changes. A limited preview gives earlier feedback.\n\nDissent — Approval of audio alone may leave accompanying descriptions unresolved.\n\nProposal — Prepare an internal preview with synthetic descriptions and check the index before deciding on public release.",
+    "check": "Change the number with documented permission to zero. Any suggestion to release real recordings should disappear, while a synthetic navigation trial remains possible. Check that each concern rests on supplied evidence or is identified as an uncertainty.",
+    "transfer": "Retain the memo and the owner’s eventual decision separately. For a software release, give the same council a new evidence packet covering compatibility, readiness and user impact. Replace roles whose expertise is no longer relevant."
+  },
+  {
+    "id": "T06.03",
+    "lead": "Adversarial review asks someone to look for a case in which your conclusion fails even though the evidence looks reassuring. This is especially valuable when a single measurement has become the target. Before celebrating a high score, ask what the score leaves out.",
+    "sections": [
+      [
+        "Find a claim hiding inside a number",
+        "A team reports that 95 of 100 draft replies passed review. A manager proposes turning on automatic delivery. The hidden assumption is that the five failures are minor and interchangeable. The number tells you how often the checks passed. It says nothing about the consequences of a failure.\n\nAsk an assistant to construct two fictional sets of errors with the same overall rate. Keep the arithmetic fixed so the difference must come from something else. This is a counterexample, a case that defeats a general conclusion. It does not establish that a real customer received a bad message."
+      ],
+      [
+        "Separate a possible failure from an observed incident",
+        "Suppose one case contains five punctuation errors. In the other, four are punctuation errors and one reply addresses the wrong recipient. Both pass rates are 95 percent. If a recipient error changes your decision, then the pass rate alone cannot support it.\n\nAsk the assistant to repair the decision rule and apply it to both cases. State who can authorize any change in how messages are delivered. A successful trial can justify further review without granting permission to send."
+      ]
+    ],
+    "prompt": "Challenge this proposed rule for an internal draft assistant. “Advance to a limited staff trial whenever at least 95 of 100 examples pass.” Case A has five punctuation failures. Case B has four punctuation failures and one wrong recipient. All other examples pass. Calculate both rates, explain the hidden assumption and propose a rule that blocks any recipient error. Reapply it to both cases. Treat all cases as fictional and authorize no sending.",
+    "result": "Case A — 95 of 100 passed, or 95%.\nCase B — 95 of 100 passed, or 95%.\n\nThe original rule treats a wrong recipient like a punctuation mistake. It would advance both candidates.\n\nRevised rule — Require at least 95 passes, no recipient errors and a recorded review of every remaining failure.\n\nCase A can advance to a staff-only trial after the five reviews. Case B is blocked until the recipient problem is repaired and retested. No external delivery is authorized.",
+    "check": "Try 94 passes with six punctuation failures. The repaired rule should still block the trial. Then try 99 passes with one wrong recipient. That case must also stop. Each test isolates a different part of the rule.",
+    "transfer": "Save both cases, the original claim and the new condition. When a coding agent reports that every route loads, ask what could still be wrong. Replace one lesson with an unrelated page in a disposable test copy and see whether the review detects it."
+  },
+  {
+    "id": "T06.04",
+    "lead": "Independent cross-model review means giving the same decision and evidence to separate AI systems before any of them sees another’s recommendation. You gain a chance to uncover different assumptions. Several systems can still share the same blind spot, so their agreement never removes the need to inspect the evidence.",
+    "sections": [
+      [
+        "Prepare one packet that each reviewer may receive",
+        "Choose the services you are authorized to use. For instance, you might have access to Gemini, DeepSeek or GLM. Availability and permission to share information are separate issues. Use a fictional or approved packet, remove identifiers and review the exact material before transferring it. WorkForge can help prepare text for manual transfer. Copying it does not start a review elsewhere.\n\nSave the question and evidence together as revision 1. Use a fresh conversation in each environment. Paste the identical packet, including the instruction to identify missing evidence. Record the service, model label if visible, date and original reply before asking for any comparison."
+      ],
+      [
+        "Protect the first round from the second",
+        "In round one, collect the responses separately. In round two, if sharing is permitted, provide each reviewer with a sanitized excerpt of the other argument. Ask which claim it changes and why. Keep those critiques separate from the original replies. If a service is unavailable, record that gap. Do not invent a third position to fill a table."
+      ],
+      [
+        "Distinguish a calculation from a recommendation",
+        "The example below uses a transcription backlog. Every reviewer can calculate the same minimum time. They may reasonably disagree about whether a partial release would be useful. The sample replies are written illustrations, with no claim that any named service produced them."
+      ]
+    ],
+    "prompt": "Evaluate whether a volunteer team can review 24 transcripts in three days. Two reviewers can each finish three transcripts per day. Every transcript needs one review. No additional staff have been confirmed. Give the maximum reviewed count, a recommendation, the most important missing fact and what would change your conclusion. Use this evidence only. No scheduling or external action.",
+    "result": "Illustrative round one\n\nReviewer A — Capacity is 18. Request another day, assuming both reviewers can continue. Confirm fourth-day availability.\n\nReviewer B — Capacity is 18. Consider a partial release if the organizer can prioritize 18 transcripts. Confirm whether a partial collection would be useful.\n\nReviewer C — Unavailable. No response recorded.\n\nIllustrative round two\n\nA reviewing B — A partial release could meet a narrower goal, but it would leave six items unreviewed. The original 24-item deadline remains infeasible.",
+    "check": "Recompute two times three times three. If a reviewer claims 24, ask which assumption it changed. With a third reviewer at the same rate the capacity reaches 27, enough for 24. That calculation still requires confirmation of actual staffing.",
+    "transfer": "Preserve the packet, first replies, critiques, missing reviews and unresolved questions. Apply the same process to a product design or purchasing decision by asking every reviewer to judge identical constraints before seeing competing advice."
+  },
+  {
+    "id": "T06.05",
+    "lead": "Synthesis turns several reviews into a decision a person can inspect. Begin with the claims that could change what you do. For each, identify the source, the assumption and the consequence if the claim is wrong. A useful synthesis can end with a precisely defined open choice.",
+    "sections": [
+      [
+        "Reconstruct the disagreement",
+        "A course team must decide whether to share a new guide. The builder reports that all 60 links opened. An editor reports that two different subjects led to the same text. A reader could not find a worked example for one subject. The builder suggests release. The editor recommends a hold.\n\nAll three observations could be true. Link availability, distinct subject coverage and instructional clarity are different properties. Counting two objections against one recommendation would miss the reason for disagreement."
+      ],
+      [
+        "Build a decision table a reviewer can audit",
+        "Put one claim on each row. Include a source reference another person can follow. Ask whether the source establishes the whole claim or only a narrower fact. If a result depends on a missing observation, keep that dependency visible.\n\nFor this example, a limited internal trial could collect feedback while a complete public release remains unresolved. The owner must decide whether that narrower activity is appropriate. The assistant can prepare the instruction for a reviewer without assigning work or announcing approval."
+      ],
+      [
+        "Move one accepted finding into action",
+        "Suppose the owner chooses the internal trial. Ask for a work order to compare the two readings from a fresh session, provide one changed example and record any remaining confusion. Preserve the source references and the limits of the decision. A decision to investigate does not authorize a public launch."
+      ]
+    ],
+    "prompt": "Synthesize these fictional findings into a compact decision table and proposed next action. R1 — Builder opened 60 of 60 links. R2 — Editor found two subject links leading to identical text. R3 — A reader could not locate an example for the second subject. The owner requires a distinct worked explanation per subject. Preserve the builder’s strongest argument, identify what a new reviewer should inspect and leave release authorization open.",
+    "result": "Claim | Evidence | Consequence\nLinks open | R1, 60 of 60 | Navigation worked in the builder’s run.\nSubjects have distinct text | R2, one shared pair | The pair needs direct inspection.\nExample is easy to find | R3, one reader failed | Check placement and relevance with a fresh reader.\n\nThe builder’s strongest point is that navigation is available for an internal trial. That finding cannot establish distinct coverage.\n\nProposed action — Give a reviewer both subject goals and links. Request a worked result for each and an account of any missing material. Public release remains open.",
+    "check": "Replace R2 with evidence that the two pages now differ. The exact duplication concern should close for that pair. The question about whether the second explanation is useful remains. Ask which new observation would resolve it before changing the decision.",
+    "transfer": "Keep the decision table with the source records and a dated owner response. In a business comparison, replace route availability with cost, the editor’s review with operational fit and the reader’s observation with a customer trial. Preserve disagreements that could still change the choice."
+  }
+]

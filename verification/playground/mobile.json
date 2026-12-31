@@ -1,0 +1,63 @@
+{
+  "results": [
+    {
+      "id": "chat",
+      "loadMs": 271,
+      "heap": null,
+      "bytes": 213225,
+      "overflow": 0,
+      "axe": []
+    },
+    {
+      "id": "fieldnote",
+      "readyMs": 813,
+      "loadMs": 332,
+      "heap": null,
+      "bytes": 101273,
+      "overflow": 0,
+      "axe": [],
+      "expectedReadDenial": "/mentor004--barros-workforge.netlify.app\" from accessing a frame with origin \"https://wf004-fieldnote--barros-workforge.netlify.app\". Protocols, domains, and ports must match.",
+      "check": "Correct. The Miramar catalog lists PHYS 195 and MATH 151 together. A prerequisite listing cannot establish transfer credit. Visible status · catalog.",
+      "restartMs": 360
+    },
+    {
+      "id": "claims",
+      "readyMs": 806,
+      "loadMs": 459,
+      "heap": null,
+      "bytes": 97702,
+      "overflow": 0,
+      "axe": [],
+      "expectedReadDenial": "/mentor004--barros-workforge.netlify.app\" from accessing a frame with origin \"https://wf004-claims--barros-workforge.netlify.app\". Protocols, domains, and ports must match.",
+      "check": "Correct. 42 − 24 = 18 excess units. Multiply by $4.75 to get $85.50. Matching totals alone cannot resolve a SKU or registry conflict. Visible status · mismatch.",
+      "restartMs": 326
+    },
+    {
+      "id": "realty",
+      "readyMs": 1319,
+      "loadMs": 440,
+      "heap": null,
+      "bytes": 1668929,
+      "overflow": 0,
+      "axe": [],
+      "expectedReadDenial": "/mentor004--barros-workforge.netlify.app\" from accessing a frame with origin \"https://wf004-realty--barros-workforge.netlify.app\". Protocols, domains, and ports must match.",
+      "check": "Correct. A later date on the page does not establish authority. Keep the current record and request a signed source. Visible status · open.",
+      "restartMs": 324
+    },
+    {
+      "id": "lex",
+      "readyMs": 820,
+      "loadMs": 376,
+      "heap": null,
+      "bytes": 421021,
+      "overflow": 0,
+      "axe": [],
+      "expectedReadDenial": "/mentor004--barros-workforge.netlify.app\" from accessing a frame with origin \"https://wf004-lex--barros-workforge.netlify.app\". Protocols, domains, and ports must match.",
+      "check": "Correct. A request establishes intent. Confirmation would require separate evidence such as a dated receipt. Quote the source exactly. Visible status · timeline.",
+      "restartMs": 336
+    }
+  ],
+  "external": [],
+  "errors": [],
+  "warnings": []
+}

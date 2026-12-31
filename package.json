@@ -1,8 +1,11 @@
 {
   "name": "workforge-product",
-  "version": "0.1.0-preview.4.1",
+  "version": "0.2.0-studio.11.1",
+  "reviewSource": "engineering/011a-studio11",
   "description": "Browser-native WorkForge instructional preview",
   "scripts": {
+    "screen": "python3 verification/role_only.py",
+    "prepublishOnly": "npm run build && npm run screen",
     "test": "node --test tests/*.test.mjs",
     "dev": "vite",
     "build": "node verify.mjs && vite build",

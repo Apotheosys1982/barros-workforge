@@ -1,0 +1,220 @@
+{
+  "product": "WorkForge",
+  "channel": "Studio guide 03",
+  "releases": [
+    {
+      "version": "0.2.0-studio.11.1",
+      "date": "2026-12-29",
+      "title": "What’s new in WorkForge 0.2.0-studio.11.1",
+      "summary": "Check your own revised draft directly in a textbook conversation.",
+      "highlights": [
+        "After you update a draft, ask how to verify the output. The response checks your latest project and audience first, with the chapter example labeled separately.",
+        "In the PDF chapter, Download desk.html now saves the original editable guide directly from the app. It works offline and keeps the same source text across browsers."
+      ],
+      "notes": [
+        "All twelve books, sixty chapter links and existing practice modules remain available."
+      ],
+      "limits": [
+        "A draft still needs human review. The optional model has separate device requirements. Physical iPhone, fresh inference and independent learning checks remain open."
+      ]
+    },
+    {
+      "version": "0.2.0-studio.11",
+      "date": "2026-12-29",
+      "title": "What’s new in WorkForge 0.2.0-studio.11",
+      "summary": "Read twelve complete books, from your first conversation with AI to coordinating work across several assistants.",
+      "highlights": [
+        "Open Textbooks and search the 60 individual chapters. Each has its own discussion, example, worked result, verification instructions and downloadable reading.",
+        "Open Creating Software and Operational Dashboards to run editable HTML examples. In Professional Documents and Information Production, change a workbook input or inspect an editable guide alongside its PDF.",
+        "When you compare records, the macro keeps your matching task and the exceptions you want checked. A change of phone preserves the business objective and the alternatives in a Coordinator brief."
+      ],
+      "notes": [
+        "Your existing module links, Vault entries and conversations remain available. Reading works without downloading a model."
+      ],
+      "limits": [
+        "Review important decisions and drafts before sharing. This edition still needs independent instructional review, a fresh local inference run and physical iPhone testing."
+      ]
+    },
+    {
+      "version": "0.2.0-studio.10",
+      "date": "2026-12-29",
+      "title": "What’s new in WorkForge 0.2.0-studio.10",
+      "summary": "Keep your details when you take a prompt from a lesson into another AI.",
+      "highlights": [
+        "Ask for a prompt for your preferred assistant. Describe the project, audience, format and limits. Change one detail and review the revised draft before sharing it.",
+        "Edit the current request or take a clean template for a different project. Copy or download either version. You decide what to send.",
+        "Reopen a saved request in History and storage. It opens as editable text so you can review it before starting a conversation.",
+        "In Prompt Library, choose Edit template or Adapt in chat. Each style opens its matching lesson with a request you can change before sending.",
+        "Every module includes a practical way to check the result. After a revision, ask how to verify the output against the details you kept."
+      ],
+      "notes": [
+        "If a correction matches more than one detail, the guide asks which one you mean. The optional local model can suggest a follow-up question. The Coordinator checks it separately and keeps the draft intact."
+      ],
+      "limits": [
+        "The built-in guide handles structured edits and common phrasing. Check the draft for missing or misunderstood details. Conversation transcripts can include earlier versions.",
+        "Some textbook subjects still share readings. Independent instructional review, physical phone testing and live model testing of this update remain open."
+      ]
+    },
+    {
+      "version": "0.2.0-studio.9",
+      "date": "2026-12-29",
+      "title": "What’s new in WorkForge 0.2.0-studio.9",
+      "summary": "Carry a correction from the conversation into the next answer and the draft you take away.",
+      "highlights": [
+        "Describe a recurring job in Macro prompting. For supported tasks you can inspect a short reusable instruction, a separate trigger and the details to provide each time. Other tasks get a request you can edit for another assistant.",
+        "Change your keyboard or phone without starting over. Try the Android keyboard guidance or use the plain-text copy.",
+        "Give the Executive Coordinator a list of choices. Compare them against your own limits and take an open decision into a work order. Reopen that order as an unsent draft in History and storage."
+      ],
+      "notes": [
+        "The Coordinator filters the context sent to optional local AI. A generated suggestion must pass review before it can accompany your draft.",
+        "Read how local files, local servers, version control and hosting differ. In Playground, distinguish the starting records from uploaded practice images and check which information the guide can see.",
+        "You can read an older conversation archive separately if a changed lesson prevents exact restoration."
+      ],
+      "limits": [
+        "Local review build. Keyboard features vary by device. Independent instructional review and physical phone testing remain open.",
+        "The textbook map links to existing readings. Some subjects still share material. The full library is in development."
+      ]
+    },
+    {
+      "version": "0.2.0-studio.8",
+      "date": "2026-12-29",
+      "title": "What’s new in WorkForge 0.2.0-studio.8",
+      "summary": "Save a reusable AI instruction on your phone, then add new details each time you use it.",
+      "highlights": [
+        "Read three complete macros for outlining a podcast, checking evidence and comparing perspectives. Copy the long Phrase and short Shortcut separately.",
+        "Ask how to adapt a macro. Fill in a request for your preferred AI, then copy or save it yourself.",
+        "Explore all 15 prompt styles with worked examples, follow-up instructions and editable details."
+      ],
+      "notes": [
+        "Open Macro Studio to inspect the expansion and combine it with today’s request. You can save the reusable part in the Vault.",
+        "The lessons explain what the keyboard inserts, what the assistant receives and what still requires a tool and permission.",
+        "The Coordinator uses the same lesson material for short explanations. A custom request stays local until you choose to share it."
+      ],
+      "limits": [
+        "Text replacement depends on your keyboard. Configure and test it on your own device. WorkForge cannot install it for you.",
+        "Local AI is optional. A prepared request for another assistant is a draft for manual use."
+      ]
+    },
+    {
+      "version": "0.2.0-studio.7",
+      "date": "2026-12-29",
+      "title": "What’s new in WorkForge 0.2.0-studio.7",
+      "summary": "Stay on the same line as you scroll, open a conversation or return to a lesson.",
+      "highlights": [
+        "Tap the composer to expand it into full-screen chat as the keyboard opens.",
+        "Scroll up or down without the reading surface jumping.",
+        "Use more of the screen on Home, in Chat and in the Coordinator."
+      ],
+      "notes": [
+        "The composer now expands from its actual position. Closing it returns you to the same passage. With reduced motion enabled the change is immediate.",
+        "The conversation header and input stay within the visible screen during changes of scroll direction.",
+        "Open a chapter and tap the composer. When space permits, you can see the passage you’re about to ask about. Tap the passage name to change it."
+      ],
+      "limits": [
+        "Keyboard behavior depends on the browser and device. Browser checks include simulated keyboard resizing. Physical iPhone verification remains open."
+      ]
+    },
+    {
+      "version": "0.2.0-studio.6",
+      "date": "2026-12-29",
+      "title": "What’s new in WorkForge 0.2.0-studio.6",
+      "summary": "Open a module and start reading. Tap the composer whenever you want to talk about the lesson.",
+      "highlights": [
+        "Read the full chapter without a chat or download.",
+        "Open a full-screen conversation and return to your place with your draft intact.",
+        "Explore longer lessons on conversation, macros, persistent assistants, structured prompts, councils and dashboards."
+      ],
+      "notes": [
+        "Select text before opening chat, or use the passage control to choose what to discuss. You can clear the passage and ask about something else.",
+        "Close the conversation to keep reading while a reply finishes. Stop cancels it. Open Saved or Recent chats to continue a previous conversation.",
+        "The Executive Coordinator handles greetings directly and checks proposed local AI answers. The Open Knowledge guide includes the expanded readings."
+      ],
+      "limits": [
+        "Browser storage and local AI availability depend on your device. Review build. Physical iPhone keyboard behavior and independent instructional acceptance are still under review."
+      ]
+    },
+    {
+      "version": "0.2.0-studio.5",
+      "date": "2026-12-29",
+      "title": "What’s new in WorkForge 0.2.0-studio.5",
+      "summary": "Start a conversation about a specific skill and keep that discussion separate from your other work.",
+      "highlights": [
+        "Choose a module by level to start a dedicated chat.",
+        "Ask a follow-up. The Coordinator checks local AI replies before you see them.",
+        "Share the Open Knowledge guide with your own AI assistant."
+      ],
+      "notes": [
+        "Choose Modules in the tray. Beginner, Intermediate and Advanced are reading suggestions. You can start anywhere. Open an earlier conversation from history to continue it.",
+        "The Executive Coordinator answers everyday greetings and introductions immediately, including when Local AI is on. A name you share stays in the conversation. Ask for a custom welcome or add a task to use the normal response flow.",
+        "The built-in guide works without a download. With local AI enabled, the Executive Coordinator selects relevant context for the model and checks its draft. A reply can still be wrong. Inspect important results.",
+        "The new home page collects release notes, links into Studio and a public guide to its modules and capabilities. Your chats stay outside the guide."
+      ],
+      "limits": [
+        "Local AI needs a compatible browser, free storage and enough memory. Download and performance depend on the device. Physical iPhone testing and independent review remain open."
+      ]
+    },
+    {
+      "version": "0.2.0-studio.4",
+      "date": "2026-12-29",
+      "title": "What’s new in WorkForge 0.2.0-studio.4",
+      "summary": "The tray slides in and out. The header and composer tuck away as you read.",
+      "highlights": [
+        "Use the menu to open or close the tray. Tap outside it on a phone or press Escape to close it.",
+        "Scroll up to restore the controls. Turn on Reduce Motion on your device for immediate changes."
+      ],
+      "notes": [
+        "The review keeps the same site address for local history and compatible cached models."
+      ],
+      "limits": [
+        "Phone-sized browser checks simulated the keyboard. Physical iPhone behavior still needs testing."
+      ]
+    },
+    {
+      "version": "0.2.0-studio.3",
+      "date": "2026-12-29",
+      "title": "What’s new in WorkForge 0.2.0-studio.3",
+      "summary": "The Coordinator gives revised constraints priority over earlier suggestions.",
+      "highlights": [
+        "Revise an earlier instruction in the same conversation."
+      ],
+      "notes": [
+        "When a local model repeats a question or asks for irrelevant personal details, the built-in guide can take over."
+      ],
+      "limits": [
+        "A reviewed reply can still contain mistakes. Check the result before relying on it."
+      ]
+    },
+    {
+      "version": "0.2.0-studio.2",
+      "date": "2026-12-29",
+      "title": "What’s new in WorkForge 0.2.0-studio.2",
+      "summary": "Latest adjusts its position after the browser measures keyboard changes.",
+      "highlights": [
+        "Scroll back to read earlier messages, then choose Latest to follow a reply again."
+      ],
+      "notes": [
+        "Tap the composer or scroll up to restore the full controls."
+      ],
+      "limits": [
+        "The mobile keyboard layout depends on your browser and device."
+      ]
+    },
+    {
+      "version": "0.2.0-studio.1",
+      "date": "2026-12-29",
+      "title": "What’s new in WorkForge 0.2.0-studio.1",
+      "summary": "Studio brings chats, readings and editable work orders together.",
+      "highlights": [
+        "Use the tray to find a subject or bookmark a conversation. Scroll up during a reply and choose Latest to follow it again.",
+        "Describe an idea to the Executive Coordinator, compare options and prepare a handoff."
+      ],
+      "notes": [
+        "Local history is optional. With history off, reloading clears chats and drafts."
+      ],
+      "limits": [
+        "Work orders need manual delivery. Saving a draft does not contact an external agent."
+      ]
+    }
+  ],
+  "candidate": "studio11.1-semantic-03"
+}

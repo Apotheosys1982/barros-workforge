@@ -1,21 +1,25 @@
 {
   "product": "BARROS WorkForge",
   "repository": "Apotheosys1982/barros-workforge",
-  "version": "v0.1.0-preview.4.1",
-  "work_order": "BRS-WORKFORGE-ORCHESTRATION-003",
+  "version": "v0.1.0-instruction.10.1",
+  "work_order": "BRS-WORKFORGE-INSTRUCTION-010",
   "date_local": "2026-12-28",
-  "scope": "Executive operations, workshop recovery and applied dashboard learning",
-  "status": "public_preview",
+  "scope": "Answer-first library, contextual assistance, drafts, working artifacts and optional portable handoffs",
+  "status": "engineering_only",
   "authority": {
-    "executive": "John P. Barros III",
-    "strategy_review": "Mission Control",
+    "executive": "the product owner",
+    "strategy_review": "Strategic review",
     "publication": "Preview only under executive direction",
-    "engineering": "Codex"
+    "engineering": "Engineering lead"
   },
   "primary_actions": [
-    "LEARN",
-    "PRACTICE",
-    "BUILD"
+    "Read",
+    "Ask",
+    "Explore",
+    "Draft",
+    "Build",
+    "Revise",
+    "Preserve"
   ],
   "levels": 7,
   "methodology_domains": 40,
@@ -25,7 +29,7 @@
   "commercial_outreach": false,
   "registry": "methodology/REGISTRY.json",
   "handoff": "docs/RUNTIME.md",
-  "receipt": "BLACKBOX.json",
+  "receipt": "verification/review-010.json",
   "inventory": "verification/SHA256SUMS",
   "demo": "https://barros-workforge.netlify.app/",
   "models": "No weights bundled. Optional user download only.",
@@ -38,5 +42,9 @@
   "portable_dashboard_types": 3,
   "executive_pathway": "curriculum/executive.json",
   "executive_lessons": 14,
-  "executive_scenarios": 3
+  "executive_scenarios": 3,
+  "review": "https://review010--barros-workforge.netlify.app/",
+  "canonical_chapters": "curriculum/library.json",
+  "review_guide": "docs/INSTRUCTION-010.md",
+  "stable_receipt": "BLACKBOX.json"
 }

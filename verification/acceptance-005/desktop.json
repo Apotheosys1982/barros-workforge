@@ -1,0 +1,62 @@
+{
+  "results": [
+    {
+      "id": "chat",
+      "loadMs": 249,
+      "heap": 11203337,
+      "bytes": 217264,
+      "overflow": 0,
+      "axe": []
+    },
+    {
+      "id": "fieldnote",
+      "readyMs": 801,
+      "loadMs": 368,
+      "heap": 7447337,
+      "bytes": 98539,
+      "overflow": 0,
+      "axe": [],
+      "check": "Correct. The Miramar catalog lists PHYS 195 and MATH 151 together. A prerequisite listing cannot establish transfer credit. Selected record at check · unknown.",
+      "restartMs": 313
+    },
+    {
+      "id": "claims",
+      "readyMs": 811,
+      "loadMs": 337,
+      "heap": 7991591,
+      "bytes": 97011,
+      "overflow": 0,
+      "axe": [],
+      "check": "Correct. 42 − 24 = 18 excess units. Multiply by $4.75 to get $85.50. Matching totals alone cannot resolve a SKU or registry conflict. Selected record at check · mismatch.",
+      "ocrMs": 8352,
+      "restartMs": 335
+    },
+    {
+      "id": "realty",
+      "readyMs": 801,
+      "loadMs": 287,
+      "heap": 8259962,
+      "bytes": 183435,
+      "overflow": 0,
+      "axe": [],
+      "check": "Correct. A later date on the page does not establish authority. Keep the current record and request a signed source. Selected record at check · unknown.",
+      "ocrMs": 2514,
+      "restartMs": 375
+    },
+    {
+      "id": "lex",
+      "readyMs": 1324,
+      "loadMs": 363,
+      "heap": 11162561,
+      "bytes": 519889,
+      "overflow": 0,
+      "axe": [],
+      "check": "Correct. A request establishes intent. Confirmation would require separate evidence such as a dated receipt. Quote the source exactly. Selected record at check · unknown.",
+      "ocrMs": 8382,
+      "restartMs": 537
+    }
+  ],
+  "external": [],
+  "errors": [],
+  "warnings": []
+}

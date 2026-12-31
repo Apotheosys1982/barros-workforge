@@ -1,0 +1,112 @@
+[
+  {
+    "id": "T09.01",
+    "lead": "You can ask AI to help you decide whether a task is worth changing. Begin with a recent moment of friction you observed. “We keep starting jobs twice” gives the assistant something to investigate. “Build an automation” already assumes a solution and can hide a much simpler fix.",
+    "sections": [
+      [
+        "Describe one occurrence in order",
+        "You — “Two staff members prepared the same delivery. I don’t know what to change.”\n\nAssistant — “What could the second person see when they started?”\n\nYou — “The request was still in a shared inbox. The first person had printed it and gone to the packing area.”\n\nAssistant — “Then the first question is how to make ownership visible. How often does the overlap happen?”\n\nThis exchange identifies a possible cause while leaving room for a different explanation. Ask the AI to say what observation would weaken its theory."
+      ],
+      [
+        "Choose your own measure of success",
+        "Perhaps duplicate work costs less than the time spent updating a tracking system. Ask for the smallest observation that would distinguish the options. Count duplicate starts, minutes lost and the extra time a proposed procedure would add. State which measure matters most to you before asking for a recommendation."
+      ],
+      [
+        "Make inaction a serious option",
+        "An assistant can compare a shared marker, a draft routing tool and leaving the current process alone. Include setup, maintenance and the consequences of a mistake. A tool that reroutes a request silently may make the original problem harder to see."
+      ]
+    ],
+    "prompt": "Help me decide whether to prototype a change. In a fictional week we processed 80 requests. Three duplicate starts cost 12 minutes each. Adding an owner label would take 15 seconds per request. An automated suggestion would take two hours to set up, with accuracy unknown. Compare leaving things alone, using a label and prototyping the tool. My priority is reducing total staff time. Leave the choice to me.",
+    "result": "Current loss is 36 minutes a week. Labels cost 20 minutes weekly and save at most 16 minutes if all three duplicates disappear. Preventing one saves only 12 minutes. Even perfect automation would need more than three weeks to recover 120 minutes of setup, before maintenance. A reversible label trial could reveal whether visible ownership helps. Keeping the current process is reasonable if duplicates are rare.",
+    "check": "Recalculate with only one duplicate. The label would cost eight minutes more than it could save. Check whether the recommendation changes when your priority changes to avoiding missed deadlines.",
+    "transfer": "Save the observation period and measure with the decision. Apply the same inquiry to repeated data entry, lesson preparation or document requests before commissioning software."
+  },
+  {
+    "id": "T09.02",
+    "lead": "You can direct an assistant to turn an inquiry into a proposed reply, an internal handoff or both. Choose the output according to what the next person needs. A customer may need a clear update while the person resolving the issue needs missing facts and an owner.",
+    "sections": [
+      [
+        "Define where the assistant stops",
+        "Ask the assistant to read a cleared inquiry, identify the request and separate an acknowledgment from a promise. Decide who can assign the work and who can communicate a date. A tool with access to a message can still lack authority to change a booking or contact the sender."
+      ],
+      [
+        "Teach the workflow what to do when something is missing",
+        "Write down the minimum facts needed to proceed. A booking reference might be essential to locate a record. A preferred contact time may only improve convenience. Tell the AI which omissions should pause the work and which should simply be labeled unknown. Ask it to preserve a missing owner as an unresolved assignment rather than inventing a department."
+      ],
+      [
+        "Revise the promise everywhere it appears",
+        "A customer’s preferred deadline and a staff commitment are separate facts. When a deadline changes, ask for a fresh internal note and customer draft from the current information. Keep the old draft as history so nobody mistakes an earlier request for the current one."
+      ]
+    ],
+    "prompt": "Design a draft-only support workflow for this fictional inquiry. Ticket R8 asks for a repaired projector by Wednesday. The customer later changes the requested date to Tuesday. No repair owner is assigned and nobody has confirmed completion. Return the routing rule, the current internal note and an unsent reply. Never assign a person, promise a date or send a message.",
+    "result": "Routing rule · Look up the ticket, use the latest customer request and check for an assigned owner. Where the owner is missing, flag the ticket for assignment by the duty lead. Hold any completion estimate for confirmation.\n\nInternal note · R8, projector repair. Requested by Tuesday. Owner unassigned. Duty lead to identify a reviewer and confirm feasibility.\n\nCustomer draft · Thank you for the update. I understand you need the projector by Tuesday. The repair date is still unconfirmed. Would a later pickup be possible if Tuesday is unavailable?",
+    "check": "Supply an owner but keep the completion date unknown. The internal assignment hold can clear. The customer draft should still avoid promising Tuesday. Inspect the outbox separately if a later sending action is authorized.",
+    "transfer": "Save the routing rule without customer details. Reuse it for appointment changes or school equipment bookings by replacing the required identifier and the person who can confirm timing."
+  },
+  {
+    "id": "T09.03",
+    "lead": "A customer relationship management system, often called a CRM, connects people and organizations to work in progress. AI can help compare a record with its supporting documents and explain what needs attention. Design the comparison so a correction to a number can never approve a transaction by itself.",
+    "sections": [
+      [
+        "Choose how records belong together",
+        "Start with a stable case or transaction identifier. A shared customer name alone can join two unrelated orders. For a multi-line order, include an item identifier too. Ask the assistant to flag missing or duplicate keys before comparing quantities. If two receipts are legitimate partial deliveries, tell it when summing them is allowed."
+      ],
+      [
+        "Separate the difference from the decision",
+        "In a document review such as ClaimsForge, two quantities may differ because of a transcription error, a partial delivery or an incorrect bill. A calculation can establish the difference. A person with the right authority decides how to resolve it. A comparable review in a real estate workspace might connect a transaction milestone to a dated document and flag an unsigned version."
+      ],
+      [
+        "Specify a read-only first version",
+        "Ask an agent for a view containing the original values, source locations, comparison result and separate approval status. Keep corrections in a new revision with the old one available for review. If someone corrects the source, recompute the affected line and preserve the decision history."
+      ]
+    ],
+    "prompt": "Design a read-only exception view for fictional case K7. Order O4 line A requests 10 units. Receipt R1 for O4 line A records 10. Invoice I2 for the same line bills 100 at $25 each. An approved correction I2 revision 2 later bills 10. No payment approval has been given. Show both comparisons, explain how to treat a duplicate receipt and name the next human action.",
+    "result": "K7 · O4/A · R1 · I2 original\nBilled minus received is 100 − 10 = 90 extra units. Exposure is 90 × $25 = $2,250. Review required. Payment approval absent.\n\nI2 revision 2\n10 − 10 = 0 units. Exposure is $0. Quantity difference cleared. Payment approval remains absent. A reviewer should inspect the corrected invoice and record a separate decision.\n\nIf R1 appears twice, flag the repeated identifier and suspend aggregation until its origin is resolved.",
+    "check": "Change the corrected quantity to 9. The view should display −1 unit and −$25, preserving the sign and the approval boundary. Inspect the original amounts alongside the revision.",
+    "transfer": "Keep the matching rule and decision rule as separate reusable instructions. In commercial lending operations, the same division can separate document completeness from a lending decision."
+  },
+  {
+    "id": "T09.04",
+    "lead": "A standard operating procedure, or SOP, should help someone do unfamiliar work without having to find its author. Ask AI to turn a real explanation into a draft, then watch where a reader hesitates. The most valuable revision often comes from a word everyone on the original team thought was obvious.",
+    "sections": [
+      [
+        "Capture the decisions hidden inside a routine",
+        "Dictate what an experienced colleague does and why. Ask the assistant, “Where have I assumed someone already knows which record to trust?” A phrase like “clear the exception” can mean correcting a number, dismissing a warning or approving a payment. Replace it with an observable action and the condition that permits it."
+      ],
+      [
+        "Show the exception next to the instruction",
+        "Give the reader an ordinary case and a nearby exception. A small diagram can carry the distinction better than a long warning.\n\nMissing document → request a copy → keep the case open\nCorrected document → compare quantities again → record the finding\nApproval request → forward to the authorized reviewer\n\nLabel diagrams made from fictional records. If you add a screenshot, capture the actual approved interface with sample data and explain what the reader should notice."
+      ],
+      [
+        "Observe without turning the guide into an exam",
+        "In a training trial, offer the whole procedure to a willing colleague. With permission, note the first point where the instructions stop helping. Keep identifying information out of the feedback. If the author has to supply a missing fact aloud, add that fact to the next draft."
+      ]
+    ],
+    "prompt": "Rewrite this fictional desk instruction for a first-day colleague. Original wording is “Fix mismatches and clear the case.” A reader took that to mean approving a payment. Staff may compare records and flag issues only. Supervisors decide approval. Include a worked exception, a stop condition and a short revision note.",
+    "result": "Desk procedure · Revision 2\n1. Match the case number and item on the order and receipt.\n2. Record both quantities. If a source is absent, request it and keep the case open.\n3. If the counts differ, flag the line. For example, eight ordered and six received leaves two unaccounted for.\n4. On a corrected receipt, repeat the comparison. Record the finding and stop. Only the supervisor decides approval.\n\nRevision note · Replaced “clear the case” with the exact permitted action.",
+    "check": "Give a reviewer a different case with an absent receipt. Observe whether the guide alone identifies the hold and who can resolve it. A matching count must still leave approval separate.",
+    "transfer": "Save the procedure with its owner, revision date and reason for the change. Apply this approach to onboarding, software support or classroom equipment returns."
+  },
+  {
+    "id": "T09.05",
+    "lead": "Good commercial research gives you a reason to ask a particular organization a useful question. An AI can help connect public evidence to a possible service, but a published job description or process page rarely tells you whether a buyer wants a new product. Keep that distinction visible in your proposal.",
+    "sections": [
+      [
+        "Build a small evidence packet",
+        "For each source, capture the organization, publication date, exact relevant statement and a location you can reopen. Tag each observation separately from your interpretation. If your assistant cannot open a source, supply a cleared excerpt and retain the original. Avoid sending private research notes to an external model without permission."
+      ],
+      [
+        "Offer a way to test the idea",
+        "Instead of claiming a buyer has a costly problem, ask the assistant to propose a small demonstration that could reveal whether the problem exists. Name the input, useful output and what would count as improvement. Ask what existing practice might already solve it. A good proposal leaves the recipient free to decline."
+      ],
+      [
+        "Review it as a stranger would",
+        "Open a clean conversation containing only the material a recipient would receive. Ask what the sender appears to know, what the recipient is being asked to do and which claims sound unsupported. This simulates a reader’s perspective. It cannot establish actual buyer interest or substitute for a real reply."
+      ]
+    ],
+    "prompt": "Fictional research packet for Moss Lane Workshops. A public program dated 3 April lists six evening classes. Its registration page dated 8 April asks people to email changes. No wait-time or staffing data is available. Prepare a short evidence brief, a limited demonstration proposal and an unsent outreach draft. Include one recipient-side concern. Do not contact anyone.",
+    "result": "Evidence · Six evening classes were listed on 3 April. Email changes were requested on 8 April. How staff track those requests is unknown.\n\nProposal · Use five invented schedule changes to show a draft review list. Compare missed changes and handling time with the current method if the team wants to participate.\n\nUnsent draft · I saw that your evening program accepts class changes by email. Would a short demonstration of grouping those requests for staff review be useful? I can illustrate it with fictional entries, without access to your inbox.\n\nReader concern · We may already have a registration system that does this.",
+    "check": "Remove the registration page. The email-specific opening loses its support. Revise the message to ask how changes are handled, or hold outreach until you have better evidence.",
+    "transfer": "Retain a dated research template and a separate record of any authorized contact. For the next organization, replace its evidence and proposal from scratch."
+  }
+]

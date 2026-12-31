@@ -1,0 +1,108 @@
+[
+  {
+    "id": "T04.01",
+    "lead": "You can direct a coding assistant by describing a moment that should become easier. Start with a person, the information they have and the change they want to see. A coding agent can turn those decisions into a working page even if you have never written code.",
+    "sections": [
+      [
+        "Let the first conversation narrow the job",
+        "You — “We keep shouting counts across two rooms during setup. Could I get something on a laptop to help?”\n\nAssistant — “What should someone be able to see after entering the counts?”\n\nYou — “Just the total number of chairs. No sign-in. The hall often loses internet.”\n\nAssistant — “Would a page you open from a file be enough if the counts disappear when you close it?”\n\nYou — “Yes. I want two big boxes and a total. Zero is fine. A blank means we don’t know yet.”\n\nThat last distinction changes the program. Some calculations turn an empty entry into zero. A volunteer could then read a plausible total while one room was still uncounted."
+      ],
+      [
+        "Move from conversation to an observable instruction",
+        "Ask the agent for one complete HTML file. A browser can read this kind of file directly. Keeping the layout and calculation inside the file lets you test the idea before deciding whether to host anything. Give the agent a valid example and a failure case so it knows when to withhold the total.\n\nThe file below is a working reference. If you use the code, copy everything from the first line through the closing html tag into a plain-text editor. Save it as seats.html. Make sure the extension hasn’t become .html.txt. Open the file in a browser that runs JavaScript."
+      ]
+    ],
+    "prompt": "Build seats.html, one self-contained offline page for a volunteer counting chairs. Label two number inputs Room A and Room B. Initially show 12 and 18 with a live total of 30. Accept whole numbers from 0 through 500 in each room. When a value is missing or invalid, replace the total with an explanation. Use large readable controls, visible keyboard focus and a single column on narrow screens. No remote resources, storage or publication. Return the entire editable file.",
+    "result": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Chair count</title>\n<style>\nbody{font:1.2rem/1.5 system-ui;color:#15342d;background:#faf8f0;margin:8vh auto;padding:1rem;max-width:28rem}\nlabel,input,output{display:block}\ninput{font:inherit;width:8em;max-width:90%;padding:.5rem;margin:.25rem 0 1rem;border:1px solid;border-radius:.4rem}\ninput:focus{outline:3px solid #0062ac;outline-offset:3px}\noutput{background:#15342d;color:white;padding:1rem;border-radius:.6rem}\n</style>\n<h1>Chair count</h1>\n<p>Enter 0 to 500 chairs per room.</p>\n<label>Room A<input type=\"number\" min=\"0\" max=\"500\" step=\"1\" required value=\"12\"></label>\n<label>Room B<input type=\"number\" min=\"0\" max=\"500\" step=\"1\" required value=\"18\"></label>\n<output aria-live=\"polite\"></output>\n<script>\nconst rooms = [...document.querySelectorAll('input')];\nfunction showTotal() {\n  const valid = rooms.every(room => room.validity.valid);\n  document.querySelector('output').textContent = valid\n    ? 'Total chairs · ' + (rooms[0].valueAsNumber + rooms[1].valueAsNumber)\n    : 'Enter a whole number from 0 to 500 in both rooms.';\n}\ndocument.addEventListener('input', showTotal);\nshowTotal();\n</script>\n</html>",
+    "check": "Disconnect from the network and open the file. Change 18 to 20 and expect 32. Remove 12, then enter 0. Expect an explanation followed by 20. Try 1.5 and 501. If a candidate shows a total for an empty room, send the agent this repair request. “With A blank and B at 20, your page reports 20. Suppress that total until both counts are valid. Preserve zero as a valid count and return the complete corrected file.”",
+    "transfer": "Save the original file and its revised copy alongside your checks. A supply counter needs much the same interaction. A liquid measurement tool may accept fractions. Ask the agent which rules depend on what you are counting before reusing the application."
+  },
+  {
+    "id": "T04.02",
+    "lead": "When you ask AI for a web page, you can describe a defect more precisely by identifying which part of the page owns it. HTML gives each piece a job. CSS controls how it looks and fits. JavaScript responds to changes and performs calculations. Data gives the program something to work with.",
+    "sections": [
+      [
+        "Read a small page from top to bottom",
+        "The complete example below starts with a title for the browser tab. The heading tells the visitor what the tool does. A label connects the word “Reserved” with the box a person can edit. An output element marks the place where the calculation should appear.\n\nBetween the style tags, CSS sets a readable width and text color. The width limit keeps the line comfortable on a large display. The layout can shrink on a small one. The script at the end listens for edits, validates the reservation count and subtracts it from the available capacity."
+      ],
+      [
+        "Two blocks of data with different jobs",
+        "JSON is a way to write information using named fields and values. Here, the application reads capacity from a JSON block. JSON-LD uses a vocabulary to describe what something represents. Our JSON-LD block describes this page as a web application. Changing the descriptive name does not change the number of places. No public search listing is implied."
+      ],
+      [
+        "Test one change at a time",
+        "Save the file as places.html. Ask a coding agent to rename the heading to “Workshop places” while preserving the calculation. Next ask for the output background to change to pale yellow. Finally change the capacity from 24 to 30 in the data block. The first change affects visible words, the second appearance, and only the third should change the answer for the same reservation count."
+      ]
+    ],
+    "prompt": "Build places.html as a single editable file with a heading, a labelled number field and live remaining capacity. Store capacity 24 in embedded JSON. Start with 8 reserved. Reject empty, negative, fractional and over-capacity values. Add separate JSON-LD describing the web application. Use plain CSS and JavaScript with no external dependencies. The calculation must still work when the descriptive metadata is removed.",
+    "result": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Places available</title>\n<style>\nbody{max-width:30rem;margin:2rem auto;padding:1rem;color:#17352e;font:1.15rem/1.6 system-ui}\ninput{display:block;font:inherit;padding:.4rem;width:6rem}\noutput{display:block;background:#d8f4ed;padding:1rem;margin-top:1rem}\n</style>\n<script type=\"application/ld+json\">\n{\"@context\":\"https://schema.org\",\"@type\":\"WebApplication\",\"name\":\"Places available\"}\n</script>\n<h1>Places available</h1>\n<label>Reserved<input type=\"number\" value=\"8\" required min=\"0\" step=\"1\"></label>\n<output aria-live=\"polite\"></output>\n<script type=\"application/json\" id=\"data\">{\"capacity\":24}</script>\n<script>\nconst data = JSON.parse(document.querySelector('#data').textContent);\nconst reserved = document.querySelector('input');\nreserved.max = String(data.capacity);\nfunction calculate() {\n  document.querySelector('output').textContent = reserved.validity.valid\n    ? 'Remaining · ' + (data.capacity - reserved.valueAsNumber)\n    : 'Use a whole number from 0 to ' + data.capacity + '.';\n}\nreserved.addEventListener('input', calculate);\ncalculate();\n</script>\n</html>",
+    "check": "Expect 16 places on first opening. With 24 reserved, expect zero. Try 25 and look for an explanation. After raising capacity to 30, reopen the saved file with 8 reserved and expect 22. Rename only the JSON-LD name and confirm that 22 still appears.",
+    "transfer": "Preserve the working file before each experiment. In a future dashboard request, describe a missing column heading as a structure change, a cut-off number as a layout issue and a wrong total as a calculation or input problem. Ask the agent to inspect the relevant part and explain what its change affects."
+  },
+  {
+    "id": "T04.03",
+    "lead": "An operational dashboard helps someone decide where to direct attention. Start by telling a coding agent which decision matters. “Show me which orders need review and the value of each difference” gives the agent a reason to create a summary, a record table and a way to inspect an exception.",
+    "sections": [
+      [
+        "Agree on the meaning of one row",
+        "Use fictional data first. Each row represents one order. Ordered and billed are counts of units. Unit price is in US dollars. A billed quantity of 100 means one hundred units. The price determines their value.\n\nAsk the agent to subtract ordered from billed before multiplying by price. A positive difference increases the bill. A negative one reduces it. Both require inspection. Two equal and opposite amounts can produce a net total of zero while leaving two exceptions. That is why a separate exception count matters."
+      ],
+      [
+        "Choose the display from the question",
+        "Use a table to locate a specific order. Use bars extending in either direction from zero to compare positive and negative impacts. For a time series, such as unresolved cases recorded at the same time each day, use a line. Putting unrelated order IDs along a line suggests a trend that the data cannot support.\n\nHTML supplies labels and rows. CSS keeps a row readable on a phone. JavaScript validates edits, calculates each result and redraws the summary. A few bars can be drawn with CSS. For complex charts you can request a library such as Chart.js, with its version and local copy documented if offline use matters. Keep numeric values available without the chart."
+      ],
+      [
+        "Direct the build, then inspect a change",
+        "Ask for a complete local page first. Keep a clean copy of the fictional records for resetting. Open the resulting file in a JavaScript-capable browser and try an edit before considering shared hosting. The order demonstration gives you a reference implementation to compare with your agent’s work."
+      ]
+    ],
+    "prompt": "Create one responsive self-contained dashboard.html using HTML, CSS and JavaScript. Fictional orders in the format item, ordered, billed, unit price in USD follow.\n\nA,10,100,25\nB,5,5,10\nC,4,4,15\n\nCompute billed minus ordered, then multiply the signed difference by unit price. Count every nonzero difference as an exception. Display total rows, matches, exceptions and net impact. Show exact values in a labelled editable table. Identify exceptions in text. Update on every edit. Reject missing or negative inputs and fractional quantities. Hide totals while invalid. Include reset, an offline opening guide and a changed-input check. Keep the page local.",
+    "result": "A — 100 minus 10 gives 90 additional units. At $25 each the impact is +$2,250.\nB — 5 minus 5 gives 0. Impact $0.\nC — 4 minus 4 gives 0. Impact $0.\n\nSummary — 3 orders, 2 matches, 1 exception, net +$2,250.",
+    "check": "Change A billed to 12. Expect +$50. Change it to 9 and expect −$25. Then try 10 and expect zero exceptions. Clear the field and check that no current total is shown. Restore the original records before saving a reference copy.",
+    "transfer": "For inventory, compare counted and recorded units. For customer service, count unresolved requests past a defined deadline. For a sales pipeline, distinguish open opportunity value from completed sales. Save each measure’s definition, a tiny dataset and a changed result beside the build request so a later revision can be checked independently."
+  },
+  {
+    "id": "T04.04",
+    "lead": "Opening a page, serving it from your computer and publishing it to a shared address are separate decisions. Choose the simplest environment in which the intended person can perform the intended action. Then ask your agent to show exactly which version another person can retrieve.",
+    "sections": [
+      [
+        "Match the delivery route to the audience",
+        "A single HTML file with all its assets inside can open from disk. It works well for a private calculator. Send someone a copy and they now have an independent version. Changes to your copy will not reach theirs.\n\nA local development server gives the browser a web address on your own computer. This helps pages that load separate data files or modules. Ask the agent for the launch command from the project’s own instructions and the address it actually started. An address beginning with localhost refers to the device opening it. On a colleague’s phone that address points back to the phone."
+      ],
+      [
+        "Decide who maintains the shared copy",
+        "An internal service can make approved material available to a team under its access controls. A managed web host can create a separate preview address for a review build. Check its actual visibility before uploading anything sensitive. A virtual private server, or VPS, gives your team responsibility for running and maintaining the environment. A static demonstration rarely needs that responsibility.\n\nPublishing a web page does not automatically make its data shared. If each browser stores edits locally, two people can visit the same address and see different records. Explain whether shared records are part of the requirement."
+      ],
+      [
+        "Prepare a way back before moving forward",
+        "Keep the editable source, build instructions, working output and version identifier together. For a hosted change record the prior deployment identifier before switching the public address. Agree who can restore it. A new preview can be tested while the earlier site stays available."
+      ]
+    ],
+    "prompt": "Prepare a delivery plan for a standalone seat calculator. Staff need offline use. One reviewer needs to inspect revision 3 on a second laptop. Revision 2 is the approved fallback. Only fictional counts may be used. No hosting or upload is authorized. Include what to transfer, how to check the version, one changed-input test and how to recover.",
+    "result": "Package seats-r3.html, its editable source, an opening note and the revision 3 checklist. Retain seats-r2.html separately. Transfer the approved package through the team’s permitted channel. On the second laptop, confirm the revision against the saved source, disconnect and open the file. Enter 7 and 9, then replace 9 with 10. Expect 16 and 17. If either fails, reopen revision 2 and record the failing input for repair.",
+    "check": "Inspect the file on the receiving device yourself or request the reviewer’s recorded observations. A working preview on the builder’s laptop cannot establish retrieval elsewhere. For a hosted version, also compare the visible release identifier at the shared address with the one in the approved build.",
+    "transfer": "Keep this delivery decision with the source. If a second team later needs a live shared schedule, reopen the access, data storage and maintenance questions before authorizing deployment."
+  },
+  {
+    "id": "T04.05",
+    "lead": "A professional interface makes the next action easy to find, the result easy to read and the identity of the application clear wherever it appears. Give your agent a visual priority, a set of approved materials and a way to check actual use. “Make it look premium” leaves every important tradeoff undecided.",
+    "sections": [
+      [
+        "Describe the first ten seconds",
+        "For a room planner, the available count deserves more emphasis than the logo. Put the room name and current count together, use readable text with sufficient contrast and keep editing controls near their labels. Ask for a narrow layout that places controls in reading order. At larger sizes, compare counts side by side only when their labels remain visible.\n\nTry the keyboard. Tab should move through the controls in a sensible order. Shift and Tab should return to the previous one. A visible focus indicator tells you which control will respond. Check the page at high zoom and with a phone keyboard visible. A clipped button can make a beautiful screen unusable."
+      ],
+      [
+        "Follow the brand outside the page",
+        "A favicon identifies a browser tab. An Apple touch icon supplies artwork for compatible home-screen shortcuts. A web app manifest describes information such as the app’s name, icons and start address. Ask for square artwork that remains recognizable at small sizes and inspect the icon files themselves.\n\nOpen Graph metadata and Twitter/X card fields give link-preview services a title, description and image to work with. Ask for full, accessible image addresses on an approved host. An old preview may be cached. Compare the source tags, the actual hosted image and a newly retrieved preview separately."
+      ],
+      [
+        "Leave a professional handoff",
+        "A repository’s opening page should explain the application’s purpose, show a current screenshot and tell someone how to run the correct revision. Release notes should describe what changed for users, what remains limited and how to recover the previous version."
+      ]
+    ],
+    "prompt": "Draft an example release note and a checklist of files still needed for this proposed build. Distinguish proposed changes from results that need testing. No assets are available yet.\n\nPrepare a review package for Room Planner 3. Use an approved square mark and a landscape sharing image. Make remaining capacity the most prominent value. Add a favicon, Apple touch icon, manifest, Open Graph and Twitter/X cards. Include keyboard and phone checks, a screenshot, editable assets, opening instructions and release notes. Preserve the arithmetic. No public deployment. Separate evidence you obtained from checks requiring a hosted address.",
+    "result": "Example release note\n\nThe proposed Room Planner 3 update makes available places easier to find and keeps the count below the input on narrow screens. Tab through the room and reservation controls. Try 8 reservations in a room of 24 and look for 16 remaining.\n\nFiles still needed — Editable page and artwork, icon files, share image, manifest, screenshot, opening guide and prior release reference.\n\nPending — Local keyboard, arithmetic and narrow-screen checks. Inspection of published metadata, home-screen appearance on a physical device and actual link previews.",
+    "check": "Open the packaged page from a clean folder. Confirm that the image paths resolve, the manifest names the correct starting page, 24 minus 8 still gives 16 and every control works without a pointer. Check the deployed files separately once a host has been authorized.",
+    "transfer": "Preserve the asset sources and observations beside the release. For a customer portal, use the same process with a different priority, such as finding the latest message. Let that task govern the visual hierarchy before choosing decorative treatments."
+  }
+]

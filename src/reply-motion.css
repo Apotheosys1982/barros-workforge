@@ -1,0 +1,117 @@
+#scroll[data-following] {
+  overflow-anchor: none;
+  scroll-behavior: auto;
+}
+#dock:has(.reply-controls) {
+  position: relative;
+}
+#dock .reply-controls {
+  position: absolute;
+  bottom: calc(100% + 0.45rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--muted);
+  box-shadow: 0 3px 12px #172c271a;
+  font: 500 0.86rem/1.2 var(--body);
+  white-space: nowrap;
+  z-index: 3;
+}
+#dock .reply-controls[hidden],
+#dock .reply-controls span:empty {
+  display: none;
+}
+#dock .reply-controls span {
+  padding-left: 1rem;
+}
+#dock #latest-reply {
+  color: var(--solid);
+  border: 0;
+  padding: 0.55rem 1rem;
+  min-height: 44px;
+  border-radius: 99px;
+  font: 650 0.92rem/1.25 var(--body);
+}
+#dock #latest-reply:hover {
+  background: var(--soft);
+}
+#conversation .thinking.reply-phase {
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted);
+  font: 550 0.9rem/1.5 var(--body);
+  gap: 0.26rem;
+}
+#conversation .thinking.reply-phase i {
+  display: block;
+  width: 0.35rem;
+  height: 0.35rem;
+  background: var(--solid);
+  border-radius: 50%;
+  margin: 0;
+  opacity: 0.7;
+  animation: reply-dot 1.1s ease-in-out infinite;
+}
+#conversation .thinking.reply-phase i:first-child {
+  margin-left: 0.26rem;
+}
+#conversation .thinking.reply-phase i:nth-child(2) {
+  animation-delay: 130ms;
+}
+#conversation .thinking.reply-phase i:nth-child(3) {
+  animation-delay: 260ms;
+}
+@keyframes reply-dot {
+  0%,
+  65%,
+  100% {
+    opacity: 0.38;
+  }
+  32% {
+    transform: translateY(-0.15rem);
+    opacity: 1;
+  }
+}
+#conversation .busy[aria-busy='true'] {
+  margin-block: 0;
+}
+#conversation .busy .bodytext,
+#conversation .interrupted-reply .bodytext {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#conversation .busy[aria-busy='true'] .bodytext::after {
+  content: '';
+  display: inline-block;
+  width: 0.13em;
+  height: 1em;
+  margin-inline-start: 0.14em;
+  vertical-align: -0.12em;
+  background: var(--solid);
+}
+#dock .reply-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  #conversation .thinking.reply-phase i {
+    animation: none;
+  }
+}
+
+body:not(.short-view) #canvas:not(.chat-surface) > #dock .reply-controls.reply-ended:not([hidden]) {
+  position: static;
+  display: flex;
+  transform: none;
+  width: fit-content;
+  margin: 0 auto 5px;
+}

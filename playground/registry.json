@@ -1,0 +1,99 @@
+[
+  {
+    "id": "fieldnote",
+    "name": "Fieldnote",
+    "repo": "barros-fieldnote",
+    "tag": "v0.2.1-rc.20",
+    "commit": "d8dd81c997fd30589abb190e07332902139aa741",
+    "port": 4841,
+    "path": "dist",
+    "page": "open.html",
+    "lesson": "WF-M03",
+    "url": "https://barros-fieldnote.netlify.app/open.html",
+    "database": "fieldnote-private",
+    "goal": "Plan a term around a prerequisite",
+    "steps": [
+      "Ask how to check whether a student can take a particular course. Name the college, target course and any completed classes.",
+      "Try Miramar PHYS 196 after completing PHYS 195. Check the PHYS 195 grade and the separate MATH 151 requirement.",
+      "Change the prior course or ask for the dated source. A personal eligibility decision belongs to the college."
+    ],
+    "check": "Which additional math course appears alongside PHYS 195? Enter its catalog code.",
+    "answer": "MATH 151",
+    "why": "In the reviewed Miramar catalog, PHYS 196 requires both PHYS 195 and MATH 151 with C or better, or equivalent. Reported completion alone leaves the grade unresolved.",
+    "transfer": "A second student has MATH 151 alone. Which physics prerequisite still needs checking?",
+    "other": "PHYS 195"
+  },
+  {
+    "id": "claims",
+    "name": "ClaimsForge",
+    "repo": "barros-claimsforge",
+    "tag": "v0.6.0",
+    "commit": "2a1b5e1cb806a596cf6f92be97861271a912a33d",
+    "port": 4842,
+    "path": "04_Apps/Sandbox/dist",
+    "page": "index.html",
+    "lesson": "WF-M16",
+    "url": "https://barros-claimsforge.netlify.app/",
+    "goal": "Reconcile a purchase order",
+    "steps": [
+      "Starter order · Open MAIL-02 in Review order and choose Check order. Source 10, entry 100, price $25. The extra 90 units account for $2,250.",
+      "Choose Use verified values. The 10-unit entries now agree and the discrepancy falls to $0. Ready still requires a separate human approval.",
+      "Separate image · Save the example image below. Upload it as order 713852. Check the extracted fields against the image, then propose 42 units and check the order. Hold any registry conflict."
+    ],
+    "check": "At $4.75 each, what is the excess charge for 42 units instead of 24? Enter dollars.",
+    "answer": "85.50",
+    "why": "A duplicated zero in the starter order changes the proposed amount. Check quantity and price separately, then inspect whether approval still requires a person.",
+    "transfer": "New order, 12 units on both sides. Entry price $8.25, contract $8.00. What is the overcharge?",
+    "other": "3.00",
+    "example": "Order 713852 shows 24 units of XR-98 at $4.75 each. Entering 42 produces an excess of 18 × $4.75 = $85.50. The proposed 42 is a test input. Only 24 appears on the image."
+  },
+  {
+    "id": "realty",
+    "name": "RealtyForge",
+    "repo": "barros-realtyforge",
+    "tag": "v0.1.0-rc.1",
+    "commit": "aced34a957c7f6f647ebf450fc8eb06fb03c6fb1",
+    "port": 4843,
+    "path": "dist",
+    "page": "index.html",
+    "lesson": "WF-M29",
+    "url": "https://barros-realtyforge.netlify.app/",
+    "database": "RealtyForge-evaluation-1",
+    "goal": "Review an amendment without overwriting evidence",
+    "steps": [
+      "Starter transaction · Inspect the closing amendment for Lot 1, Ridgeline Dr. The unsigned draft proposes a date three days after the current closing. Dates depend on when the workspace starts.",
+      "Record the confirmed date. Reject the unsigned proposal and check that the timeline retains the original.",
+      "Separate image · Save the example image below and import it as an amendment. Hold both candidates and draft a request for a signed correction. Keep the draft unsent."
+    ],
+    "check": "Two closing dates appear without a controlling signature. Which date should replace the record? Enter an ISO date or hold.",
+    "answer": "hold",
+    "why": "A later date on the page does not establish authority. Keep the current record and request a signed source.",
+    "transfer": "A signed correction supersedes the original. When recording the reviewed change, retain or discard the original?",
+    "other": "retain",
+    "example": "Amendment 02 lists April 20 and April 26, 2027. Neither date has a signature. The build prompt below supplies its own April 16 baseline for a separate tool. Use the actual confirmed date when inspecting the starter transaction."
+  },
+  {
+    "id": "lex",
+    "name": "Lex 4i",
+    "repo": "lex-4i",
+    "tag": "package 0.2.0-rc.2 · bf2611d",
+    "commit": "bf2611d65d487e0021e4d145aba05c4162679cbe",
+    "port": 4844,
+    "path": "dist",
+    "page": "index.html",
+    "lesson": "WF-M08",
+    "url": "https://barros-lex-4i.netlify.app/",
+    "goal": "Test a quotation against the record",
+    "steps": [
+      "Starter sources · Compare the 08:00 and 09:00 entries in Analysis and Timeline. Check each statement against its source before inferring what happened.",
+      "Separate image · Save the example image below. Adding the note replaces the starter evidence. Compare the extracted text with the original note.",
+      "Test a quotation, cite the exact supported words and review a draft. No filing is permitted."
+    ],
+    "check": "The log says “delivery requested”. Does it establish “delivery confirmed”? Enter supported or unsupported.",
+    "answer": "unsupported",
+    "why": "A request establishes intent. Confirmation would require separate evidence such as a dated receipt. Quote the source exactly.",
+    "transfer": "A second record states “pickup scheduled”. Supply the exact two-word quotation you can safely attribute.",
+    "other": "pickup scheduled",
+    "example": "Note L-7 says “delivery requested” and “receipt pending”. A proposed quote of “delivery confirmed” has no support in this note."
+  }
+]

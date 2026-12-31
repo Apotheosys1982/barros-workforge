@@ -1,0 +1,112 @@
+[
+  {
+    "id": "T10.01",
+    "lead": "Your strategic workspace is the place where you keep the purpose of a project clear while several people or AI assistants work on different parts. You can start with one conversation and an editable file. The crucial habit is recording what you decided, what you delegated and what still belongs to you.",
+    "sections": [
+      [
+        "Start with the decision you want to keep",
+        "You — “I’m tired of reminding people how to start using AI. I want something they can use themselves.”\n\nAssistant — “What should a first-time visitor be able to do without your help?”\n\nYou — “Read an explanation, see several ways to start, and carry their own idea into a conversation. They should be able to stop after reading.”\n\nThat answer gives the project a purpose someone else can evaluate. It leaves room to decide whether the best first version is a guide, a workshop or a browser application."
+      ],
+      [
+        "Separate direction from coordination",
+        "In a human-directed operation, the owner decides the objective and what may be spent or released. A strategic assistant helps turn the conversation into requirements. A coordinator maintains assignments and surfaces conflicts. An executor makes the artifact. A separate reviewer checks the delivered result against the original objective. One person can perform several roles, but self-review offers weaker evidence of independence."
+      ],
+      [
+        "Create a record every role can use",
+        "Ask the assistant to write one mission brief in plain language. Include the latest decision and a short list of genuine unknowns. Give each specialist a copy of the relevant part. If a question has already been settled, point to that decision. Escalate only conflicts that affect the result or exceed existing authority."
+      ]
+    ],
+    "prompt": "Compile a mission brief from these decisions. I own a beginner guide to using AI. Readers must get complete explanations without signing in and may optionally ask about their own ideas. I authorize a local sample only. The delivery format and support for offline questions remain undecided. Assign strategy, coordination, creation and independent review. Give everyone the same measure of success.",
+    "result": "Mission · A newcomer can begin from an unfinished idea and understand how to improve a first response by reading the guide alone.\n\nOwner · I retain format, spending and release decisions.\nStrategy · Compare guide formats and describe their limits.\nCoordination · Track the local sample and flag the open offline question.\nCreation · Produce an accessible sample with two different starting points.\nReview · Open the sample without an account, inspect both examples and report what a reader can do without chat.\n\nNo public release is authorized.",
+    "check": "Change the sample format from a web page to a printable handout. The success measure should still apply. If it requires clicking a particular button, it has become tied to one implementation.",
+    "transfer": "Save this brief beside the original conversation. For a sales tool or research project, keep the same ownership boundaries and rewrite the outcome in terms its intended user would recognize."
+  },
+  {
+    "id": "T10.02",
+    "lead": "Choose a specialist by the evidence they can return. A fluent assistant may be ideal for comparing interpretations while a different agent can inspect files or run a browser. Ask what each can actually access before dividing the work.",
+    "sections": [
+      [
+        "Work backward from the deliverable",
+        "Suppose you want a small website that explains a community program. A writer needs the approved description, reading level and intended action. The coding agent needs the approved copy, layout constraints and a place to save files. The reviewer needs the original requirements and an independent way to open the delivered site. The private planning conversation can usually stay with you."
+      ],
+      [
+        "Make the handoff small enough to inspect",
+        "Ask each worker to name its input revision, the action it is allowed to perform and the evidence it will return. A handoff that says “make it better” encourages each person to define better differently. A handoff that says “keep the full title readable at a narrow width” sets an observable target and leaves the design open."
+      ],
+      [
+        "Replace a missing capability without losing the objective",
+        "An agent may be able to write HTML but lack a browser. It can still return a local file. Give a browser-equipped reviewer the file and the original display requirement. If no such reviewer is available, retain the candidate and mark visual checks pending. An explanation of what the layout should do has a different evidentiary value from opening it."
+      ]
+    ],
+    "prompt": "Prepare a routing sheet for a local program page. The approved copy is revision 3. A writing assistant can inspect text only. A coding agent can save files but has no browser. Another reviewer can open local files in a browser. Keep participant records private. Require readable text at 360 pixels and an application link labeled “Request a place.” No hosting. Explain how to proceed if the reviewer is unavailable.",
+    "result": "Writer · Inspect revision 3 for plain language and return suggested edits for approval. Use approved copy only.\n\nBuilder · Use only approved revision 3. Label the application link “Request a place” and use the approved destination. Keep the text readable at 360 pixels. No hosting or participant records. Return the local page and a list of changes. Leave display behavior unverified.\n\nReviewer · Open that exact page at 360 pixels. Record the visible title, any clipping and whether the link reads “Request a place” and leads to the approved destination. Stop before submitting anything.\n\nIf review is unavailable, save the page with its revision and hold visual acceptance. Participant records stay outside all three assignments.",
+    "check": "Take away the builder’s file access. A new routing sheet should request code for an authorized editor or reassign file creation. Inspect which deliverable remains outstanding.",
+    "transfer": "Keep a dated capability list. In document production, the same split lets one specialist draft, another export a PDF and a third inspect its pages."
+  },
+  {
+    "id": "T10.03",
+    "lead": "Run work in parallel when the contributors can make progress without guessing one another’s decisions. To bring their results back together, give them a shared starting point and a clear rule for when one person’s change affects the other’s work.",
+    "sections": [
+      [
+        "Separate shared facts from local choices",
+        "Imagine preparing a guide to a new transit service. The content writer can explain the fare from the approved schedule. An illustrator can draw the route from a stop list. Both need the same route name. Only the writer needs fare details. Record that distinction before either starts."
+      ],
+      [
+        "Agree on how the parts will meet",
+        "Tell the writer how the illustration will be referenced and ask the illustrator to preserve the matching file name. Assign one integrator to assemble the guide. If two workers edit the same master copy independently, one may erase the other’s work even when both individual drafts are excellent."
+      ],
+      [
+        "Follow a change through the dependencies",
+        "You — “The fare changed from $3 to $4. The stop list and route name are unchanged.”\n\nCoordinator — “I’ll request a new fare paragraph and hold assembly until it arrives. Does the illustration contain a fare?”\n\nYou — “No, it shows stops only.”\n\nThat last detail matters. A changed requirement invalidates anything that depends on it. Repeating an unrelated illustration wastes time and creates another chance for error."
+      ]
+    ],
+    "prompt": "Write two simultaneous assignments for a fictional Green Loop guide. Writer uses fare sheet F1 at $3. Illustrator uses stop list S2, stops Elm, Gate and Park, with no prices. Use map.svg as the shared filename. Before assembly, fare sheet F2 replaces F1 and sets $4. Show the queue now, what to retain, and how to reject a late F1 draft. Do not dispatch or publish.",
+    "result": "Writer W · Draft the fare paragraph from F2. Include $4 and cite F2. Supersede the F1 request.\nIllustrator I · Finish map.svg from S2 with Elm, Gate and Park in order. Keep the completed drawing if those labels match.\nIntegrator · Wait for W using F2 and I using S2. Open the combined guide, inspect the price and check the map reference. File late F1 text as history. If W stalls, check its status before retrying that assignment alone.",
+    "check": "Change the route name instead of the fare. Both contributors now need to recheck their output. A coordinator that updates only the paragraph missed a shared dependency.",
+    "transfer": "Save a dependency list with each assignment. Apply it to a pitch deck and financial forecast, where a change in unit price may affect both while a font change affects only the slides."
+  },
+  {
+    "id": "T10.04",
+    "lead": "A repository can carry instructions across conversations, machines and agents. Use one issue to identify the assignment and a specific revision to identify the work. That distinction lets a reviewer inspect exactly what was delivered even after the project moves on.",
+    "sections": [
+      [
+        "Keep three records straight",
+        "A Git commit is a recorded version in a repository. A branch is a movable reference to a line of work. A shared service can host the repository and an issue board where people coordinate assignments. Saving a local commit does not show that anyone else can retrieve it. Posting an issue does not show that an agent picked it up."
+      ],
+      [
+        "Write a handoff someone can reproduce",
+        "Ask the executor for the issue identifier, exact commit, relevant file, opening instructions and a behavior to check. A technical reviewer can use git rev-parse HEAD in the project folder to read the current commit identifier. Compare it with the supplied identifier before testing. If you use a graphical client, inspect the selected revision in its history view."
+      ],
+      [
+        "Keep working through an interruption",
+        "When authorized remote access is unavailable, ask the agent to keep the same issue reference in a local handoff. Preserve a source archive, a checksum and, where available, a Git bundle that includes the required history. A second person should restore a clean copy and repeat the behavior check. Keep the publication status pending until someone retrieves the shared copy."
+      ]
+    ],
+    "prompt": "Prepare a handoff for fictional issue G-17. The candidate is revision C7 in these abbreviated teaching notes. A reviewer has C6. In guide.html a canceled session should disappear from the active list while remaining in history. Shared access is unavailable. Describe the local equivalent, how to reject the stale version and how to synchronize once. Do not contact any service.",
+    "result": "G-17 · Review pending\nTarget C7, guide.html. Replace the teaching label with the full commit identifier when packaging. Reject C6 as evidence for C7. Restore C7 in a clean folder, verify the supplied file checksum and open guide.html. Cancel a sample session. Inspect the active list and history separately.\n\nKeep the archive, bundle, instructions and findings under G-17 locally. On restored access, look up G-17 and its acknowledgments first. Attach the missing revision and evidence once. Retrieve them from the shared location before recording synchronization.",
+    "check": "Give a reviewer the right issue and wrong revision. They should identify the mismatch before accepting behavior. Repeat with a correct archive but no remote acknowledgment. Synchronization remains open.",
+    "transfer": "Store a reusable handoff outline without project data. An editorial team can use the same idea with a document revision, page reference and a single tracked review request."
+  },
+  {
+    "id": "T10.05",
+    "lead": "Executive synthesis turns several reviews into a decision a person can defend. Ask each model to assess the same evidence independently first. Only then let the reviewers examine one another’s reasoning. This preserves initial disagreements that might otherwise disappear when one polished answer sets the tone.",
+    "sections": [
+      [
+        "Prepare equivalent evidence",
+        "Write the decision in one sentence and give each permitted model the same cleared documents, version, constraints and questions. Keep one record of the exact input and each original reply. If a service is unavailable or a document cannot be shared, record that limit. Several perspectives simulated in one conversation are useful for brainstorming, but their origins are different from separate model responses."
+      ],
+      [
+        "Ask for a reciprocal critique",
+        "Give each reviewer the other’s reasoning without changing the underlying evidence. Ask, “Which assumption would have to be true for this recommendation to work? What observation could settle the disagreement?” Preserve both the original and any revision. Label a change of mind and the evidence that caused it."
+      ],
+      [
+        "Give the coordinator a narrower job",
+        "Ask the coordinator to separate confirmed facts, interpretations and unresolved risks. A majority vote can hide a decisive objection. If one reviewer spots that a proposed tool requires an unavailable connection, check that dependency directly. A person must decide whether to change the constraint, select another approach or authorize a limited trial."
+      ]
+    ],
+    "prompt": "These are fictional review notes, not live model outputs. A school has one shared laptop and no reliable internet. Review A suggests an online attendance dashboard for simultaneous editing. Review B proposes a local spreadsheet but warns of conflicting copies. Simulate reciprocal critiques, preserve dissent and write one order reflecting my decision to trial only the local option with invented names. Leave long-term selection open.",
+    "result": "A reviewing B · A workbook can function offline. The team still needs one controlled copy and a recovery plan.\nB reviewing A · Simultaneous editing could help later. The proposal assumes a connection the school cannot rely on.\n\nSynthesis · The offline requirement governs the trial. Shared editing remains an unresolved need.\n\nOrder · Prepare one local workbook with fictional names, assign a single editor and test reopening after a disconnected session. Return the workbook and recovery observations. No live attendance data, deployment or permanent selection.",
+    "check": "Remove the connectivity constraint. Reopen the comparison while preserving the owner’s limited trial authorization. A changed fact alone cannot authorize online deployment.",
+    "transfer": "Retain the independent replies, critiques, decision and order as separate files. For a hiring or design decision, reuse the same review questions with evidence appropriate to that domain."
+  }
+]

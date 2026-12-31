@@ -262,7 +262,7 @@
       "direction": "above",
       "demand": "WF-R11",
       "visual": "Compare unit costs from zero",
-      "failure": "Exclude undefined costs when there are no leads",
+      "failure": "Exclude uncomputable costs when there are no leads",
       "kind": "gallery",
       "prerequisites": [
         "WF-M01",

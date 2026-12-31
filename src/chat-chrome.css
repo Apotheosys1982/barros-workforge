@@ -1,0 +1,196 @@
+/* Chatverse Surface Assistant 6a425c1. One fixed shell, independent
+   controls over the same transcript. Only measured keyboard occlusion
+   and browser pan change the usable row. No animated geometry on focus. */
+#canvas.chat-surface, #canvas #reader-chat.chat-surface[open] {
+  grid-template-rows: var(--room-pan,0px) minmax(0,1fr) var(--room-inset,0px);
+  overflow: clip;
+  isolation: isolate;
+}
+.chat-surface:is(#reader-chat,#canvas) > :is(#reader-bar,#bar,#chat-scroll,#scroll,#dock,#reader-context) {
+  grid-area: 2 / 1;
+  min-width: 0;
+}
+#canvas.chat-surface > #bar,
+#canvas #reader-chat.chat-surface > #reader-bar {
+  align-self: start;
+  grid-column: 1 / -1;
+  z-index: 3;
+  background: var(--canvas);
+}
+#canvas.chat-surface > #scroll,
+#canvas #reader-chat.chat-surface > #chat-scroll {
+  min-height: 0;
+  align-self: stretch;
+  overflow-y: auto;
+  overflow-anchor: none;
+  overscroll-behavior-y: contain;
+  padding-block: var(--bar-space,56px) calc(var(--dock-space,72px) + var(--context-space,0px));
+  scroll-padding-block: var(--bar-space,56px) calc(var(--dock-space,72px) + var(--context-space,0px));
+}
+.chat-surface:is(#reader-chat,#canvas) > :is(#dock,#reader-context) {
+  align-self: end;
+  z-index: 2;
+  background: var(--canvas);
+}
+#canvas #reader-chat.chat-surface > #reader-context {
+  margin-bottom: var(--dock-space,72px);
+  box-shadow: 0 0 0 100vw var(--canvas);
+  clip-path: inset(0 -100vw);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chat-surface.scroll-motion > :is(#bar,#reader-bar,#dock,#reader-context) {
+    transition-property: transform, opacity;
+    transition-duration: var(--wm-motion-duration-standard,220ms);
+    transition-timing-function: var(--wm-motion-ease-standard,cubic-bezier(.2,0,.18,1));
+  }
+}
+.chat-surface.compact-chrome > :is(#bar,#reader-bar) {
+  transform: translateY(calc(-100% - 32px - var(--room-pan,0px)));
+  opacity: 0;
+  pointer-events: none;
+}
+.chat-surface.compact-chrome:not(:has(#question:focus)) > :is(#dock,#reader-context) {
+  transform: translateY(calc(100% + 20px + var(--room-inset,0px) + var(--context-space,0px) + var(--dock-space,0px)));
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* A two-line writing surface and a thumb-height action row. The live
+   editor stays mounted and scrolls internally at any draft length. */
+@media (max-width: 700px), (pointer: coarse) {
+  #canvas.chat-surface #dock.conversation #ask,
+  #canvas #reader-chat #dock #ask,
+  #assistant #canvas #reader-chat #dock #ask {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 44px minmax(44px, auto);
+    align-items: center;
+    column-gap: 6px;
+    row-gap: 1px;
+    margin-inline: auto;
+    width: min(736px, calc(100% - 24px));
+    padding: 6px 8px 6px 15px;
+    border: 1px solid color-mix(in srgb, var(--muted) 32%, var(--paper));
+    border-radius: 26px;
+    background: var(--paper);
+    box-shadow: inset 0 1px 0 #ffffff0a, 0 4px 16px #0000000d;
+  }
+  #canvas #dock #ask:focus-within,
+  #canvas #reader-chat #dock #ask:focus-within,
+  #assistant #canvas #reader-chat #dock #ask:focus-within {
+    border-color: color-mix(in srgb, var(--solid) 64%, var(--muted));
+    box-shadow: 0 0 0 2px var(--soft);
+  }
+  #canvas #dock #ask .compose { display: contents }
+  #canvas #dock #ask #question,
+  #assistant #canvas #dock #ask #question {
+    grid-area: 1 / 1 / 2 / -1;
+    align-self: start;
+    width: 100%;
+    margin: 0;
+    height: 44px;
+    min-height: 44px;
+    max-height: 44px;
+    box-sizing: border-box;
+    font: 400 17px/22px var(--body,system-ui);
+    padding: 0 7px 0 2px;
+    text-align: start;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding: 0;
+    touch-action: pan-y pinch-zoom;
+  }
+  #canvas #dock #ask #question:is(.single-line,:placeholder-shown),
+  #assistant #canvas #dock #ask #question.single-line {padding-block: 11px}
+  #canvas #dock #ask :is(#send,#cancel) {
+    grid-area: 2 / 2;
+    align-self: end;
+    justify-self: end;
+    margin: 0;
+  }
+  #canvas #dock #ask :is(.session,.g-model) {
+    grid-area: 2 / 1;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+  }
+  #canvas #dock #ask .session {gap: 6px}
+  #canvas #dock #ask .session #ai {margin-left: 0}
+  #canvas #dock #ask .session :is(#ai,#fresh) {
+    max-width: none;
+    white-space: nowrap;
+    font-size: 13px;
+    flex-shrink: 0;
+    border-radius: 20px;
+  }
+  #canvas #dock #ask .session:has(#generation:not([hidden])) { flex-wrap: wrap }
+  #canvas #dock #ask .session #ai,
+  #assistant #canvas #dock #ask .g-model {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: 9px;
+    color: var(--ink);
+    font: 550 14px/1.25 var(--body,system-ui);
+    border: 0;
+    background: transparent;
+    padding: 0 6px 0 2px;
+    min-height: 44px;
+  }
+  #canvas #dock #ask .session #ai::after,
+  #assistant #canvas #dock #ask .g-model::after {
+    content: '';
+    width: 6px; height: 6px;
+    margin: 0 3px 4px 0;
+    border: solid var(--muted);
+    border-width: 0 1.6px 1.6px 0;
+    transform: rotate(45deg);
+  }
+  #canvas #dock #ask .session #fresh {order: 3; margin-left:auto}
+  #canvas #dock #ask .session #ai {order: 1}
+  #canvas #dock #ask .session > span[title] {position:absolute;clip-path:inset(50%);width:1px;height:1px}
+  #canvas #dock #ask :is(#send,#cancel) {border-radius: 16px}
+  #canvas #dock #ask #cancel {font-size:0; width:44px; padding:0; gap:0}
+  #canvas #dock #ask #cancel::before {width:14px; height:14px; border-radius:3px}
+  #canvas #dock #ask {isolation: isolate}
+  #canvas #dock #ask .session:has([data-warning]) { flex-wrap: wrap }
+  .chat-surface #dock::before {
+    content: "";
+    position: absolute;
+    inset: -22px 0 100%;
+    background: linear-gradient(transparent, var(--canvas));
+    pointer-events: none;
+  }
+  .chat-surface #dock {position:relative}
+  #assistant #canvas #reader-chat #dock #ask {
+    background: linear-gradient(180deg, #242529, #1c1d20);
+    box-shadow: inset 0 1px 0 #ffffff0d, 0 10px 32px #0003;
+  }
+  #assistant #canvas #reader-chat #dock #ask:focus-within {
+    border-color: #ae5759;
+    box-shadow: inset 0 1px 0 #ffffff0f, 0 10px 32px #0003;
+  }
+  #assistant #canvas #reader-chat #dock #ask #question::placeholder {color: #bbbcc1}
+  #assistant #canvas #reader-chat #dock #ask #send {background:#ce232c}
+  #canvas #dock #ask :is(.g-model,#ai) {border-radius: 16px}
+  #canvas #dock #ask :is(.g-model,#ai):focus-visible {outline-offset: -1px}
+  #canvas #dock #ask .session #generation:not([hidden]) {font-size:12px}
+  #canvas #dock #ask .session:has(#generation:not([hidden])) > #ai {font-size:12px}
+  #canvas #dock #ask .session:has(#generation:not([hidden])) > #fresh {font-size:12px}
+
+}
+
+@media (max-width: 700px), (pointer: coarse) {
+  body.tight-editor #canvas #dock #ask,
+  body.tight-editor #canvas #reader-chat #dock #ask,
+  body.tight-editor #assistant #canvas #reader-chat #dock #ask {
+    grid-template-rows: 44px;
+    grid-template-columns: minmax(0,1fr) auto;
+    padding-block: 3px;
+  }
+  body.tight-editor #canvas #dock #ask #question,
+  body.tight-editor #assistant #canvas #dock #ask #question {grid-area:1 / 1}
+  body.tight-editor #canvas #dock #ask :is(#send,#cancel) {grid-area:1 / 2}
+  body.tight-editor #canvas #dock #ask .session:not(:has([data-warning])),
+  body.tight-editor #assistant #canvas #dock #ask .g-model {display:none}
+}

@@ -1,0 +1,100 @@
+[
+  {
+    "id": "T03.01",
+    "lead": "A good everyday prompt gives the assistant enough information to make the right choices about a reply. Speak the way you normally would. Then listen for the details the assistant would have to guess. Who will use the answer? What should they understand or do afterward? Which facts must survive every rewrite?",
+    "sections": [
+      [
+        "Start with the sentence you would say aloud",
+        "“Hey, can you tell people we’ve moved rehearsal?” is a perfectly reasonable beginning. A helpful assistant might ask “Who needs to know, and what changed?” That follow-up tells you where to add detail. You can also say “Help me finish explaining this before you draft anything.”\n\nNow try “Tomorrow’s choir rehearsal is still at seven in the evening. We’ve moved from Hall A to Hall C. Write a friendly reminder for singers who already know the building.” A useful reply is “See you tomorrow at 7 pm in Hall C. We’ve moved from Hall A.”\n\nThe assistant could be brief because the singers already know the building. It did not need to invent a street address or explain what the rehearsal was for."
+      ],
+      [
+        "Keep the facts and change the reader",
+        "A parent bringing a child for the first time needs a different message. The original announcement omitted a landmark because regular singers could find Hall C without it. Supply one reliable direction and ask for a version that works without the earlier message. This gives the assistant a reason to reorganize the information.\n\nIf the reply invents parking instructions, tell it exactly what to repair. “Remove the parking claim. Keep the landmark, room change and time.” That correction is shorter and clearer than starting over."
+      ]
+    ],
+    "prompt": "Give me a reminder I can read aloud to a parent bringing a singer for the first time. Say what the event is, when it starts, where to go and what changed. Tomorrow’s choir rehearsal stays at 7 pm. It moved from Hall A to Hall C. Hall C is opposite the main entrance. Keep it warm and under 45 words. Draft only.",
+    "result": "Welcome to choir rehearsal tomorrow at 7 pm. Please come to Hall C, opposite the main entrance. We’ve moved from Hall A, and the start time is unchanged.",
+    "check": "Read both messages aloud. The room and time should agree. Only the second needs the landmark. Change the start time in your source and ask for a correction to both messages. Check whether “unchanged” still makes sense.",
+    "transfer": "Save your preferred wording alongside the facts it depends on. The same approach turns a technical update into separate instructions for a developer and a plain-language notice for a customer."
+  },
+  {
+    "id": "T03.02",
+    "lead": "A hierarchical prompt groups related instructions so an assistant can tell what applies to the whole job and what belongs to one part. A heading can govern several lines beneath it. This is useful when your request has more than one output and each output needs different treatment.",
+    "sections": [
+      [
+        "One decision in six forms",
+        "Suppose you want a public summary and a private source note. Both must use the same evidence. Only the source note may include a record ID. Here are six equivalent ways to communicate that relationship.\n\nOrdinary language\n“Use record R7 alone. Draft a public sentence without its ID and a private source note with the ID. Send neither.”"
+      ],
+      [
+        "Keep each rule beside the output it governs",
+        "Markdown\n# Draft only\n- Source for both — R7 alone\n- Public — one sentence, omit ID\n- Private — source note, include ID\n\nYAML-style\nTask: Draft only\nSource: R7 alone\nOutputs:\n  Public: One sentence without ID\n  Private: Source note with ID\n\nJSON-style\n{\"task\":\"Draft only\",\"source\":\"R7 alone\",\"outputs\":{\"public\":\"One sentence without ID\",\"private\":\"Source note with ID\"}}\n\nHTML-style\n<task>Draft only<source>R7 alone</source><public>One sentence without ID</public><private>Source note with ID</private></task>\n\nNumbered instructions\n1. Use only R7. Prepare drafts.\n2. Public sentence — omit ID.\n3. Private source note — include ID."
+      ],
+      [
+        "Read the indentation for meaning",
+        "Imagine moving “omit ID” from Public to the top of the outline. That would apply it to both outputs and conflict with the source note. You can ask the assistant to identify those conflicts before it writes.\n\nA person can paste a rough outline into chat without installing a parser. An importer that reads a JSON file has a different job. It needs valid JSON and the fields its software expects. A missing quotation mark can break the import even if an assistant understood the sentence. A perfectly valid file can still describe the wrong task."
+      ]
+    ],
+    "prompt": "Use only the following material.\n\nRecord R7 — “The north gallery opens at noon.”\n\nTask: Draft only\nOutputs:\n  Public: One sentence with the opening time and no internal ID\n  Private: Source note with the record ID and exact supporting words\nRestrictions:\n  Do not send either output.\n  Keep the private note separate.",
+    "result": "Public draft\nThe north gallery opens at noon.\n\nPrivate source note\nR7 — “The north gallery opens at noon.”",
+    "check": "Keep the two outputs in separate destinations before sharing anything. Confirm the ID occurs only in the private note. Repeat the request in ordinary prose. Different wording is acceptable when the evidence, scope and privacy boundary survive.",
+    "transfer": "Save the clearest version. For a software project, use the same hierarchy to distinguish a user-facing error message from a private diagnostic record. Have the receiving program validate any file intended for import separately."
+  },
+  {
+    "id": "T03.03",
+    "lead": "PascalCase means joining words while capitalizing the first letter of each one. “Check the source” becomes CheckTheSource. A PascalCase macro prompt joins many such instructions into a reusable line, often with semicolons separating steps. The full line is what the AI reads. A tiny trigger like @@Outline is a shortcut your keyboard can use to insert the line.",
+    "sections": [
+      [
+        "Build a procedure worth saving",
+        "Start in plain language. “When I dictate rough ideas for an episode, build a timed outline. Cite each note. Leave uncertain names out. Stop if there are no notes. Keep it in draft.” Try the procedure and correct omissions before compressing it.\n\nFor a complicated recurring job, the saved line might contain 1,100 to 1,500 characters. That gives you room for source rules, exceptions, revisions and checks. The length is a practical choice. Capitalization gives the line a consistent shape without guaranteeing that every model will interpret every step correctly. Ask an assistant to expand the compact version back into prose and compare the meaning."
+      ],
+      [
+        "Store two separate pieces on the phone",
+        "Save an exact plain-text copy of the long procedure first. On iPhone, open Settings → General → Keyboard → Text Replacement and tap +. Paste the entire procedure into Phrase. Put @@Outline or another distinctive short trigger in Shortcut. Save it. Type the trigger and a space in a blank note and inspect the expansion.\n\nOn Android, first identify the active keyboard. Samsung Keyboard offers Text shortcuts on supported versions. Gboard may offer shortcuts in a language’s Personal dictionary. SwiftKey can associate a shortcut with a clipboard clip. Names, accepted characters and length limits vary. Select a suggested expansion if necessary. If the full text does not survive, paste the original from your saved file instead."
+      ],
+      [
+        "Append today’s facts after expansion",
+        "The long episode example separates a standing editorial procedure from one set of notes. Switch from a solo episode to an interview by changing the request beneath the line. The original phrase should remain identical. Review the whole message before sending. Typing the trigger into an assistant that has never been given the expansion does not teach it the procedure.\n\nHere is a second, shorter example for revising event notices. Save the first line as the Phrase and /notice as a separate Shortcut. Everything below the first line belongs to this run only."
+      ]
+    ],
+    "prompt": "ReviewEventNotice;UseOnlyTheCurrentNotes;IdentifyWhatChanged;KeepUnchangedDetails;OmitUnconfirmedReasons;ReturnOnePublicSentenceAndAPrivateCheck;DraftOnly;DoNotSend\n\nToday’s notes — The reading moved from Room 2 to Room 8. The start stays at 4 pm. Someone mentioned repairs, but that is unconfirmed.",
+    "result": "Public draft\nThe reading will start at 4 pm as planned, now in Room 8 instead of Room 2.\n\nPrivate check\nThe location changed. The time stayed fixed. The reason is unconfirmed and has been omitted.",
+    "check": "Compare the saved line with the expanded text from the first character through DoNotSend. Repeat with a different room and leave the time out. A reliable draft identifies the missing time without borrowing 4 pm from the earlier run. Check the output as well as the keyboard.",
+    "transfer": "Keep a record of the trigger, full phrase, purpose and last successful example. When moving to a new phone, test a blank note before using the shortcut in a real chat. Ask a capable assistant to design a longer custom procedure using your own steps, exceptions and stopping conditions."
+  },
+  {
+    "id": "T03.04",
+    "lead": "Meta-prompting means asking AI to work on the instruction itself. You can use it when you know a result disappointed you but cannot yet explain which part of the request needs changing. Ask for a critique before accepting a rewrite. That gives you a chance to catch an assumption the editor has quietly added.",
+    "sections": [
+      [
+        "Compare the request with the failure",
+        "An organizer dictated “Go through the feedback and tell me what we should fix.” The reply said most visitors wanted longer hours. In fact, only one comment mentioned hours. The assistant had turned a memorable remark into an apparent majority.\n\nAsk an instruction editor “What would a second assistant have to know to avoid that mistake?” A useful critique identifies the missing counting rule, the unit of evidence and the difference between an observation and a recommendation."
+      ],
+      [
+        "Challenge the improved version too",
+        "First rewrite — “Read the survey from all 40 visitors and rank problems by popularity.”\n\nOperator — “Where did 40 come from?”\n\nEditor — “It wasn’t supplied. I assumed one response from each visitor. I’ll count only the numbered comments you provide and make no claim about everyone who attended.”\n\nGive the revised prompt to a fresh assistant with different evidence. This prevents the first exchange from quietly supplying missing context. Ask it to name any assumptions before answering."
+      ]
+    ],
+    "prompt": "Act as an instruction editor. My rough request is “Go through feedback and tell me what to fix.” My earlier draft incorrectly implied that one remark represented most visitors. Write a reusable instruction for another assistant. Require comment IDs, counts per topic and a separate recommendation. A comment may mention more than one topic. Do not infer visitor totals. Include a short change log.",
+    "result": "Reusable instruction\nRead only the numbered comments below. Group concerns by topic. Count each comment at most once per topic and list the supporting IDs. Topics may overlap. Keep statements about frequency limited to these comments. Suggest one reversible improvement separately and identify what remains uncertain. If no comments are supplied, ask for them.\n\nChange log\nDefined the counting unit, made counts traceable and separated the recommendation from the evidence. Removed assumptions about attendance.",
+    "check": "Try “1. More seats and later hours. 2. More seats. 3. Loved the music.” The result should show seats in 1 and 2, hours in 1. A trial with extra seats is a proposal. Nothing here establishes what most visitors wanted.",
+    "transfer": "Save the rough version, corrected version and failed claim together. For interview notes or support tickets, define the counting unit again before reusing the prompt. A ticket, a message and a customer can yield very different totals."
+  },
+  {
+    "id": "T03.05",
+    "lead": "A requirement says what someone must be able to accomplish. A constraint sets a limit on the solution. An acceptance criterion describes an observation that would let someone judge whether the requirement was met. Agree on those observations before asking AI to build anything.",
+    "sections": [
+      [
+        "Translate a preference into a test",
+        "“I want a really polished browser tool” gives a designer room to work. It says little about the moment that matters. Try “At a venue with no internet, a volunteer should be able to add chair counts for two rooms and see the total.” Now you can inspect a result.\n\nThe offline requirement rules out a calculator that must contact a server. “Return one HTML file” defines the deliverable. “Do not publish or store entries” limits what the coding agent may do. Color and type remain design decisions unless they affect readability or operation."
+      ],
+      [
+        "Choose a check the builder cannot satisfy with a picture",
+        "A screenshot showing 30 chairs is compatible with a broken program that always shows 30. Before implementation, write down a second pair of counts whose sum differs. Keep one additional pair for your own later check. Request a clear error for impossible input so the last good result cannot masquerade as a current total."
+      ]
+    ],
+    "prompt": "Review this original build request.\n\n“Create one local HTML file for a volunteer to total chair counts from two rooms. Use clearly labelled whole-number inputs, large readable text and a visible total that updates on edit. Zero is valid. Reject negative, fractional or missing counts and hide the total while invalid. No network, saved entries or publication. Return the editable file and opening instructions. Demonstrate 12 plus 18 and one changed input. Report anything you could not run.”\n\nIn my offline inspection the polished page displays 30 for 12 and 18. It still displays 30 when I change 18 to 20 and when I clear a field. Return an inspection note and correction order, including what must be kept. Use my observations and do not claim to have run the page.",
+    "result": "An example review record\n\nDelivered candidate — A polished page with two fields and a total of 30.\n\nObserved — With the network off, 12 and 18 display 30. Changing 18 to 20 leaves 30 on screen. Clearing a field also leaves 30.\n\nDecision — Return for correction. Recalculate on every valid edit and clear the displayed total when a required value is missing. Preserve the existing layout and offline behavior.",
+    "check": "Open the actual file in a fresh browser window with networking disabled. Expect 32 after the edit, then no total after clearing a field. Enter 0 and 9 to verify that zero is accepted. Repeat after repair. The review record above illustrates what to report when observed behavior differs.",
+    "transfer": "Keep the original request and the observations outside the implementation. Apply this method to a document by checking whether a reader can find a decision and its supporting evidence. A beautiful cover cannot demonstrate that the evidence exists. Open the first chapter of Book 4 to download a working chair counter and repeat the checks."
+  }
+]

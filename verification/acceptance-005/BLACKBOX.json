@@ -1,0 +1,37 @@
+{
+  "work": "BRS-WORKFORGE-ACCEPTANCE-005",
+  "version": "0.1.0-preview.5-candidate.2",
+  "run": "WF005-C2",
+  "build": "71607ddcc24d4c15e6a9151655c941bc1e046c25",
+  "production": "v0.1.0-preview.4.1",
+  "productionHTML": "8c47ccda9c25bfc21809a0ff7ceff13134c01f1d672cc1dcf753ac971dea0047",
+  "promoted": false,
+  "independentAcceptance": false,
+  "physicalIPhone": false,
+  "cachedGPU": true,
+  "modelDownloads": 0,
+  "anonymousChecks": 139,
+  "drafts": {
+    "host": [
+      "6b3260cf19c518d0200d8a51",
+      "https://mentor005--barros-workforge.netlify.app"
+    ],
+    "fieldnote": [
+      "6b3260bcdf1cab0796c18b9f",
+      "https://wf005-fieldnote--barros-workforge.netlify.app"
+    ],
+    "claims": [
+      "6b3260c1c166d31fe7002909",
+      "https://wf005-claims--barros-workforge.netlify.app"
+    ],
+    "realty": [
+      "6b3260c56b2d8b5e3cdbdb6b",
+      "https://wf005-realty--barros-workforge.netlify.app"
+    ],
+    "lex": [
+      "6b3260caae30ddf868cc7ba2",
+      "https://wf005-lex--barros-workforge.netlify.app"
+    ]
+  },
+  "results": "ACCEPTANCE.md"
+}
