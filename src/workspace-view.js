@@ -45,12 +45,16 @@ export function welcome(icon, coordinator = false) {
           'Compare options and prepare a handoff.',
         ],
       ]
+  const starter = coordinator
+    ? 'I need a weekly inventory report from stock.csv. It has to work offline with no subscription.'
+    : 'How could I use AI in my work?'
   return `<section class="chapter" id="intro">
   <canvas id="horizon" aria-hidden="true"></canvas>
   <h1>${coordinator ? 'Executive Coordinator' : 'What’s on your mind?'}</h1>
-  <p>${coordinator ? 'Describe a decision or something you want to accomplish. You can compare options, change a constraint or ask for a work order.' : 'Welcome to WorkForge. Start with a rough idea, learn how to direct AI, or turn a decision into instructions you can use.'}</p>
+  <p>${coordinator ? 'Describe what you need and what must stay true. Revise the plan here, then download a work order.' : 'Tell me what you’re trying to do, even if you’re still figuring it out. Or open a lesson and read at your own pace.'}</p>
   <div class="start-links">${routes.map(([id, glyph, title, hint]) => `<a href="#${id}">${icon(glyph)}<span>${title}<small>${hint}</small></span>${icon('chevron-right')}</a>`).join('')}</div>
-  <p class="byline">${coordinator ? 'This workspace has its own history. You choose what to bring here, what to share and who can act.' : 'Type or dictate in your own words. The built-in guide uses local lessons and tools. You can turn on a local model for more open-ended conversation.'}</p>
+  <button class="starter" type="button" data-starter="${e(starter)}" aria-describedby="starter-help">${icon('pen-line')}${coordinator ? 'Try an editable project brief' : 'Try a starter question'}</button>
+  <p id="starter-help" class="byline">${coordinator ? 'The example opens as a draft. You choose what to send.' : 'Start with the built-in guide. Local AI is optional.'}</p>
  </section>`
 }
 export function methodPage() {

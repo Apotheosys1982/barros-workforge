@@ -377,3 +377,33 @@ body.short-view #canvas.free-chat #intro #horizon {
 body.short-view #canvas.free-chat #intro {
   padding-top: 0;
 }
+
+#canvas.free-chat #intro .starter {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  font-size: 15px;
+  font-weight: 620;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  color: var(--solid);
+  background: var(--soft);
+  padding: 8px 18px;
+  margin-bottom: 8px;
+}
+#canvas.free-chat #intro .starter svg {
+  width: 18px;
+  height: 18px;
+}
+#canvas.free-chat #intro .starter:is(:hover,:focus-visible) {
+  border-color: currentColor;
+}
+
+@media (max-height: 680px) {
+  #canvas.free-chat #intro:not([hidden]) { padding-top: 4px; }
+  #canvas.free-chat #intro #horizon { display: none; }
+  #canvas.free-chat #intro h1 { font-size: clamp(26px, 7.4vw, 34px); margin-block: 6px; }
+  #canvas.free-chat #intro .start-links { padding-block: 10px; }
+}

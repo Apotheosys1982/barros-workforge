@@ -26,15 +26,16 @@ export function entryPage(html) {
   )
   const first = releases[0]
   const version = text(first.version)
-  const label = text(channel) + ' build'
+  const studio = (r) => 'Studio ' + text(r.version.split('studio.').at(-1))
+  const label = studio(first) + ' · ' + text(channel.replace(/^Studio guide /, 'Guide '))
   const note = (r) => `<article>
-    <div class="kicker">${date(r)} · ${label}</div>
-    <h3>${text(r.title)}</h3>
+    <div class="kicker">${date(r)} · ${r === first ? label : studio(r)}</div>
+    <h3>${text(r.headline || r.title)}</h3>
     <p>${text(r.summary)}</p>
-    ${list(r.notes)}
+    ${list([...r.highlights, ...r.notes])}
     <p class="limits">${r.limits.map(text).join(' ')}</p>
   </article>`
-  const release = `<div class="kicker">Studio ${text(first.version.split('.').at(-1))} · ${label}</div>
+  const release = `<div class="kicker">${label}</div>
     <h2 id="update-heading">What’s new</h2>
     <div class="edition">v${version} · ${date(first)}</div>
     ${list(first.highlights)}
@@ -74,5 +75,5 @@ export function entryPage(html) {
         releases.slice(1).map(note).join('') +
         '</details>',
     )
-    .replace('<!--edition-->', () => 'v' + version + ' · ' + label)
+    .replace('<!--edition-->', () => 'v' + version + ' · ' + text(channel))
 }

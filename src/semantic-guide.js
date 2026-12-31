@@ -1,3 +1,4 @@
+import { discovery } from './first-conversation.js'
 import { pack } from './semantic-pack.js'
 import { rank, clauses, social, normalize } from './semantic-core.js'
 import { revisionOf, privateInput } from './model-scope.js'
@@ -116,7 +117,7 @@ function resolveMethods(text, last, used) {
   return { text: out.join('\n\n'), last }
 }
 
-export function guideTurn(input, turn, previous, history) {
+export function guideTurn(input, turn, previous, history, localReady = false) {
   history = history.slice(
     Math.max(
       0,
@@ -151,6 +152,18 @@ export function guideTurn(input, turn, previous, history) {
     }
   }
   if (!turn.hold && isModelComparison(input)) return
+  if (!p && !previous?.activeRequest && !requestedFile(input) && !blocked.test(input)) {
+    const orientation = discovery(input, turn, history)
+    if (
+      orientation &&
+      (!localReady || orientation.state.kind === 'studio' || history.at(-1)?.trace?.semantic?.discovery)
+    ) {
+      const result = finish(read('orientation', orientation.text), 'orientation')
+      result.semantic.discovery = orientation.state
+      if (orientation.prompt) result.semantic.practicePrompt = orientation.prompt
+      return result
+    }
+  }
   const [best] = rank(input, pack, { limit: 1 })
   const sample = best?.record
   const q = normalize(input)

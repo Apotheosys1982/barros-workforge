@@ -100,6 +100,12 @@ for (const engine of [chromium, webkit]) {
     if (phone) await page.tap('#reader-launch')
     else await page.click('#reader-launch')
     await moduleView(code, draft, current)
+    // On phones the reading overlay must open without summoning the keyboard.
+    // Only an explicit editor tap should move focus into the composer.
+    if (phone) {
+      assert.equal(await page.evaluate(() => document.activeElement.id),'chat-scroll')
+      await page.tap('#question')
+    }
     assert.equal(
       await page.evaluate(() => document.activeElement.id),
       'question',
@@ -163,8 +169,13 @@ for (const engine of [chromium, webkit]) {
         )
           failures.push({ obscured: selector })
       }
-      if (rect('#question').right > rect('#send').left + 1)
-        failures.push('overlapping controls')
+      // A stacked layout shares horizontal space. Detect an actual
+      // intersection on both axes, including mirrored layouts.
+      const editor = rect('#question'), send = rect('#send')
+      if (
+        Math.min(editor.right, send.right) - Math.max(editor.left, send.left) > 1 &&
+        Math.min(editor.bottom, send.bottom) - Math.max(editor.top, send.top) > 1
+      ) failures.push({overlap: [editor.toJSON(), send.toJSON()]})
       if (document.documentElement.scrollWidth > innerWidth + 1)
         failures.push('horizontal overflow')
       return failures

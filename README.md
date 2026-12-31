@@ -1,3 +1,11 @@
+# What’s new in WorkForge Studio 11.1 · Studio guide 04
+
+Ask [Chat](https://barros-workforge.netlify.app/#chat) “How could I use AI in my work?” Follow up with “Show me an example.” Describe a task you do often and the result you want.
+
+In [Executive Coordinator](https://barros-workforge.netlify.app/#coordinator), describe what you want to build, the data you can use and your budget. Change the output you want, then open **My work** and select **Work order**. Check the revised instructions against your constraints and download the draft.
+
+The built-in guide works without a model download. Review the draft before sharing it. WorkForge leaves delivery to you. Physical iPhone and independent review remain open.
+
 # What’s new in WorkForge Studio 11.1 · Studio guide 03
 
 In Chat or Executive Coordinator, change the deliverable and keep the constraints you still need. Open Current work and select Work order to inspect or download the revised instructions. The conversation keeps its history. The working draft excludes withdrawn tasks and unrelated remarks. After Studio finishes caching its public files, these tools can reopen offline. Downloadable extras and model files are separate.

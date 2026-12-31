@@ -651,7 +651,7 @@ function fillDraft(value) {
   field.value = value
   field.dispatchEvent(new Event('input', { bubbles: true }))
 }
-function insertExample(value, trigger) {
+function insertExample(value, trigger, focus = true) {
   if (!value) return
   const field = $('#question')
   if (field.value && field.value !== value) {
@@ -669,7 +669,7 @@ function insertExample(value, trigger) {
   }
   room?.open({ trigger, preload: true })
   fillDraft(value)
-  field.focus({ preventScroll: true })
+  if (focus) field.focus({ preventScroll: true })
 }
 let showTools = false
 const wideWork = matchMedia('(min-width:1220px)')
@@ -811,6 +811,8 @@ function messages() {
  ${modelLabel(t) && !t.trace.authority.replace ? '<h3>' + esc(modelLabel(t)) + '</h3><div class="bodytext">' + esc(t.generated) + '</div>' : ''}
  ${t.modelNotice ? '<small>' + esc(t.modelNotice) + '</small>' : ''}
  ${t.output?.sessionKind || t.output?.draftCopy ? '<button data-edit-work="' + i + '">Edit draft</button>' : ''}
+ ${t.trace?.semantic?.practicePrompt ? `<span hidden id="practice-${i}">${esc(t.trace.semantic.practicePrompt)}</span><button data-copy="practice-${i}">Copy prompt</button>` : ''}
+ ${t.trace?.semantic?.discovery && !t.trace.semantic.discovery.demo && i === thread().length - 1 ? '<button data-starter="Show me an example.">Try an example</button>' : ''}
  ${t.trace?.authority?.social ? '' : `<button data-copy="reply-${i}">Copy answer</button>`}
  ${eligible(scope) && !t.handoff && !t.trace?.authority?.social && !['private', 'restricted'].includes(t.trace?.authority?.mode) && t.learningState?.kind !== 'clarify' ? '<button data-transfer="' + i + '">Continue in another AI</button>' : ''}
  ${t.output?.doc ? `<button data-text="${i}">Text</button><button data-print="${i}">HTML</button><button data-document="${i}">Document JSON</button><details><summary>Complete brief and revisions</summary><pre id="brief-${i}">${esc(t.output.prompt)}</pre><button data-copy="brief-${i}">Copy brief</button></details>` : ''}
@@ -1269,6 +1271,10 @@ document.addEventListener('click', async (ev) => {
       here.focus({ preventScroll: true })
       here.scrollIntoView()
     }
+  }
+  if (d.starter && !working && page === 'chat') {
+    insertExample(d.starter, b, !mobile.matches)
+    return
   }
   if (d.example !== undefined) insertExample(b.dataset.example, b)
   if (d.suggest !== undefined) insertExample(b.textContent, b)

@@ -236,17 +236,34 @@ function identify(s, target) {
     ? exact[0] || hits[0]
     : null
 }
+// An explicit format edit can borrow the subject of one named output.
+// A replacement that supplies its own subject remains authoritative.
+function changeFormat(previous, next) {
+  if (!previous || next.match(artifact)?.[0] !== next) return next
+  const old = previous.match(artifact)
+  if (!old || artifact.test(previous.slice(old.index + old[0].length)))
+    return next
+  return previous.replace(artifact, () => next)
+}
+
 function remove(s, target, replacement) {
+  if (
+    s.deployment === 'Offline' &&
+    /^(?:the )?offline (?:requirement|restriction|constraint)$/i.test(target)
+  )
+    target = 'deployment'
   const hit = identify(s, target)
   if (!hit) return false
   const { field, index } = hit
+  if (replacement && field === 'deliverables')
+    replacement = changeFormat(hit.item, replacement)
   if (index == null) {
     if (replacement) s[field] = replacement
     else delete s[field]
   } else s[field].splice(index, 1, ...(replacement ? [replacement] : []))
   return true
 }
-function setDeliverables(s, raw, add = false) {
+function setDeliverables(s, raw, add = false, formatEdit = false) {
   let phrase = trim(raw)
     .replace(/^(?:only|just) /i, '')
     .replace(/ (?:only|instead|now|after all)$/i, '')
@@ -276,12 +293,19 @@ function setDeliverables(s, raw, add = false) {
     )
     .map(clean)
   if (!list.every((x) => artifact.test(x))) return false
+  const previous =
+    formatEdit && s.deliverables.length === 1 && list.length === 1
+      ? s.deliverables[0]
+      : null
   if (!add) s.deliverables = []
   for (const item of list) {
     if (frequency.test(item) && list.length === 1 && !add) {
       s.frequency = item.match(frequency)[1]
-      put(s.deliverables, item.replace(frequency, '').trim())
-    } else put(s.deliverables, item)
+      put(
+        s.deliverables,
+        changeFormat(previous, item.replace(frequency, '').trim()),
+      )
+    } else put(s.deliverables, changeFormat(previous, item))
   }
   return true
 }
@@ -406,6 +430,19 @@ export function reviseScope(text, prior, turns) {
   for (const chunk of chunks) {
     if (asides.test(chunk) || conditional.test(chunk) || reject.test(chunk))
       continue
+    // The clause splitter may leave a joiner before a second restriction.
+    // Keep connectivity separate so later changes to budget or output do
+    // not silently remove the offline requirement.
+    if (
+      /^(?:(?:it|this|that|the (?:app|tool|output|dashboard|report)) (?:must|should|needs to|has to) |(?:must|needs to|has to) )?(?:work |run |operate |function |be )?offline(?: only)?(?: with| and)?$/i.test(
+        chunk,
+      ) &&
+      !text.trim().endsWith('?')
+    ) {
+      s.deployment = 'Offline'
+      edited = true
+      continue
+    }
     const revoke = chunk.match(
       /^(?:forget|scrap|drop|remove|exclude|omit|discard|withdraw|delete|cancel|skip|stop|don't (?:make|build|include|want|need)|do not (?:make|build|include)|no longer (?:need|want)|i (?:don't|no longer) (?:want|need)) (.+?)(?: (?:completely|entirely|altogether|after all|from (?:the )?(?:draft|scope)))?$/i,
     )
@@ -418,6 +455,7 @@ export function reviseScope(text, prior, turns) {
       } else if (!remove(s, revoke[1])) omitted = true
       else if (
         s.deliverables.length === 1 &&
+        active.deliverables.length > s.deliverables.length &&
         !s.deliverables.some((d) => /chart|report/i.test(d))
       )
         delete s.frequency
@@ -444,6 +482,7 @@ export function reviseScope(text, prior, turns) {
     if (
       active &&
       period &&
+      !artifact.test(chunk) &&
       /\b(?:make it|switch|change|instead of|not |interval|frequency|every )\b/i.test(
         chunk,
       )
@@ -465,7 +504,11 @@ export function reviseScope(text, prior, turns) {
         artifact.test(title) &&
         !/^\b(?:a |the )?(?:different |new )?example\b/i.test(title)
       ) {
-        edited = setDeliverables(s, title, !!adding) || edited
+        const formatEdit =
+          !!active &&
+          !!newArtifact &&
+          /^(?:it|this|that) /i.test(newArtifact[1])
+        edited = setDeliverables(s, title, !!adding, formatEdit) || edited
         continue
       }
     }

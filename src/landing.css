@@ -611,3 +611,11 @@ body:not(.landing-open) > #site {
     margin-top: 0.65rem;
   }
 }
+
+#site .invitation p.access-note {
+  font-size: .89rem;
+  line-height: 1.45;
+  color: var(--emphasis);
+  margin: .85rem 0 0;
+  text-wrap: balance;
+}

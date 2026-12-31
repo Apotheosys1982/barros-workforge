@@ -1,7 +1,25 @@
 {
   "product": "WorkForge",
-  "channel": "Studio guide 03",
+  "channel": "Studio guide 04",
   "releases": [
+    {
+      "version": "0.2.0-studio.11.1",
+      "date": "2026-12-30",
+      "title": "What’s new in WorkForge 0.2.0-studio.11.1 · Guide 04",
+      "headline": "From a question to a work order",
+      "summary": "Start with a task you do often. Explore where AI could help, then decide what you want it to produce.",
+      "highlights": [
+        "Ask “How could I use AI in my work?”",
+        "Follow up with “Show me an example.”",
+        "Change the output, keep your constraints and download a work order."
+      ],
+      "notes": [
+        "Try changing a report to a dashboard. Open My work and select Work order. Check that the draft still uses the data and budget you specified before you download it."
+      ],
+      "limits": [
+        "The built-in guide works without a model download. You decide whether to share the work order."
+      ]
+    },
     {
       "version": "0.2.0-studio.11.1",
       "date": "2026-12-29",
@@ -216,5 +234,5 @@
       ]
     }
   ],
-  "candidate": "studio11.1-semantic-03"
+  "candidate": "studio11.1-semantic-04"
 }

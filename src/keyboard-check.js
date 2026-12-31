@@ -1,14 +1,16 @@
+import releaseInfo from '../brand/releases.json' with { type: 'json' }
+
 // Opt-in, read-only device evidence. No message data, storage writes or uploads.
 export function studioMeasurements() {
   const records = []
   const save = document.createElement('a')
   save.href = '#'
-  save.download = 'workforge-studio11.1-semantic-03-geometry.json'
+  save.download = 'workforge-' + releaseInfo.candidate + '-geometry.json'
   save.textContent = 'Save keyboard measurements'
   save.style.cssText = 'position:fixed;z-index:90;right:12px;bottom:max(12px,env(safe-area-inset-bottom));padding:12px 18px;background:#105d45;color:white;border-radius:20px'
   save.onclick = () => {
     const url = URL.createObjectURL(new Blob([JSON.stringify({
-      version: 'studio11.1-semantic-03', standalone: matchMedia('(display-mode: standalone)').matches, records,
+      version: releaseInfo.candidate, standalone: matchMedia('(display-mode: standalone)').matches, records,
     })], { type: 'application/json' }))
     save.href = url
     setTimeout(() => URL.revokeObjectURL(url), 30000)

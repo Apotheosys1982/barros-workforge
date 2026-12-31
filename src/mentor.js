@@ -1228,8 +1228,8 @@ export async function answer(
     (t) => !t.readOnly && !t.output?.sessionKind && !t.trace?.authority?.social,
   )
   const semantic =
-    !app && !imported && !run.passage && ['chat', 'coordinator'].includes(route)
-      ? guideTurn(question, turn, existing, scoped)
+    !app && !imported && !run.passage && !publicGuide(question) && ['chat', 'coordinator'].includes(route)
+      ? guideTurn(question, turn, existing, scoped, generate && state.phase === 'Ready')
       : undefined
   if (semantic?.content) question = semantic.content
   const edit = direct && !turn.hold && optionRequest(speech, existing?.project)

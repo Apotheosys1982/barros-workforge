@@ -271,6 +271,7 @@ export const chatTitle = (c) =>
     c.turns.find((t) => !t.readOnly && !t.trace?.authority?.social)
       ?.intentText ||
     c.turns.find((t) => !t.readOnly && !t.trace?.authority?.social)?.question ||
+    c.turns.find((t) => t.trace?.semantic?.discovery)?.question ||
     (c.turns[0]?.trace?.authority?.social && c.turns[0]?.question) ||
     c.draft ||
     'New chat'
